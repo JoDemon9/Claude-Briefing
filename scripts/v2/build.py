@@ -10,7 +10,7 @@ import shutil
 import tempfile
 import importlib.util
 from types import SimpleNamespace
-from datetime import datetime
+from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -226,12 +226,36 @@ def validate(e, articles):
             stamp(q['quoted_at'])
         if q['status'] != 'unavailable' and (q['value'] is None or not q.get('quoted_at') or not q.get('sources') or not q['unit'] or not q['currency']):
             raise ValueError('Market quote missing evidence, unit or timestamp')
-        if q['status'] == 'previous_close' and q.get('market_timezone') == 'America/New_York':
-            quote=datetime.fromisoformat(q['quoted_at'])
-            t=quote.astimezone(ZoneInfo('America/New_York')) if len(q['quoted_at'])>10 else quote
-            published=datetime.fromisoformat(e['published_at']).astimezone(ZoneInfo('America/New_York')) if e['published_at'] else None
-            if t.weekday()<5 and ((len(q['quoted_at'])>10 and t.hour<16) or (published and t.date()==published.date() and published.hour<16)):
-                raise ValueError('Ongoing US session cannot be labelled daily close')
+        validate_us_previous_close(q, e['published_at'])
+
+
+# Official US cash equity early closes. Unlisted weekdays use regular hours.
+# https://www.nyse.com/trade/hours-calendars
+# https://www.nasdaq.com/holidayandtradinghours
+_US_EQUITY_EARLY_CLOSES = frozenset({
+    '2026-11-27', '2026-12-24',
+    '2027-11-26',
+    '2028-07-03', '2028-11-24',
+})
+
+
+def validate_us_previous_close(quote, published_at):
+    if quote['status'] != 'previous_close' or quote.get('market_timezone') != 'America/New_York':
+        return
+    ny = ZoneInfo('America/New_York')
+    quoted_at = quote['quoted_at']
+    timed = len(quoted_at) > 10
+    observed = datetime.fromisoformat(quoted_at)
+    if timed:
+        observed = observed.astimezone(ny)
+    if observed.weekday() >= 5:
+        return
+    close = time(13 if observed.date().isoformat() in _US_EQUITY_EARLY_CLOSES else 16)
+    published = datetime.fromisoformat(published_at).astimezone(ny) if published_at else None
+    if ((timed and observed.time() < close)
+            or (published and observed.date() == published.date() and published.time() < close)):
+        raise ValueError('Ongoing US session cannot be labelled daily close')
+
 
 def fixture(record):
     if not record:
