@@ -10,14 +10,40 @@
       "type": "midday",
       "url": "midday/2026-11-30.html",
       "published_at": "2026-11-30T11:30:58.065123+00:00"
+    },
+    {
+      "id": "2026-11-30-evening",
+      "type": "evening",
+      "url": "evening/2026-11-30.html",
+      "published_at": "2026-11-30T17:34:44.341566+00:00"
     }
   ],
   "missing_slots": [
-    "morning",
-    "evening"
+    "morning"
   ],
-  "lead_story_id": "estonia-russia-border-closure-2026-12-01",
+  "lead_story_id": "spain-snap-election-2026-11-29",
   "stories": [
+    {
+      "story_id": "cyta-amazon-leo-mou-2026-11-30",
+      "first_seen_at": "2026-11-30T17:34:44.341566+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "cyta-amazon-leo",
+          "source_story_id": "cyta-amazon-leo-mou-2026-11-30",
+          "url": "articles/2026-11-30-evening/cyta-amazon-leo.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "cyta-amazon-leo",
+        "source_story_id": "cyta-amazon-leo-mou-2026-11-30",
+        "url": "articles/2026-11-30-evening/cyta-amazon-leo.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
     {
       "story_id": "varosha-seismic-demolition-2026-11-30",
       "first_seen_at": "2026-11-30T11:30:58.065123+00:00",
@@ -28,13 +54,19 @@
           "article_id": "varosha-seismic",
           "source_story_id": "varosha-seismic-demolition-2026-11-30",
           "url": "articles/2026-11-30-midday/varosha-seismic.html"
+        },
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "varosha-seismic",
+          "source_story_id": "varosha-seismic-demolition-2026-11-30",
+          "url": "articles/2026-11-30-evening/varosha-seismic.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-11-30-midday",
+        "edition_id": "2026-11-30-evening",
         "article_id": "varosha-seismic",
         "source_story_id": "varosha-seismic-demolition-2026-11-30",
-        "url": "articles/2026-11-30-midday/varosha-seismic.html"
+        "url": "articles/2026-11-30-evening/varosha-seismic.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -49,16 +81,64 @@
           "article_id": "teacher-appointments",
           "source_story_id": "cyprus-teacher-appointment-bill-2026-11-30",
           "url": "articles/2026-11-30-midday/teacher-appointments.html"
+        },
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "teacher-appointments",
+          "source_story_id": "cyprus-teacher-appointment-bill-2026-11-30",
+          "url": "articles/2026-11-30-evening/teacher-appointments.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-11-30-midday",
+        "edition_id": "2026-11-30-evening",
         "article_id": "teacher-appointments",
         "source_story_id": "cyprus-teacher-appointment-bill-2026-11-30",
-        "url": "articles/2026-11-30-midday/teacher-appointments.html"
+        "url": "articles/2026-11-30-evening/teacher-appointments.html"
       },
       "section": "cyprus",
       "priority": 2
+    },
+    {
+      "story_id": "storm-argos-famagusta-2026-11-29",
+      "first_seen_at": "2026-11-30T17:34:44.341566+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "argos-ammochostos",
+          "source_story_id": "storm-argos-famagusta-2026-11-29",
+          "url": "articles/2026-11-30-evening/argos-ammochostos.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "argos-ammochostos",
+        "source_story_id": "storm-argos-famagusta-2026-11-29",
+        "url": "articles/2026-11-30-evening/argos-ammochostos.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-help4u-platform-2026-11-30",
+      "first_seen_at": "2026-11-30T17:34:44.341566+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "help4u-launch",
+          "source_story_id": "cyprus-help4u-platform-2026-11-30",
+          "url": "articles/2026-11-30-evening/help4u-launch.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "help4u-launch",
+        "source_story_id": "cyprus-help4u-platform-2026-11-30",
+        "url": "articles/2026-11-30-evening/help4u-launch.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "stylianos-constantinou-police-sentence-2026-11-30",
@@ -91,13 +171,40 @@
           "article_id": "estonia-border",
           "source_story_id": "estonia-russia-border-closure-2026-12-01",
           "url": "articles/2026-11-30-midday/estonia-border.html"
+        },
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "estonia-border",
+          "source_story_id": "estonia-russia-border-closure-2026-12-01",
+          "url": "articles/2026-11-30-evening/estonia-border.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-11-30-midday",
+        "edition_id": "2026-11-30-evening",
         "article_id": "estonia-border",
         "source_story_id": "estonia-russia-border-closure-2026-12-01",
-        "url": "articles/2026-11-30-midday/estonia-border.html"
+        "url": "articles/2026-11-30-evening/estonia-border.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "spain-snap-election-2026-11-29",
+      "first_seen_at": "2026-11-30T17:34:44.341566+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "spain-election",
+          "source_story_id": "spain-snap-election-2026-11-29",
+          "url": "articles/2026-11-30-evening/spain-election.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "spain-election",
+        "source_story_id": "spain-snap-election-2026-11-29",
+        "url": "articles/2026-11-30-evening/spain-election.html"
       },
       "section": "world",
       "priority": 4
@@ -112,13 +219,19 @@
           "article_id": "amazon-quick-apps",
           "source_story_id": "amazon-quick-office-apps-2026-11-30",
           "url": "articles/2026-11-30-midday/amazon-quick-apps.html"
+        },
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "amazon-quick-apps",
+          "source_story_id": "amazon-quick-office-apps-2026-11-30",
+          "url": "articles/2026-11-30-evening/amazon-quick-apps.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-11-30-midday",
+        "edition_id": "2026-11-30-evening",
         "article_id": "amazon-quick-apps",
         "source_story_id": "amazon-quick-office-apps-2026-11-30",
-        "url": "articles/2026-11-30-midday/amazon-quick-apps.html"
+        "url": "articles/2026-11-30-evening/amazon-quick-apps.html"
       },
       "section": "world",
       "priority": 5
@@ -133,13 +246,40 @@
           "article_id": "uk-energy-options",
           "source_story_id": "uk-energy-household-options-2026-11-23",
           "url": "articles/2026-11-30-midday/uk-energy-options.html"
+        },
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "uk-energy-options",
+          "source_story_id": "uk-energy-household-options-2026-11-23",
+          "url": "articles/2026-11-30-evening/uk-energy-options.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-11-30-midday",
+        "edition_id": "2026-11-30-evening",
         "article_id": "uk-energy-options",
         "source_story_id": "uk-energy-household-options-2026-11-23",
-        "url": "articles/2026-11-30-midday/uk-energy-options.html"
+        "url": "articles/2026-11-30-evening/uk-energy-options.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
+      "story_id": "jagex-runescape-data-breach-2026-11-30",
+      "first_seen_at": "2026-11-30T17:34:44.341566+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "runescape-breach",
+          "source_story_id": "jagex-runescape-data-breach-2026-11-30",
+          "url": "articles/2026-11-30-evening/runescape-breach.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "runescape-breach",
+        "source_story_id": "jagex-runescape-data-breach-2026-11-30",
+        "url": "articles/2026-11-30-evening/runescape-breach.html"
       },
       "section": "world",
       "priority": 6
@@ -154,13 +294,19 @@
           "article_id": "mexico-major-finalists",
           "source_story_id": "mexico-major-finalists-2026-11-30",
           "url": "articles/2026-11-30-midday/mexico-major-finalists.html"
+        },
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "mexico-major-finalists",
+          "source_story_id": "mexico-major-finalists-2026-11-30",
+          "url": "articles/2026-11-30-evening/mexico-major-finalists.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-11-30-midday",
+        "edition_id": "2026-11-30-evening",
         "article_id": "mexico-major-finalists",
         "source_story_id": "mexico-major-finalists-2026-11-30",
-        "url": "articles/2026-11-30-midday/mexico-major-finalists.html"
+        "url": "articles/2026-11-30-evening/mexico-major-finalists.html"
       },
       "section": "sports",
       "priority": 7
@@ -175,13 +321,40 @@
           "article_id": "hearts-celtic-charge",
           "source_story_id": "hearts-celtic-alleged-hate-crime-charge-2026-11-30",
           "url": "articles/2026-11-30-midday/hearts-celtic-charge.html"
+        },
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "hearts-celtic-charge",
+          "source_story_id": "hearts-celtic-alleged-hate-crime-charge-2026-11-30",
+          "url": "articles/2026-11-30-evening/hearts-celtic-charge.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-11-30-midday",
+        "edition_id": "2026-11-30-evening",
         "article_id": "hearts-celtic-charge",
         "source_story_id": "hearts-celtic-alleged-hate-crime-charge-2026-11-30",
-        "url": "articles/2026-11-30-midday/hearts-celtic-charge.html"
+        "url": "articles/2026-11-30-evening/hearts-celtic-charge.html"
+      },
+      "section": "sports",
+      "priority": 8
+    },
+    {
+      "story_id": "james-vince-hampshire-t20-renewal-2026-11-30",
+      "first_seen_at": "2026-11-30T17:34:44.341566+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-11-30-evening",
+          "article_id": "vince-hampshire-deal",
+          "source_story_id": "james-vince-hampshire-t20-renewal-2026-11-30",
+          "url": "articles/2026-11-30-evening/vince-hampshire-deal.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "vince-hampshire-deal",
+        "source_story_id": "james-vince-hampshire-t20-renewal-2026-11-30",
+        "url": "articles/2026-11-30-evening/vince-hampshire-deal.html"
       },
       "section": "sports",
       "priority": 8
@@ -298,6 +471,188 @@
         "article_id": "stylianos-court",
         "source_story_id": "stylianos-constantinou-police-sentence-2026-11-30",
         "url": "articles/2026-11-30-midday/stylianos-court.html"
+      }
+    },
+    {
+      "id": "1656436ac33c5a1528516fd54df48be5151ea027d2727bb6f00e0cd9a018d81a",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-teacher-appointment-bill-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "teacher-appointments",
+        "source_story_id": "cyprus-teacher-appointment-bill-2026-11-30",
+        "url": "articles/2026-11-30-evening/teacher-appointments.html"
+      }
+    },
+    {
+      "id": "25fb8371662fabe0aa3680ad16b83b828c4f73758f4bc0c2c72da5c9a18632c4",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "amazon-quick-office-apps-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "amazon-quick-apps",
+        "source_story_id": "amazon-quick-office-apps-2026-11-30",
+        "url": "articles/2026-11-30-evening/amazon-quick-apps.html"
+      }
+    },
+    {
+      "id": "2b609d33188f88a5c4f6b1b8e5ce8bd3568d9ea57ba7d6a6866499fe2ff87882",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-energy-household-options-2026-11-23",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "uk-energy-options",
+        "source_story_id": "uk-energy-household-options-2026-11-23",
+        "url": "articles/2026-11-30-evening/uk-energy-options.html"
+      }
+    },
+    {
+      "id": "2f6f7888e1a7c1677a11902a41bf1b0214de1b1725af92b1352b8df301d4b497",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "spain-snap-election-2026-11-29",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "spain-election",
+        "source_story_id": "spain-snap-election-2026-11-29",
+        "url": "articles/2026-11-30-evening/spain-election.html"
+      }
+    },
+    {
+      "id": "65583cdb364d0094ee93e3e16db2b8ec7b03c23700c7ee6bd03137eef3eda941",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "storm-argos-famagusta-2026-11-29",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "argos-ammochostos",
+        "source_story_id": "storm-argos-famagusta-2026-11-29",
+        "url": "articles/2026-11-30-evening/argos-ammochostos.html"
+      }
+    },
+    {
+      "id": "657b40bfcea63c4cebdcb440358c35c76f2430dae52f298d99fba13db08654ba",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "varosha-seismic-demolition-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "varosha-seismic",
+        "source_story_id": "varosha-seismic-demolition-2026-11-30",
+        "url": "articles/2026-11-30-evening/varosha-seismic.html"
+      }
+    },
+    {
+      "id": "6ebca22c823ed4df5775e973443ed3c67ac8c012ec9d1fb43db71afbc036a4f1",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "mexico-major-finalists-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "mexico-major-finalists",
+        "source_story_id": "mexico-major-finalists-2026-11-30",
+        "url": "articles/2026-11-30-evening/mexico-major-finalists.html"
+      }
+    },
+    {
+      "id": "7547c8e27823d8af67f85db1331f15fea3dbf2b55a120748b82e9b61d33c54aa",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "estonia-russia-border-closure-2026-12-01",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "estonia-border",
+        "source_story_id": "estonia-russia-border-closure-2026-12-01",
+        "url": "articles/2026-11-30-evening/estonia-border.html"
+      }
+    },
+    {
+      "id": "98ea1ec2567c9e27b6426e0b0056d7ea1d667074a5dd04c8e91f6e469d7c3a0e",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-help4u-platform-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "help4u-launch",
+        "source_story_id": "cyprus-help4u-platform-2026-11-30",
+        "url": "articles/2026-11-30-evening/help4u-launch.html"
+      }
+    },
+    {
+      "id": "b8dcdf29d6dc529533f06aa49864974e739dfc0a61b5a253478edd179e359b65",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "jagex-runescape-data-breach-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "runescape-breach",
+        "source_story_id": "jagex-runescape-data-breach-2026-11-30",
+        "url": "articles/2026-11-30-evening/runescape-breach.html"
+      }
+    },
+    {
+      "id": "c6fe4856c99fdbe664f1049dff4911c03178fb8e64449662389916efbedcd365",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "hearts-celtic-alleged-hate-crime-charge-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "hearts-celtic-charge",
+        "source_story_id": "hearts-celtic-alleged-hate-crime-charge-2026-11-30",
+        "url": "articles/2026-11-30-evening/hearts-celtic-charge.html"
+      }
+    },
+    {
+      "id": "d4d298b4aa4e4567f7238ee29b8dd6a292477a5e098a78fff4b41f3df4dffde1",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "james-vince-hampshire-t20-renewal-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "vince-hampshire-deal",
+        "source_story_id": "james-vince-hampshire-t20-renewal-2026-11-30",
+        "url": "articles/2026-11-30-evening/vince-hampshire-deal.html"
+      }
+    },
+    {
+      "id": "ed285f9d5d25c76929c0c057dd74e3a4d8b61eee03ee56889b6ad9e2f8d9ac4d",
+      "kind": "provenance",
+      "at": "2026-11-30T17:34:44.341566+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyta-amazon-leo-mou-2026-11-30",
+      "origin": {
+        "edition_id": "2026-11-30-evening",
+        "article_id": "cyta-amazon-leo",
+        "source_story_id": "cyta-amazon-leo-mou-2026-11-30",
+        "url": "articles/2026-11-30-evening/cyta-amazon-leo.html"
       }
     }
   ],
@@ -507,16 +862,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η Εσθονία σχεδιάζει κλείσιμο των διελεύσεων με τη Ρωσία από την 1η Δεκεμβρίου. Για τους ταξιδιώτες, κρίσιμες είναι οι τυχόν εξαιρέσεις. Στα Βαρώσια, η εξαγγελία κατεδαφίσεων συνδέεται με σεισμικούς ελέγχους, αλλά η έκταση των παρεμβάσεων παραμένει άγνωστη.",
+        "text": "Η παραίτηση Σάντσεθ από την ηγεσία του PSOE ανοίγει δύο διαφορετικές διαδικασίες: τη διαδοχή στο κόμμα και τις διαβουλεύσεις για τον σχηματισμό κυβέρνησης. Στην Κύπρο, οι διακοπές ρεύματος λόγω κακοκαιρίας έχουν άμεσο αντίκτυπο, ενώ το μνημόνιο Cyta–Amazon Leo αφορά μελλοντική εφεδρεία επικοινωνιών. Η χρησιμότητά του θα κριθεί από τους όρους, την κάλυψη και δοκιμές υπό συνθήκες διακοπής.",
         "story_ids": [
-          "estonia-russia-border-closure-2026-12-01",
-          "varosha-seismic-demolition-2026-11-30"
+          "spain-snap-election-2026-11-29",
+          "cyta-amazon-leo-mou-2026-11-30"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-11-30T11:33:51.066320+00:00",
-  "updated_at": "2026-11-30T11:33:51.066320+00:00",
-  "input_sha256": "aef93ea2247846d903cd051a8d388401713c122adc6a3ce14d6aba93a23da84c"
+  "updated_at": "2026-11-30T17:37:16.879930+00:00",
+  "input_sha256": "d39c54fb2b2eb83ee7b1b7a5d6541a3ab83c2e137d9c7f76aeeabb8491ca39d3"
 }
