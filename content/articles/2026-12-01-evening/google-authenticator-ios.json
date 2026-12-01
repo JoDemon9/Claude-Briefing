@@ -1,0 +1,69 @@
+{
+  "analysis_sources": [],
+  "baseline_origin": {
+    "edition_id": "2026-12-01-midday",
+    "fingerprint": "757f8f96d5e406d984610162ad8be3e60a4d58da1440753775968e38c630b8b4"
+  },
+  "category": "Διεθνή",
+  "change_status": "UNCHANGED",
+  "daily": {
+    "events": [],
+    "priority": 5,
+    "section": "world"
+  },
+  "driver_tags": [
+    "technology",
+    "cybersecurity"
+  ],
+  "edition_id": "2026-12-01-evening",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Η Google αναγνώρισε σφάλμα στην ενημέρωση του Authenticator",
+  "id": "google-authenticator-ios",
+  "image": {
+    "alt": "New Google Authenticator update locks iOS 27 users out of accounts",
+    "attribution": "BleepingComputer",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · New Google Authenticator update locks iOS 27 users out of accounts · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes",
+    "original_url": "https://www.bleepstatic.com/content/hl-images/2024/07/31/google-authenticator.jpg",
+    "retrieved_at": "2026-12-01T04:21:50.802199+00:00",
+    "source_review": {
+      "checked_at": "2026-12-01T04:21:50.802199+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "71f1f1f0f0e96edc",
+      "rights_basis": "publisher-attribution",
+      "sha256": "2439c086fb9b6d6850a3edbc6cde02ae4980b19fa29a5a13b5eb5fb95cd14bc5"
+    },
+    "source_url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes",
+    "url": "assets/editorial/source/2439c086fb9b6d6850a3edbc6cde02ae4980b19fa29a5a13b5eb5fb95cd14bc5.webp"
+  },
+  "published_at": "2026-12-01T05:36:27.840904+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η Google δήλωσε στο BleepingComputer ότι σφάλμα στην έκδοση 5.2.2 του Authenticator επηρεάζει, κατά την εταιρεία, μικρό αριθμό χρηστών με iOS 27. Ανέφερε ότι αναμένει σύντομα διόρθωση. Δεν επιβεβαιώνεται ότι η διορθωμένη έκδοση έχει ήδη διατεθεί. Η διαγραφή της εφαρμογής ενδέχεται να αφαιρέσει μη συγχρονισμένους κωδικούς."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-11-30T23:16:29+00:00",
+      "publisher": "BleepingComputer",
+      "reporting_group": "BleepingComputer",
+      "retrieved_at": "2026-12-01T10:21:51.803573+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "google-authenticator-ios27-crash-2026-12-01",
+  "story_identity": "google-authenticator-ios27-crash-2026-12-01",
+  "summary": "Η Google δήλωσε στο BleepingComputer ότι σφάλμα στην έκδοση 5.2.2 του Authenticator επηρεάζει, κατά την εταιρεία, μικρό αριθμό χρηστών με iOS 27. Ανέφερε ότι αναμένει σύντομα διόρθωση. Δεν επιβεβαιώνεται ότι η διορθωμένη έκδοση έχει ήδη διατεθεί. Η διαγραφή της εφαρμογής ενδέχεται να αφαιρέσει μη συγχρονισμένους κωδικούς.",
+  "updated_at": "2026-12-01T11:28:23.002276+00:00",
+  "url": "articles/2026-12-01-evening/google-authenticator-ios.html"
+}
