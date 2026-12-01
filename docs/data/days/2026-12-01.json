@@ -16,13 +16,38 @@
       "type": "midday",
       "url": "midday/2026-12-01.html",
       "published_at": "2026-12-01T11:28:23.002276+00:00"
+    },
+    {
+      "id": "2026-12-01-evening",
+      "type": "evening",
+      "url": "evening/2026-12-01.html",
+      "published_at": "2026-12-01T17:37:41.576074+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+  "missing_slots": [],
+  "lead_story_id": "cyprus-energy-capacity-2030",
   "stories": [
+    {
+      "story_id": "cyprus-energy-capacity-2030",
+      "first_seen_at": "2026-12-01T17:37:41.576074+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "cyprus-power-capacity",
+          "source_story_id": "cyprus-energy-capacity-2030",
+          "url": "articles/2026-12-01-evening/cyprus-power-capacity.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "cyprus-power-capacity",
+        "source_story_id": "cyprus-energy-capacity-2030",
+        "url": "articles/2026-12-01-evening/cyprus-power-capacity.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
     {
       "story_id": "cyprus-trilateral-2026-11-27",
       "first_seen_at": "2026-12-01T05:36:27.840904+00:00",
@@ -39,13 +64,19 @@
           "article_id": "cyprus-trilateral",
           "source_story_id": "cyprus-trilateral-2026-11-27",
           "url": "articles/2026-12-01-midday/cyprus-trilateral.html"
+        },
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "cyprus-trilateral",
+          "source_story_id": "cyprus-trilateral-2026-11-27",
+          "url": "articles/2026-12-01-evening/cyprus-trilateral.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-midday",
+        "edition_id": "2026-12-01-evening",
         "article_id": "cyprus-trilateral",
         "source_story_id": "cyprus-trilateral-2026-11-27",
-        "url": "articles/2026-12-01-midday/cyprus-trilateral.html"
+        "url": "articles/2026-12-01-evening/cyprus-trilateral.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -78,6 +109,27 @@
       "priority": 1
     },
     {
+      "story_id": "cyprus-energy-storage-application-suspension-2026-12-01",
+      "first_seen_at": "2026-12-01T17:37:41.576074+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "renewables-storage-applications",
+          "source_story_id": "cyprus-energy-storage-application-suspension-2026-12-01",
+          "url": "articles/2026-12-01-evening/renewables-storage-applications.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "renewables-storage-applications",
+        "source_story_id": "cyprus-energy-storage-application-suspension-2026-12-01",
+        "url": "articles/2026-12-01-evening/renewables-storage-applications.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
       "story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
       "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
       "last_substantive_at": null,
@@ -87,13 +139,19 @@
           "article_id": "housing-plot-deadline",
           "source_story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
           "url": "articles/2026-12-01-midday/housing-plot-deadline.html"
+        },
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "housing-plot-deadline",
+          "source_story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
+          "url": "articles/2026-12-01-evening/housing-plot-deadline.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-midday",
+        "edition_id": "2026-12-01-evening",
         "article_id": "housing-plot-deadline",
         "source_story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
-        "url": "articles/2026-12-01-midday/housing-plot-deadline.html"
+        "url": "articles/2026-12-01-evening/housing-plot-deadline.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -124,6 +182,27 @@
       },
       "section": "cyprus",
       "priority": 2
+    },
+    {
+      "story_id": "cyprus-social-enterprise-register-2026-12-01",
+      "first_seen_at": "2026-12-01T17:37:41.576074+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "social-enterprise-register",
+          "source_story_id": "cyprus-social-enterprise-register-2026-12-01",
+          "url": "articles/2026-12-01-evening/social-enterprise-register.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "social-enterprise-register",
+        "source_story_id": "cyprus-social-enterprise-register-2026-12-01",
+        "url": "articles/2026-12-01-evening/social-enterprise-register.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "makareio-neonatal-legionella-discharge-2026-11-27",
@@ -168,6 +247,27 @@
       "priority": 4
     },
     {
+      "story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+      "first_seen_at": "2026-12-01T17:37:41.576074+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "nvidia-huang-prepared-testimony",
+          "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+          "url": "articles/2026-12-01-evening/nvidia-huang-prepared-testimony.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "nvidia-huang-prepared-testimony",
+        "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+        "url": "articles/2026-12-01-evening/nvidia-huang-prepared-testimony.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
       "story_id": "un-lebanon-war-crimes-findings-2026-12-01",
       "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
       "last_substantive_at": null,
@@ -177,13 +277,19 @@
           "article_id": "un-lebanon-findings",
           "source_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
           "url": "articles/2026-12-01-midday/un-lebanon-findings.html"
+        },
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "un-lebanon-findings",
+          "source_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+          "url": "articles/2026-12-01-evening/un-lebanon-findings.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-midday",
+        "edition_id": "2026-12-01-evening",
         "article_id": "un-lebanon-findings",
         "source_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
-        "url": "articles/2026-12-01-midday/un-lebanon-findings.html"
+        "url": "articles/2026-12-01-evening/un-lebanon-findings.html"
       },
       "section": "world",
       "priority": 4
@@ -225,13 +331,40 @@
           "article_id": "google-authenticator-ios",
           "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
           "url": "articles/2026-12-01-midday/google-authenticator-ios.html"
+        },
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "google-authenticator-ios",
+          "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
+          "url": "articles/2026-12-01-evening/google-authenticator-ios.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-midday",
+        "edition_id": "2026-12-01-evening",
         "article_id": "google-authenticator-ios",
         "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
-        "url": "articles/2026-12-01-midday/google-authenticator-ios.html"
+        "url": "articles/2026-12-01-evening/google-authenticator-ios.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
+      "story_id": "us-senate-democrats-leadership-schumer-2026-12-01",
+      "first_seen_at": "2026-12-01T17:37:41.576074+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "schumer-senate-leadership",
+          "source_story_id": "us-senate-democrats-leadership-schumer-2026-12-01",
+          "url": "articles/2026-12-01-evening/schumer-senate-leadership.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "schumer-senate-leadership",
+        "source_story_id": "us-senate-democrats-leadership-schumer-2026-12-01",
+        "url": "articles/2026-12-01-evening/schumer-senate-leadership.html"
       },
       "section": "world",
       "priority": 5
@@ -285,6 +418,27 @@
       "priority": 6
     },
     {
+      "story_id": "yemen-saudi-border-soldier-casualties-2026-12-01",
+      "first_seen_at": "2026-12-01T17:37:41.576074+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "yemen-border-casualties",
+          "source_story_id": "yemen-saudi-border-soldier-casualties-2026-12-01",
+          "url": "articles/2026-12-01-evening/yemen-border-casualties.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "yemen-border-casualties",
+        "source_story_id": "yemen-saudi-border-soldier-casualties-2026-12-01",
+        "url": "articles/2026-12-01-evening/yemen-border-casualties.html"
+      },
+      "section": "world",
+      "priority": 6
+    },
+    {
       "story_id": "mexico-major-finalists-2026-11-30",
       "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
       "last_substantive_at": null,
@@ -294,13 +448,19 @@
           "article_id": "mexico-major-finalists",
           "source_story_id": "mexico-major-finalists-2026-11-30",
           "url": "articles/2026-12-01-midday/mexico-major-finalists.html"
+        },
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "mexico-major-finalists",
+          "source_story_id": "mexico-major-finalists-2026-11-30",
+          "url": "articles/2026-12-01-evening/mexico-major-finalists.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-midday",
+        "edition_id": "2026-12-01-evening",
         "article_id": "mexico-major-finalists",
         "source_story_id": "mexico-major-finalists-2026-11-30",
-        "url": "articles/2026-12-01-midday/mexico-major-finalists.html"
+        "url": "articles/2026-12-01-evening/mexico-major-finalists.html"
       },
       "section": "sports",
       "priority": 7
@@ -370,6 +530,27 @@
         "article_id": "ireland-poland-playoff",
         "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
         "url": "articles/2026-12-01-midday/ireland-poland-playoff.html"
+      },
+      "section": "sports",
+      "priority": 8
+    },
+    {
+      "story_id": "rizin-sekihara-death-safety-review-2026-12-01",
+      "first_seen_at": "2026-12-01T17:37:41.576074+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-evening",
+          "article_id": "rizin-safety-review",
+          "source_story_id": "rizin-sekihara-death-safety-review-2026-12-01",
+          "url": "articles/2026-12-01-evening/rizin-safety-review.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "rizin-safety-review",
+        "source_story_id": "rizin-sekihara-death-safety-review-2026-12-01",
+        "url": "articles/2026-12-01-evening/rizin-safety-review.html"
       },
       "section": "sports",
       "priority": 8
@@ -774,6 +955,174 @@
         "source_story_id": "storm-argos-famagusta-2026-11-29",
         "url": "articles/2026-12-01-midday/argos-ammochostos.html"
       }
+    },
+    {
+      "id": "0a3d23f8af9828a75c79939f1d9d1dfd1471d033d47d8e6056a87a4b204c7cfb",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-energy-capacity-2030",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "cyprus-power-capacity",
+        "source_story_id": "cyprus-energy-capacity-2030",
+        "url": "articles/2026-12-01-evening/cyprus-power-capacity.html"
+      }
+    },
+    {
+      "id": "23fcfe092d37d7cf21fdb8508beb5d25fef8dc45c30b14fafb98102333e224d2",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-social-enterprise-register-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "social-enterprise-register",
+        "source_story_id": "cyprus-social-enterprise-register-2026-12-01",
+        "url": "articles/2026-12-01-evening/social-enterprise-register.html"
+      }
+    },
+    {
+      "id": "3616e86a8927a5fabbc97588980e48abe486b6eee2ee021d30eb1736519f4283",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-senate-democrats-leadership-schumer-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "schumer-senate-leadership",
+        "source_story_id": "us-senate-democrats-leadership-schumer-2026-12-01",
+        "url": "articles/2026-12-01-evening/schumer-senate-leadership.html"
+      }
+    },
+    {
+      "id": "463b9484b2d4ce737230d3fc02d8e11dbbcc6cd72b0493ca2728098fdb58b149",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "rizin-sekihara-death-safety-review-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "rizin-safety-review",
+        "source_story_id": "rizin-sekihara-death-safety-review-2026-12-01",
+        "url": "articles/2026-12-01-evening/rizin-safety-review.html"
+      }
+    },
+    {
+      "id": "49387d81a0b1504a6ccc39b3f575f993f836010d252466b78b227ee0c2a29c0f",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-trilateral-2026-11-27",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "cyprus-trilateral",
+        "source_story_id": "cyprus-trilateral-2026-11-27",
+        "url": "articles/2026-12-01-evening/cyprus-trilateral.html"
+      }
+    },
+    {
+      "id": "4f8b2c61a418e02d19e2f74289c25ed3e8d9431015c73fd46429ec6ca2f22ee9",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-energy-storage-application-suspension-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "renewables-storage-applications",
+        "source_story_id": "cyprus-energy-storage-application-suspension-2026-12-01",
+        "url": "articles/2026-12-01-evening/renewables-storage-applications.html"
+      }
+    },
+    {
+      "id": "af0f9e99a3a65652a6b9d9259c263a00f9b3093fc9f5bade213601f514a2519e",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "housing-plot-deadline",
+        "source_story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
+        "url": "articles/2026-12-01-evening/housing-plot-deadline.html"
+      }
+    },
+    {
+      "id": "c702ce76369688c89ef784804a23ef2d48387e4046a0fa37af0649bd6c438e70",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "yemen-saudi-border-soldier-casualties-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "yemen-border-casualties",
+        "source_story_id": "yemen-saudi-border-soldier-casualties-2026-12-01",
+        "url": "articles/2026-12-01-evening/yemen-border-casualties.html"
+      }
+    },
+    {
+      "id": "c8bf92088e824ca5ed778e6a7debb6e65dc80e72c5e068c31db6788b2f4332b1",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "nvidia-huang-prepared-testimony",
+        "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+        "url": "articles/2026-12-01-evening/nvidia-huang-prepared-testimony.html"
+      }
+    },
+    {
+      "id": "d3eb1ee5d7e235368e5dbe07e5639feaca5cbab7aa8dc008573918d817e397f0",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "mexico-major-finalists-2026-11-30",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "mexico-major-finalists",
+        "source_story_id": "mexico-major-finalists-2026-11-30",
+        "url": "articles/2026-12-01-evening/mexico-major-finalists.html"
+      }
+    },
+    {
+      "id": "f2d3a9acd6307b74468068b11daa621179bf70be91e018c02d39268798449285",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "un-lebanon-findings",
+        "source_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+        "url": "articles/2026-12-01-evening/un-lebanon-findings.html"
+      }
+    },
+    {
+      "id": "f5c83306be15a05ead1909b159689a25d69b7ae010b12beb5cd412c2cbe2bf61",
+      "kind": "provenance",
+      "at": "2026-12-01T17:37:41.576074+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "google-authenticator-ios27-crash-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-evening",
+        "article_id": "google-authenticator-ios",
+        "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
+        "url": "articles/2026-12-01-evening/google-authenticator-ios.html"
+      }
     }
   ],
   "opportunities": [
@@ -982,16 +1331,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Έρευνα του ΟΗΕ αποδίδει εγκλήματα πολέμου στο Ισραήλ στον Λίβανο για την περίοδο Μαρτίου–Ιουνίου. Το πόρισμα τεκμηριώνει ευρήματα· η λογοδοσία εξαρτάται από τη συνέχεια που θα δοθεί. Στην Κύπρο, οι τοπικοί απολογισμοί της κακοκαιρίας διαφέρουν: στη Λάρνακα χρειάστηκαν αντλήσεις, ενώ στη Λεμεσό οι αρχές πιστώνουν στα αντιπλημμυρικά έργα τη διαχείριση της απορροής. Χρειάζονται αναλυτικά στοιχεία για να αξιολογηθεί τι λειτούργησε σε κάθε περιοχή.",
+        "text": "Η προειδοποίηση στη Βουλή για την ηλεκτροδότηση το 2030 συνδέεται με δύο προθεσμίες: την έναρξη λειτουργίας του τερματικού στο Βασιλικό και την απόσυρση μονάδων στο τέλος του 2029. Η διαθέσιμη ισχύς θα εξαρτηθεί από το αν αυτές οι προθεσμίες συμπέσουν χωρίς κενό. Στις ΗΠΑ, η προετοιμασμένη δήλωση του Τζένσεν Χουάνγκ καταγράφει τη θέση της Nvidia για τους ελέγχους εξαγωγών. Επόμενο τεκμήριο είναι όσα θα κατατεθούν στο Κογκρέσο.",
         "story_ids": [
-          "un-lebanon-war-crimes-findings-2026-12-01",
-          "storm-argos-famagusta-2026-11-29"
+          "cyprus-energy-capacity-2030",
+          "nvidia-huang-congress-prepared-testimony-2026-12-01"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-01T05:39:28.285542+00:00",
-  "updated_at": "2026-12-01T11:30:50.707647+00:00",
-  "input_sha256": "c910e8e38a81bb1305c9a5009ba4aab9052e8307d7eca7d4e59d785179fd9e80"
+  "updated_at": "2026-12-01T17:40:37.510115+00:00",
+  "input_sha256": "4ba6073f06e8c833e3d0472760cdacc09ba4bdd4125a116ecd9c147e946f0049"
 }
