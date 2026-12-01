@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-01.html",
       "published_at": "2026-12-01T05:36:27.840904+00:00"
+    },
+    {
+      "id": "2026-12-01-midday",
+      "type": "midday",
+      "url": "midday/2026-12-01.html",
+      "published_at": "2026-12-01T11:28:23.002276+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
-  "lead_story_id": "us-china-business-advisory-2026-11-30",
+  "lead_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
   "stories": [
     {
       "story_id": "cyprus-trilateral-2026-11-27",
@@ -28,37 +33,22 @@
           "article_id": "cyprus-trilateral",
           "source_story_id": "cyprus-trilateral-2026-11-27",
           "url": "articles/2026-12-01-morning/cyprus-trilateral.html"
+        },
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "cyprus-trilateral",
+          "source_story_id": "cyprus-trilateral-2026-11-27",
+          "url": "articles/2026-12-01-midday/cyprus-trilateral.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-morning",
+        "edition_id": "2026-12-01-midday",
         "article_id": "cyprus-trilateral",
         "source_story_id": "cyprus-trilateral-2026-11-27",
-        "url": "articles/2026-12-01-morning/cyprus-trilateral.html"
+        "url": "articles/2026-12-01-midday/cyprus-trilateral.html"
       },
       "section": "cyprus",
       "priority": 1
-    },
-    {
-      "story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
-      "first_seen_at": "2026-12-01T05:36:27.840904+00:00",
-      "last_substantive_at": null,
-      "references": [
-        {
-          "edition_id": "2026-12-01-morning",
-          "article_id": "syrian-asylum-return",
-          "source_story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
-          "url": "articles/2026-12-01-morning/syrian-asylum-return.html"
-        }
-      ],
-      "selected": {
-        "edition_id": "2026-12-01-morning",
-        "article_id": "syrian-asylum-return",
-        "source_story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
-        "url": "articles/2026-12-01-morning/syrian-asylum-return.html"
-      },
-      "section": "cyprus",
-      "priority": 2
     },
     {
       "story_id": "storm-argos-famagusta-2026-11-29",
@@ -70,13 +60,88 @@
           "article_id": "argos-ammochostos",
           "source_story_id": "storm-argos-famagusta-2026-11-29",
           "url": "articles/2026-12-01-morning/argos-ammochostos.html"
+        },
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "argos-ammochostos",
+          "source_story_id": "storm-argos-famagusta-2026-11-29",
+          "url": "articles/2026-12-01-midday/argos-ammochostos.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-morning",
+        "edition_id": "2026-12-01-midday",
         "article_id": "argos-ammochostos",
         "source_story_id": "storm-argos-famagusta-2026-11-29",
-        "url": "articles/2026-12-01-morning/argos-ammochostos.html"
+        "url": "articles/2026-12-01-midday/argos-ammochostos.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
+    {
+      "story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
+      "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "housing-plot-deadline",
+          "source_story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
+          "url": "articles/2026-12-01-midday/housing-plot-deadline.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "housing-plot-deadline",
+        "source_story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
+        "url": "articles/2026-12-01-midday/housing-plot-deadline.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
+      "first_seen_at": "2026-12-01T05:36:27.840904+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-morning",
+          "article_id": "syrian-asylum-return",
+          "source_story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
+          "url": "articles/2026-12-01-morning/syrian-asylum-return.html"
+        },
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "syrian-asylum-return",
+          "source_story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
+          "url": "articles/2026-12-01-midday/syrian-asylum-return.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "syrian-asylum-return",
+        "source_story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
+        "url": "articles/2026-12-01-midday/syrian-asylum-return.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "makareio-neonatal-legionella-discharge-2026-11-27",
+      "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "neonatal-discharge",
+          "source_story_id": "makareio-neonatal-legionella-discharge-2026-11-27",
+          "url": "articles/2026-12-01-midday/neonatal-discharge.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "neonatal-discharge",
+        "source_story_id": "makareio-neonatal-legionella-discharge-2026-11-27",
+        "url": "articles/2026-12-01-midday/neonatal-discharge.html"
       },
       "section": "cyprus",
       "priority": 3
@@ -103,6 +168,27 @@
       "priority": 4
     },
     {
+      "story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+      "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "un-lebanon-findings",
+          "source_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+          "url": "articles/2026-12-01-midday/un-lebanon-findings.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "un-lebanon-findings",
+        "source_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+        "url": "articles/2026-12-01-midday/un-lebanon-findings.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
       "story_id": "cyprus-bloomberg-green-digital-talks-2026-11-30",
       "first_seen_at": "2026-12-01T05:36:27.840904+00:00",
       "last_substantive_at": null,
@@ -124,6 +210,54 @@
       "priority": 5
     },
     {
+      "story_id": "google-authenticator-ios27-crash-2026-12-01",
+      "first_seen_at": "2026-12-01T05:36:27.840904+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-morning",
+          "article_id": "google-authenticator-ios",
+          "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
+          "url": "articles/2026-12-01-morning/google-authenticator-ios.html"
+        },
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "google-authenticator-ios",
+          "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
+          "url": "articles/2026-12-01-midday/google-authenticator-ios.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "google-authenticator-ios",
+        "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
+        "url": "articles/2026-12-01-midday/google-authenticator-ios.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
+      "story_id": "uk-public-sector-pay-review-2026-12-01",
+      "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "uk-public-pay-review",
+          "source_story_id": "uk-public-sector-pay-review-2026-12-01",
+          "url": "articles/2026-12-01-midday/uk-public-pay-review.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "uk-public-pay-review",
+        "source_story_id": "uk-public-sector-pay-review-2026-12-01",
+        "url": "articles/2026-12-01-midday/uk-public-pay-review.html"
+      },
+      "section": "world",
+      "priority": 6
+    },
+    {
       "story_id": "us-china-business-advisory-2026-11-30",
       "first_seen_at": "2026-12-01T05:36:27.840904+00:00",
       "last_substantive_at": null,
@@ -133,16 +267,43 @@
           "article_id": "us-china-business-advisory",
           "source_story_id": "us-china-business-advisory-2026-11-30",
           "url": "articles/2026-12-01-morning/us-china-business-advisory.html"
+        },
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "us-china-business-advisory",
+          "source_story_id": "us-china-business-advisory-2026-11-30",
+          "url": "articles/2026-12-01-midday/us-china-business-advisory.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-morning",
+        "edition_id": "2026-12-01-midday",
         "article_id": "us-china-business-advisory",
         "source_story_id": "us-china-business-advisory-2026-11-30",
-        "url": "articles/2026-12-01-morning/us-china-business-advisory.html"
+        "url": "articles/2026-12-01-midday/us-china-business-advisory.html"
       },
       "section": "world",
       "priority": 6
+    },
+    {
+      "story_id": "mexico-major-finalists-2026-11-30",
+      "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "mexico-major-finalists",
+          "source_story_id": "mexico-major-finalists-2026-11-30",
+          "url": "articles/2026-12-01-midday/mexico-major-finalists.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "mexico-major-finalists",
+        "source_story_id": "mexico-major-finalists-2026-11-30",
+        "url": "articles/2026-12-01-midday/mexico-major-finalists.html"
+      },
+      "section": "sports",
+      "priority": 7
     },
     {
       "story_id": "yemen-saudi-arabia-escalation-2026-12-01",
@@ -154,13 +315,19 @@
           "article_id": "yemen-saudi-escalation",
           "source_story_id": "yemen-saudi-arabia-escalation-2026-12-01",
           "url": "articles/2026-12-01-morning/yemen-saudi-escalation.html"
+        },
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "yemen-saudi-escalation",
+          "source_story_id": "yemen-saudi-arabia-escalation-2026-12-01",
+          "url": "articles/2026-12-01-midday/yemen-saudi-escalation.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-morning",
+        "edition_id": "2026-12-01-midday",
         "article_id": "yemen-saudi-escalation",
         "source_story_id": "yemen-saudi-arabia-escalation-2026-12-01",
-        "url": "articles/2026-12-01-morning/yemen-saudi-escalation.html"
+        "url": "articles/2026-12-01-midday/yemen-saudi-escalation.html"
       },
       "section": "world",
       "priority": 7
@@ -187,24 +354,45 @@
       "priority": 8
     },
     {
-      "story_id": "google-authenticator-ios27-crash-2026-12-01",
-      "first_seen_at": "2026-12-01T05:36:27.840904+00:00",
+      "story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+      "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-01-morning",
-          "article_id": "google-authenticator-ios",
-          "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
-          "url": "articles/2026-12-01-morning/google-authenticator-ios.html"
+          "edition_id": "2026-12-01-midday",
+          "article_id": "ireland-poland-playoff",
+          "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+          "url": "articles/2026-12-01-midday/ireland-poland-playoff.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-01-morning",
-        "article_id": "google-authenticator-ios",
-        "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
-        "url": "articles/2026-12-01-morning/google-authenticator-ios.html"
+        "edition_id": "2026-12-01-midday",
+        "article_id": "ireland-poland-playoff",
+        "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+        "url": "articles/2026-12-01-midday/ireland-poland-playoff.html"
       },
-      "section": "world",
+      "section": "sports",
+      "priority": 8
+    },
+    {
+      "story_id": "county-cricket-warwickshire-somerset-opener-2026-12-01",
+      "first_seen_at": "2026-12-01T11:28:23.002276+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-01-midday",
+          "article_id": "warwickshire-title-defence",
+          "source_story_id": "county-cricket-warwickshire-somerset-opener-2026-12-01",
+          "url": "articles/2026-12-01-midday/warwickshire-title-defence.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "warwickshire-title-defence",
+        "source_story_id": "county-cricket-warwickshire-somerset-opener-2026-12-01",
+        "url": "articles/2026-12-01-midday/warwickshire-title-defence.html"
+      },
+      "section": "sports",
       "priority": 9
     },
     {
@@ -403,6 +591,188 @@
         "article_id": "google-authenticator-ios",
         "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
         "url": "articles/2026-12-01-morning/google-authenticator-ios.html"
+      }
+    },
+    {
+      "id": "0212fd8dfdbb8ddb7ab00b46a14e9415abc73eee11f05dbc8a9c98e6f3071cf9",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "makareio-neonatal-legionella-discharge-2026-11-27",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "neonatal-discharge",
+        "source_story_id": "makareio-neonatal-legionella-discharge-2026-11-27",
+        "url": "articles/2026-12-01-midday/neonatal-discharge.html"
+      }
+    },
+    {
+      "id": "1907a439f1d747ed413f4d3b2fdfb8bdf8212eeb05933c486adf38062eaeaecb",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "county-cricket-warwickshire-somerset-opener-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "warwickshire-title-defence",
+        "source_story_id": "county-cricket-warwickshire-somerset-opener-2026-12-01",
+        "url": "articles/2026-12-01-midday/warwickshire-title-defence.html"
+      }
+    },
+    {
+      "id": "20cb7b418d4b52bc2d0e83806fc7f0e59344799097c957d1efef831d94a6444b",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "mexico-major-finalists-2026-11-30",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "mexico-major-finalists",
+        "source_story_id": "mexico-major-finalists-2026-11-30",
+        "url": "articles/2026-12-01-midday/mexico-major-finalists.html"
+      }
+    },
+    {
+      "id": "31f673194c124f9183736017166016e4444766fe0d6088d76162ff2735623e09",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-public-sector-pay-review-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "uk-public-pay-review",
+        "source_story_id": "uk-public-sector-pay-review-2026-12-01",
+        "url": "articles/2026-12-01-midday/uk-public-pay-review.html"
+      }
+    },
+    {
+      "id": "3b43e213aa90483e52567ec13833d79c715fe60e83d47060a48b60a0a4cb097a",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-trilateral-2026-11-27",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "cyprus-trilateral",
+        "source_story_id": "cyprus-trilateral-2026-11-27",
+        "url": "articles/2026-12-01-midday/cyprus-trilateral.html"
+      }
+    },
+    {
+      "id": "60405cae1df241929ee3013786e81a0823eb9508718f1c5680bf18161e5a261c",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "un-lebanon-findings",
+        "source_story_id": "un-lebanon-war-crimes-findings-2026-12-01",
+        "url": "articles/2026-12-01-midday/un-lebanon-findings.html"
+      }
+    },
+    {
+      "id": "af8771e0c0fd40865895ac32ad6e0349f4b13ae02a3b6ae19631ca9d6510bf3e",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-china-business-advisory-2026-11-30",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "us-china-business-advisory",
+        "source_story_id": "us-china-business-advisory-2026-11-30",
+        "url": "articles/2026-12-01-midday/us-china-business-advisory.html"
+      }
+    },
+    {
+      "id": "bfdde4dbe4e6672e24ccf2f4ec0c0000be4694faa19be0a5a2ee506f38162923",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "google-authenticator-ios27-crash-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "google-authenticator-ios",
+        "source_story_id": "google-authenticator-ios27-crash-2026-12-01",
+        "url": "articles/2026-12-01-midday/google-authenticator-ios.html"
+      }
+    },
+    {
+      "id": "d061868c88e19ee9490088acd01623feb44bf1b63091d9e1ffb8276721fd730a",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "syrian-asylum-return",
+        "source_story_id": "cyprus-syrian-asylum-return-ruling-2026-11-30",
+        "url": "articles/2026-12-01-midday/syrian-asylum-return.html"
+      }
+    },
+    {
+      "id": "dcbf686654ae65a9641757fc66e7a5de02ab74600e846c4e096ca482f5382687",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "ireland-poland-playoff",
+        "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+        "url": "articles/2026-12-01-midday/ireland-poland-playoff.html"
+      }
+    },
+    {
+      "id": "ee5dc8e7c89c968b59d754f10c67ceb8ac1865695b46404331c35f4b6c99f8fe",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "housing-plot-deadline",
+        "source_story_id": "cyprus-housing-plot-scheme-extension-2026-12-01",
+        "url": "articles/2026-12-01-midday/housing-plot-deadline.html"
+      }
+    },
+    {
+      "id": "f2e729a029dcf965a2a819620cc7a62bac4b40d9709d273c7b2e270ece41127e",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "yemen-saudi-arabia-escalation-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "yemen-saudi-escalation",
+        "source_story_id": "yemen-saudi-arabia-escalation-2026-12-01",
+        "url": "articles/2026-12-01-midday/yemen-saudi-escalation.html"
+      }
+    },
+    {
+      "id": "fdd516aae839e8f2b546d66d48bdf0784886fd6abdb97a4f4a99b582b6a7ce42",
+      "kind": "provenance",
+      "at": "2026-12-01T11:28:23.002276+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "storm-argos-famagusta-2026-11-29",
+      "origin": {
+        "edition_id": "2026-12-01-midday",
+        "article_id": "argos-ammochostos",
+        "source_story_id": "storm-argos-famagusta-2026-11-29",
+        "url": "articles/2026-12-01-midday/argos-ammochostos.html"
       }
     }
   ],
@@ -612,16 +982,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η τριμερής για το Κυπριακό αποκτά συγκεκριμένη ημερομηνία. Για τους κατοίκους που χρησιμοποιούν τα οδοφράγματα, ουσιαστική εξέλιξη θα ήταν συμφωνία με σαφείς όρους και χρονοδιάγραμμα λειτουργίας. Η αμερικανική προειδοποίηση για την Κίνα αφορά την προβλεψιμότητα των κανόνων για επιχειρήσεις με έκθεση εκεί. Τα επόμενα τεκμήρια είναι η εφαρμογή των κινεζικών περιορισμών και οι συγκεκριμένες αποφάσεις των επιχειρήσεων, καθώς η προειδοποίηση δεν μετρά από μόνη της το κόστος συμμόρφωσης ή τις απώλειες.",
+        "text": "Έρευνα του ΟΗΕ αποδίδει εγκλήματα πολέμου στο Ισραήλ στον Λίβανο για την περίοδο Μαρτίου–Ιουνίου. Το πόρισμα τεκμηριώνει ευρήματα· η λογοδοσία εξαρτάται από τη συνέχεια που θα δοθεί. Στην Κύπρο, οι τοπικοί απολογισμοί της κακοκαιρίας διαφέρουν: στη Λάρνακα χρειάστηκαν αντλήσεις, ενώ στη Λεμεσό οι αρχές πιστώνουν στα αντιπλημμυρικά έργα τη διαχείριση της απορροής. Χρειάζονται αναλυτικά στοιχεία για να αξιολογηθεί τι λειτούργησε σε κάθε περιοχή.",
         "story_ids": [
-          "cyprus-trilateral-2026-11-27",
-          "us-china-business-advisory-2026-11-30"
+          "un-lebanon-war-crimes-findings-2026-12-01",
+          "storm-argos-famagusta-2026-11-29"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-01T05:39:28.285542+00:00",
-  "updated_at": "2026-12-01T05:39:28.285542+00:00",
-  "input_sha256": "6209eccc3dc19eb38d4705d94c7733767947e5a34b77e5d607a92c679d5c4e00"
+  "updated_at": "2026-12-01T11:30:50.707647+00:00",
+  "input_sha256": "c910e8e38a81bb1305c9a5009ba4aab9052e8307d7eca7d4e59d785179fd9e80"
 }
