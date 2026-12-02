@@ -10,14 +10,40 @@
       "type": "morning",
       "url": "morning/2026-12-02.html",
       "published_at": "2026-12-02T05:34:05.269422+00:00"
+    },
+    {
+      "id": "2026-12-02-midday",
+      "type": "midday",
+      "url": "midday/2026-12-02.html",
+      "published_at": "2026-12-02T11:36:29.269703+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
-  "lead_story_id": "warren-buffett-death-2026-12-01",
+  "lead_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
   "stories": [
+    {
+      "story_id": "bird-aviation-larnaca-hangar-2026-12-02",
+      "first_seen_at": "2026-12-02T11:36:29.269703+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "bird-aviation-larnaca",
+          "source_story_id": "bird-aviation-larnaca-hangar-2026-12-02",
+          "url": "articles/2026-12-02-midday/bird-aviation-larnaca.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "bird-aviation-larnaca",
+        "source_story_id": "bird-aviation-larnaca-hangar-2026-12-02",
+        "url": "articles/2026-12-02-midday/bird-aviation-larnaca.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
     {
       "story_id": "cyprus-videogate-international-requests-2026-12-02",
       "first_seen_at": "2026-12-02T05:34:05.269422+00:00",
@@ -28,13 +54,19 @@
           "article_id": "videogate-requests",
           "source_story_id": "cyprus-videogate-international-requests-2026-12-02",
           "url": "articles/2026-12-02-morning/videogate-requests.html"
+        },
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "videogate-requests",
+          "source_story_id": "cyprus-videogate-international-requests-2026-12-02",
+          "url": "articles/2026-12-02-midday/videogate-requests.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-morning",
+        "edition_id": "2026-12-02-midday",
         "article_id": "videogate-requests",
         "source_story_id": "cyprus-videogate-international-requests-2026-12-02",
-        "url": "articles/2026-12-02-morning/videogate-requests.html"
+        "url": "articles/2026-12-02-midday/videogate-requests.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -49,16 +81,64 @@
           "article_id": "agricultural-trade-checks",
           "source_story_id": "cyprus-agriculture-trade-practices-checks-2026-12-01",
           "url": "articles/2026-12-02-morning/agricultural-trade-checks.html"
+        },
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "agricultural-trade-checks",
+          "source_story_id": "cyprus-agriculture-trade-practices-checks-2026-12-01",
+          "url": "articles/2026-12-02-midday/agricultural-trade-checks.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-morning",
+        "edition_id": "2026-12-02-midday",
         "article_id": "agricultural-trade-checks",
         "source_story_id": "cyprus-agriculture-trade-practices-checks-2026-12-01",
-        "url": "articles/2026-12-02-morning/agricultural-trade-checks.html"
+        "url": "articles/2026-12-02-midday/agricultural-trade-checks.html"
       },
       "section": "cyprus",
       "priority": 2
+    },
+    {
+      "story_id": "larnaca-koag-affordable-homes-2026-12-02",
+      "first_seen_at": "2026-12-02T11:36:29.269703+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "larnaca-affordable-homes",
+          "source_story_id": "larnaca-koag-affordable-homes-2026-12-02",
+          "url": "articles/2026-12-02-midday/larnaca-affordable-homes.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "larnaca-affordable-homes",
+        "source_story_id": "larnaca-koag-affordable-homes-2026-12-02",
+        "url": "articles/2026-12-02-midday/larnaca-affordable-homes.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-us-investor-presentation-2026-12-02",
+      "first_seen_at": "2026-12-02T11:36:29.269703+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "cyprus-us-investors",
+          "source_story_id": "cyprus-us-investor-presentation-2026-12-02",
+          "url": "articles/2026-12-02-midday/cyprus-us-investors.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "cyprus-us-investors",
+        "source_story_id": "cyprus-us-investor-presentation-2026-12-02",
+        "url": "articles/2026-12-02-midday/cyprus-us-investors.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "wholegrain-bread-glucose-study-2026-12-02",
@@ -82,22 +162,22 @@
       "priority": 3
     },
     {
-      "story_id": "warren-buffett-death-2026-12-01",
-      "first_seen_at": "2026-12-02T05:34:05.269422+00:00",
+      "story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+      "first_seen_at": "2026-12-02T11:36:29.269703+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-02-morning",
-          "article_id": "warren-buffett-death",
-          "source_story_id": "warren-buffett-death-2026-12-01",
-          "url": "articles/2026-12-02-morning/warren-buffett-death.html"
+          "edition_id": "2026-12-02-midday",
+          "article_id": "nvidia-huang-prepared-testimony",
+          "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+          "url": "articles/2026-12-02-midday/nvidia-huang-prepared-testimony.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-morning",
-        "article_id": "warren-buffett-death",
-        "source_story_id": "warren-buffett-death-2026-12-01",
-        "url": "articles/2026-12-02-morning/warren-buffett-death.html"
+        "edition_id": "2026-12-02-midday",
+        "article_id": "nvidia-huang-prepared-testimony",
+        "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+        "url": "articles/2026-12-02-midday/nvidia-huang-prepared-testimony.html"
       },
       "section": "world",
       "priority": 4
@@ -112,13 +192,46 @@
           "article_id": "lutnick-nvidia-hearing",
           "source_story_id": "us-senate-lutnick-nvidia-testimony-2026-12-01",
           "url": "articles/2026-12-02-morning/lutnick-nvidia-hearing.html"
+        },
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "lutnick-nvidia-hearing",
+          "source_story_id": "us-senate-lutnick-nvidia-testimony-2026-12-01",
+          "url": "articles/2026-12-02-midday/lutnick-nvidia-hearing.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-morning",
+        "edition_id": "2026-12-02-midday",
         "article_id": "lutnick-nvidia-hearing",
         "source_story_id": "us-senate-lutnick-nvidia-testimony-2026-12-01",
-        "url": "articles/2026-12-02-morning/lutnick-nvidia-hearing.html"
+        "url": "articles/2026-12-02-midday/lutnick-nvidia-hearing.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
+      "story_id": "warren-buffett-death-2026-12-01",
+      "first_seen_at": "2026-12-02T05:34:05.269422+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-morning",
+          "article_id": "warren-buffett-death",
+          "source_story_id": "warren-buffett-death-2026-12-01",
+          "url": "articles/2026-12-02-morning/warren-buffett-death.html"
+        },
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "warren-buffett-death",
+          "source_story_id": "warren-buffett-death-2026-12-01",
+          "url": "articles/2026-12-02-midday/warren-buffett-death.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "warren-buffett-death",
+        "source_story_id": "warren-buffett-death-2026-12-01",
+        "url": "articles/2026-12-02-midday/warren-buffett-death.html"
       },
       "section": "world",
       "priority": 5
@@ -133,13 +246,40 @@
           "article_id": "nasser-hospital-witnesses",
           "source_story_id": "gaza-nasser-hospital-strike-2026-11-12",
           "url": "articles/2026-12-02-morning/nasser-hospital-witnesses.html"
+        },
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "nasser-hospital-witnesses",
+          "source_story_id": "gaza-nasser-hospital-strike-2026-11-12",
+          "url": "articles/2026-12-02-midday/nasser-hospital-witnesses.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-morning",
+        "edition_id": "2026-12-02-midday",
         "article_id": "nasser-hospital-witnesses",
         "source_story_id": "gaza-nasser-hospital-strike-2026-11-12",
-        "url": "articles/2026-12-02-morning/nasser-hospital-witnesses.html"
+        "url": "articles/2026-12-02-midday/nasser-hospital-witnesses.html"
+      },
+      "section": "world",
+      "priority": 6
+    },
+    {
+      "story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
+      "first_seen_at": "2026-12-02T11:36:29.269703+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "rubio-ukraine-spillover",
+          "source_story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
+          "url": "articles/2026-12-02-midday/rubio-ukraine-spillover.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "rubio-ukraine-spillover",
+        "source_story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
+        "url": "articles/2026-12-02-midday/rubio-ukraine-spillover.html"
       },
       "section": "world",
       "priority": 6
@@ -166,6 +306,27 @@
       "priority": 7
     },
     {
+      "story_id": "neymar-psg-exit-interview-2026-12-01",
+      "first_seen_at": "2026-12-02T11:36:29.269703+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "neymar-psg-exit",
+          "source_story_id": "neymar-psg-exit-interview-2026-12-01",
+          "url": "articles/2026-12-02-midday/neymar-psg-exit.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "neymar-psg-exit",
+        "source_story_id": "neymar-psg-exit-interview-2026-12-01",
+        "url": "articles/2026-12-02-midday/neymar-psg-exit.html"
+      },
+      "section": "sports",
+      "priority": 7
+    },
+    {
       "story_id": "uk-snooker-allen-return-win-2026-12-01",
       "first_seen_at": "2026-12-02T05:34:05.269422+00:00",
       "last_substantive_at": null,
@@ -175,13 +336,19 @@
           "article_id": "uk-snooker-allen-return",
           "source_story_id": "uk-snooker-allen-return-win-2026-12-01",
           "url": "articles/2026-12-02-morning/uk-snooker-allen-return.html"
+        },
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "uk-snooker-allen-return",
+          "source_story_id": "uk-snooker-allen-return-win-2026-12-01",
+          "url": "articles/2026-12-02-midday/uk-snooker-allen-return.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-morning",
+        "edition_id": "2026-12-02-midday",
         "article_id": "uk-snooker-allen-return",
         "source_story_id": "uk-snooker-allen-return-win-2026-12-01",
-        "url": "articles/2026-12-02-morning/uk-snooker-allen-return.html"
+        "url": "articles/2026-12-02-midday/uk-snooker-allen-return.html"
       },
       "section": "sports",
       "priority": 8
@@ -196,13 +363,19 @@
           "article_id": "adidas-padel-collection",
           "source_story_id": "adidas-padel-2027-collection-launch-2026-12-01",
           "url": "articles/2026-12-02-morning/adidas-padel-collection.html"
+        },
+        {
+          "edition_id": "2026-12-02-midday",
+          "article_id": "adidas-padel-collection",
+          "source_story_id": "adidas-padel-2027-collection-launch-2026-12-01",
+          "url": "articles/2026-12-02-midday/adidas-padel-collection.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-morning",
+        "edition_id": "2026-12-02-midday",
         "article_id": "adidas-padel-collection",
         "source_story_id": "adidas-padel-2027-collection-launch-2026-12-01",
-        "url": "articles/2026-12-02-morning/adidas-padel-collection.html"
+        "url": "articles/2026-12-02-midday/adidas-padel-collection.html"
       },
       "section": "sports",
       "priority": 9
@@ -333,6 +506,188 @@
         "article_id": "lutnick-nvidia-hearing",
         "source_story_id": "us-senate-lutnick-nvidia-testimony-2026-12-01",
         "url": "articles/2026-12-02-morning/lutnick-nvidia-hearing.html"
+      }
+    },
+    {
+      "id": "02701c60309727442a052182880b6095afd07a6717c8f5e50f048cb89ecccdf7",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-us-investor-presentation-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "cyprus-us-investors",
+        "source_story_id": "cyprus-us-investor-presentation-2026-12-02",
+        "url": "articles/2026-12-02-midday/cyprus-us-investors.html"
+      }
+    },
+    {
+      "id": "35ee300f33c521cfe8f1204ed8ab881c77a70e04373814d2f8c43d84950438e8",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "neymar-psg-exit-interview-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "neymar-psg-exit",
+        "source_story_id": "neymar-psg-exit-interview-2026-12-01",
+        "url": "articles/2026-12-02-midday/neymar-psg-exit.html"
+      }
+    },
+    {
+      "id": "3f79bfe1a409da0a1572499814d0893fd4cfd3efff1cc517f0588f7db94d3fc6",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-senate-lutnick-nvidia-testimony-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "lutnick-nvidia-hearing",
+        "source_story_id": "us-senate-lutnick-nvidia-testimony-2026-12-01",
+        "url": "articles/2026-12-02-midday/lutnick-nvidia-hearing.html"
+      }
+    },
+    {
+      "id": "40a21c4b6e25741e6abc70ac29d3bb59c43bb8aad00601bf9c6fef3b7e7a0138",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "warren-buffett-death-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "warren-buffett-death",
+        "source_story_id": "warren-buffett-death-2026-12-01",
+        "url": "articles/2026-12-02-midday/warren-buffett-death.html"
+      }
+    },
+    {
+      "id": "721c773b56cb7945ce81eeb4251c611ecfe08e30911ec15fafe4c417e0bc1325",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-snooker-allen-return-win-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "uk-snooker-allen-return",
+        "source_story_id": "uk-snooker-allen-return-win-2026-12-01",
+        "url": "articles/2026-12-02-midday/uk-snooker-allen-return.html"
+      }
+    },
+    {
+      "id": "81a8f95f3a5df7ff8798f09ca69defc1957b2b0860e2838f8b124ee8a9174d3b",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "nvidia-huang-prepared-testimony",
+        "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+        "url": "articles/2026-12-02-midday/nvidia-huang-prepared-testimony.html"
+      }
+    },
+    {
+      "id": "8f9096fe2f12a3f0cb2a97509b029b694641db004a299514bfcc5438f4b976e5",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-agriculture-trade-practices-checks-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "agricultural-trade-checks",
+        "source_story_id": "cyprus-agriculture-trade-practices-checks-2026-12-01",
+        "url": "articles/2026-12-02-midday/agricultural-trade-checks.html"
+      }
+    },
+    {
+      "id": "acf6002b50e228615d731d8e4d3109ae6da98b28641d745b0ac8a79876be4f39",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "rubio-ukraine-spillover",
+        "source_story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
+        "url": "articles/2026-12-02-midday/rubio-ukraine-spillover.html"
+      }
+    },
+    {
+      "id": "cb75c05164205b6ad947fc7998d6d167e74ec559684253549ed44c1335830fb8",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "larnaca-koag-affordable-homes-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "larnaca-affordable-homes",
+        "source_story_id": "larnaca-koag-affordable-homes-2026-12-02",
+        "url": "articles/2026-12-02-midday/larnaca-affordable-homes.html"
+      }
+    },
+    {
+      "id": "d391240978c49baedb57217d20de093966f06bb18270ee49d94ce7e2e40c35c7",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-nasser-hospital-strike-2026-11-12",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "nasser-hospital-witnesses",
+        "source_story_id": "gaza-nasser-hospital-strike-2026-11-12",
+        "url": "articles/2026-12-02-midday/nasser-hospital-witnesses.html"
+      }
+    },
+    {
+      "id": "de51e59fd7e10bfd73c97ff81ad7b4910dc1993464c9db73ad50acb833b66504",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "adidas-padel-2027-collection-launch-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "adidas-padel-collection",
+        "source_story_id": "adidas-padel-2027-collection-launch-2026-12-01",
+        "url": "articles/2026-12-02-midday/adidas-padel-collection.html"
+      }
+    },
+    {
+      "id": "f7b4efae2ba9496cde550d0da2dab498d03884e470845fc82c705b20990f920f",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-videogate-international-requests-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "videogate-requests",
+        "source_story_id": "cyprus-videogate-international-requests-2026-12-02",
+        "url": "articles/2026-12-02-midday/videogate-requests.html"
+      }
+    },
+    {
+      "id": "fe6245146dc24d30aa3631a887875612ae6643c65bed77399fa35b3f059f9c74",
+      "kind": "provenance",
+      "at": "2026-12-02T11:36:29.269703+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "bird-aviation-larnaca-hangar-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-midday",
+        "article_id": "bird-aviation-larnaca",
+        "source_story_id": "bird-aviation-larnaca-hangar-2026-12-02",
+        "url": "articles/2026-12-02-midday/bird-aviation-larnaca.html"
       }
     }
   ],
@@ -542,16 +897,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η Berkshire ανακοίνωσε τον θάνατο του Γουόρεν Μπάφετ μετά την αποχώρησή του από την εκτελεστική ηγεσία. Για τους μετόχους, οι επόμενες αποφάσεις επενδύσεων θα δείξουν πώς λειτουργεί η διαδοχή στην πράξη. Στην Κύπρο, ο ποινικός ανακριτής της υπόθεσης του βίντεο αναμένει απαντήσεις από τρεις χώρες, ενώ η Νομική Υπηρεσία μελετά το πόρισμα που παρέλαβε τον Ιούλιο. Η ανταπόκριση των χωρών μπορεί να επηρεάσει τη διάρκεια της έρευνας. Χρειάζεται χωριστή ενημέρωση για το πότε ολοκληρώνεται η συλλογή στοιχείων και για το πότε θα ληφθεί απόφαση επί του πορίσματος.",
+        "text": "Η Bird Aviation ανακοίνωσε επέκταση στη Λάρνακα για συντήρηση αεροσκαφών ευρείας ατράκτου. Η δυνατότητα θα κριθεί στην πιστοποίηση και στην έναρξη λειτουργίας. Στις ΗΠΑ, ο βουλευτής Γκρέγκορι Μικς δίνει νέα εκδοχή για όσα είπε ο Τζένσεν Χουάνγκ στην κατάθεσή του. Τα πρακτικά χρειάζονται για να ξεχωρίσει η διαδρομή των τσιπ από την ευθύνη για τυχόν παράβαση των κανόνων εξαγωγών.",
         "story_ids": [
-          "warren-buffett-death-2026-12-01",
-          "cyprus-videogate-international-requests-2026-12-02"
+          "bird-aviation-larnaca-hangar-2026-12-02",
+          "nvidia-huang-congress-prepared-testimony-2026-12-01"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-02T05:36:27.444813+00:00",
-  "updated_at": "2026-12-02T05:36:27.444813+00:00",
-  "input_sha256": "cf7636dbd2f462145fcd412eb5c6ce5bc0f794ca1d88d3abe90f23a1a95cb632"
+  "updated_at": "2026-12-02T11:38:59.107912+00:00",
+  "input_sha256": "d5bd024e0a489ac7c5fcd0c1e183e135404f96a7d16eaaf7106133fbd008f303"
 }
