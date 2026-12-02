@@ -2968,6 +2968,27 @@
       "coverage": "structured"
     },
     {
+      "edition_id": "2026-12-02-evening",
+      "as_of": "2026-12-02T17:35:23.518781+00:00",
+      "records": [
+        {
+          "owner": "2026-12-02-evening",
+          "checked_at": "2026-12-02T16:21:33.713255+00:00",
+          "id": "weather-limassol",
+          "kind": "weather",
+          "label": "Μοντέλο καιρού · Λεμεσός",
+          "recheck_at": "2026-12-02T18:00:00+00:00",
+          "sources": [
+            "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=34.68&lon=33.04"
+          ],
+          "valid_from": "2026-12-02T16:00:00+00:00",
+          "valid_until": "2026-12-02T18:00:00+00:00",
+          "state": "current"
+        }
+      ],
+      "coverage": "structured"
+    },
+    {
       "edition_id": "2026-12-02-midday",
       "as_of": "2026-12-02T11:36:29.269703+00:00",
       "records": [

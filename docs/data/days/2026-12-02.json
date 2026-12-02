@@ -16,12 +16,16 @@
       "type": "midday",
       "url": "midday/2026-12-02.html",
       "published_at": "2026-12-02T11:36:29.269703+00:00"
+    },
+    {
+      "id": "2026-12-02-evening",
+      "type": "evening",
+      "url": "evening/2026-12-02.html",
+      "published_at": "2026-12-02T17:35:23.518781+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+  "missing_slots": [],
+  "lead_story_id": "un-space-arms-control-2026-12-02",
   "stories": [
     {
       "story_id": "bird-aviation-larnaca-hangar-2026-12-02",
@@ -33,13 +37,40 @@
           "article_id": "bird-aviation-larnaca",
           "source_story_id": "bird-aviation-larnaca-hangar-2026-12-02",
           "url": "articles/2026-12-02-midday/bird-aviation-larnaca.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "bird-aviation-larnaca",
+          "source_story_id": "bird-aviation-larnaca-hangar-2026-12-02",
+          "url": "articles/2026-12-02-evening/bird-aviation-larnaca.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "bird-aviation-larnaca",
         "source_story_id": "bird-aviation-larnaca-hangar-2026-12-02",
-        "url": "articles/2026-12-02-midday/bird-aviation-larnaca.html"
+        "url": "articles/2026-12-02-evening/bird-aviation-larnaca.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
+    {
+      "story_id": "cyprus-nicosia-syrian-asylum-returns-2026-12-02",
+      "first_seen_at": "2026-12-02T17:35:23.518781+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "cyprus-nicosia-syrian-asylum-returns",
+          "source_story_id": "cyprus-nicosia-syrian-asylum-returns-2026-12-02",
+          "url": "articles/2026-12-02-evening/cyprus-nicosia-syrian-asylum-returns.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "cyprus-nicosia-syrian-asylum-returns",
+        "source_story_id": "cyprus-nicosia-syrian-asylum-returns-2026-12-02",
+        "url": "articles/2026-12-02-evening/cyprus-nicosia-syrian-asylum-returns.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -60,13 +91,19 @@
           "article_id": "videogate-requests",
           "source_story_id": "cyprus-videogate-international-requests-2026-12-02",
           "url": "articles/2026-12-02-midday/videogate-requests.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "videogate-requests",
+          "source_story_id": "cyprus-videogate-international-requests-2026-12-02",
+          "url": "articles/2026-12-02-evening/videogate-requests.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "videogate-requests",
         "source_story_id": "cyprus-videogate-international-requests-2026-12-02",
-        "url": "articles/2026-12-02-midday/videogate-requests.html"
+        "url": "articles/2026-12-02-evening/videogate-requests.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -99,6 +136,27 @@
       "priority": 2
     },
     {
+      "story_id": "disy-neophytou-anastasiades-meeting-2026-12-02",
+      "first_seen_at": "2026-12-02T17:35:23.518781+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "disy-neophytou-anastasiades-meeting",
+          "source_story_id": "disy-neophytou-anastasiades-meeting-2026-12-02",
+          "url": "articles/2026-12-02-evening/disy-neophytou-anastasiades-meeting.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "disy-neophytou-anastasiades-meeting",
+        "source_story_id": "disy-neophytou-anastasiades-meeting-2026-12-02",
+        "url": "articles/2026-12-02-evening/disy-neophytou-anastasiades-meeting.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
       "story_id": "larnaca-koag-affordable-homes-2026-12-02",
       "first_seen_at": "2026-12-02T11:36:29.269703+00:00",
       "last_substantive_at": null,
@@ -108,13 +166,19 @@
           "article_id": "larnaca-affordable-homes",
           "source_story_id": "larnaca-koag-affordable-homes-2026-12-02",
           "url": "articles/2026-12-02-midday/larnaca-affordable-homes.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "larnaca-affordable-homes",
+          "source_story_id": "larnaca-koag-affordable-homes-2026-12-02",
+          "url": "articles/2026-12-02-evening/larnaca-affordable-homes.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "larnaca-affordable-homes",
         "source_story_id": "larnaca-koag-affordable-homes-2026-12-02",
-        "url": "articles/2026-12-02-midday/larnaca-affordable-homes.html"
+        "url": "articles/2026-12-02-evening/larnaca-affordable-homes.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -138,6 +202,27 @@
         "url": "articles/2026-12-02-midday/cyprus-us-investors.html"
       },
       "section": "cyprus",
+      "priority": 3
+    },
+    {
+      "story_id": "un-space-arms-control-2026-12-02",
+      "first_seen_at": "2026-12-02T17:35:23.518781+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "un-space-arms-control",
+          "source_story_id": "un-space-arms-control-2026-12-02",
+          "url": "articles/2026-12-02-evening/un-space-arms-control.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "un-space-arms-control",
+        "source_story_id": "un-space-arms-control-2026-12-02",
+        "url": "articles/2026-12-02-evening/un-space-arms-control.html"
+      },
+      "section": "world",
       "priority": 3
     },
     {
@@ -171,15 +256,42 @@
           "article_id": "nvidia-huang-prepared-testimony",
           "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
           "url": "articles/2026-12-02-midday/nvidia-huang-prepared-testimony.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "nvidia-huang-prepared-testimony",
+          "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+          "url": "articles/2026-12-02-evening/nvidia-huang-prepared-testimony.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "nvidia-huang-prepared-testimony",
         "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
-        "url": "articles/2026-12-02-midday/nvidia-huang-prepared-testimony.html"
+        "url": "articles/2026-12-02-evening/nvidia-huang-prepared-testimony.html"
       },
       "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "welsh-grand-national-tom-obrien-tribute-2026-12-02",
+      "first_seen_at": "2026-12-02T17:35:23.518781+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "welsh-grand-national-tom-obrien",
+          "source_story_id": "welsh-grand-national-tom-obrien-tribute-2026-12-02",
+          "url": "articles/2026-12-02-evening/welsh-grand-national-tom-obrien.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "welsh-grand-national-tom-obrien",
+        "source_story_id": "welsh-grand-national-tom-obrien-tribute-2026-12-02",
+        "url": "articles/2026-12-02-evening/welsh-grand-national-tom-obrien.html"
+      },
+      "section": "sports",
       "priority": 4
     },
     {
@@ -225,13 +337,19 @@
           "article_id": "warren-buffett-death",
           "source_story_id": "warren-buffett-death-2026-12-01",
           "url": "articles/2026-12-02-midday/warren-buffett-death.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "warren-buffett-death",
+          "source_story_id": "warren-buffett-death-2026-12-01",
+          "url": "articles/2026-12-02-evening/warren-buffett-death.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "warren-buffett-death",
         "source_story_id": "warren-buffett-death-2026-12-01",
-        "url": "articles/2026-12-02-midday/warren-buffett-death.html"
+        "url": "articles/2026-12-02-evening/warren-buffett-death.html"
       },
       "section": "world",
       "priority": 5
@@ -252,13 +370,19 @@
           "article_id": "nasser-hospital-witnesses",
           "source_story_id": "gaza-nasser-hospital-strike-2026-11-12",
           "url": "articles/2026-12-02-midday/nasser-hospital-witnesses.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "nasser-hospital-witnesses",
+          "source_story_id": "gaza-nasser-hospital-strike-2026-11-12",
+          "url": "articles/2026-12-02-evening/nasser-hospital-witnesses.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "nasser-hospital-witnesses",
         "source_story_id": "gaza-nasser-hospital-strike-2026-11-12",
-        "url": "articles/2026-12-02-midday/nasser-hospital-witnesses.html"
+        "url": "articles/2026-12-02-evening/nasser-hospital-witnesses.html"
       },
       "section": "world",
       "priority": 6
@@ -273,13 +397,19 @@
           "article_id": "rubio-ukraine-spillover",
           "source_story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
           "url": "articles/2026-12-02-midday/rubio-ukraine-spillover.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "rubio-ukraine-spillover",
+          "source_story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
+          "url": "articles/2026-12-02-evening/rubio-ukraine-spillover.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "rubio-ukraine-spillover",
         "source_story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
-        "url": "articles/2026-12-02-midday/rubio-ukraine-spillover.html"
+        "url": "articles/2026-12-02-evening/rubio-ukraine-spillover.html"
       },
       "section": "world",
       "priority": 6
@@ -315,13 +445,19 @@
           "article_id": "neymar-psg-exit",
           "source_story_id": "neymar-psg-exit-interview-2026-12-01",
           "url": "articles/2026-12-02-midday/neymar-psg-exit.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "neymar-psg-exit",
+          "source_story_id": "neymar-psg-exit-interview-2026-12-01",
+          "url": "articles/2026-12-02-evening/neymar-psg-exit.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "neymar-psg-exit",
         "source_story_id": "neymar-psg-exit-interview-2026-12-01",
-        "url": "articles/2026-12-02-midday/neymar-psg-exit.html"
+        "url": "articles/2026-12-02-evening/neymar-psg-exit.html"
       },
       "section": "sports",
       "priority": 7
@@ -369,13 +505,19 @@
           "article_id": "adidas-padel-collection",
           "source_story_id": "adidas-padel-2027-collection-launch-2026-12-01",
           "url": "articles/2026-12-02-midday/adidas-padel-collection.html"
+        },
+        {
+          "edition_id": "2026-12-02-evening",
+          "article_id": "adidas-padel-collection",
+          "source_story_id": "adidas-padel-2027-collection-launch-2026-12-01",
+          "url": "articles/2026-12-02-evening/adidas-padel-collection.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-02-midday",
+        "edition_id": "2026-12-02-evening",
         "article_id": "adidas-padel-collection",
         "source_story_id": "adidas-padel-2027-collection-launch-2026-12-01",
-        "url": "articles/2026-12-02-midday/adidas-padel-collection.html"
+        "url": "articles/2026-12-02-evening/adidas-padel-collection.html"
       },
       "section": "sports",
       "priority": 9
@@ -689,6 +831,188 @@
         "source_story_id": "bird-aviation-larnaca-hangar-2026-12-02",
         "url": "articles/2026-12-02-midday/bird-aviation-larnaca.html"
       }
+    },
+    {
+      "id": "09c74f6e753669a8682172c2932f7808f5ac3deb7d25ebabac2606dc547275ff",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-nicosia-syrian-asylum-returns-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "cyprus-nicosia-syrian-asylum-returns",
+        "source_story_id": "cyprus-nicosia-syrian-asylum-returns-2026-12-02",
+        "url": "articles/2026-12-02-evening/cyprus-nicosia-syrian-asylum-returns.html"
+      }
+    },
+    {
+      "id": "2044e5730e0e453233001927aadbfd3688bb0abfb3432e7f424f3d81c4f662d2",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "warren-buffett-death-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "warren-buffett-death",
+        "source_story_id": "warren-buffett-death-2026-12-01",
+        "url": "articles/2026-12-02-evening/warren-buffett-death.html"
+      }
+    },
+    {
+      "id": "51ba7b815aa5f17c3ee787c6485c5de68ddc3cdd1a43635741e100d9de01ed2a",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-videogate-international-requests-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "videogate-requests",
+        "source_story_id": "cyprus-videogate-international-requests-2026-12-02",
+        "url": "articles/2026-12-02-evening/videogate-requests.html"
+      }
+    },
+    {
+      "id": "64dd7e2e4f17b33a1e009e523c6f8de0a37fd0bb22532cd3c229065f54f99b5c",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-nasser-hospital-strike-2026-11-12",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "nasser-hospital-witnesses",
+        "source_story_id": "gaza-nasser-hospital-strike-2026-11-12",
+        "url": "articles/2026-12-02-evening/nasser-hospital-witnesses.html"
+      }
+    },
+    {
+      "id": "71fa8810ad5aeffedbd177c9b7516ca78c64846e99f57dc2bfc08126bd9e4baf",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "un-space-arms-control-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "un-space-arms-control",
+        "source_story_id": "un-space-arms-control-2026-12-02",
+        "url": "articles/2026-12-02-evening/un-space-arms-control.html"
+      }
+    },
+    {
+      "id": "82f524c70cf2d54251cd2953341164510801c6f2c66f1425479dfd9f6be693e2",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "adidas-padel-2027-collection-launch-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "adidas-padel-collection",
+        "source_story_id": "adidas-padel-2027-collection-launch-2026-12-01",
+        "url": "articles/2026-12-02-evening/adidas-padel-collection.html"
+      }
+    },
+    {
+      "id": "a383ae98a7b4019b8fd0092e674ddd6a0b49d6210a194703b84ad30108f388a2",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "bird-aviation-larnaca-hangar-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "bird-aviation-larnaca",
+        "source_story_id": "bird-aviation-larnaca-hangar-2026-12-02",
+        "url": "articles/2026-12-02-evening/bird-aviation-larnaca.html"
+      }
+    },
+    {
+      "id": "a3842647b8012268a3947a8658aaa0f528fd3cc5dfe79b1e12e351a6f9b7ca10",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "nvidia-huang-prepared-testimony",
+        "source_story_id": "nvidia-huang-congress-prepared-testimony-2026-12-01",
+        "url": "articles/2026-12-02-evening/nvidia-huang-prepared-testimony.html"
+      }
+    },
+    {
+      "id": "a5213b2a43c72a2d9d6914d4755d9c1b30bf972fa22fb27cb24358f94f91eedd",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "welsh-grand-national-tom-obrien-tribute-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "welsh-grand-national-tom-obrien",
+        "source_story_id": "welsh-grand-national-tom-obrien-tribute-2026-12-02",
+        "url": "articles/2026-12-02-evening/welsh-grand-national-tom-obrien.html"
+      }
+    },
+    {
+      "id": "a9a79e6d3598f85373ca3f2e859e270ab08ca9e61c805d90d54601e11c2417bf",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "neymar-psg-exit-interview-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "neymar-psg-exit",
+        "source_story_id": "neymar-psg-exit-interview-2026-12-01",
+        "url": "articles/2026-12-02-evening/neymar-psg-exit.html"
+      }
+    },
+    {
+      "id": "c92ed62957f31c37050a38e1df331470f705aeafe1fa35f6d49d50548eed47ad",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "disy-neophytou-anastasiades-meeting-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "disy-neophytou-anastasiades-meeting",
+        "source_story_id": "disy-neophytou-anastasiades-meeting-2026-12-02",
+        "url": "articles/2026-12-02-evening/disy-neophytou-anastasiades-meeting.html"
+      }
+    },
+    {
+      "id": "dda9588fd3078d0041bccba1db6774df8ccbeec4a305751b7f174ec3f9ed49e2",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "rubio-ukraine-spillover",
+        "source_story_id": "rubio-nato-ukraine-spillover-warning-2026-12-02",
+        "url": "articles/2026-12-02-evening/rubio-ukraine-spillover.html"
+      }
+    },
+    {
+      "id": "eec58ebe24c35ac2dbfdf54721e2314625bbaedc9147ab84b2bc1a102a019bde",
+      "kind": "provenance",
+      "at": "2026-12-02T17:35:23.518781+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "larnaca-koag-affordable-homes-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-02-evening",
+        "article_id": "larnaca-affordable-homes",
+        "source_story_id": "larnaca-koag-affordable-homes-2026-12-02",
+        "url": "articles/2026-12-02-evening/larnaca-affordable-homes.html"
+      }
     }
   ],
   "opportunities": [
@@ -897,16 +1221,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η Bird Aviation ανακοίνωσε επέκταση στη Λάρνακα για συντήρηση αεροσκαφών ευρείας ατράκτου. Η δυνατότητα θα κριθεί στην πιστοποίηση και στην έναρξη λειτουργίας. Στις ΗΠΑ, ο βουλευτής Γκρέγκορι Μικς δίνει νέα εκδοχή για όσα είπε ο Τζένσεν Χουάνγκ στην κατάθεσή του. Τα πρακτικά χρειάζονται για να ξεχωρίσει η διαδρομή των τσιπ από την ευθύνη για τυχόν παράβαση των κανόνων εξαγωγών.",
+        "text": "Το νέο ρεπορτάζ για το Διάστημα επαναφέρει ένα ανοιχτό ζήτημα: ΗΠΑ, Ιαπωνία, Ρωσία και Κίνα δεν βρήκαν κοινό κείμενο στον ΟΗΕ το 2024. Για τους φορείς δορυφορικών υπηρεσιών, το κρίσιμο είναι αν μια επόμενη πρόταση θα προβλέπει κοινό τρόπο επαλήθευσης. Στη Λευκωσία, η σύλληψη Σύρων μετά την επικύρωση απορριπτικών αποφάσεων ασύλου δείχνει πώς η δικαστική κρίση περνά στο στάδιο της εκτέλεσης. Οι 69 συλλήψεις αφορούν ευρύτερη ομάδα αλλοδαπών. Για να φανεί τι αλλάζει στην πράξη, χρειάζονται χωριστά στοιχεία για τις κρατήσεις και τις επιστροφές που πράγματι εκτελέστηκαν.",
         "story_ids": [
-          "bird-aviation-larnaca-hangar-2026-12-02",
-          "nvidia-huang-congress-prepared-testimony-2026-12-01"
+          "un-space-arms-control-2026-12-02",
+          "cyprus-nicosia-syrian-asylum-returns-2026-12-02"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-02T05:36:27.444813+00:00",
-  "updated_at": "2026-12-02T11:38:59.107912+00:00",
-  "input_sha256": "d5bd024e0a489ac7c5fcd0c1e183e135404f96a7d16eaaf7106133fbd008f303"
+  "updated_at": "2026-12-02T17:37:14.573545+00:00",
+  "input_sha256": "7edb99a445fb6dc96134c799c2306e57756f364cf63112d2ce2adfef142ec864"
 }
