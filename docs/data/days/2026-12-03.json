@@ -10,14 +10,46 @@
       "type": "morning",
       "url": "morning/2026-12-03.html",
       "published_at": "2026-12-03T05:29:56.188718+00:00"
+    },
+    {
+      "id": "2026-12-03-midday",
+      "type": "midday",
+      "url": "midday/2026-12-03.html",
+      "published_at": "2026-12-03T11:35:47.709287+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
-  "lead_story_id": "nvidia-senate-singapore-sales-letter-2026-12-02",
+  "lead_story_id": "nvidia-house-teter-testimony-2026-12-02",
   "stories": [
+    {
+      "story_id": "earthquake-northwest-of-limassol-2026-12-03",
+      "first_seen_at": "2026-12-03T05:29:56.188718+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-morning",
+          "article_id": "earthquake-northwest-of-limassol",
+          "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
+          "url": "articles/2026-12-03-morning/earthquake-northwest-of-limassol.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "earthquake-northwest-of-limassol",
+          "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
+          "url": "articles/2026-12-03-midday/earthquake-northwest-of-limassol.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "earthquake-northwest-of-limassol",
+        "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
+        "url": "articles/2026-12-03-midday/earthquake-northwest-of-limassol.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
     {
       "story_id": "xylofagou-trial-statement-admissibility-2026-12-02",
       "first_seen_at": "2026-12-03T05:29:56.188718+00:00",
@@ -28,16 +60,43 @@
           "article_id": "xylofagou-trial-statement-admissibility",
           "source_story_id": "xylofagou-trial-statement-admissibility-2026-12-02",
           "url": "articles/2026-12-03-morning/xylofagou-trial-statement-admissibility.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "xylofagou-trial-statement-admissibility",
+          "source_story_id": "xylofagou-trial-statement-admissibility-2026-12-02",
+          "url": "articles/2026-12-03-midday/xylofagou-trial-statement-admissibility.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
+        "edition_id": "2026-12-03-midday",
         "article_id": "xylofagou-trial-statement-admissibility",
         "source_story_id": "xylofagou-trial-statement-admissibility-2026-12-02",
-        "url": "articles/2026-12-03-morning/xylofagou-trial-statement-admissibility.html"
+        "url": "articles/2026-12-03-midday/xylofagou-trial-statement-admissibility.html"
       },
       "section": "cyprus",
       "priority": 1
+    },
+    {
+      "story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
+      "first_seen_at": "2026-12-03T11:35:47.709287+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "cyprus-disability-rights-commissioner-statement",
+          "source_story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
+          "url": "articles/2026-12-03-midday/cyprus-disability-rights-commissioner-statement.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "cyprus-disability-rights-commissioner-statement",
+        "source_story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
+        "url": "articles/2026-12-03-midday/cyprus-disability-rights-commissioner-statement.html"
+      },
+      "section": "cyprus",
+      "priority": 2
     },
     {
       "story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
@@ -49,13 +108,19 @@
           "article_id": "kunzel-property-trial-prison-testimony",
           "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
           "url": "articles/2026-12-03-morning/kunzel-property-trial-prison-testimony.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "kunzel-property-trial-prison-testimony",
+          "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
+          "url": "articles/2026-12-03-midday/kunzel-property-trial-prison-testimony.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
+        "edition_id": "2026-12-03-midday",
         "article_id": "kunzel-property-trial-prison-testimony",
         "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
-        "url": "articles/2026-12-03-morning/kunzel-property-trial-prison-testimony.html"
+        "url": "articles/2026-12-03-midday/kunzel-property-trial-prison-testimony.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -70,15 +135,48 @@
           "article_id": "bilirakis-turkey-f35-objection",
           "source_story_id": "bilirakis-turkey-f35-objection-2026-12-03",
           "url": "articles/2026-12-03-morning/bilirakis-turkey-f35-objection.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "bilirakis-turkey-f35-objection",
+          "source_story_id": "bilirakis-turkey-f35-objection-2026-12-03",
+          "url": "articles/2026-12-03-midday/bilirakis-turkey-f35-objection.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
+        "edition_id": "2026-12-03-midday",
         "article_id": "bilirakis-turkey-f35-objection",
         "source_story_id": "bilirakis-turkey-f35-objection-2026-12-03",
-        "url": "articles/2026-12-03-morning/bilirakis-turkey-f35-objection.html"
+        "url": "articles/2026-12-03-midday/bilirakis-turkey-f35-objection.html"
       },
       "section": "cyprus",
+      "priority": 3
+    },
+    {
+      "story_id": "nvidia-house-teter-testimony-2026-12-02",
+      "first_seen_at": "2026-12-03T05:29:56.188718+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-morning",
+          "article_id": "nvidia-house-teter-testimony",
+          "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
+          "url": "articles/2026-12-03-morning/nvidia-house-teter-testimony.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "nvidia-house-teter-testimony",
+          "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
+          "url": "articles/2026-12-03-midday/nvidia-house-teter-testimony.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "nvidia-house-teter-testimony",
+        "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
+        "url": "articles/2026-12-03-midday/nvidia-house-teter-testimony.html"
+      },
+      "section": "world",
       "priority": 3
     },
     {
@@ -103,24 +201,51 @@
       "priority": 4
     },
     {
-      "story_id": "earthquake-northwest-of-limassol-2026-12-03",
+      "story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+      "first_seen_at": "2026-12-03T11:35:47.709287+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "gaza-winter-storm-flooded-shelters",
+          "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+          "url": "articles/2026-12-03-midday/gaza-winter-storm-flooded-shelters.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "gaza-winter-storm-flooded-shelters",
+        "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+        "url": "articles/2026-12-03-midday/gaza-winter-storm-flooded-shelters.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "fort-hood-hasan-appeal-2026-12-02",
       "first_seen_at": "2026-12-03T05:29:56.188718+00:00",
       "last_substantive_at": null,
       "references": [
         {
           "edition_id": "2026-12-03-morning",
-          "article_id": "earthquake-northwest-of-limassol",
-          "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
-          "url": "articles/2026-12-03-morning/earthquake-northwest-of-limassol.html"
+          "article_id": "fort-hood-hasan-appeal",
+          "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
+          "url": "articles/2026-12-03-morning/fort-hood-hasan-appeal.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "fort-hood-hasan-appeal",
+          "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
+          "url": "articles/2026-12-03-midday/fort-hood-hasan-appeal.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
-        "article_id": "earthquake-northwest-of-limassol",
-        "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
-        "url": "articles/2026-12-03-morning/earthquake-northwest-of-limassol.html"
+        "edition_id": "2026-12-03-midday",
+        "article_id": "fort-hood-hasan-appeal",
+        "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
+        "url": "articles/2026-12-03-midday/fort-hood-hasan-appeal.html"
       },
-      "section": "cyprus",
+      "section": "world",
       "priority": 5
     },
     {
@@ -133,37 +258,43 @@
           "article_id": "nvidia-senate-singapore-sales-letter",
           "source_story_id": "nvidia-senate-singapore-sales-letter-2026-12-02",
           "url": "articles/2026-12-03-morning/nvidia-senate-singapore-sales-letter.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "nvidia-senate-singapore-sales-letter",
+          "source_story_id": "nvidia-senate-singapore-sales-letter-2026-12-02",
+          "url": "articles/2026-12-03-midday/nvidia-senate-singapore-sales-letter.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
+        "edition_id": "2026-12-03-midday",
         "article_id": "nvidia-senate-singapore-sales-letter",
         "source_story_id": "nvidia-senate-singapore-sales-letter-2026-12-02",
-        "url": "articles/2026-12-03-morning/nvidia-senate-singapore-sales-letter.html"
+        "url": "articles/2026-12-03-midday/nvidia-senate-singapore-sales-letter.html"
       },
       "section": "world",
       "priority": 6
     },
     {
-      "story_id": "nvidia-house-teter-testimony-2026-12-02",
-      "first_seen_at": "2026-12-03T05:29:56.188718+00:00",
+      "story_id": "wakefield-leeds-super-league-opener-2026-12-03",
+      "first_seen_at": "2026-12-03T11:35:47.709287+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-03-morning",
-          "article_id": "nvidia-house-teter-testimony",
-          "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
-          "url": "articles/2026-12-03-morning/nvidia-house-teter-testimony.html"
+          "edition_id": "2026-12-03-midday",
+          "article_id": "wakefield-leeds-super-league-opener",
+          "source_story_id": "wakefield-leeds-super-league-opener-2026-12-03",
+          "url": "articles/2026-12-03-midday/wakefield-leeds-super-league-opener.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
-        "article_id": "nvidia-house-teter-testimony",
-        "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
-        "url": "articles/2026-12-03-morning/nvidia-house-teter-testimony.html"
+        "edition_id": "2026-12-03-midday",
+        "article_id": "wakefield-leeds-super-league-opener",
+        "source_story_id": "wakefield-leeds-super-league-opener-2026-12-03",
+        "url": "articles/2026-12-03-midday/wakefield-leeds-super-league-opener.html"
       },
-      "section": "world",
-      "priority": 7
+      "section": "sports",
+      "priority": 6
     },
     {
       "story_id": "us-supreme-court-semiautomatic-rifle-bans-2026-12-03",
@@ -196,37 +327,22 @@
           "article_id": "china-ai-microdrama-content-rules",
           "source_story_id": "china-ai-microdrama-content-rules-2026-12-03",
           "url": "articles/2026-12-03-morning/china-ai-microdrama-content-rules.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "china-ai-microdrama-content-rules",
+          "source_story_id": "china-ai-microdrama-content-rules-2026-12-03",
+          "url": "articles/2026-12-03-midday/china-ai-microdrama-content-rules.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
+        "edition_id": "2026-12-03-midday",
         "article_id": "china-ai-microdrama-content-rules",
         "source_story_id": "china-ai-microdrama-content-rules-2026-12-03",
-        "url": "articles/2026-12-03-morning/china-ai-microdrama-content-rules.html"
+        "url": "articles/2026-12-03-midday/china-ai-microdrama-content-rules.html"
       },
       "section": "world",
       "priority": 9
-    },
-    {
-      "story_id": "fort-hood-hasan-appeal-2026-12-02",
-      "first_seen_at": "2026-12-03T05:29:56.188718+00:00",
-      "last_substantive_at": null,
-      "references": [
-        {
-          "edition_id": "2026-12-03-morning",
-          "article_id": "fort-hood-hasan-appeal",
-          "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
-          "url": "articles/2026-12-03-morning/fort-hood-hasan-appeal.html"
-        }
-      ],
-      "selected": {
-        "edition_id": "2026-12-03-morning",
-        "article_id": "fort-hood-hasan-appeal",
-        "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
-        "url": "articles/2026-12-03-morning/fort-hood-hasan-appeal.html"
-      },
-      "section": "world",
-      "priority": 10
     },
     {
       "story_id": "lima-chingotto-galan-padel-coach-2026-12-02",
@@ -238,13 +354,19 @@
           "article_id": "lima-chingotto-galan-padel-coach",
           "source_story_id": "lima-chingotto-galan-padel-coach-2026-12-02",
           "url": "articles/2026-12-03-morning/lima-chingotto-galan-padel-coach.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "lima-chingotto-galan-padel-coach",
+          "source_story_id": "lima-chingotto-galan-padel-coach-2026-12-02",
+          "url": "articles/2026-12-03-midday/lima-chingotto-galan-padel-coach.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
+        "edition_id": "2026-12-03-midday",
         "article_id": "lima-chingotto-galan-padel-coach",
         "source_story_id": "lima-chingotto-galan-padel-coach-2026-12-02",
-        "url": "articles/2026-12-03-morning/lima-chingotto-galan-padel-coach.html"
+        "url": "articles/2026-12-03-midday/lima-chingotto-galan-padel-coach.html"
       },
       "section": "sports",
       "priority": 11
@@ -259,13 +381,19 @@
           "article_id": "arsenal-finishing-bbc-analysis",
           "source_story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
           "url": "articles/2026-12-03-morning/arsenal-finishing-bbc-analysis.html"
+        },
+        {
+          "edition_id": "2026-12-03-midday",
+          "article_id": "arsenal-finishing-bbc-analysis",
+          "source_story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
+          "url": "articles/2026-12-03-midday/arsenal-finishing-bbc-analysis.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-morning",
+        "edition_id": "2026-12-03-midday",
         "article_id": "arsenal-finishing-bbc-analysis",
         "source_story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
-        "url": "articles/2026-12-03-morning/arsenal-finishing-bbc-analysis.html"
+        "url": "articles/2026-12-03-midday/arsenal-finishing-bbc-analysis.html"
       },
       "section": "sports",
       "priority": 12
@@ -438,6 +566,188 @@
         "article_id": "kunzel-property-trial-prison-testimony",
         "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
         "url": "articles/2026-12-03-morning/kunzel-property-trial-prison-testimony.html"
+      }
+    },
+    {
+      "id": "036b0395ad16e57e6a7bb06140973d87217fd4933598800deaaa39060b884580",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "fort-hood-hasan-appeal-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "fort-hood-hasan-appeal",
+        "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
+        "url": "articles/2026-12-03-midday/fort-hood-hasan-appeal.html"
+      }
+    },
+    {
+      "id": "62ef119e47e6052f6618f463efff6f5a89d8b46082021990bba4ead9c3b6c459",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "cyprus-disability-rights-commissioner-statement",
+        "source_story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
+        "url": "articles/2026-12-03-midday/cyprus-disability-rights-commissioner-statement.html"
+      }
+    },
+    {
+      "id": "6cd3206bbaf2c170296600ff7c837d0eebdb77d02bdc8be49a2b29407a432718",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "gaza-winter-storm-flooded-shelters",
+        "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+        "url": "articles/2026-12-03-midday/gaza-winter-storm-flooded-shelters.html"
+      }
+    },
+    {
+      "id": "7477a131c41b4181ad08e01864f1eb7c5cc33e38c893ab5c4701655857e5211d",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "arsenal-finishing-bbc-analysis",
+        "source_story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
+        "url": "articles/2026-12-03-midday/arsenal-finishing-bbc-analysis.html"
+      }
+    },
+    {
+      "id": "85cf679a056cd9ba0acd3955a2d60c4781505be64ce1f2ced73dca11fab29d53",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "lima-chingotto-galan-padel-coach-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "lima-chingotto-galan-padel-coach",
+        "source_story_id": "lima-chingotto-galan-padel-coach-2026-12-02",
+        "url": "articles/2026-12-03-midday/lima-chingotto-galan-padel-coach.html"
+      }
+    },
+    {
+      "id": "89a61a5d9fd527e6fe30928cd49ab4b82bec61f71ddac4aeb60d84bb27ec0c82",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "kunzel-property-trial-prison-testimony",
+        "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
+        "url": "articles/2026-12-03-midday/kunzel-property-trial-prison-testimony.html"
+      }
+    },
+    {
+      "id": "9e10fe21f3e1b1519c11235d701419143476459bdd49f75b8103a0b3ef590722",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-senate-singapore-sales-letter-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "nvidia-senate-singapore-sales-letter",
+        "source_story_id": "nvidia-senate-singapore-sales-letter-2026-12-02",
+        "url": "articles/2026-12-03-midday/nvidia-senate-singapore-sales-letter.html"
+      }
+    },
+    {
+      "id": "a4d88981209602dfbe054947da920301aa3ca99a3b31ac250a2e725a7def5f51",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "earthquake-northwest-of-limassol-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "earthquake-northwest-of-limassol",
+        "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
+        "url": "articles/2026-12-03-midday/earthquake-northwest-of-limassol.html"
+      }
+    },
+    {
+      "id": "a730fd71ed9fb1b61bd48124dd440227407402b45944cfe687bafb2c5dc6603a",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "xylofagou-trial-statement-admissibility-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "xylofagou-trial-statement-admissibility",
+        "source_story_id": "xylofagou-trial-statement-admissibility-2026-12-02",
+        "url": "articles/2026-12-03-midday/xylofagou-trial-statement-admissibility.html"
+      }
+    },
+    {
+      "id": "d6789b841547052b015310763272a8a68b78308121f86f1d2ce7c2c1bcce7396",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "china-ai-microdrama-content-rules-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "china-ai-microdrama-content-rules",
+        "source_story_id": "china-ai-microdrama-content-rules-2026-12-03",
+        "url": "articles/2026-12-03-midday/china-ai-microdrama-content-rules.html"
+      }
+    },
+    {
+      "id": "dd08ab80aa31c86105b3903acf7a78ce0a81957eff876acd840e8de5887eb5d5",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "bilirakis-turkey-f35-objection-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "bilirakis-turkey-f35-objection",
+        "source_story_id": "bilirakis-turkey-f35-objection-2026-12-03",
+        "url": "articles/2026-12-03-midday/bilirakis-turkey-f35-objection.html"
+      }
+    },
+    {
+      "id": "de1172076c985e956134873ad2290a7450f5333b2731df901766b85b046b14b1",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "wakefield-leeds-super-league-opener-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "wakefield-leeds-super-league-opener",
+        "source_story_id": "wakefield-leeds-super-league-opener-2026-12-03",
+        "url": "articles/2026-12-03-midday/wakefield-leeds-super-league-opener.html"
+      }
+    },
+    {
+      "id": "f43fd27f0a3cbd7375b90cb0744838b000e3cb8cc85d4d527bac6bf477f8aab3",
+      "kind": "provenance",
+      "at": "2026-12-03T11:35:47.709287+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-house-teter-testimony-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-midday",
+        "article_id": "nvidia-house-teter-testimony",
+        "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
+        "url": "articles/2026-12-03-midday/nvidia-house-teter-testimony.html"
       }
     }
   ],
@@ -647,16 +957,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η επιστολή δύο Αμερικανών γερουσιαστών προς τη Nvidia μεταφέρει τη συζήτηση από το πόσα τιμολογήθηκαν στη Σιγκαπούρη στο πού έφτασαν τα προϊόντα. Για τους επενδυτές και τους πελάτες της, η κρίσιμη δοκιμή είναι αν η εταιρεία θα συνδέσει τα στοιχεία πωλήσεων με επαληθεύσιμους προορισμούς. Στην Κύπρο, ολοκληρώθηκε η παρουσίαση μαρτύρων της κατηγορούσας αρχής για το αν μπορεί να χρησιμοποιηθεί η πρώτη κατάθεση του πατέρα στην υπόθεση της Ξυλοφάγου. Από τη χωριστή κρίση του δικαστηρίου θα εξαρτηθεί ποιο υλικό μπορεί να αξιολογηθεί στη δίκη. Σήμερα αναμένονται οι αγορεύσεις των δύο πλευρών.",
+        "text": "Η δημοσιευμένη εισαγωγική δήλωση του Τζένσεν Χουάνγκ αναγνωρίζει ότι υποτίμησε τη γεωπολιτική διάσταση της Nvidia. Για επενδυτές και διανομείς, η δημόσια ακρόαση θα έχει πρακτική σημασία αν αποσαφηνίσει πώς η εταιρεία παρακολουθεί πού καταλήγουν τα τσιπ της και ποια στοιχεία μπορεί να παρουσιάσει. Στην Κύπρο, η πρωινή αναφορά για σεισμό μεγέθους 2,6 συμπληρώνεται από την καταγραφή μεγέθους 3,4 στην Πενταλιά από το Τμήμα Γεωλογικής Επισκόπησης. Οι δύο εκτιμήσεις διαφέρουν σε ώρα, βάθος και επίκεντρο. Πριν θεωρήσουμε ότι τεκμηριώνουν δύο δονήσεις, χρειάζεται να φανεί πώς τις καταχωρίζουν οι σεισμολογικοί φορείς.",
         "story_ids": [
-          "nvidia-senate-singapore-sales-letter-2026-12-02",
-          "xylofagou-trial-statement-admissibility-2026-12-02"
+          "nvidia-house-teter-testimony-2026-12-02",
+          "earthquake-northwest-of-limassol-2026-12-03"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-03T05:32:55.097586+00:00",
-  "updated_at": "2026-12-03T05:32:55.097586+00:00",
-  "input_sha256": "370f92789adc3a71b6de435b96f7becd1eba88c4162101807d0b448b7b16849a"
+  "updated_at": "2026-12-03T11:38:21.087495+00:00",
+  "input_sha256": "d6c74de416518287b21a315d0a17285e56f60b025adffb8437caab61cba8942f"
 }
