@@ -16,13 +16,38 @@
       "type": "midday",
       "url": "midday/2026-12-03.html",
       "published_at": "2026-12-03T11:35:47.709287+00:00"
+    },
+    {
+      "id": "2026-12-03-evening",
+      "type": "evening",
+      "url": "evening/2026-12-03.html",
+      "published_at": "2026-12-03T17:29:17.927859+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "nvidia-house-teter-testimony-2026-12-02",
+  "missing_slots": [],
+  "lead_story_id": "eu-meta-scam-ads-preliminary-findings-2026-12-03",
   "stories": [
+    {
+      "story_id": "cyprus-france-defence-agreement-ratification-2026-12-03",
+      "first_seen_at": "2026-12-03T17:29:17.927859+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "cyprus-france-defence-agreement-ratification",
+          "source_story_id": "cyprus-france-defence-agreement-ratification-2026-12-03",
+          "url": "articles/2026-12-03-evening/cyprus-france-defence-agreement-ratification.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "cyprus-france-defence-agreement-ratification",
+        "source_story_id": "cyprus-france-defence-agreement-ratification-2026-12-03",
+        "url": "articles/2026-12-03-evening/cyprus-france-defence-agreement-ratification.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
     {
       "story_id": "earthquake-northwest-of-limassol-2026-12-03",
       "first_seen_at": "2026-12-03T05:29:56.188718+00:00",
@@ -39,13 +64,19 @@
           "article_id": "earthquake-northwest-of-limassol",
           "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
           "url": "articles/2026-12-03-midday/earthquake-northwest-of-limassol.html"
+        },
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "earthquake-northwest-of-limassol",
+          "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
+          "url": "articles/2026-12-03-evening/earthquake-northwest-of-limassol.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-midday",
+        "edition_id": "2026-12-03-evening",
         "article_id": "earthquake-northwest-of-limassol",
         "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
-        "url": "articles/2026-12-03-midday/earthquake-northwest-of-limassol.html"
+        "url": "articles/2026-12-03-evening/earthquake-northwest-of-limassol.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -87,13 +118,40 @@
           "article_id": "cyprus-disability-rights-commissioner-statement",
           "source_story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
           "url": "articles/2026-12-03-midday/cyprus-disability-rights-commissioner-statement.html"
+        },
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "cyprus-disability-rights-commissioner-statement",
+          "source_story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
+          "url": "articles/2026-12-03-evening/cyprus-disability-rights-commissioner-statement.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-midday",
+        "edition_id": "2026-12-03-evening",
         "article_id": "cyprus-disability-rights-commissioner-statement",
         "source_story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
-        "url": "articles/2026-12-03-midday/cyprus-disability-rights-commissioner-statement.html"
+        "url": "articles/2026-12-03-evening/cyprus-disability-rights-commissioner-statement.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-public-widowhood-contribution-refunds-2026-12-03",
+      "first_seen_at": "2026-12-03T17:29:17.927859+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "cyprus-public-widowhood-contribution-refunds",
+          "source_story_id": "cyprus-public-widowhood-contribution-refunds-2026-12-03",
+          "url": "articles/2026-12-03-evening/cyprus-public-widowhood-contribution-refunds.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "cyprus-public-widowhood-contribution-refunds",
+        "source_story_id": "cyprus-public-widowhood-contribution-refunds-2026-12-03",
+        "url": "articles/2026-12-03-evening/cyprus-public-widowhood-contribution-refunds.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -114,13 +172,19 @@
           "article_id": "kunzel-property-trial-prison-testimony",
           "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
           "url": "articles/2026-12-03-midday/kunzel-property-trial-prison-testimony.html"
+        },
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "kunzel-property-trial-prison-testimony",
+          "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
+          "url": "articles/2026-12-03-evening/kunzel-property-trial-prison-testimony.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-midday",
+        "edition_id": "2026-12-03-evening",
         "article_id": "kunzel-property-trial-prison-testimony",
         "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
-        "url": "articles/2026-12-03-midday/kunzel-property-trial-prison-testimony.html"
+        "url": "articles/2026-12-03-evening/kunzel-property-trial-prison-testimony.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -153,6 +217,27 @@
       "priority": 3
     },
     {
+      "story_id": "eu-meta-scam-ads-preliminary-findings-2026-12-03",
+      "first_seen_at": "2026-12-03T17:29:17.927859+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "eu-meta-scam-ads-preliminary-findings",
+          "source_story_id": "eu-meta-scam-ads-preliminary-findings-2026-12-03",
+          "url": "articles/2026-12-03-evening/eu-meta-scam-ads-preliminary-findings.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "eu-meta-scam-ads-preliminary-findings",
+        "source_story_id": "eu-meta-scam-ads-preliminary-findings-2026-12-03",
+        "url": "articles/2026-12-03-evening/eu-meta-scam-ads-preliminary-findings.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
       "story_id": "nvidia-house-teter-testimony-2026-12-02",
       "first_seen_at": "2026-12-03T05:29:56.188718+00:00",
       "last_substantive_at": null,
@@ -168,13 +253,19 @@
           "article_id": "nvidia-house-teter-testimony",
           "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
           "url": "articles/2026-12-03-midday/nvidia-house-teter-testimony.html"
+        },
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "nvidia-house-teter-testimony",
+          "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
+          "url": "articles/2026-12-03-evening/nvidia-house-teter-testimony.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-midday",
+        "edition_id": "2026-12-03-evening",
         "article_id": "nvidia-house-teter-testimony",
         "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
-        "url": "articles/2026-12-03-midday/nvidia-house-teter-testimony.html"
+        "url": "articles/2026-12-03-evening/nvidia-house-teter-testimony.html"
       },
       "section": "world",
       "priority": 3
@@ -210,13 +301,40 @@
           "article_id": "gaza-winter-storm-flooded-shelters",
           "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
           "url": "articles/2026-12-03-midday/gaza-winter-storm-flooded-shelters.html"
+        },
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "gaza-winter-storm-flooded-shelters",
+          "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+          "url": "articles/2026-12-03-evening/gaza-winter-storm-flooded-shelters.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-midday",
+        "edition_id": "2026-12-03-evening",
         "article_id": "gaza-winter-storm-flooded-shelters",
         "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
-        "url": "articles/2026-12-03-midday/gaza-winter-storm-flooded-shelters.html"
+        "url": "articles/2026-12-03-evening/gaza-winter-storm-flooded-shelters.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "kyiv-december-3-strikes-2026-12-03",
+      "first_seen_at": "2026-12-03T17:29:17.927859+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "kyiv-december-3-strikes",
+          "source_story_id": "kyiv-december-3-strikes-2026-12-03",
+          "url": "articles/2026-12-03-evening/kyiv-december-3-strikes.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "kyiv-december-3-strikes",
+        "source_story_id": "kyiv-december-3-strikes-2026-12-03",
+        "url": "articles/2026-12-03-evening/kyiv-december-3-strikes.html"
       },
       "section": "world",
       "priority": 4
@@ -237,15 +355,42 @@
           "article_id": "fort-hood-hasan-appeal",
           "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
           "url": "articles/2026-12-03-midday/fort-hood-hasan-appeal.html"
+        },
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "fort-hood-hasan-appeal",
+          "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
+          "url": "articles/2026-12-03-evening/fort-hood-hasan-appeal.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-midday",
+        "edition_id": "2026-12-03-evening",
         "article_id": "fort-hood-hasan-appeal",
         "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
-        "url": "articles/2026-12-03-midday/fort-hood-hasan-appeal.html"
+        "url": "articles/2026-12-03-evening/fort-hood-hasan-appeal.html"
       },
       "section": "world",
+      "priority": 5
+    },
+    {
+      "story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+      "first_seen_at": "2026-12-03T17:29:17.927859+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "premier-padel-finals-draw-barcelona",
+          "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+          "url": "articles/2026-12-03-evening/premier-padel-finals-draw-barcelona.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "premier-padel-finals-draw-barcelona",
+        "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+        "url": "articles/2026-12-03-evening/premier-padel-finals-draw-barcelona.html"
+      },
+      "section": "sports",
       "priority": 5
     },
     {
@@ -285,13 +430,19 @@
           "article_id": "wakefield-leeds-super-league-opener",
           "source_story_id": "wakefield-leeds-super-league-opener-2026-12-03",
           "url": "articles/2026-12-03-midday/wakefield-leeds-super-league-opener.html"
+        },
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "wakefield-leeds-super-league-opener",
+          "source_story_id": "wakefield-leeds-super-league-opener-2026-12-03",
+          "url": "articles/2026-12-03-evening/wakefield-leeds-super-league-opener.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-midday",
+        "edition_id": "2026-12-03-evening",
         "article_id": "wakefield-leeds-super-league-opener",
         "source_story_id": "wakefield-leeds-super-league-opener-2026-12-03",
-        "url": "articles/2026-12-03-midday/wakefield-leeds-super-league-opener.html"
+        "url": "articles/2026-12-03-evening/wakefield-leeds-super-league-opener.html"
       },
       "section": "sports",
       "priority": 6
@@ -387,13 +538,19 @@
           "article_id": "arsenal-finishing-bbc-analysis",
           "source_story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
           "url": "articles/2026-12-03-midday/arsenal-finishing-bbc-analysis.html"
+        },
+        {
+          "edition_id": "2026-12-03-evening",
+          "article_id": "arsenal-finishing-bbc-analysis",
+          "source_story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
+          "url": "articles/2026-12-03-evening/arsenal-finishing-bbc-analysis.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-03-midday",
+        "edition_id": "2026-12-03-evening",
         "article_id": "arsenal-finishing-bbc-analysis",
         "source_story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
-        "url": "articles/2026-12-03-midday/arsenal-finishing-bbc-analysis.html"
+        "url": "articles/2026-12-03-evening/arsenal-finishing-bbc-analysis.html"
       },
       "section": "sports",
       "priority": 12
@@ -749,6 +906,188 @@
         "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
         "url": "articles/2026-12-03-midday/nvidia-house-teter-testimony.html"
       }
+    },
+    {
+      "id": "1831d58acf6a2ece96a7d654d1b0bb2618d80ca0c8bef956c24a625093216d11",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-france-defence-agreement-ratification-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "cyprus-france-defence-agreement-ratification",
+        "source_story_id": "cyprus-france-defence-agreement-ratification-2026-12-03",
+        "url": "articles/2026-12-03-evening/cyprus-france-defence-agreement-ratification.html"
+      }
+    },
+    {
+      "id": "1f9f5ec59d22ed303a6274c7fba5a34af348e854d667989b2380e1d137375bfa",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "wakefield-leeds-super-league-opener-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "wakefield-leeds-super-league-opener",
+        "source_story_id": "wakefield-leeds-super-league-opener-2026-12-03",
+        "url": "articles/2026-12-03-evening/wakefield-leeds-super-league-opener.html"
+      }
+    },
+    {
+      "id": "2a65d2c3de3411740f67515f41e51db754412ac89726e5cc3dc3e9993da841ce",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "earthquake-northwest-of-limassol-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "earthquake-northwest-of-limassol",
+        "source_story_id": "earthquake-northwest-of-limassol-2026-12-03",
+        "url": "articles/2026-12-03-evening/earthquake-northwest-of-limassol.html"
+      }
+    },
+    {
+      "id": "494252b2f9685e1aa45b63346ab6cea1f44e6abdd149ddbe5c8fa6fe0725a046",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "cyprus-disability-rights-commissioner-statement",
+        "source_story_id": "cyprus-disability-rights-commissioner-statement-2026-12-03",
+        "url": "articles/2026-12-03-evening/cyprus-disability-rights-commissioner-statement.html"
+      }
+    },
+    {
+      "id": "4d6aeb4727232ca5ddfeb177deff982cb1e2799150a1852d68bad0db5f22d8d0",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "fort-hood-hasan-appeal-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "fort-hood-hasan-appeal",
+        "source_story_id": "fort-hood-hasan-appeal-2026-12-02",
+        "url": "articles/2026-12-03-evening/fort-hood-hasan-appeal.html"
+      }
+    },
+    {
+      "id": "63b0ab72a0a9b47c441a0f1274a9f0e4e38515e8454629736bd7eaa24b4c07e7",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "eu-meta-scam-ads-preliminary-findings-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "eu-meta-scam-ads-preliminary-findings",
+        "source_story_id": "eu-meta-scam-ads-preliminary-findings-2026-12-03",
+        "url": "articles/2026-12-03-evening/eu-meta-scam-ads-preliminary-findings.html"
+      }
+    },
+    {
+      "id": "687085b215aa1f86ef7ddf409f1df61630a79d3f872849d3d7d1cb277516e374",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-house-teter-testimony-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "nvidia-house-teter-testimony",
+        "source_story_id": "nvidia-house-teter-testimony-2026-12-02",
+        "url": "articles/2026-12-03-evening/nvidia-house-teter-testimony.html"
+      }
+    },
+    {
+      "id": "6eb013e2bec5bee3b7cb15b9f328a9fd3778d4f6e225d1517ddcca33563a2870",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "arsenal-finishing-bbc-analysis",
+        "source_story_id": "arsenal-finishing-bbc-analysis-2026-12-03",
+        "url": "articles/2026-12-03-evening/arsenal-finishing-bbc-analysis.html"
+      }
+    },
+    {
+      "id": "7a9f47c0aad45f787629daa1c4ec1235dc1c74271d513e4b96f51bd299f596a7",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "gaza-winter-storm-flooded-shelters",
+        "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+        "url": "articles/2026-12-03-evening/gaza-winter-storm-flooded-shelters.html"
+      }
+    },
+    {
+      "id": "a0bfe7ce8d75f7c11e7d4dc05afa006f8ef852a76a1536ac88521853990766f0",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "kunzel-property-trial-prison-testimony",
+        "source_story_id": "kunzel-property-trial-prison-testimony-2026-12-02",
+        "url": "articles/2026-12-03-evening/kunzel-property-trial-prison-testimony.html"
+      }
+    },
+    {
+      "id": "c1b981b9d51d4910fd5a6d197ff7ee6e55479c928f40339e77ca76df3ae0031b",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-public-widowhood-contribution-refunds-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "cyprus-public-widowhood-contribution-refunds",
+        "source_story_id": "cyprus-public-widowhood-contribution-refunds-2026-12-03",
+        "url": "articles/2026-12-03-evening/cyprus-public-widowhood-contribution-refunds.html"
+      }
+    },
+    {
+      "id": "f1eaf4799dbe36cd56adad4f6fbd11906c15d863a172b49c79db1c837924f6ea",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "premier-padel-finals-draw-barcelona",
+        "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+        "url": "articles/2026-12-03-evening/premier-padel-finals-draw-barcelona.html"
+      }
+    },
+    {
+      "id": "f3854ab2dd5e58133189258b7f917cffb9d74e768868d0a9f20be5a5231b9fc7",
+      "kind": "provenance",
+      "at": "2026-12-03T17:29:17.927859+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "kyiv-december-3-strikes-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-03-evening",
+        "article_id": "kyiv-december-3-strikes",
+        "source_story_id": "kyiv-december-3-strikes-2026-12-03",
+        "url": "articles/2026-12-03-evening/kyiv-december-3-strikes.html"
+      }
     }
   ],
   "opportunities": [
@@ -957,16 +1296,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η δημοσιευμένη εισαγωγική δήλωση του Τζένσεν Χουάνγκ αναγνωρίζει ότι υποτίμησε τη γεωπολιτική διάσταση της Nvidia. Για επενδυτές και διανομείς, η δημόσια ακρόαση θα έχει πρακτική σημασία αν αποσαφηνίσει πώς η εταιρεία παρακολουθεί πού καταλήγουν τα τσιπ της και ποια στοιχεία μπορεί να παρουσιάσει. Στην Κύπρο, η πρωινή αναφορά για σεισμό μεγέθους 2,6 συμπληρώνεται από την καταγραφή μεγέθους 3,4 στην Πενταλιά από το Τμήμα Γεωλογικής Επισκόπησης. Οι δύο εκτιμήσεις διαφέρουν σε ώρα, βάθος και επίκεντρο. Πριν θεωρήσουμε ότι τεκμηριώνουν δύο δονήσεις, χρειάζεται να φανεί πώς τις καταχωρίζουν οι σεισμολογικοί φορείς.",
+        "text": "Η Βουλή κύρωσε τη συμφωνία Κύπρου–Γαλλίας για την άμυνα, με αποχή του ΑΚΕΛ. Η κύρωση αφορά το πλαίσιο συνεργασίας και το καθεστώς των δυνάμεων των δύο χωρών. Για να φανεί τι αλλάζει στην πράξη, χρειάζονται συγκεκριμένες αποφάσεις εφαρμογής. Στην ΕΕ, η Επιτροπή κρίνει προκαταρκτικά ότι οι χρήστες της Meta παραμένουν εκτεθειμένοι σε κίνδυνο απώλειας χρημάτων από απατηλές διαφημίσεις. Οι αφαιρέσεις που αναφέρει η εταιρεία καταγράφουν τι εντοπίστηκε. Για τον χρήστη, κρίσιμο μέτρο είναι πόσες τέτοιες διαφημίσεις εξακολουθούν να περνούν τους ελέγχους και πόσο γρήγορα αποσύρονται.",
         "story_ids": [
-          "nvidia-house-teter-testimony-2026-12-02",
-          "earthquake-northwest-of-limassol-2026-12-03"
+          "cyprus-france-defence-agreement-ratification-2026-12-03",
+          "eu-meta-scam-ads-preliminary-findings-2026-12-03"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-03T05:32:55.097586+00:00",
-  "updated_at": "2026-12-03T11:38:21.087495+00:00",
-  "input_sha256": "d6c74de416518287b21a315d0a17285e56f60b025adffb8437caab61cba8942f"
+  "updated_at": "2026-12-03T17:43:47.238855+00:00",
+  "input_sha256": "86f1717ea5e99fa80e988568c91140f9c3a1060c474bd5faca1195fcdf0ea14f"
 }
