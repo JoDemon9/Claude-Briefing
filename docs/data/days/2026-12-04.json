@@ -16,12 +16,16 @@
       "type": "midday",
       "url": "midday/2026-12-04.html",
       "published_at": "2026-12-04T11:32:10.866418+00:00"
+    },
+    {
+      "id": "2026-12-04-evening",
+      "type": "evening",
+      "url": "evening/2026-12-04.html",
+      "published_at": "2026-12-04T17:32:46.380307+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "uk-oecd-growth-outlook-december-2026",
+  "missing_slots": [],
+  "lead_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
   "stories": [
     {
       "story_id": "cyprus-industrial-turnover-september-2026",
@@ -33,13 +37,19 @@
           "article_id": "cyprus-industrial-turnover-september",
           "source_story_id": "cyprus-industrial-turnover-september-2026",
           "url": "articles/2026-12-04-midday/cyprus-industrial-turnover-september.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "cyprus-industrial-turnover-september",
+          "source_story_id": "cyprus-industrial-turnover-september-2026",
+          "url": "articles/2026-12-04-evening/cyprus-industrial-turnover-september.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "cyprus-industrial-turnover-september",
         "source_story_id": "cyprus-industrial-turnover-september-2026",
-        "url": "articles/2026-12-04-midday/cyprus-industrial-turnover-september.html"
+        "url": "articles/2026-12-04-evening/cyprus-industrial-turnover-september.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -60,13 +70,40 @@
           "article_id": "cyprus-schengen-green-line-bases-consultations",
           "source_story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
           "url": "articles/2026-12-04-midday/cyprus-schengen-green-line-bases-consultations.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "cyprus-schengen-green-line-bases-consultations",
+          "source_story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
+          "url": "articles/2026-12-04-evening/cyprus-schengen-green-line-bases-consultations.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "cyprus-schengen-green-line-bases-consultations",
         "source_story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
-        "url": "articles/2026-12-04-midday/cyprus-schengen-green-line-bases-consultations.html"
+        "url": "articles/2026-12-04-evening/cyprus-schengen-green-line-bases-consultations.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
+    {
+      "story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
+      "first_seen_at": "2026-12-04T17:32:46.380307+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "cyprus-vasiliko-terminal-party-dispute",
+          "source_story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
+          "url": "articles/2026-12-04-evening/cyprus-vasiliko-terminal-party-dispute.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "cyprus-vasiliko-terminal-party-dispute",
+        "source_story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
+        "url": "articles/2026-12-04-evening/cyprus-vasiliko-terminal-party-dispute.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -81,13 +118,19 @@
           "article_id": "climacys-nicosia-limassol-risk-maps",
           "source_story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
           "url": "articles/2026-12-04-midday/climacys-nicosia-limassol-risk-maps.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "climacys-nicosia-limassol-risk-maps",
+          "source_story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
+          "url": "articles/2026-12-04-evening/climacys-nicosia-limassol-risk-maps.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "climacys-nicosia-limassol-risk-maps",
         "source_story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
-        "url": "articles/2026-12-04-midday/climacys-nicosia-limassol-risk-maps.html"
+        "url": "articles/2026-12-04-evening/climacys-nicosia-limassol-risk-maps.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -120,6 +163,27 @@
       "priority": 2
     },
     {
+      "story_id": "limassol-wedding-dangerous-driving-court-2026-12-04",
+      "first_seen_at": "2026-12-04T17:32:46.380307+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "limassol-wedding-dangerous-driving-court",
+          "source_story_id": "limassol-wedding-dangerous-driving-court-2026-12-04",
+          "url": "articles/2026-12-04-evening/limassol-wedding-dangerous-driving-court.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "limassol-wedding-dangerous-driving-court",
+        "source_story_id": "limassol-wedding-dangerous-driving-court-2026-12-04",
+        "url": "articles/2026-12-04-evening/limassol-wedding-dangerous-driving-court.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
       "story_id": "cyprus-camera-fines-service-backlog-2026-12-04",
       "first_seen_at": "2026-12-04T05:32:10.073285+00:00",
       "last_substantive_at": null,
@@ -147,6 +211,27 @@
       "priority": 3
     },
     {
+      "story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+      "first_seen_at": "2026-12-04T17:32:46.380307+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
+          "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+          "url": "articles/2026-12-04-evening/nvidia-trump-huang-defence-after-senate-hearing.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
+        "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+        "url": "articles/2026-12-04-evening/nvidia-trump-huang-defence-after-senate-hearing.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
       "story_id": "uk-oecd-growth-outlook-december-2026",
       "first_seen_at": "2026-12-04T11:32:10.866418+00:00",
       "last_substantive_at": null,
@@ -156,13 +241,19 @@
           "article_id": "uk-oecd-growth-outlook-december",
           "source_story_id": "uk-oecd-growth-outlook-december-2026",
           "url": "articles/2026-12-04-midday/uk-oecd-growth-outlook-december.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "uk-oecd-growth-outlook-december",
+          "source_story_id": "uk-oecd-growth-outlook-december-2026",
+          "url": "articles/2026-12-04-evening/uk-oecd-growth-outlook-december.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "uk-oecd-growth-outlook-december",
         "source_story_id": "uk-oecd-growth-outlook-december-2026",
-        "url": "articles/2026-12-04-midday/uk-oecd-growth-outlook-december.html"
+        "url": "articles/2026-12-04-evening/uk-oecd-growth-outlook-december.html"
       },
       "section": "world",
       "priority": 3
@@ -198,13 +289,40 @@
           "article_id": "danantara-digital-infrastructure-discussions",
           "source_story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
           "url": "articles/2026-12-04-midday/danantara-digital-infrastructure-discussions.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "danantara-digital-infrastructure-discussions",
+          "source_story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
+          "url": "articles/2026-12-04-evening/danantara-digital-infrastructure-discussions.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "danantara-digital-infrastructure-discussions",
         "source_story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
-        "url": "articles/2026-12-04-midday/danantara-digital-infrastructure-discussions.html"
+        "url": "articles/2026-12-04-evening/danantara-digital-infrastructure-discussions.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "poland-ukraine-airspace-nato-proposal-2026-12-02",
+      "first_seen_at": "2026-12-04T17:32:46.380307+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "poland-ukraine-airspace-nato-proposal",
+          "source_story_id": "poland-ukraine-airspace-nato-proposal-2026-12-02",
+          "url": "articles/2026-12-04-evening/poland-ukraine-airspace-nato-proposal.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "poland-ukraine-airspace-nato-proposal",
+        "source_story_id": "poland-ukraine-airspace-nato-proposal-2026-12-02",
+        "url": "articles/2026-12-04-evening/poland-ukraine-airspace-nato-proposal.html"
       },
       "section": "world",
       "priority": 4
@@ -219,13 +337,19 @@
           "article_id": "ireland-poland-womens-world-cup-playoff-return",
           "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
           "url": "articles/2026-12-04-midday/ireland-poland-womens-world-cup-playoff-return.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "ireland-poland-womens-world-cup-playoff-return",
+          "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+          "url": "articles/2026-12-04-evening/ireland-poland-womens-world-cup-playoff-return.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "ireland-poland-womens-world-cup-playoff-return",
         "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
-        "url": "articles/2026-12-04-midday/ireland-poland-womens-world-cup-playoff-return.html"
+        "url": "articles/2026-12-04-evening/ireland-poland-womens-world-cup-playoff-return.html"
       },
       "section": "sports",
       "priority": 5
@@ -336,13 +460,19 @@
           "article_id": "nsw-native-forest-logging-phaseout",
           "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
           "url": "articles/2026-12-04-midday/nsw-native-forest-logging-phaseout.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "nsw-native-forest-logging-phaseout",
+          "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
+          "url": "articles/2026-12-04-evening/nsw-native-forest-logging-phaseout.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "nsw-native-forest-logging-phaseout",
         "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
-        "url": "articles/2026-12-04-midday/nsw-native-forest-logging-phaseout.html"
+        "url": "articles/2026-12-04-evening/nsw-native-forest-logging-phaseout.html"
       },
       "section": "world",
       "priority": 9
@@ -390,13 +520,19 @@
           "article_id": "premier-padel-finals-draw-barcelona",
           "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
           "url": "articles/2026-12-04-midday/premier-padel-finals-draw-barcelona.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "premier-padel-finals-draw-barcelona",
+          "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+          "url": "articles/2026-12-04-evening/premier-padel-finals-draw-barcelona.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "premier-padel-finals-draw-barcelona",
         "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
-        "url": "articles/2026-12-04-midday/premier-padel-finals-draw-barcelona.html"
+        "url": "articles/2026-12-04-evening/premier-padel-finals-draw-barcelona.html"
       },
       "section": "sports",
       "priority": 11
@@ -417,13 +553,19 @@
           "article_id": "uk-snooker-allen-zhang-quarterfinal",
           "source_story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
           "url": "articles/2026-12-04-midday/uk-snooker-allen-zhang-quarterfinal.html"
+        },
+        {
+          "edition_id": "2026-12-04-evening",
+          "article_id": "uk-snooker-allen-zhang-quarterfinal",
+          "source_story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
+          "url": "articles/2026-12-04-evening/uk-snooker-allen-zhang-quarterfinal.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-midday",
+        "edition_id": "2026-12-04-evening",
         "article_id": "uk-snooker-allen-zhang-quarterfinal",
         "source_story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
-        "url": "articles/2026-12-04-midday/uk-snooker-allen-zhang-quarterfinal.html"
+        "url": "articles/2026-12-04-evening/uk-snooker-allen-zhang-quarterfinal.html"
       },
       "section": "sports",
       "priority": 12
@@ -779,6 +921,188 @@
         "source_story_id": "uk-oecd-growth-outlook-december-2026",
         "url": "articles/2026-12-04-midday/uk-oecd-growth-outlook-december.html"
       }
+    },
+    {
+      "id": "02acac1b84846b749c923080e52d02818ea8c981e31e4ef81a2747698eded337",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "nsw-native-forest-logging-phaseout",
+        "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
+        "url": "articles/2026-12-04-evening/nsw-native-forest-logging-phaseout.html"
+      }
+    },
+    {
+      "id": "21f64c9cad9da744b04817604c337b196bfb9c6029b096fcdde5ee0674cab629",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-industrial-turnover-september-2026",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "cyprus-industrial-turnover-september",
+        "source_story_id": "cyprus-industrial-turnover-september-2026",
+        "url": "articles/2026-12-04-evening/cyprus-industrial-turnover-september.html"
+      }
+    },
+    {
+      "id": "2d8a012f72361fe2ab7343d929ba30d686f7101bf116ced914e25efcddaf84ad",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "limassol-wedding-dangerous-driving-court-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "limassol-wedding-dangerous-driving-court",
+        "source_story_id": "limassol-wedding-dangerous-driving-court-2026-12-04",
+        "url": "articles/2026-12-04-evening/limassol-wedding-dangerous-driving-court.html"
+      }
+    },
+    {
+      "id": "945b844ffcdece10cecf77b2c14ab3bae5009f1f5651311181b4e35399e1cc9a",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-oecd-growth-outlook-december-2026",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "uk-oecd-growth-outlook-december",
+        "source_story_id": "uk-oecd-growth-outlook-december-2026",
+        "url": "articles/2026-12-04-evening/uk-oecd-growth-outlook-december.html"
+      }
+    },
+    {
+      "id": "9b3a8fa4d03b3e4218ad2cb2808b2d52d008494f66ac10ca24dc9d6929c91884",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
+        "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+        "url": "articles/2026-12-04-evening/nvidia-trump-huang-defence-after-senate-hearing.html"
+      }
+    },
+    {
+      "id": "a3577b69fab45505a24f434acd7a1784c534144c3cbcd5de137d3610680f9a8c",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "uk-snooker-allen-zhang-quarterfinal",
+        "source_story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
+        "url": "articles/2026-12-04-evening/uk-snooker-allen-zhang-quarterfinal.html"
+      }
+    },
+    {
+      "id": "a704ee430bc0612707e1a60a78445f5128f4a808e047cdb17806e62239d085ad",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "cyprus-schengen-green-line-bases-consultations",
+        "source_story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
+        "url": "articles/2026-12-04-evening/cyprus-schengen-green-line-bases-consultations.html"
+      }
+    },
+    {
+      "id": "aa2c9942790bb8fc8b4672829916115406c4f56ddd56c7ffb7456c94f17e0c79",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "climacys-nicosia-limassol-risk-maps",
+        "source_story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
+        "url": "articles/2026-12-04-evening/climacys-nicosia-limassol-risk-maps.html"
+      }
+    },
+    {
+      "id": "b960ddf773ad9b95584950184124df3046a5f2f59c7568134c81745820636a2f",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "cyprus-vasiliko-terminal-party-dispute",
+        "source_story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
+        "url": "articles/2026-12-04-evening/cyprus-vasiliko-terminal-party-dispute.html"
+      }
+    },
+    {
+      "id": "d28ec9feb198761a73ecbe9980f75727bbc49e4a6653e7f528ee20b27a621ea8",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "ireland-poland-womens-world-cup-playoff-return",
+        "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+        "url": "articles/2026-12-04-evening/ireland-poland-womens-world-cup-playoff-return.html"
+      }
+    },
+    {
+      "id": "e14400b729a9f74726119da7990deeebeebecb1265d2a514582f0c0dd53cf93e",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "danantara-digital-infrastructure-discussions",
+        "source_story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
+        "url": "articles/2026-12-04-evening/danantara-digital-infrastructure-discussions.html"
+      }
+    },
+    {
+      "id": "e750b233a42339d97843b4877264e49ae499b98bc92ef589341132adfb8f50c4",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "poland-ukraine-airspace-nato-proposal-2026-12-02",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "poland-ukraine-airspace-nato-proposal",
+        "source_story_id": "poland-ukraine-airspace-nato-proposal-2026-12-02",
+        "url": "articles/2026-12-04-evening/poland-ukraine-airspace-nato-proposal.html"
+      }
+    },
+    {
+      "id": "f2dbc6cdbfc3a6e47ea937106dbff49db81df2e7c27d5ea95d18eb13a1a1327e",
+      "kind": "provenance",
+      "at": "2026-12-04T17:32:46.380307+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-04-evening",
+        "article_id": "premier-padel-finals-draw-barcelona",
+        "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+        "url": "articles/2026-12-04-evening/premier-padel-finals-draw-barcelona.html"
+      }
     }
   ],
   "opportunities": [
@@ -987,16 +1311,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Ο βιομηχανικός κύκλος εργασιών στην Κύπρο αυξήθηκε κατά 5% τον Σεπτέμβριο, με τη μεγαλύτερη άνοδο στην παροχή ηλεκτρισμού. Για τις επιχειρήσεις που παρακολουθούν τη ζήτηση, τα στοιχεία παραγωγής θα βοηθήσουν να διαχωριστεί η αύξηση του όγκου από εκείνη των τιμών. Στο Ηνωμένο Βασίλειο, ο ΟΟΣΑ ανέβασε την πρόβλεψη ανάπτυξης για το 2027 στο 1,2%, αλλά εξακολουθεί να προβλέπει επιβράδυνση σε σχέση με το 2026. Για νοικοκυριά και επιχειρήσεις, οι επόμενες μετρήσεις πληθωρισμού θα δείξουν αν οι πιέσεις στους προϋπολογισμούς υποχωρούν αρκετά ώστε να στηριχθεί η δαπάνη.",
+        "text": "Μετά την ακρόαση της Nvidia, ο Ντόναλντ Τραμπ υπερασπίστηκε τον Τζένσεν Χουάνγκ, ενώ η επιτροπή της Γερουσίας συμφώνησε να κλητεύσει τον υπουργό Εμπορίου αν δεν εμφανιστεί στις 17 Δεκεμβρίου. Για τους επενδυτές, τα επόμενα τεκμήρια είναι η επίσημη τριμηνιαία κατάθεση της εταιρείας και η απάντηση του υπουργού. Στην Κύπρο, ο ΔΗΣΥ και το ΑΚΕΛ αντάλλαξαν αιτιάσεις μετά τη σύλληψη στην υπόθεση του τερματικού στο Βασιλικό. Για τους πολίτες, σημασία έχει αν η δικαστική διαδικασία θα αποσαφηνίσει συγκεκριμένες αποφάσεις και ευθύνες για το έργο. Οι κομματικές δηλώσεις δεν προσθέτουν από μόνες τους τέτοια τεκμήρια.",
         "story_ids": [
-          "cyprus-industrial-turnover-september-2026",
-          "uk-oecd-growth-outlook-december-2026"
+          "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+          "cyprus-vasiliko-terminal-party-dispute-2026-12-04"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-04T05:35:17.698191+00:00",
-  "updated_at": "2026-12-04T11:34:19.783604+00:00",
-  "input_sha256": "f3031755e3d01d0c35c063344647237736676cc01dd47c53b435f1c9e45264d9"
+  "updated_at": "2026-12-04T17:35:46.638319+00:00",
+  "input_sha256": "a22826b5b25b1a12e0cec6e25268ec9124dadcb59bfe29db7ca5e0b588a0a7de"
 }
