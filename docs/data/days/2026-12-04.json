@@ -10,14 +10,40 @@
       "type": "morning",
       "url": "morning/2026-12-04.html",
       "published_at": "2026-12-04T05:32:10.073285+00:00"
+    },
+    {
+      "id": "2026-12-04-midday",
+      "type": "midday",
+      "url": "midday/2026-12-04.html",
+      "published_at": "2026-12-04T11:32:10.866418+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
-  "lead_story_id": "apple-app-store-fake-meta-ads-manager-2026-12-03",
+  "lead_story_id": "uk-oecd-growth-outlook-december-2026",
   "stories": [
+    {
+      "story_id": "cyprus-industrial-turnover-september-2026",
+      "first_seen_at": "2026-12-04T11:32:10.866418+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "cyprus-industrial-turnover-september",
+          "source_story_id": "cyprus-industrial-turnover-september-2026",
+          "url": "articles/2026-12-04-midday/cyprus-industrial-turnover-september.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "cyprus-industrial-turnover-september",
+        "source_story_id": "cyprus-industrial-turnover-september-2026",
+        "url": "articles/2026-12-04-midday/cyprus-industrial-turnover-september.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
     {
       "story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
       "first_seen_at": "2026-12-04T05:32:10.073285+00:00",
@@ -28,16 +54,43 @@
           "article_id": "cyprus-schengen-green-line-bases-consultations",
           "source_story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
           "url": "articles/2026-12-04-morning/cyprus-schengen-green-line-bases-consultations.html"
+        },
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "cyprus-schengen-green-line-bases-consultations",
+          "source_story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
+          "url": "articles/2026-12-04-midday/cyprus-schengen-green-line-bases-consultations.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-morning",
+        "edition_id": "2026-12-04-midday",
         "article_id": "cyprus-schengen-green-line-bases-consultations",
         "source_story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
-        "url": "articles/2026-12-04-morning/cyprus-schengen-green-line-bases-consultations.html"
+        "url": "articles/2026-12-04-midday/cyprus-schengen-green-line-bases-consultations.html"
       },
       "section": "cyprus",
       "priority": 1
+    },
+    {
+      "story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
+      "first_seen_at": "2026-12-04T11:32:10.866418+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "climacys-nicosia-limassol-risk-maps",
+          "source_story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
+          "url": "articles/2026-12-04-midday/climacys-nicosia-limassol-risk-maps.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "climacys-nicosia-limassol-risk-maps",
+        "source_story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
+        "url": "articles/2026-12-04-midday/climacys-nicosia-limassol-risk-maps.html"
+      },
+      "section": "cyprus",
+      "priority": 2
     },
     {
       "story_id": "cy-alert-fake-traffic-fine-texts-2026-12-03",
@@ -49,13 +102,19 @@
           "article_id": "cy-alert-fake-traffic-fine-texts",
           "source_story_id": "cy-alert-fake-traffic-fine-texts-2026-12-03",
           "url": "articles/2026-12-04-morning/cy-alert-fake-traffic-fine-texts.html"
+        },
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "cy-alert-fake-traffic-fine-texts",
+          "source_story_id": "cy-alert-fake-traffic-fine-texts-2026-12-03",
+          "url": "articles/2026-12-04-midday/cy-alert-fake-traffic-fine-texts.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-morning",
+        "edition_id": "2026-12-04-midday",
         "article_id": "cy-alert-fake-traffic-fine-texts",
         "source_story_id": "cy-alert-fake-traffic-fine-texts-2026-12-03",
-        "url": "articles/2026-12-04-morning/cy-alert-fake-traffic-fine-texts.html"
+        "url": "articles/2026-12-04-midday/cy-alert-fake-traffic-fine-texts.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -70,15 +129,42 @@
           "article_id": "cyprus-camera-fines-service-backlog",
           "source_story_id": "cyprus-camera-fines-service-backlog-2026-12-04",
           "url": "articles/2026-12-04-morning/cyprus-camera-fines-service-backlog.html"
+        },
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "cyprus-camera-fines-service-backlog",
+          "source_story_id": "cyprus-camera-fines-service-backlog-2026-12-04",
+          "url": "articles/2026-12-04-midday/cyprus-camera-fines-service-backlog.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-morning",
+        "edition_id": "2026-12-04-midday",
         "article_id": "cyprus-camera-fines-service-backlog",
         "source_story_id": "cyprus-camera-fines-service-backlog-2026-12-04",
-        "url": "articles/2026-12-04-morning/cyprus-camera-fines-service-backlog.html"
+        "url": "articles/2026-12-04-midday/cyprus-camera-fines-service-backlog.html"
       },
       "section": "cyprus",
+      "priority": 3
+    },
+    {
+      "story_id": "uk-oecd-growth-outlook-december-2026",
+      "first_seen_at": "2026-12-04T11:32:10.866418+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "uk-oecd-growth-outlook-december",
+          "source_story_id": "uk-oecd-growth-outlook-december-2026",
+          "url": "articles/2026-12-04-midday/uk-oecd-growth-outlook-december.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "uk-oecd-growth-outlook-december",
+        "source_story_id": "uk-oecd-growth-outlook-december-2026",
+        "url": "articles/2026-12-04-midday/uk-oecd-growth-outlook-december.html"
+      },
+      "section": "world",
       "priority": 3
     },
     {
@@ -101,6 +187,48 @@
       },
       "section": "cyprus",
       "priority": 4
+    },
+    {
+      "story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
+      "first_seen_at": "2026-12-04T11:32:10.866418+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "danantara-digital-infrastructure-discussions",
+          "source_story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
+          "url": "articles/2026-12-04-midday/danantara-digital-infrastructure-discussions.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "danantara-digital-infrastructure-discussions",
+        "source_story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
+        "url": "articles/2026-12-04-midday/danantara-digital-infrastructure-discussions.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+      "first_seen_at": "2026-12-04T11:32:10.866418+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "ireland-poland-womens-world-cup-playoff-return",
+          "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+          "url": "articles/2026-12-04-midday/ireland-poland-womens-world-cup-playoff-return.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "ireland-poland-womens-world-cup-playoff-return",
+        "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+        "url": "articles/2026-12-04-midday/ireland-poland-womens-world-cup-playoff-return.html"
+      },
+      "section": "sports",
+      "priority": 5
     },
     {
       "story_id": "paphos-conspiracy-investigation-arrests-2026-12-04",
@@ -133,13 +261,19 @@
           "article_id": "apple-app-store-fake-meta-ads-manager",
           "source_story_id": "apple-app-store-fake-meta-ads-manager-2026-12-03",
           "url": "articles/2026-12-04-morning/apple-app-store-fake-meta-ads-manager.html"
+        },
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "apple-app-store-fake-meta-ads-manager",
+          "source_story_id": "apple-app-store-fake-meta-ads-manager-2026-12-03",
+          "url": "articles/2026-12-04-midday/apple-app-store-fake-meta-ads-manager.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-morning",
+        "edition_id": "2026-12-04-midday",
         "article_id": "apple-app-store-fake-meta-ads-manager",
         "source_story_id": "apple-app-store-fake-meta-ads-manager-2026-12-03",
-        "url": "articles/2026-12-04-morning/apple-app-store-fake-meta-ads-manager.html"
+        "url": "articles/2026-12-04-midday/apple-app-store-fake-meta-ads-manager.html"
       },
       "section": "world",
       "priority": 6
@@ -196,13 +330,19 @@
           "article_id": "nsw-native-forest-logging-phaseout",
           "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
           "url": "articles/2026-12-04-morning/nsw-native-forest-logging-phaseout.html"
+        },
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "nsw-native-forest-logging-phaseout",
+          "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
+          "url": "articles/2026-12-04-midday/nsw-native-forest-logging-phaseout.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-morning",
+        "edition_id": "2026-12-04-midday",
         "article_id": "nsw-native-forest-logging-phaseout",
         "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
-        "url": "articles/2026-12-04-morning/nsw-native-forest-logging-phaseout.html"
+        "url": "articles/2026-12-04-midday/nsw-native-forest-logging-phaseout.html"
       },
       "section": "world",
       "priority": 9
@@ -217,13 +357,19 @@
           "article_id": "us-russian-channel-one-reporter-detention",
           "source_story_id": "us-russian-channel-one-reporter-detention-2026-12-04",
           "url": "articles/2026-12-04-morning/us-russian-channel-one-reporter-detention.html"
+        },
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "us-russian-channel-one-reporter-detention",
+          "source_story_id": "us-russian-channel-one-reporter-detention-2026-12-04",
+          "url": "articles/2026-12-04-midday/us-russian-channel-one-reporter-detention.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-morning",
+        "edition_id": "2026-12-04-midday",
         "article_id": "us-russian-channel-one-reporter-detention",
         "source_story_id": "us-russian-channel-one-reporter-detention-2026-12-04",
-        "url": "articles/2026-12-04-morning/us-russian-channel-one-reporter-detention.html"
+        "url": "articles/2026-12-04-midday/us-russian-channel-one-reporter-detention.html"
       },
       "section": "world",
       "priority": 10
@@ -238,13 +384,19 @@
           "article_id": "premier-padel-finals-draw-barcelona",
           "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
           "url": "articles/2026-12-04-morning/premier-padel-finals-draw-barcelona.html"
+        },
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "premier-padel-finals-draw-barcelona",
+          "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+          "url": "articles/2026-12-04-midday/premier-padel-finals-draw-barcelona.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-morning",
+        "edition_id": "2026-12-04-midday",
         "article_id": "premier-padel-finals-draw-barcelona",
         "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
-        "url": "articles/2026-12-04-morning/premier-padel-finals-draw-barcelona.html"
+        "url": "articles/2026-12-04-midday/premier-padel-finals-draw-barcelona.html"
       },
       "section": "sports",
       "priority": 11
@@ -259,13 +411,19 @@
           "article_id": "uk-snooker-allen-zhang-quarterfinal",
           "source_story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
           "url": "articles/2026-12-04-morning/uk-snooker-allen-zhang-quarterfinal.html"
+        },
+        {
+          "edition_id": "2026-12-04-midday",
+          "article_id": "uk-snooker-allen-zhang-quarterfinal",
+          "source_story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
+          "url": "articles/2026-12-04-midday/uk-snooker-allen-zhang-quarterfinal.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-04-morning",
+        "edition_id": "2026-12-04-midday",
         "article_id": "uk-snooker-allen-zhang-quarterfinal",
         "source_story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
-        "url": "articles/2026-12-04-morning/uk-snooker-allen-zhang-quarterfinal.html"
+        "url": "articles/2026-12-04-midday/uk-snooker-allen-zhang-quarterfinal.html"
       },
       "section": "sports",
       "priority": 12
@@ -438,6 +596,188 @@
         "article_id": "nsw-native-forest-logging-phaseout",
         "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
         "url": "articles/2026-12-04-morning/nsw-native-forest-logging-phaseout.html"
+      }
+    },
+    {
+      "id": "0851b5d8571cb08ac49497788644c92ecd33e6c0ea0a3953b6450df589dda109",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-camera-fines-service-backlog-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "cyprus-camera-fines-service-backlog",
+        "source_story_id": "cyprus-camera-fines-service-backlog-2026-12-04",
+        "url": "articles/2026-12-04-midday/cyprus-camera-fines-service-backlog.html"
+      }
+    },
+    {
+      "id": "1f5db8ff15dd2d75326bb7d90ec6068aefbe24f29f8782b270033df5dfd25a03",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cy-alert-fake-traffic-fine-texts-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "cy-alert-fake-traffic-fine-texts",
+        "source_story_id": "cy-alert-fake-traffic-fine-texts-2026-12-03",
+        "url": "articles/2026-12-04-midday/cy-alert-fake-traffic-fine-texts.html"
+      }
+    },
+    {
+      "id": "45a99813f049aa5b031a947cebbda313bb755cd5a8fcceb4554567c21641fdaa",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "uk-snooker-allen-zhang-quarterfinal",
+        "source_story_id": "uk-snooker-allen-zhang-quarterfinal-2026-12-04",
+        "url": "articles/2026-12-04-midday/uk-snooker-allen-zhang-quarterfinal.html"
+      }
+    },
+    {
+      "id": "582c0252813ab7348abee31f4c42c134a33ae665ac8459bed9c737040cbccded",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "premier-padel-finals-draw-barcelona",
+        "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+        "url": "articles/2026-12-04-midday/premier-padel-finals-draw-barcelona.html"
+      }
+    },
+    {
+      "id": "8899cd922e6939d8ea4d70f24963cae9d3d964c21729bbf6d06fea16039c06d9",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "nsw-native-forest-logging-phaseout",
+        "source_story_id": "nsw-native-forest-logging-phaseout-2026-12-04",
+        "url": "articles/2026-12-04-midday/nsw-native-forest-logging-phaseout.html"
+      }
+    },
+    {
+      "id": "911719c08e49ba26a882de520dae7f415bb018146156a52853d80f86d0fb8973",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "ireland-poland-womens-world-cup-playoff-return",
+        "source_story_id": "ireland-poland-womens-world-cup-playoff-2026-12-01",
+        "url": "articles/2026-12-04-midday/ireland-poland-womens-world-cup-playoff-return.html"
+      }
+    },
+    {
+      "id": "b2f106ca500500a88fad417ed1e4e4dd8e1dbb1d2f12348bba36b97c71cf86f5",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "climacys-nicosia-limassol-risk-maps",
+        "source_story_id": "climacys-nicosia-limassol-risk-maps-2026-12-04",
+        "url": "articles/2026-12-04-midday/climacys-nicosia-limassol-risk-maps.html"
+      }
+    },
+    {
+      "id": "b58b1c936a91cdd79a881bf7e83f9f9fc69481138babbd791d9e5a44e93e1f5d",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "danantara-digital-infrastructure-discussions",
+        "source_story_id": "danantara-digital-infrastructure-discussions-2026-12-04",
+        "url": "articles/2026-12-04-midday/danantara-digital-infrastructure-discussions.html"
+      }
+    },
+    {
+      "id": "c93f7ce1e4632e1af0284559775392adb511a2906891f2aa83e212b8bfe710da",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-russian-channel-one-reporter-detention-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "us-russian-channel-one-reporter-detention",
+        "source_story_id": "us-russian-channel-one-reporter-detention-2026-12-04",
+        "url": "articles/2026-12-04-midday/us-russian-channel-one-reporter-detention.html"
+      }
+    },
+    {
+      "id": "cd49b592da8155ef8524ce21e86c559a485e75f2e715fbb20a75682503fc4aff",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "cyprus-schengen-green-line-bases-consultations",
+        "source_story_id": "cyprus-schengen-green-line-bases-consultations-2026-12-03",
+        "url": "articles/2026-12-04-midday/cyprus-schengen-green-line-bases-consultations.html"
+      }
+    },
+    {
+      "id": "d334f476c47bfb654c92bd88a29f287d622183eb40e765cd23afc27b5612c6dc",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-industrial-turnover-september-2026",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "cyprus-industrial-turnover-september",
+        "source_story_id": "cyprus-industrial-turnover-september-2026",
+        "url": "articles/2026-12-04-midday/cyprus-industrial-turnover-september.html"
+      }
+    },
+    {
+      "id": "da2e93a049947b8fb9ce5548e8317e3ba392209d093a81721f2f08a507ea15c8",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "apple-app-store-fake-meta-ads-manager-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "apple-app-store-fake-meta-ads-manager",
+        "source_story_id": "apple-app-store-fake-meta-ads-manager-2026-12-03",
+        "url": "articles/2026-12-04-midday/apple-app-store-fake-meta-ads-manager.html"
+      }
+    },
+    {
+      "id": "ee52d3eed02807dbb226758d0afc0678ddd8a1e5c6f5d79448bd752d405a3ed6",
+      "kind": "provenance",
+      "at": "2026-12-04T11:32:10.866418+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-oecd-growth-outlook-december-2026",
+      "origin": {
+        "edition_id": "2026-12-04-midday",
+        "article_id": "uk-oecd-growth-outlook-december",
+        "source_story_id": "uk-oecd-growth-outlook-december-2026",
+        "url": "articles/2026-12-04-midday/uk-oecd-growth-outlook-december.html"
       }
     }
   ],
@@ -647,16 +987,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Στις διαβουλεύσεις για το Σένγκεν, η Κύπρος παρουσίασε ρυθμίσεις που επιδιώκουν συγκρίσιμους ελέγχους στα εννέα σημεία διέλευσης, παρότι δύο βρίσκονται υπό τον έλεγχο των Βρετανικών Βάσεων. Για όσους περνούν την Πράσινη Γραμμή, το πρακτικό τεστ θα είναι τι θα προβλέπουν οι κοινές διαδικασίες και πότε θα εφαρμοστούν. Στο App Store, η Apple αφαίρεσε 19 εφαρμογές που εμφανίζονταν ως εργαλεία διαχείρισης διαφημίσεων της Meta. Για όσους διαχειρίζονται εταιρικούς λογαριασμούς, η απόσυρση περιορίζει τη νέα έκθεση. Παραμένει ανοιχτό πόσοι λογαριασμοί επηρεάστηκαν και αν οι διαχειριστές τους θα λάβουν ειδοποίηση για συγκεκριμένες παραβιάσεις.",
+        "text": "Ο βιομηχανικός κύκλος εργασιών στην Κύπρο αυξήθηκε κατά 5% τον Σεπτέμβριο, με τη μεγαλύτερη άνοδο στην παροχή ηλεκτρισμού. Για τις επιχειρήσεις που παρακολουθούν τη ζήτηση, τα στοιχεία παραγωγής θα βοηθήσουν να διαχωριστεί η αύξηση του όγκου από εκείνη των τιμών. Στο Ηνωμένο Βασίλειο, ο ΟΟΣΑ ανέβασε την πρόβλεψη ανάπτυξης για το 2027 στο 1,2%, αλλά εξακολουθεί να προβλέπει επιβράδυνση σε σχέση με το 2026. Για νοικοκυριά και επιχειρήσεις, οι επόμενες μετρήσεις πληθωρισμού θα δείξουν αν οι πιέσεις στους προϋπολογισμούς υποχωρούν αρκετά ώστε να στηριχθεί η δαπάνη.",
         "story_ids": [
-          "cyprus-schengen-green-line-bases-consultations-2026-12-03",
-          "apple-app-store-fake-meta-ads-manager-2026-12-03"
+          "cyprus-industrial-turnover-september-2026",
+          "uk-oecd-growth-outlook-december-2026"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-04T05:35:17.698191+00:00",
-  "updated_at": "2026-12-04T05:35:17.698191+00:00",
-  "input_sha256": "2b0e5732d0d7717bfebcd08fefa496e2db9b85d3df293b2caa2afd72bcd67bb8"
+  "updated_at": "2026-12-04T11:34:19.783604+00:00",
+  "input_sha256": "f3031755e3d01d0c35c063344647237736676cc01dd47c53b435f1c9e45264d9"
 }
