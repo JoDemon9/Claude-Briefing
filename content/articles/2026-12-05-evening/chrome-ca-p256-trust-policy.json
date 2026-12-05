@@ -1,0 +1,67 @@
+{
+  "analysis_sources": [],
+  "category": "Διεθνή",
+  "change_status": "NEW",
+  "daily": {
+    "events": [],
+    "priority": 4,
+    "section": "world"
+  },
+  "delta_update": "Η Google σχεδιάζει να σταματήσει από τις 15 Μαρτίου 2027 να εμπιστεύεται στον Chrome κλειδιά ECDSA P‑256 που χρησιμοποιούν αρχές πιστοποίησης, αναφέρει το BleepingComputer. Ο περιορισμός αφορά τις αρχές πιστοποίησης· για τα κλειδιά των ιστοτόπων, η εταιρεία διατύπωσε χωριστή σύσταση.",
+  "driver_tags": [
+    "technology",
+    "cybersecurity",
+    "certificates"
+  ],
+  "edition_id": "2026-12-05-evening",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Η Google σχεδιάζει αλλαγή στην εμπιστοσύνη πιστοποιητικών του Chrome",
+  "id": "chrome-ca-p256-trust-policy",
+  "image": {
+    "alt": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+    "attribution": "BleepingComputer",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings",
+    "original_url": "https://www.bleepstatic.com/content/hl-images/2021/09/23/Chrome.jpg",
+    "retrieved_at": "2026-12-05T16:21:24.079543+00:00",
+    "source_review": {
+      "checked_at": "2026-12-05T16:21:24.079543+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "f0f0f0f0f0f0f0f0",
+      "rights_basis": "publisher-attribution",
+      "sha256": "2b12968edb29a8eaafb89f747005975b48b2915ae35a0d7fc1ac463f7107506d"
+    },
+    "source_url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings",
+    "url": "assets/editorial/source/2b12968edb29a8eaafb89f747005975b48b2915ae35a0d7fc1ac463f7107506d.webp"
+  },
+  "published_at": "2026-12-05T17:36:37.400188+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η Google σχεδιάζει να σταματήσει από τις 15 Μαρτίου 2027 να εμπιστεύεται στον Chrome κλειδιά ECDSA P‑256 που χρησιμοποιούν αρχές πιστοποίησης, αναφέρει το BleepingComputer. Ο περιορισμός αφορά τις αρχές πιστοποίησης· για τα κλειδιά των ιστοτόπων, η εταιρεία διατύπωσε χωριστή σύσταση."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-04T18:09:49+00:00",
+      "publisher": "BleepingComputer",
+      "reporting_group": "BleepingComputer",
+      "retrieved_at": "2026-12-05T16:21:16.998675+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "chrome-ca-p256-trust-policy-2026-12-04",
+  "story_identity": "chrome-ca-p256-trust-policy-2026-12-04",
+  "summary": "Η Google σχεδιάζει να σταματήσει από τις 15 Μαρτίου 2027 να εμπιστεύεται στον Chrome κλειδιά ECDSA P‑256 που χρησιμοποιούν αρχές πιστοποίησης, αναφέρει το BleepingComputer. Ο περιορισμός αφορά τις αρχές πιστοποίησης· για τα κλειδιά των ιστοτόπων, η εταιρεία διατύπωσε χωριστή σύσταση.",
+  "updated_at": "2026-12-05T17:36:37.400188+00:00",
+  "url": "articles/2026-12-05-evening/chrome-ca-p256-trust-policy.html"
+}
