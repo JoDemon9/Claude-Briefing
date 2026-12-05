@@ -16,12 +16,16 @@
       "type": "midday",
       "url": "midday/2026-12-05.html",
       "published_at": "2026-12-05T11:28:35.272648+00:00"
+    },
+    {
+      "id": "2026-12-05-evening",
+      "type": "evening",
+      "url": "evening/2026-12-05.html",
+      "published_at": "2026-12-05T17:36:37.400188+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+  "missing_slots": [],
+  "lead_story_id": "iran-us-hormuz-talks-doha-2026-12-05",
   "stories": [
     {
       "story_id": "cyprus-uk-youth-mobility-visa-plan-2026-12-05",
@@ -39,13 +43,40 @@
           "article_id": "cyprus-uk-youth-mobility-visa-plan",
           "source_story_id": "cyprus-uk-youth-mobility-visa-plan-2026-12-05",
           "url": "articles/2026-12-05-midday/cyprus-uk-youth-mobility-visa-plan.html"
+        },
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "cyprus-uk-youth-mobility-visa-plan",
+          "source_story_id": "cyprus-uk-youth-mobility-visa-plan-2026-12-05",
+          "url": "articles/2026-12-05-evening/cyprus-uk-youth-mobility-visa-plan.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-05-midday",
+        "edition_id": "2026-12-05-evening",
         "article_id": "cyprus-uk-youth-mobility-visa-plan",
         "source_story_id": "cyprus-uk-youth-mobility-visa-plan-2026-12-05",
-        "url": "articles/2026-12-05-midday/cyprus-uk-youth-mobility-visa-plan.html"
+        "url": "articles/2026-12-05-evening/cyprus-uk-youth-mobility-visa-plan.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
+    {
+      "story_id": "cyprus-water-investment-strategy-2026-12-05",
+      "first_seen_at": "2026-12-05T17:36:37.400188+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "cyprus-water-investment-strategy",
+          "source_story_id": "cyprus-water-investment-strategy-2026-12-05",
+          "url": "articles/2026-12-05-evening/cyprus-water-investment-strategy.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "cyprus-water-investment-strategy",
+        "source_story_id": "cyprus-water-investment-strategy-2026-12-05",
+        "url": "articles/2026-12-05-evening/cyprus-water-investment-strategy.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -60,13 +91,19 @@
           "article_id": "northern-cyprus-legislative-election",
           "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
           "url": "articles/2026-12-05-midday/northern-cyprus-legislative-election.html"
+        },
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "northern-cyprus-legislative-election",
+          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+          "url": "articles/2026-12-05-evening/northern-cyprus-legislative-election.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-05-midday",
+        "edition_id": "2026-12-05-evening",
         "article_id": "northern-cyprus-legislative-election",
         "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
-        "url": "articles/2026-12-05-midday/northern-cyprus-legislative-election.html"
+        "url": "articles/2026-12-05-evening/northern-cyprus-legislative-election.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -81,13 +118,19 @@
           "article_id": "cyprus-vasiliko-terminal-party-dispute",
           "source_story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
           "url": "articles/2026-12-05-midday/cyprus-vasiliko-terminal-party-dispute.html"
+        },
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "cyprus-vasiliko-terminal-party-dispute",
+          "source_story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
+          "url": "articles/2026-12-05-evening/cyprus-vasiliko-terminal-party-dispute.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-05-midday",
+        "edition_id": "2026-12-05-evening",
         "article_id": "cyprus-vasiliko-terminal-party-dispute",
         "source_story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
-        "url": "articles/2026-12-05-midday/cyprus-vasiliko-terminal-party-dispute.html"
+        "url": "articles/2026-12-05-evening/cyprus-vasiliko-terminal-party-dispute.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -115,6 +158,27 @@
         "article_id": "dromolaxia-fat-tailed-sheep-herd",
         "source_story_id": "dromolaxia-fat-tailed-sheep-herd-2026-12-05",
         "url": "articles/2026-12-05-midday/dromolaxia-fat-tailed-sheep-herd.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "kormakitis-skoullou-mukhtar-candidacy-2026-12-05",
+      "first_seen_at": "2026-12-05T17:36:37.400188+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "kormakitis-skoullou-mukhtar-candidacy",
+          "source_story_id": "kormakitis-skoullou-mukhtar-candidacy-2026-12-05",
+          "url": "articles/2026-12-05-evening/kormakitis-skoullou-mukhtar-candidacy.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "kormakitis-skoullou-mukhtar-candidacy",
+        "source_story_id": "kormakitis-skoullou-mukhtar-candidacy-2026-12-05",
+        "url": "articles/2026-12-05-evening/kormakitis-skoullou-mukhtar-candidacy.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -156,16 +220,64 @@
           "article_id": "gaza-winter-storm-flooded-shelters",
           "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
           "url": "articles/2026-12-05-midday/gaza-winter-storm-flooded-shelters.html"
+        },
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "gaza-winter-storm-flooded-shelters",
+          "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+          "url": "articles/2026-12-05-evening/gaza-winter-storm-flooded-shelters.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-05-midday",
+        "edition_id": "2026-12-05-evening",
         "article_id": "gaza-winter-storm-flooded-shelters",
         "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
-        "url": "articles/2026-12-05-midday/gaza-winter-storm-flooded-shelters.html"
+        "url": "articles/2026-12-05-evening/gaza-winter-storm-flooded-shelters.html"
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "iran-us-hormuz-talks-doha-2026-12-05",
+      "first_seen_at": "2026-12-05T17:36:37.400188+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "iran-us-hormuz-talks-doha",
+          "source_story_id": "iran-us-hormuz-talks-doha-2026-12-05",
+          "url": "articles/2026-12-05-evening/iran-us-hormuz-talks-doha.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "iran-us-hormuz-talks-doha",
+        "source_story_id": "iran-us-hormuz-talks-doha-2026-12-05",
+        "url": "articles/2026-12-05-evening/iran-us-hormuz-talks-doha.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "chrome-ca-p256-trust-policy-2026-12-04",
+      "first_seen_at": "2026-12-05T17:36:37.400188+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "chrome-ca-p256-trust-policy",
+          "source_story_id": "chrome-ca-p256-trust-policy-2026-12-04",
+          "url": "articles/2026-12-05-evening/chrome-ca-p256-trust-policy.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "chrome-ca-p256-trust-policy",
+        "source_story_id": "chrome-ca-p256-trust-policy-2026-12-04",
+        "url": "articles/2026-12-05-evening/chrome-ca-p256-trust-policy.html"
+      },
+      "section": "world",
+      "priority": 4
     },
     {
       "story_id": "limassol-xiourouppas-detention-investigation-2026-12-04",
@@ -204,16 +316,43 @@
           "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
           "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
           "url": "articles/2026-12-05-midday/nvidia-trump-huang-defence-after-senate-hearing.html"
+        },
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
+          "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+          "url": "articles/2026-12-05-evening/nvidia-trump-huang-defence-after-senate-hearing.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-05-midday",
+        "edition_id": "2026-12-05-evening",
         "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
         "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
-        "url": "articles/2026-12-05-midday/nvidia-trump-huang-defence-after-senate-hearing.html"
+        "url": "articles/2026-12-05-evening/nvidia-trump-huang-defence-after-senate-hearing.html"
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+      "first_seen_at": "2026-12-05T17:36:37.400188+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "premier-padel-finals-draw-barcelona",
+          "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+          "url": "articles/2026-12-05-evening/premier-padel-finals-draw-barcelona.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "premier-padel-finals-draw-barcelona",
+        "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+        "url": "articles/2026-12-05-evening/premier-padel-finals-draw-barcelona.html"
+      },
+      "section": "sports",
+      "priority": 5
     },
     {
       "story_id": "yemen-taiz-school-disruption-2026-12-05",
@@ -225,13 +364,19 @@
           "article_id": "yemen-taiz-school-disruption",
           "source_story_id": "yemen-taiz-school-disruption-2026-12-05",
           "url": "articles/2026-12-05-midday/yemen-taiz-school-disruption.html"
+        },
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "yemen-taiz-school-disruption",
+          "source_story_id": "yemen-taiz-school-disruption-2026-12-05",
+          "url": "articles/2026-12-05-evening/yemen-taiz-school-disruption.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-05-midday",
+        "edition_id": "2026-12-05-evening",
         "article_id": "yemen-taiz-school-disruption",
         "source_story_id": "yemen-taiz-school-disruption-2026-12-05",
-        "url": "articles/2026-12-05-midday/yemen-taiz-school-disruption.html"
+        "url": "articles/2026-12-05-evening/yemen-taiz-school-disruption.html"
       },
       "section": "world",
       "priority": 5
@@ -246,13 +391,40 @@
           "article_id": "australia-bancroft-new-zealand-test-squad",
           "source_story_id": "australia-bancroft-new-zealand-test-squad-2026-12-05",
           "url": "articles/2026-12-05-midday/australia-bancroft-new-zealand-test-squad.html"
+        },
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "australia-bancroft-new-zealand-test-squad",
+          "source_story_id": "australia-bancroft-new-zealand-test-squad-2026-12-05",
+          "url": "articles/2026-12-05-evening/australia-bancroft-new-zealand-test-squad.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-05-midday",
+        "edition_id": "2026-12-05-evening",
         "article_id": "australia-bancroft-new-zealand-test-squad",
         "source_story_id": "australia-bancroft-new-zealand-test-squad-2026-12-05",
-        "url": "articles/2026-12-05-midday/australia-bancroft-new-zealand-test-squad.html"
+        "url": "articles/2026-12-05-evening/australia-bancroft-new-zealand-test-squad.html"
+      },
+      "section": "sports",
+      "priority": 6
+    },
+    {
+      "story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+      "first_seen_at": "2026-12-05T17:36:37.400188+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-05-evening",
+          "article_id": "chelsea-liverpool-premier-league-win",
+          "source_story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+          "url": "articles/2026-12-05-evening/chelsea-liverpool-premier-league-win.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "chelsea-liverpool-premier-league-win",
+        "source_story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+        "url": "articles/2026-12-05-evening/chelsea-liverpool-premier-league-win.html"
       },
       "section": "sports",
       "priority": 6
@@ -689,6 +861,188 @@
         "source_story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
         "url": "articles/2026-12-05-midday/cyprus-vasiliko-terminal-party-dispute.html"
       }
+    },
+    {
+      "id": "090c94f84bd2551c6554eaf00f1e29b6feada173bafc08704795e0ce3c47eafa",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "chrome-ca-p256-trust-policy-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "chrome-ca-p256-trust-policy",
+        "source_story_id": "chrome-ca-p256-trust-policy-2026-12-04",
+        "url": "articles/2026-12-05-evening/chrome-ca-p256-trust-policy.html"
+      }
+    },
+    {
+      "id": "4366cb3b02a8634275cd92f66ddbfc653ee1e9b243807423714f4fd82ed3da94",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "gaza-winter-storm-flooded-shelters",
+        "source_story_id": "gaza-winter-storm-flooded-shelters-2026-12-03",
+        "url": "articles/2026-12-05-evening/gaza-winter-storm-flooded-shelters.html"
+      }
+    },
+    {
+      "id": "5d6280e5ab04fd796933300a21a6d58541785c715b57c5aad0ce85e9c69bfbc7",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "chelsea-liverpool-premier-league-win",
+        "source_story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+        "url": "articles/2026-12-05-evening/chelsea-liverpool-premier-league-win.html"
+      }
+    },
+    {
+      "id": "5e029d1f8370f6519bee4b015d2686690da83fa3a65c06d0359b10d8a325af0b",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "northern-cyprus-legislative-election-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "northern-cyprus-legislative-election",
+        "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+        "url": "articles/2026-12-05-evening/northern-cyprus-legislative-election.html"
+      }
+    },
+    {
+      "id": "6104fa9c8946e21ae96c98acc7ad8780ef2ad78756dfacebead6e6a1ef7e666b",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-water-investment-strategy-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "cyprus-water-investment-strategy",
+        "source_story_id": "cyprus-water-investment-strategy-2026-12-05",
+        "url": "articles/2026-12-05-evening/cyprus-water-investment-strategy.html"
+      }
+    },
+    {
+      "id": "6b116651641375346ad0a5f1d23a70f3a960362337d665e32ff12f7c190aca0b",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
+        "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+        "url": "articles/2026-12-05-evening/nvidia-trump-huang-defence-after-senate-hearing.html"
+      }
+    },
+    {
+      "id": "6f322caaeabe5a96def30a9baf95eae08ed7afcd7e8964873ea0e6a9b43408f1",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "kormakitis-skoullou-mukhtar-candidacy-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "kormakitis-skoullou-mukhtar-candidacy",
+        "source_story_id": "kormakitis-skoullou-mukhtar-candidacy-2026-12-05",
+        "url": "articles/2026-12-05-evening/kormakitis-skoullou-mukhtar-candidacy.html"
+      }
+    },
+    {
+      "id": "9602c9f695b6c139c4c326173dd180f369fa6383a0d28209d0c5ea463a32aaae",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-uk-youth-mobility-visa-plan-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "cyprus-uk-youth-mobility-visa-plan",
+        "source_story_id": "cyprus-uk-youth-mobility-visa-plan-2026-12-05",
+        "url": "articles/2026-12-05-evening/cyprus-uk-youth-mobility-visa-plan.html"
+      }
+    },
+    {
+      "id": "be9a550474ca8bfd6a336eb8d11dd976cf5ef064cfccede99537ecd958ef1352",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "yemen-taiz-school-disruption-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "yemen-taiz-school-disruption",
+        "source_story_id": "yemen-taiz-school-disruption-2026-12-05",
+        "url": "articles/2026-12-05-evening/yemen-taiz-school-disruption.html"
+      }
+    },
+    {
+      "id": "c11da42f319541f4d76bd7395ebc732fad6a84b98b7a3b032faa23aa8df2541d",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "iran-us-hormuz-talks-doha-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "iran-us-hormuz-talks-doha",
+        "source_story_id": "iran-us-hormuz-talks-doha-2026-12-05",
+        "url": "articles/2026-12-05-evening/iran-us-hormuz-talks-doha.html"
+      }
+    },
+    {
+      "id": "c9bbe12e85d46136c3104a148e3d3491ab1231464d4b5adb732e96db4c0b4ca4",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "australia-bancroft-new-zealand-test-squad-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "australia-bancroft-new-zealand-test-squad",
+        "source_story_id": "australia-bancroft-new-zealand-test-squad-2026-12-05",
+        "url": "articles/2026-12-05-evening/australia-bancroft-new-zealand-test-squad.html"
+      }
+    },
+    {
+      "id": "e90a098aa236583d5fa70baeba80a1f81528e45dcb09d278f75f8ef71cc0f7bd",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "premier-padel-finals-draw-barcelona",
+        "source_story_id": "premier-padel-finals-draw-barcelona-2026-12-03",
+        "url": "articles/2026-12-05-evening/premier-padel-finals-draw-barcelona.html"
+      }
+    },
+    {
+      "id": "efa7e5cd611b9c3c038ef13c97429cb93e846f07562acd2aed0a2a573fcbc9f5",
+      "kind": "provenance",
+      "at": "2026-12-05T17:36:37.400188+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-05-evening",
+        "article_id": "cyprus-vasiliko-terminal-party-dispute",
+        "source_story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
+        "url": "articles/2026-12-05-evening/cyprus-vasiliko-terminal-party-dispute.html"
+      }
     }
   ],
   "opportunities": [
@@ -897,16 +1251,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Στα κατεχόμενα, οκτώ κόμματα και ανεξάρτητοι διεκδικούν τις 50 έδρες στην αυριανή ψηφοφορία, ενώ δύο κόμματα έχουν επιλέξει αποχή. Για τους ψηφοφόρους, το πρώτο συγκεκριμένο αποτέλεσμα θα είναι η κατανομή των εδρών, που αναμένεται γύρω στις 23:00, πριν από τα οριστικά στοιχεία. Στη Γάζα, δώδεκα καταυλισμοί εκτοπισμένων πλημμύρισαν μέσα στη νύχτα, σύμφωνα με το Al Jazeera. Για τις πληγείσες οικογένειες, επόμενο τεστ είναι αν εξασφαλίζεται στεγνό κατάλυμα και πρόσβαση σε καθαρό νερό. Ο αριθμός αφορά τους συγκεκριμένους καταυλισμούς και δεν αποτυπώνει το σύνολο των ζημιών.",
+        "text": "Από το Φόρουμ της Ντόχα, ο Αμπάς Αραγτσί δήλωσε ότι το Ιράν είναι έτοιμο να επιστρέψει στη διπλωματία με τις ΗΠΑ, υπό όρους. Για όσους σχεδιάζουν θαλάσσιες μεταφορές μέσω του Ορμούζ, πρακτική εξέλιξη θα είναι μια συμφωνημένη ημερομηνία συνομιλιών ή κοινή ανακοίνωση για τη διέλευση πλοίων. Στην Κύπρο, ο κυβερνητικός σχεδιασμός για το νερό, ύψους άνω των 200 εκατ. ευρώ σύμφωνα με τον αρμόδιο υπουργό, συνδυάζει αφαλάτωση, επαναχρησιμοποίηση νερού και περιορισμό απωλειών. Για νοικοκυριά και παραγωγούς, το όφελος θα κριθεί από το ποια έργα ολοκληρώνονται και πόσο διαθέσιμο νερό προσθέτουν ή εξοικονομούν.",
         "story_ids": [
-          "northern-cyprus-legislative-election-2026-12-06",
-          "gaza-winter-storm-flooded-shelters-2026-12-03"
+          "iran-us-hormuz-talks-doha-2026-12-05",
+          "cyprus-water-investment-strategy-2026-12-05"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-05T05:39:49.329750+00:00",
-  "updated_at": "2026-12-05T11:31:51.752464+00:00",
-  "input_sha256": "ae41aec026c5a91561b4207716ef70560b446d5c8124e33a9ed039e0b2284dfc"
+  "updated_at": "2026-12-05T17:39:11.044635+00:00",
+  "input_sha256": "e212e177bee4191a1529c528221ee9aa3f141acb5c586aab37895cba142c8dba"
 }
