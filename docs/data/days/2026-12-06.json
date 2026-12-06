@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-06.html",
       "published_at": "2026-12-06T05:37:56.682802+00:00"
+    },
+    {
+      "id": "2026-12-06-midday",
+      "type": "midday",
+      "url": "midday/2026-12-06.html",
+      "published_at": "2026-12-06T11:30:22.810997+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
-  "lead_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+  "lead_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
   "stories": [
     {
       "story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
@@ -40,6 +45,27 @@
       "priority": 1
     },
     {
+      "story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
+      "first_seen_at": "2026-12-06T11:30:22.810997+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "keve-energy-agenda",
+          "source_story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
+          "url": "articles/2026-12-06-midday/keve-energy-agenda.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "keve-energy-agenda",
+        "source_story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
+        "url": "articles/2026-12-06-midday/keve-energy-agenda.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
+    {
       "story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
       "first_seen_at": "2026-12-06T05:37:56.682802+00:00",
       "last_substantive_at": null,
@@ -49,16 +75,64 @@
           "article_id": "disy-presidential-primary-vote-analysis",
           "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
           "url": "articles/2026-12-06-morning/disy-presidential-primary-vote-analysis.html"
+        },
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "disy-presidential-primary-vote-analysis",
+          "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
+          "url": "articles/2026-12-06-midday/disy-presidential-primary-vote-analysis.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-morning",
+        "edition_id": "2026-12-06-midday",
         "article_id": "disy-presidential-primary-vote-analysis",
         "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
-        "url": "articles/2026-12-06-morning/disy-presidential-primary-vote-analysis.html"
+        "url": "articles/2026-12-06-midday/disy-presidential-primary-vote-analysis.html"
       },
       "section": "cyprus",
       "priority": 2
+    },
+    {
+      "story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+      "first_seen_at": "2026-12-06T11:30:22.810997+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "paphos-third-arrest",
+          "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+          "url": "articles/2026-12-06-midday/paphos-third-arrest.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "paphos-third-arrest",
+        "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+        "url": "articles/2026-12-06-midday/paphos-third-arrest.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-iraq-kombos-hussein-doha-meeting-2026-12-06",
+      "first_seen_at": "2026-12-06T11:30:22.810997+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "kombos-hussein-doha",
+          "source_story_id": "cyprus-iraq-kombos-hussein-doha-meeting-2026-12-06",
+          "url": "articles/2026-12-06-midday/kombos-hussein-doha.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "kombos-hussein-doha",
+        "source_story_id": "cyprus-iraq-kombos-hussein-doha-meeting-2026-12-06",
+        "url": "articles/2026-12-06-midday/kombos-hussein-doha.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "northern-cyprus-legislative-election-2026-12-06",
@@ -70,16 +144,43 @@
           "article_id": "northern-cyprus-legislative-election",
           "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
           "url": "articles/2026-12-06-morning/northern-cyprus-legislative-election.html"
+        },
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "northern-cyprus-legislative-election",
+          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+          "url": "articles/2026-12-06-midday/northern-cyprus-legislative-election.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-morning",
+        "edition_id": "2026-12-06-midday",
         "article_id": "northern-cyprus-legislative-election",
         "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
-        "url": "articles/2026-12-06-morning/northern-cyprus-legislative-election.html"
+        "url": "articles/2026-12-06-midday/northern-cyprus-legislative-election.html"
       },
       "section": "cyprus",
       "priority": 3
+    },
+    {
+      "story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+      "first_seen_at": "2026-12-06T11:30:22.810997+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "meloni-le-pen-rome",
+          "source_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+          "url": "articles/2026-12-06-midday/meloni-le-pen-rome.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "meloni-le-pen-rome",
+        "source_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+        "url": "articles/2026-12-06-midday/meloni-le-pen-rome.html"
+      },
+      "section": "world",
+      "priority": 4
     },
     {
       "story_id": "paphos-festive-love-bus-december-2026",
@@ -103,6 +204,27 @@
       "priority": 4
     },
     {
+      "story_id": "healthcare-data-breach-cost-patient-risk-2026-12-06",
+      "first_seen_at": "2026-12-06T11:30:22.810997+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "healthcare-data-risk",
+          "source_story_id": "healthcare-data-breach-cost-patient-risk-2026-12-06",
+          "url": "articles/2026-12-06-midday/healthcare-data-risk.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "healthcare-data-risk",
+        "source_story_id": "healthcare-data-breach-cost-patient-risk-2026-12-06",
+        "url": "articles/2026-12-06-midday/healthcare-data-risk.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
       "story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
       "first_seen_at": "2026-12-06T05:37:56.682802+00:00",
       "last_substantive_at": null,
@@ -112,13 +234,19 @@
           "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
           "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
           "url": "articles/2026-12-06-morning/nvidia-trump-huang-defence-after-senate-hearing.html"
+        },
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
+          "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+          "url": "articles/2026-12-06-midday/nvidia-trump-huang-defence-after-senate-hearing.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-morning",
+        "edition_id": "2026-12-06-midday",
         "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
         "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
-        "url": "articles/2026-12-06-morning/nvidia-trump-huang-defence-after-senate-hearing.html"
+        "url": "articles/2026-12-06-midday/nvidia-trump-huang-defence-after-senate-hearing.html"
       },
       "section": "world",
       "priority": 5
@@ -133,15 +261,42 @@
           "article_id": "openai-anthropic-post-quantum-transition",
           "source_story_id": "openai-anthropic-post-quantum-transition-2026-12-05",
           "url": "articles/2026-12-06-morning/openai-anthropic-post-quantum-transition.html"
+        },
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "openai-anthropic-post-quantum-transition",
+          "source_story_id": "openai-anthropic-post-quantum-transition-2026-12-05",
+          "url": "articles/2026-12-06-midday/openai-anthropic-post-quantum-transition.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-morning",
+        "edition_id": "2026-12-06-midday",
         "article_id": "openai-anthropic-post-quantum-transition",
         "source_story_id": "openai-anthropic-post-quantum-transition-2026-12-05",
-        "url": "articles/2026-12-06-morning/openai-anthropic-post-quantum-transition.html"
+        "url": "articles/2026-12-06-midday/openai-anthropic-post-quantum-transition.html"
       },
       "section": "world",
+      "priority": 6
+    },
+    {
+      "story_id": "tottenham-kinsky-first-choice-2026-12-06",
+      "first_seen_at": "2026-12-06T11:30:22.810997+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "tottenham-kinsky",
+          "source_story_id": "tottenham-kinsky-first-choice-2026-12-06",
+          "url": "articles/2026-12-06-midday/tottenham-kinsky.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "tottenham-kinsky",
+        "source_story_id": "tottenham-kinsky-first-choice-2026-12-06",
+        "url": "articles/2026-12-06-midday/tottenham-kinsky.html"
+      },
+      "section": "sports",
       "priority": 6
     },
     {
@@ -154,15 +309,42 @@
           "article_id": "azores-sao-miguel-flash-flooding",
           "source_story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
           "url": "articles/2026-12-06-morning/azores-sao-miguel-flash-flooding.html"
+        },
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "azores-sao-miguel-flash-flooding",
+          "source_story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
+          "url": "articles/2026-12-06-midday/azores-sao-miguel-flash-flooding.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-morning",
+        "edition_id": "2026-12-06-midday",
         "article_id": "azores-sao-miguel-flash-flooding",
         "source_story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
-        "url": "articles/2026-12-06-morning/azores-sao-miguel-flash-flooding.html"
+        "url": "articles/2026-12-06-midday/azores-sao-miguel-flash-flooding.html"
       },
       "section": "world",
+      "priority": 7
+    },
+    {
+      "story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
+      "first_seen_at": "2026-12-06T11:30:22.810997+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "england-tongue-absence",
+          "source_story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
+          "url": "articles/2026-12-06-midday/england-tongue-absence.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "england-tongue-absence",
+        "source_story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
+        "url": "articles/2026-12-06-midday/england-tongue-absence.html"
+      },
+      "section": "sports",
       "priority": 7
     },
     {
@@ -196,13 +378,19 @@
           "article_id": "rcc-padel-master-final-lebron-augsburger",
           "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
           "url": "articles/2026-12-06-morning/rcc-padel-master-final-lebron-augsburger.html"
+        },
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "rcc-padel-master-final-lebron-augsburger",
+          "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
+          "url": "articles/2026-12-06-midday/rcc-padel-master-final-lebron-augsburger.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-morning",
+        "edition_id": "2026-12-06-midday",
         "article_id": "rcc-padel-master-final-lebron-augsburger",
         "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
-        "url": "articles/2026-12-06-morning/rcc-padel-master-final-lebron-augsburger.html"
+        "url": "articles/2026-12-06-midday/rcc-padel-master-final-lebron-augsburger.html"
       },
       "section": "sports",
       "priority": 9
@@ -403,6 +591,188 @@
         "article_id": "disy-presidential-primary-vote-analysis",
         "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
         "url": "articles/2026-12-06-morning/disy-presidential-primary-vote-analysis.html"
+      }
+    },
+    {
+      "id": "0455836595ae7b596be1edc384e9dca1d2d5c8e8ee0aea4ef9441dee6a0feab8",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "healthcare-data-breach-cost-patient-risk-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "healthcare-data-risk",
+        "source_story_id": "healthcare-data-breach-cost-patient-risk-2026-12-06",
+        "url": "articles/2026-12-06-midday/healthcare-data-risk.html"
+      }
+    },
+    {
+      "id": "3046bebb5cbc57ce1b410188d9adef485c294559ad16b07f6e73d409e513bfed",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "azores-sao-miguel-flash-flooding",
+        "source_story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
+        "url": "articles/2026-12-06-midday/azores-sao-miguel-flash-flooding.html"
+      }
+    },
+    {
+      "id": "357c2b24f5c1b097521ad93d3cdf1bed86c5c08adf170e5c0392c8b0a233439c",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "meloni-le-pen-rome",
+        "source_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+        "url": "articles/2026-12-06-midday/meloni-le-pen-rome.html"
+      }
+    },
+    {
+      "id": "40c6a86b706980a3857132b3c845895cb96f0a21612207b5d94d064a4835bfe7",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "tottenham-kinsky-first-choice-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "tottenham-kinsky",
+        "source_story_id": "tottenham-kinsky-first-choice-2026-12-06",
+        "url": "articles/2026-12-06-midday/tottenham-kinsky.html"
+      }
+    },
+    {
+      "id": "746578ec827cbaa56b34da18af47e8120c0fb7e6882b1e3604fa4a543b774c0b",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "disy-presidential-primary-vote-analysis",
+        "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
+        "url": "articles/2026-12-06-midday/disy-presidential-primary-vote-analysis.html"
+      }
+    },
+    {
+      "id": "79da26224ebbb0a80167d20c4b12902d46e53b3dafabb83786b3c6b81d60e13a",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "keve-energy-agenda",
+        "source_story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
+        "url": "articles/2026-12-06-midday/keve-energy-agenda.html"
+      }
+    },
+    {
+      "id": "7f8f1f4c90d6aa8a88053d27fe473366c5534ec9469eed8303012624757072c1",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "paphos-third-arrest",
+        "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+        "url": "articles/2026-12-06-midday/paphos-third-arrest.html"
+      }
+    },
+    {
+      "id": "ae20c00997b88eac426d4656ddd9be59504fbaa1cccbd60794ddddb14bd642eb",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "nvidia-trump-huang-defence-after-senate-hearing",
+        "source_story_id": "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04",
+        "url": "articles/2026-12-06-midday/nvidia-trump-huang-defence-after-senate-hearing.html"
+      }
+    },
+    {
+      "id": "b720f6224fd4fe441811fa7bd7ffb64059dde9dd3938e6bf4656752ea5063a14",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "openai-anthropic-post-quantum-transition-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "openai-anthropic-post-quantum-transition",
+        "source_story_id": "openai-anthropic-post-quantum-transition-2026-12-05",
+        "url": "articles/2026-12-06-midday/openai-anthropic-post-quantum-transition.html"
+      }
+    },
+    {
+      "id": "dfdd59be049c70e5e3788d24734d9ed6a30d75a9e34520f7e7aa4bdccb5aae58",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "northern-cyprus-legislative-election-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "northern-cyprus-legislative-election",
+        "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+        "url": "articles/2026-12-06-midday/northern-cyprus-legislative-election.html"
+      }
+    },
+    {
+      "id": "e043aa03eabbc0dade63c4215945e583258f1fddec91b4125fa9ebab1a2aa8ff",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-iraq-kombos-hussein-doha-meeting-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "kombos-hussein-doha",
+        "source_story_id": "cyprus-iraq-kombos-hussein-doha-meeting-2026-12-06",
+        "url": "articles/2026-12-06-midday/kombos-hussein-doha.html"
+      }
+    },
+    {
+      "id": "e3d4c966f20ff07beea7daa86b4353d8fe0734edd3a70f2e372ed73cf0dff353",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "england-tongue-absence",
+        "source_story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
+        "url": "articles/2026-12-06-midday/england-tongue-absence.html"
+      }
+    },
+    {
+      "id": "f692d6d11391ff63f2ddad013444acc93dee9559b82926338f587a31f8d6e53f",
+      "kind": "provenance",
+      "at": "2026-12-06T11:30:22.810997+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-06-midday",
+        "article_id": "rcc-padel-master-final-lebron-augsburger",
+        "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
+        "url": "articles/2026-12-06-midday/rcc-padel-master-final-lebron-augsburger.html"
       }
     }
   ],
@@ -612,16 +982,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Στο Βασιλικό, το νέο ρεπορτάζ αναφέρει διεθνές ένταλμα για δεύτερο ύποπτο και διακρίνει την ευρωπαϊκή επιχορήγηση από το δάνειο της Ευρωπαϊκής Τράπεζας Επενδύσεων. Για τους πολίτες που ζητούν λογοδοσία, το ερώτημα είναι ποιες πληρωμές εξετάζονται και με ποια τεκμήρια. Στη Nvidia, η προθεσμία για το 10‑Q πέρασε χωρίς υποβολή. Η δημόσια στήριξη του Τραμπ προς τον Χουάνγκ και το κλείσιμο της μετοχής αφορούν την Παρασκευή. Για τους μετόχους, το επόμενο τεκμήριο είναι η έκθεση: εκεί θα φανεί αν η εταιρεία διευκρινίζει ζητήματα που έμειναν ανοιχτά στις κοινοβουλευτικές ακροάσεις.",
+        "text": "Το ΚΕΒΕ φέρνει τα ενεργειακά έργα στη συνάντηση της Τρίτης, όπου θα μιλήσει και ο Πρόεδρος. Για τις επιχειρήσεις, η διαφορά ανάμεσα σε μια εξαγγελία και σε μια εφαρμόσιμη δέσμευση θα φανεί αν ανακοινωθούν προθεσμίες και υπεύθυνοι. Στην Πάφο, η τρίτη σύλληψη στην έρευνα για φερόμενα συμβόλαια θανάτου διευρύνει τον κύκλο των υπόπτων. Για το νέο πρόσωπο, το αμέσως επόμενο ελέγξιμο βήμα είναι αν θα εκδοθεί διάταγμα κράτησης και τι θα παρουσιαστεί για να το στηρίξει.",
         "story_ids": [
-          "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
-          "nvidia-trump-huang-defence-after-senate-hearing-2026-12-04"
+          "keve-annual-meeting-policy-agenda-2026-12-06",
+          "paphos-suspected-contract-killings-third-arrest-2026-12-06"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-06T05:40:11.505010+00:00",
-  "updated_at": "2026-12-06T05:40:11.505010+00:00",
-  "input_sha256": "80a790392c6379f09599fa5e0368e702d48d5d11d258503ddb4616411871696b"
+  "updated_at": "2026-12-06T11:33:03.858275+00:00",
+  "input_sha256": "02f571955a539a81bfb39c82aecdb6320f28d1e64a27c207c6291e75c33513e2"
 }
