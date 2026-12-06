@@ -16,12 +16,16 @@
       "type": "midday",
       "url": "midday/2026-12-06.html",
       "published_at": "2026-12-06T11:30:22.810997+00:00"
+    },
+    {
+      "id": "2026-12-06-evening",
+      "type": "evening",
+      "url": "evening/2026-12-06.html",
+      "published_at": "2026-12-06T17:33:24.597432+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+  "missing_slots": [],
+  "lead_story_id": "northern-cyprus-legislative-election-2026-12-06",
   "stories": [
     {
       "story_id": "cyprus-vasiliko-terminal-party-dispute-2026-12-04",
@@ -54,13 +58,52 @@
           "article_id": "keve-energy-agenda",
           "source_story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
           "url": "articles/2026-12-06-midday/keve-energy-agenda.html"
+        },
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "keve-energy-agenda",
+          "source_story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
+          "url": "articles/2026-12-06-evening/keve-energy-agenda.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-midday",
+        "edition_id": "2026-12-06-evening",
         "article_id": "keve-energy-agenda",
         "source_story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
-        "url": "articles/2026-12-06-midday/keve-energy-agenda.html"
+        "url": "articles/2026-12-06-evening/keve-energy-agenda.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
+    {
+      "story_id": "northern-cyprus-legislative-election-2026-12-06",
+      "first_seen_at": "2026-12-06T05:37:56.682802+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-morning",
+          "article_id": "northern-cyprus-legislative-election",
+          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+          "url": "articles/2026-12-06-morning/northern-cyprus-legislative-election.html"
+        },
+        {
+          "edition_id": "2026-12-06-midday",
+          "article_id": "northern-cyprus-legislative-election",
+          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+          "url": "articles/2026-12-06-midday/northern-cyprus-legislative-election.html"
+        },
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "northern-cyprus-vote",
+          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+          "url": "articles/2026-12-06-evening/northern-cyprus-vote.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "northern-cyprus-vote",
+        "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+        "url": "articles/2026-12-06-evening/northern-cyprus-vote.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -81,13 +124,19 @@
           "article_id": "disy-presidential-primary-vote-analysis",
           "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
           "url": "articles/2026-12-06-midday/disy-presidential-primary-vote-analysis.html"
+        },
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "disy-presidential-primary-vote-analysis",
+          "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
+          "url": "articles/2026-12-06-evening/disy-presidential-primary-vote-analysis.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-midday",
+        "edition_id": "2026-12-06-evening",
         "article_id": "disy-presidential-primary-vote-analysis",
         "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
-        "url": "articles/2026-12-06-midday/disy-presidential-primary-vote-analysis.html"
+        "url": "articles/2026-12-06-evening/disy-presidential-primary-vote-analysis.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -102,13 +151,19 @@
           "article_id": "paphos-third-arrest",
           "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
           "url": "articles/2026-12-06-midday/paphos-third-arrest.html"
+        },
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "paphos-fourth-arrest",
+          "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+          "url": "articles/2026-12-06-evening/paphos-fourth-arrest.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-midday",
-        "article_id": "paphos-third-arrest",
+        "edition_id": "2026-12-06-evening",
+        "article_id": "paphos-fourth-arrest",
         "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
-        "url": "articles/2026-12-06-midday/paphos-third-arrest.html"
+        "url": "articles/2026-12-06-evening/paphos-fourth-arrest.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -135,28 +190,22 @@
       "priority": 3
     },
     {
-      "story_id": "northern-cyprus-legislative-election-2026-12-06",
-      "first_seen_at": "2026-12-06T05:37:56.682802+00:00",
+      "story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+      "first_seen_at": "2026-12-06T17:33:24.597432+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-06-morning",
-          "article_id": "northern-cyprus-legislative-election",
-          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
-          "url": "articles/2026-12-06-morning/northern-cyprus-legislative-election.html"
-        },
-        {
-          "edition_id": "2026-12-06-midday",
-          "article_id": "northern-cyprus-legislative-election",
-          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
-          "url": "articles/2026-12-06-midday/northern-cyprus-legislative-election.html"
+          "edition_id": "2026-12-06-evening",
+          "article_id": "cyprus-schengen-green-line",
+          "source_story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+          "url": "articles/2026-12-06-evening/cyprus-schengen-green-line.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-midday",
-        "article_id": "northern-cyprus-legislative-election",
-        "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
-        "url": "articles/2026-12-06-midday/northern-cyprus-legislative-election.html"
+        "edition_id": "2026-12-06-evening",
+        "article_id": "cyprus-schengen-green-line",
+        "source_story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+        "url": "articles/2026-12-06-evening/cyprus-schengen-green-line.html"
       },
       "section": "cyprus",
       "priority": 3
@@ -171,13 +220,40 @@
           "article_id": "meloni-le-pen-rome",
           "source_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
           "url": "articles/2026-12-06-midday/meloni-le-pen-rome.html"
+        },
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "meloni-le-pen-rome",
+          "source_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+          "url": "articles/2026-12-06-evening/meloni-le-pen-rome.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-midday",
+        "edition_id": "2026-12-06-evening",
         "article_id": "meloni-le-pen-rome",
         "source_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
-        "url": "articles/2026-12-06-midday/meloni-le-pen-rome.html"
+        "url": "articles/2026-12-06-evening/meloni-le-pen-rome.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "monash-ivf-patient-data-breach-2026-12-06",
+      "first_seen_at": "2026-12-06T17:33:24.597432+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "monash-ivf-breach",
+          "source_story_id": "monash-ivf-patient-data-breach-2026-12-06",
+          "url": "articles/2026-12-06-evening/monash-ivf-breach.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "monash-ivf-breach",
+        "source_story_id": "monash-ivf-patient-data-breach-2026-12-06",
+        "url": "articles/2026-12-06-evening/monash-ivf-breach.html"
       },
       "section": "world",
       "priority": 4
@@ -202,6 +278,27 @@
       },
       "section": "cyprus",
       "priority": 4
+    },
+    {
+      "story_id": "gambia-presidential-election-count-2026-12-06",
+      "first_seen_at": "2026-12-06T17:33:24.597432+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "gambia-vote-count",
+          "source_story_id": "gambia-presidential-election-count-2026-12-06",
+          "url": "articles/2026-12-06-evening/gambia-vote-count.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "gambia-vote-count",
+        "source_story_id": "gambia-presidential-election-count-2026-12-06",
+        "url": "articles/2026-12-06-evening/gambia-vote-count.html"
+      },
+      "section": "world",
+      "priority": 5
     },
     {
       "story_id": "healthcare-data-breach-cost-patient-risk-2026-12-06",
@@ -279,6 +376,27 @@
       "priority": 6
     },
     {
+      "story_id": "pope-leo-ukraine-civilians-gaza-floods-2026-12-06",
+      "first_seen_at": "2026-12-06T17:33:24.597432+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "pope-ukraine-gaza",
+          "source_story_id": "pope-leo-ukraine-civilians-gaza-floods-2026-12-06",
+          "url": "articles/2026-12-06-evening/pope-ukraine-gaza.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "pope-ukraine-gaza",
+        "source_story_id": "pope-leo-ukraine-civilians-gaza-floods-2026-12-06",
+        "url": "articles/2026-12-06-evening/pope-ukraine-gaza.html"
+      },
+      "section": "world",
+      "priority": 6
+    },
+    {
       "story_id": "tottenham-kinsky-first-choice-2026-12-06",
       "first_seen_at": "2026-12-06T11:30:22.810997+00:00",
       "last_substantive_at": null,
@@ -315,15 +433,42 @@
           "article_id": "azores-sao-miguel-flash-flooding",
           "source_story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
           "url": "articles/2026-12-06-midday/azores-sao-miguel-flash-flooding.html"
+        },
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "azores-sao-miguel-flash-flooding",
+          "source_story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
+          "url": "articles/2026-12-06-evening/azores-sao-miguel-flash-flooding.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-midday",
+        "edition_id": "2026-12-06-evening",
         "article_id": "azores-sao-miguel-flash-flooding",
         "source_story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
-        "url": "articles/2026-12-06-midday/azores-sao-miguel-flash-flooding.html"
+        "url": "articles/2026-12-06-evening/azores-sao-miguel-flash-flooding.html"
       },
       "section": "world",
+      "priority": 7
+    },
+    {
+      "story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+      "first_seen_at": "2026-12-06T17:33:24.597432+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "chelsea-liverpool",
+          "source_story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+          "url": "articles/2026-12-06-evening/chelsea-liverpool.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "chelsea-liverpool",
+        "source_story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+        "url": "articles/2026-12-06-evening/chelsea-liverpool.html"
+      },
+      "section": "sports",
       "priority": 7
     },
     {
@@ -336,13 +481,19 @@
           "article_id": "england-tongue-absence",
           "source_story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
           "url": "articles/2026-12-06-midday/england-tongue-absence.html"
+        },
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "england-tongue-absence",
+          "source_story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
+          "url": "articles/2026-12-06-evening/england-tongue-absence.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-midday",
+        "edition_id": "2026-12-06-evening",
         "article_id": "england-tongue-absence",
         "source_story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
-        "url": "articles/2026-12-06-midday/england-tongue-absence.html"
+        "url": "articles/2026-12-06-evening/england-tongue-absence.html"
       },
       "section": "sports",
       "priority": 7
@@ -384,13 +535,19 @@
           "article_id": "rcc-padel-master-final-lebron-augsburger",
           "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
           "url": "articles/2026-12-06-midday/rcc-padel-master-final-lebron-augsburger.html"
+        },
+        {
+          "edition_id": "2026-12-06-evening",
+          "article_id": "rcc-padel-master-final-lebron-augsburger",
+          "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
+          "url": "articles/2026-12-06-evening/rcc-padel-master-final-lebron-augsburger.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-06-midday",
+        "edition_id": "2026-12-06-evening",
         "article_id": "rcc-padel-master-final-lebron-augsburger",
         "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
-        "url": "articles/2026-12-06-midday/rcc-padel-master-final-lebron-augsburger.html"
+        "url": "articles/2026-12-06-evening/rcc-padel-master-final-lebron-augsburger.html"
       },
       "section": "sports",
       "priority": 9
@@ -774,6 +931,188 @@
         "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
         "url": "articles/2026-12-06-midday/rcc-padel-master-final-lebron-augsburger.html"
       }
+    },
+    {
+      "id": "0405196ce72dc3a9a56fcb01e6d593c1a5915d60f59e8eb2fafdb85138ba122e",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "rcc-padel-master-final-lebron-augsburger",
+        "source_story_id": "rcc-padel-master-final-lebron-augsburger-2026-12-05",
+        "url": "articles/2026-12-06-evening/rcc-padel-master-final-lebron-augsburger.html"
+      }
+    },
+    {
+      "id": "19a8a0dafbc244dba23f8ccc9bbc02964223f5f2d6f54ff449c3606c110bd05b",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "northern-cyprus-legislative-election-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "northern-cyprus-vote",
+        "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+        "url": "articles/2026-12-06-evening/northern-cyprus-vote.html"
+      }
+    },
+    {
+      "id": "3e2f72580fe75145da6a2e550117a7a979d2c59d5775fabf8e9ebf227b203407",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "cyprus-schengen-green-line",
+        "source_story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+        "url": "articles/2026-12-06-evening/cyprus-schengen-green-line.html"
+      }
+    },
+    {
+      "id": "43d6869e1e6287b39b59daf9495e282c7af84acc79e715ef0ea335af3bc4f917",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "disy-presidential-primary-vote-analysis",
+        "source_story_id": "disy-presidential-primary-vote-analysis-2026-12-06",
+        "url": "articles/2026-12-06-evening/disy-presidential-primary-vote-analysis.html"
+      }
+    },
+    {
+      "id": "52e8c4b73be6a492fa56c447af536203881fd464ad9bb3e15d5fd741ee7a6406",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "england-tongue-absence",
+        "source_story_id": "england-josh-tongue-south-africa-tour-absence-2026-12-06",
+        "url": "articles/2026-12-06-evening/england-tongue-absence.html"
+      }
+    },
+    {
+      "id": "53d50b5fe3498c5286714d306f821d1b834330106e29f641e7a4c769c8eb4e6f",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gambia-presidential-election-count-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "gambia-vote-count",
+        "source_story_id": "gambia-presidential-election-count-2026-12-06",
+        "url": "articles/2026-12-06-evening/gambia-vote-count.html"
+      }
+    },
+    {
+      "id": "55b238f97671f08d9bf9765003ab5c79f7efe04816c21b164b4c19311d172486",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "monash-ivf-patient-data-breach-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "monash-ivf-breach",
+        "source_story_id": "monash-ivf-patient-data-breach-2026-12-06",
+        "url": "articles/2026-12-06-evening/monash-ivf-breach.html"
+      }
+    },
+    {
+      "id": "5cfe73e6a5aa6ac68b022adf431c86735e10d013b122b03bb34b9994a044051c",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "chelsea-liverpool",
+        "source_story_id": "chelsea-liverpool-premier-league-win-2026-12-05",
+        "url": "articles/2026-12-06-evening/chelsea-liverpool.html"
+      }
+    },
+    {
+      "id": "710eb781f0a22130bafd43dc75c43e0bcd32daa6e9de7dc9f34987203ee1d087",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "keve-energy-agenda",
+        "source_story_id": "keve-annual-meeting-policy-agenda-2026-12-06",
+        "url": "articles/2026-12-06-evening/keve-energy-agenda.html"
+      }
+    },
+    {
+      "id": "760cd5634e2a6405500c70d5972a6bb59ef1a92d160136395712d3cc10d9b1d0",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "paphos-fourth-arrest",
+        "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+        "url": "articles/2026-12-06-evening/paphos-fourth-arrest.html"
+      }
+    },
+    {
+      "id": "7d14bd42459abe470a5b060d27587660c1cb7ba7dc123e1f15c7ebd6a54f3af8",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "meloni-le-pen-rome",
+        "source_story_id": "meloni-le-pen-rome-meeting-2026-12-06",
+        "url": "articles/2026-12-06-evening/meloni-le-pen-rome.html"
+      }
+    },
+    {
+      "id": "8b0d2e8fd1bb2548574fda72b51e44dc6105406f7f8e183d9de142ff90b14754",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "pope-leo-ukraine-civilians-gaza-floods-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "pope-ukraine-gaza",
+        "source_story_id": "pope-leo-ukraine-civilians-gaza-floods-2026-12-06",
+        "url": "articles/2026-12-06-evening/pope-ukraine-gaza.html"
+      }
+    },
+    {
+      "id": "d590caf9d2b189c1229f8359fab60a5c279f18808411327898e2296bc5c0ac06",
+      "kind": "provenance",
+      "at": "2026-12-06T17:33:24.597432+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-06-evening",
+        "article_id": "azores-sao-miguel-flash-flooding",
+        "source_story_id": "azores-sao-miguel-flash-flooding-2026-12-06",
+        "url": "articles/2026-12-06-evening/azores-sao-miguel-flash-flooding.html"
+      }
     }
   ],
   "opportunities": [
@@ -982,9 +1321,9 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Το ΚΕΒΕ φέρνει τα ενεργειακά έργα στη συνάντηση της Τρίτης, όπου θα μιλήσει και ο Πρόεδρος. Για τις επιχειρήσεις, η διαφορά ανάμεσα σε μια εξαγγελία και σε μια εφαρμόσιμη δέσμευση θα φανεί αν ανακοινωθούν προθεσμίες και υπεύθυνοι. Στην Πάφο, η τρίτη σύλληψη στην έρευνα για φερόμενα συμβόλαια θανάτου διευρύνει τον κύκλο των υπόπτων. Για το νέο πρόσωπο, το αμέσως επόμενο ελέγξιμο βήμα είναι αν θα εκδοθεί διάταγμα κράτησης και τι θα παρουσιαστεί για να το στηρίξει.",
+        "text": "Στα κατεχόμενα, η προσέλευση γύρω στο 40% στις 14:00 είναι η πρώτη συγκεκριμένη εικόνα της διπλής ψηφοφορίας. Οι τελικές καταμετρήσεις θα δείξουν αν άλλαξε η συμμετοχή στις τελευταίες ώρες και αν η κατανομή των εδρών αφήνει περιθώριο για συνεργασίες. Στην Πάφο, η σύλληψη του 23χρονου και το χωριστό διάταγμα κράτησης για τον 35χρονο δείχνουν ότι η έρευνα εξελίσσεται σε περισσότερα από ένα σκέλη. Για τον 23χρονο, το επόμενο ελέγξιμο βήμα είναι αν θα υποβληθεί αίτημα κράτησης και ποια στοιχεία θα παρουσιαστούν για να το στηρίξουν.",
         "story_ids": [
-          "keve-annual-meeting-policy-agenda-2026-12-06",
+          "northern-cyprus-legislative-election-2026-12-06",
           "paphos-suspected-contract-killings-third-arrest-2026-12-06"
         ]
       }
@@ -992,6 +1331,6 @@
   },
   "follow_ups": [],
   "created_at": "2026-12-06T05:40:11.505010+00:00",
-  "updated_at": "2026-12-06T11:33:03.858275+00:00",
-  "input_sha256": "02f571955a539a81bfb39c82aecdb6320f28d1e64a27c207c6291e75c33513e2"
+  "updated_at": "2026-12-06T17:36:02.599356+00:00",
+  "input_sha256": "7a48da93fa3f5218b37531f38eb3acae436a616f6b0412a19ec269f22e040f6d"
 }
