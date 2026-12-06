@@ -1,0 +1,76 @@
+{
+  "analysis_sources": [
+    "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data"
+  ],
+  "category": "Διεθνή",
+  "change_status": "NEW",
+  "daily": {
+    "events": [],
+    "priority": 4,
+    "section": "world"
+  },
+  "delta_update": "Μετά τη μεσημεριανή εικόνα για τις παραβιάσεις στον κλάδο της υγείας, υπάρχει συγκεκριμένο περιστατικό που επιβεβαιώνει ο ίδιος ο πάροχος.",
+  "driver_tags": [
+    "australia",
+    "health",
+    "cybersecurity"
+  ],
+  "edition_id": "2026-12-06-evening",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Η αυστραλιανή Monash IVF αναφέρει κλοπή δεδομένων θεραπειών γονιμότητας",
+  "id": "monash-ivf-breach",
+  "image": {
+    "alt": "Monash IVF data breach exposes fertility, patient data",
+    "attribution": "BleepingComputer",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · Monash IVF data breach exposes fertility, patient data · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data",
+    "original_url": "https://www.bleepstatic.com/content/hl-images/2026/12/04/monash.jpg",
+    "retrieved_at": "2026-12-06T16:21:36.668106+00:00",
+    "source_review": {
+      "checked_at": "2026-12-06T16:21:36.668106+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "60c0c89c23d3ece0",
+      "rights_basis": "publisher-attribution",
+      "sha256": "3a65c77b3c02cbbc572b8574d57631c75c237d26b0c16c02658deb12114d1ed4"
+    },
+    "source_url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data",
+    "url": "assets/editorial/source/3a65c77b3c02cbbc572b8574d57631c75c237d26b0c16c02658deb12114d1ed4.webp"
+  },
+  "mechanics_and_incentives": "Αν στοιχεία θεραπείας μπορούν να συνδεθούν με συγκεκριμένο άτομο, η αποκάλυψή τους θίγει το ιατρικό απόρρητο ακόμη και χωρίς διακοπή της φροντίδας.",
+  "published_at": "2026-12-06T17:29:51.795418+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "scenarios": {
+    "alternative_case": "Αν η έκταση παραμείνει ασαφής, θα είναι δυσκολότερο να αποκλειστεί ότι επηρεάστηκαν επιπλέον ασθενείς.",
+    "base_case": "Αν προσδιοριστούν τα αρχεία που αντιγράφηκαν, η ενημέρωση μπορεί να γίνει στοχευμένα.",
+    "watch_next": "Αν η εταιρεία θα διευκρινίσει πόσοι επηρεάστηκαν και ποιες κατηγορίες δεδομένων αφορούν οι ειδοποιήσεις."
+  },
+  "second_order_effects": "Για τους ασθενείς έχει σημασία αν η εταιρεία μπορεί να ξεχωρίσει ποια αρχεία αντιγράφηκαν από το σύνολο των αρχείων που τηρεί. Αυτή η διάκριση καθορίζει ποιοι χρειάζονται εξατομικευμένη ενημέρωση.",
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η αυστραλιανή Monash IVF ανακοίνωσε ότι παραβιάστηκε το δίκτυό της και κλάπηκαν πληροφορίες υγείας και θεραπειών γονιμότητας ορισμένων ασθενών, αναφέρει το BleepingComputer. Η εταιρεία τοποθετεί τον εντοπισμό του περιστατικού μεταξύ 1ης και 2ας Δεκεμβρίου. Το διαθέσιμο δημοσίευμα δεν προσδιορίζει πόσοι ασθενείς επηρεάστηκαν."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-06T15:13:25+00:00",
+      "publisher": "BleepingComputer",
+      "reporting_group": "BleepingComputer",
+      "retrieved_at": "2026-12-06T16:21:29.105948+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "monash-ivf-patient-data-breach-2026-12-06",
+  "story_identity": "monash-ivf-patient-data-breach-2026-12-06",
+  "summary": "Η αυστραλιανή Monash IVF ανακοίνωσε ότι παραβιάστηκε το δίκτυό της και κλάπηκαν πληροφορίες υγείας και θεραπειών γονιμότητας ορισμένων ασθενών, αναφέρει το BleepingComputer. Η εταιρεία τοποθετεί τον εντοπισμό του περιστατικού μεταξύ 1ης και 2ας Δεκεμβρίου. Το διαθέσιμο δημοσίευμα δεν προσδιορίζει πόσοι ασθενείς επηρεάστηκαν.",
+  "updated_at": "2026-12-06T17:29:51.795418+00:00",
+  "url": "articles/2026-12-06-evening/monash-ivf-breach.html"
+}
