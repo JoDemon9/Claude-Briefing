@@ -10,10 +10,15 @@
       "type": "morning",
       "url": "morning/2026-12-07.html",
       "published_at": "2026-12-07T05:31:51.785631+00:00"
+    },
+    {
+      "id": "2026-12-07-midday",
+      "type": "midday",
+      "url": "midday/2026-12-07.html",
+      "published_at": "2026-12-07T11:36:48.916780+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
   "lead_story_id": "northern-cyprus-legislative-election-2026-12-06",
@@ -28,13 +33,19 @@
           "article_id": "northern-cyprus-vote",
           "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
           "url": "articles/2026-12-07-morning/northern-cyprus-vote.html"
+        },
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "northern-cyprus-vote",
+          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+          "url": "articles/2026-12-07-midday/northern-cyprus-vote.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-morning",
+        "edition_id": "2026-12-07-midday",
         "article_id": "northern-cyprus-vote",
         "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
-        "url": "articles/2026-12-07-morning/northern-cyprus-vote.html"
+        "url": "articles/2026-12-07-midday/northern-cyprus-vote.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -49,16 +60,64 @@
           "article_id": "famagusta-mayoral-election",
           "source_story_id": "famagusta-turkish-cypriot-mayoral-election-2026-12-06",
           "url": "articles/2026-12-07-morning/famagusta-mayoral-election.html"
+        },
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "famagusta-mayoral-election",
+          "source_story_id": "famagusta-turkish-cypriot-mayoral-election-2026-12-06",
+          "url": "articles/2026-12-07-midday/famagusta-mayoral-election.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-morning",
+        "edition_id": "2026-12-07-midday",
         "article_id": "famagusta-mayoral-election",
         "source_story_id": "famagusta-turkish-cypriot-mayoral-election-2026-12-06",
-        "url": "articles/2026-12-07-morning/famagusta-mayoral-election.html"
+        "url": "articles/2026-12-07-midday/famagusta-mayoral-election.html"
       },
       "section": "cyprus",
       "priority": 2
+    },
+    {
+      "story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+      "first_seen_at": "2026-12-07T11:36:48.916780+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "paphos-remand",
+          "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+          "url": "articles/2026-12-07-midday/paphos-remand.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "paphos-remand",
+        "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+        "url": "articles/2026-12-07-midday/paphos-remand.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-competition-policy-forum-2026-12-07",
+      "first_seen_at": "2026-12-07T11:36:48.916780+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "cyprus-competition-forum",
+          "source_story_id": "cyprus-competition-policy-forum-2026-12-07",
+          "url": "articles/2026-12-07-midday/cyprus-competition-forum.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "cyprus-competition-forum",
+        "source_story_id": "cyprus-competition-policy-forum-2026-12-07",
+        "url": "articles/2026-12-07-midday/cyprus-competition-forum.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "larnaca-airport-drug-seizures-november-2026",
@@ -91,16 +150,64 @@
           "article_id": "koa-sports-grants",
           "source_story_id": "cyprus-koa-sports-grants-budget-2026-12-07",
           "url": "articles/2026-12-07-morning/koa-sports-grants.html"
+        },
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "koa-sports-grants",
+          "source_story_id": "cyprus-koa-sports-grants-budget-2026-12-07",
+          "url": "articles/2026-12-07-midday/koa-sports-grants.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-morning",
+        "edition_id": "2026-12-07-midday",
         "article_id": "koa-sports-grants",
         "source_story_id": "cyprus-koa-sports-grants-budget-2026-12-07",
-        "url": "articles/2026-12-07-morning/koa-sports-grants.html"
+        "url": "articles/2026-12-07-midday/koa-sports-grants.html"
       },
       "section": "cyprus",
       "priority": 4
+    },
+    {
+      "story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+      "first_seen_at": "2026-12-07T11:36:48.916780+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "azure-cisa-deadline",
+          "source_story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+          "url": "articles/2026-12-07-midday/azure-cisa-deadline.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "azure-cisa-deadline",
+        "source_story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+        "url": "articles/2026-12-07-midday/azure-cisa-deadline.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
+      "first_seen_at": "2026-12-07T11:36:48.916780+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "norway-budget-support",
+          "source_story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
+          "url": "articles/2026-12-07-midday/norway-budget-support.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "norway-budget-support",
+        "source_story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
+        "url": "articles/2026-12-07-midday/norway-budget-support.html"
+      },
+      "section": "world",
+      "priority": 5
     },
     {
       "story_id": "paphos-saint-paul-relic-tourism-plans-2027",
@@ -133,16 +240,64 @@
           "article_id": "malaysia-myanmar-returns",
           "source_story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
           "url": "articles/2026-12-07-morning/malaysia-myanmar-returns.html"
+        },
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "malaysia-myanmar-returns",
+          "source_story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
+          "url": "articles/2026-12-07-midday/malaysia-myanmar-returns.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-morning",
+        "edition_id": "2026-12-07-midday",
         "article_id": "malaysia-myanmar-returns",
         "source_story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
-        "url": "articles/2026-12-07-morning/malaysia-myanmar-returns.html"
+        "url": "articles/2026-12-07-midday/malaysia-myanmar-returns.html"
       },
       "section": "world",
       "priority": 6
+    },
+    {
+      "story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
+      "first_seen_at": "2026-12-07T11:36:48.916780+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "goni-alonso-split",
+          "source_story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
+          "url": "articles/2026-12-07-midday/goni-alonso-split.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "goni-alonso-split",
+        "source_story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
+        "url": "articles/2026-12-07-midday/goni-alonso-split.html"
+      },
+      "section": "sports",
+      "priority": 6
+    },
+    {
+      "story_id": "england-cricket-lauren-filer-pace-2026-12-07",
+      "first_seen_at": "2026-12-07T11:36:48.916780+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "filer-pace",
+          "source_story_id": "england-cricket-lauren-filer-pace-2026-12-07",
+          "url": "articles/2026-12-07-midday/filer-pace.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "filer-pace",
+        "source_story_id": "england-cricket-lauren-filer-pace-2026-12-07",
+        "url": "articles/2026-12-07-midday/filer-pace.html"
+      },
+      "section": "sports",
+      "priority": 7
     },
     {
       "story_id": "riyadh-al-faisaliah-tower-strike-2026-12-07",
@@ -154,13 +309,19 @@
           "article_id": "riyadh-al-faisaliah-strike",
           "source_story_id": "riyadh-al-faisaliah-tower-strike-2026-12-07",
           "url": "articles/2026-12-07-morning/riyadh-al-faisaliah-strike.html"
+        },
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "riyadh-al-faisaliah-strike",
+          "source_story_id": "riyadh-al-faisaliah-tower-strike-2026-12-07",
+          "url": "articles/2026-12-07-midday/riyadh-al-faisaliah-strike.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-morning",
+        "edition_id": "2026-12-07-midday",
         "article_id": "riyadh-al-faisaliah-strike",
         "source_story_id": "riyadh-al-faisaliah-tower-strike-2026-12-07",
-        "url": "articles/2026-12-07-morning/riyadh-al-faisaliah-strike.html"
+        "url": "articles/2026-12-07-midday/riyadh-al-faisaliah-strike.html"
       },
       "section": "world",
       "priority": 7
@@ -196,13 +357,19 @@
           "article_id": "jet-fuel-low-cost",
           "source_story_id": "budget-airlines-jet-fuel-hedging-pressure-2026-12-07",
           "url": "articles/2026-12-07-morning/jet-fuel-low-cost.html"
+        },
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "jet-fuel-low-cost",
+          "source_story_id": "budget-airlines-jet-fuel-hedging-pressure-2026-12-07",
+          "url": "articles/2026-12-07-midday/jet-fuel-low-cost.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-morning",
+        "edition_id": "2026-12-07-midday",
         "article_id": "jet-fuel-low-cost",
         "source_story_id": "budget-airlines-jet-fuel-hedging-pressure-2026-12-07",
-        "url": "articles/2026-12-07-morning/jet-fuel-low-cost.html"
+        "url": "articles/2026-12-07-midday/jet-fuel-low-cost.html"
       },
       "section": "world",
       "priority": 9
@@ -217,13 +384,19 @@
           "article_id": "betis-atletico",
           "source_story_id": "betis-atletico-la-liga-6-5-2026-12-06",
           "url": "articles/2026-12-07-morning/betis-atletico.html"
+        },
+        {
+          "edition_id": "2026-12-07-midday",
+          "article_id": "betis-atletico",
+          "source_story_id": "betis-atletico-la-liga-6-5-2026-12-06",
+          "url": "articles/2026-12-07-midday/betis-atletico.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-morning",
+        "edition_id": "2026-12-07-midday",
         "article_id": "betis-atletico",
         "source_story_id": "betis-atletico-la-liga-6-5-2026-12-06",
-        "url": "articles/2026-12-07-morning/betis-atletico.html"
+        "url": "articles/2026-12-07-midday/betis-atletico.html"
       },
       "section": "sports",
       "priority": 10
@@ -403,6 +576,188 @@
         "article_id": "paphos-st-paul-plans",
         "source_story_id": "paphos-saint-paul-relic-tourism-plans-2027",
         "url": "articles/2026-12-07-morning/paphos-st-paul-plans.html"
+      }
+    },
+    {
+      "id": "0e834485ce8946bfe96d4ff155a7e34c662b3d6ddb12c63466f04ede632538b0",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "budget-airlines-jet-fuel-hedging-pressure-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "jet-fuel-low-cost",
+        "source_story_id": "budget-airlines-jet-fuel-hedging-pressure-2026-12-07",
+        "url": "articles/2026-12-07-midday/jet-fuel-low-cost.html"
+      }
+    },
+    {
+      "id": "146d87630aeb40f44e7156c04e6b1cf62b571400d1ec93440530be0efa0565f5",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-competition-policy-forum-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "cyprus-competition-forum",
+        "source_story_id": "cyprus-competition-policy-forum-2026-12-07",
+        "url": "articles/2026-12-07-midday/cyprus-competition-forum.html"
+      }
+    },
+    {
+      "id": "19a07186b70e36cde7e63ab157d0a5855cd327a736baac03cd1a8ef14bc62eb4",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "azure-cisa-deadline",
+        "source_story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+        "url": "articles/2026-12-07-midday/azure-cisa-deadline.html"
+      }
+    },
+    {
+      "id": "23264d81d2dccbcdf2c23134a4efec9bb1b781ad8e6ad4bc11628052487bd693",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "northern-cyprus-legislative-election-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "northern-cyprus-vote",
+        "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+        "url": "articles/2026-12-07-midday/northern-cyprus-vote.html"
+      }
+    },
+    {
+      "id": "3617af8daecf9a6c8bfe132fc534b5e01ac1fe438fed7a62ab74926285c97d21",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "england-cricket-lauren-filer-pace-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "filer-pace",
+        "source_story_id": "england-cricket-lauren-filer-pace-2026-12-07",
+        "url": "articles/2026-12-07-midday/filer-pace.html"
+      }
+    },
+    {
+      "id": "6c9801d4a052ab035629ba894889d51b2d9a88a98af30574f1fd30658cd5dfb2",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "malaysia-myanmar-returns",
+        "source_story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
+        "url": "articles/2026-12-07-midday/malaysia-myanmar-returns.html"
+      }
+    },
+    {
+      "id": "8c8869f5c40184b1426905ac818027e3a10774225028bc0d036ea02ca126c98a",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "paphos-remand",
+        "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+        "url": "articles/2026-12-07-midday/paphos-remand.html"
+      }
+    },
+    {
+      "id": "b199d6003034a0c7a7be246681e7254a3fd735445523be9a0bcd9be68fe9d797",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "norway-budget-support",
+        "source_story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
+        "url": "articles/2026-12-07-midday/norway-budget-support.html"
+      }
+    },
+    {
+      "id": "c9c37c01539442f337dd53115e2a7f3edbf01dc690a55756a0a5d99575e2ccf1",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "betis-atletico-la-liga-6-5-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "betis-atletico",
+        "source_story_id": "betis-atletico-la-liga-6-5-2026-12-06",
+        "url": "articles/2026-12-07-midday/betis-atletico.html"
+      }
+    },
+    {
+      "id": "cb0bab625c32725c08f879d778ffc66b94445c1f6417b855a66597aaaeef5560",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-koa-sports-grants-budget-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "koa-sports-grants",
+        "source_story_id": "cyprus-koa-sports-grants-budget-2026-12-07",
+        "url": "articles/2026-12-07-midday/koa-sports-grants.html"
+      }
+    },
+    {
+      "id": "dddeb981e339e84612f091c5e4eaf9d07293399cff2038df2a66f2087fac62f4",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "famagusta-turkish-cypriot-mayoral-election-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "famagusta-mayoral-election",
+        "source_story_id": "famagusta-turkish-cypriot-mayoral-election-2026-12-06",
+        "url": "articles/2026-12-07-midday/famagusta-mayoral-election.html"
+      }
+    },
+    {
+      "id": "ecd230b5ca50c89aad6c37b9e74c123e3d501ee6cdbea6e7a1b4c8ad9b7ac838",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "goni-alonso-split",
+        "source_story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
+        "url": "articles/2026-12-07-midday/goni-alonso-split.html"
+      }
+    },
+    {
+      "id": "fdc23700499d243fd8a75d9d9c2dd5849c3b70effd8511336a399d8f5ba0e51e",
+      "kind": "provenance",
+      "at": "2026-12-07T11:36:48.916780+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "riyadh-al-faisaliah-tower-strike-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-midday",
+        "article_id": "riyadh-al-faisaliah-strike",
+        "source_story_id": "riyadh-al-faisaliah-tower-strike-2026-12-07",
+        "url": "articles/2026-12-07-midday/riyadh-al-faisaliah-strike.html"
       }
     }
   ],
@@ -612,16 +967,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Το Ρεπουμπλικανικό Τουρκικό Κόμμα βγήκε πρώτο στα κατεχόμενα, με 25 από τις 50 έδρες στα σχεδόν πλήρη αποτελέσματα. Η πρωτιά του δίνει την πρωτοβουλία των συζητήσεων, αλλά για πλειοψηφία χρειάζεται στήριξη από άλλους. Οι πρώτες δημόσιες δεσμεύσεις θα δείξουν αν αυτή η στήριξη μπορεί να εξασφαλιστεί. Στον κυπριακό αθλητισμό, τα πρόσθετα κονδύλια του ΚΟΑ αφορούν ομοσπονδίες και προσφυγικά σωματεία. Για όσους πρέπει να καλύψουν δαπάνες πριν κλείσει η χρονιά, σημασία έχει πότε θα γίνουν οι πληρωμές. Το επόμενο ελέγξιμο βήμα είναι να ανακοινωθούν οι δικαιούχοι και το χρονοδιάγραμμα καταβολής.",
+        "text": "Μετά την κάλπη στα κατεχόμενα, η Άγκυρα δηλώνει ότι θα διατηρήσει τον στενό συντονισμό με τη διοίκηση που θα σχηματιστεί. Το πρώτο κόμμα χρειάζεται στήριξη για πλειοψηφία, οπότε μένει να φανεί ποιες προτεραιότητες θα συμφωνήσουν οι εταίροι και αν θα δώσουν κοινό στίγμα για τις συνομιλίες. Στην Πάφο, η πενθήμερη κράτηση του 23χρονου δίνει χρόνο για ανακρίσεις. Για τον ίδιο, το επόμενο κρίσιμο βήμα είναι αν η Αστυνομία θα ζητήσει παράταση της κράτησης ή αν θα προκύψει νέα δικαστική απόφαση.",
         "story_ids": [
           "northern-cyprus-legislative-election-2026-12-06",
-          "cyprus-koa-sports-grants-budget-2026-12-07"
+          "paphos-suspected-contract-killings-third-arrest-2026-12-06"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-07T05:33:59.833052+00:00",
-  "updated_at": "2026-12-07T05:33:59.833052+00:00",
-  "input_sha256": "653604023636661feccf60ea0da7d7133d380ad018e91d8411a728298e61db88"
+  "updated_at": "2026-12-07T11:40:08.596963+00:00",
+  "input_sha256": "45a2e2afa55e46c54e58d2d1ae2c0293ff6f5e61f49382c02880a659715e22b5"
 }

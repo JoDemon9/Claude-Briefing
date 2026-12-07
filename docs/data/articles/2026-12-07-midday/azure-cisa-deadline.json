@@ -1,0 +1,76 @@
+{
+  "analysis_sources": [
+    "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability"
+  ],
+  "category": "Διεθνή",
+  "change_status": "NEW",
+  "daily": {
+    "events": [],
+    "priority": 4,
+    "section": "world"
+  },
+  "delta_update": "Η υπόθεση αφορά αναφερόμενη εκμετάλλευση και συγκεκριμένη προθεσμία για τις αρμόδιες αμερικανικές υπηρεσίες.",
+  "driver_tags": [
+    "cybersecurity",
+    "technology",
+    "microsoft"
+  ],
+  "edition_id": "2026-12-07-midday",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Η CISA όρισε προθεσμία για την ευπάθεια στην υπηρεσία διαχείρισης API του Azure",
+  "id": "azure-cisa-deadline",
+  "image": {
+    "alt": "CISA warns of actively exploited Microsoft Azure vulnerability",
+    "attribution": "BleepingComputer",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · CISA warns of actively exploited Microsoft Azure vulnerability · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability",
+    "original_url": "https://www.bleepstatic.com/content/hl-images/2026/12/07/Microsoft-Azure.jpg",
+    "retrieved_at": "2026-12-07T10:21:35.729536+00:00",
+    "source_review": {
+      "checked_at": "2026-12-07T10:21:35.729536+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "4353b3796967e3da",
+      "rights_basis": "publisher-attribution",
+      "sha256": "b65ddbac8add251117f986f1529b17ea63a4582259132762f1f9a45e604e45ca"
+    },
+    "source_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability",
+    "url": "assets/editorial/source/b65ddbac8add251117f986f1529b17ea63a4582259132762f1f9a45e604e45ca.webp"
+  },
+  "mechanics_and_incentives": "Η αποκατάσταση της ευπάθειας περιορίζει τη δυνατότητα νέας εκμετάλλευσης. Δεν απαντά αν είχαν ήδη κλαπεί διαπιστευτήρια ή αν χρησιμοποιήθηκαν πριν από την αποκατάσταση.",
+  "published_at": "2026-12-07T11:36:48.916780+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "scenarios": {
+    "alternative_case": "Αν εντοπιστεί τέτοια χρήση, μένει να αποσαφηνιστεί η έκτασή της ανά οργανισμό.",
+    "base_case": "Αν δεν εντοπιστεί μη εξουσιοδοτημένη χρήση, δεν τεκμηριώνεται πρόσθετη επίπτωση.",
+    "watch_next": "Τυχόν επίσημες ενημερώσεις για επιβεβαιωμένη πρόσβαση ή έκθεση δεδομένων."
+  },
+  "second_order_effects": "Οι οργανισμοί πρέπει να διακρίνουν την αποκατάσταση της υπηρεσίας από τη διερεύνηση τυχόν διαρροής στη δική τους εγκατάσταση.",
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η αμερικανική CISA ζήτησε από ομοσπονδιακές πολιτικές υπηρεσίες να λάβουν μέτρα έως τις 7 Δεκεμβρίου για ευπάθεια στο Azure API Management, η οποία χρησιμοποιήθηκε για κλοπή διαπιστευτηρίων, αναφέρει το BleepingComputer. Η εθνική αρχή ασφάλειας της Νορβηγίας ανέφερε επιθέσεις με στόχο ενεργειακές εταιρείες, μεταξύ τους τις Equinor και Skagerak Energi. Η Microsoft είχε ήδη λάβει μέτρα για την ευπάθεια."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-07T09:34:17+00:00",
+      "publisher": "BleepingComputer",
+      "reporting_group": "BleepingComputer",
+      "retrieved_at": "2026-12-07T10:21:22.879157+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+  "story_identity": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+  "summary": "Η αμερικανική CISA ζήτησε από ομοσπονδιακές πολιτικές υπηρεσίες να λάβουν μέτρα έως τις 7 Δεκεμβρίου για ευπάθεια στο Azure API Management, η οποία χρησιμοποιήθηκε για κλοπή διαπιστευτηρίων, αναφέρει το BleepingComputer. Η εθνική αρχή ασφάλειας της Νορβηγίας ανέφερε επιθέσεις με στόχο ενεργειακές εταιρείες, μεταξύ τους τις Equinor και Skagerak Energi. Η Microsoft είχε ήδη λάβει μέτρα για την ευπάθεια.",
+  "updated_at": "2026-12-07T11:36:48.916780+00:00",
+  "url": "articles/2026-12-07-midday/azure-cisa-deadline.html"
+}
