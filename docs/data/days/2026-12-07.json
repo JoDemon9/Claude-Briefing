@@ -16,13 +16,38 @@
       "type": "midday",
       "url": "midday/2026-12-07.html",
       "published_at": "2026-12-07T11:36:48.916780+00:00"
+    },
+    {
+      "id": "2026-12-07-evening",
+      "type": "evening",
+      "url": "evening/2026-12-07.html",
+      "published_at": "2026-12-07T17:28:53.034094+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "northern-cyprus-legislative-election-2026-12-06",
+  "missing_slots": [],
+  "lead_story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
   "stories": [
+    {
+      "story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+      "first_seen_at": "2026-12-07T17:28:53.034094+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "cyprus-schengen-green-line",
+          "source_story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+          "url": "articles/2026-12-07-evening/cyprus-schengen-green-line.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "cyprus-schengen-green-line",
+        "source_story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+        "url": "articles/2026-12-07-evening/cyprus-schengen-green-line.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
     {
       "story_id": "northern-cyprus-legislative-election-2026-12-06",
       "first_seen_at": "2026-12-07T05:31:51.785631+00:00",
@@ -39,16 +64,43 @@
           "article_id": "northern-cyprus-vote",
           "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
           "url": "articles/2026-12-07-midday/northern-cyprus-vote.html"
+        },
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "northern-cyprus-vote",
+          "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+          "url": "articles/2026-12-07-evening/northern-cyprus-vote.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-midday",
+        "edition_id": "2026-12-07-evening",
         "article_id": "northern-cyprus-vote",
         "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
-        "url": "articles/2026-12-07-midday/northern-cyprus-vote.html"
+        "url": "articles/2026-12-07-evening/northern-cyprus-vote.html"
       },
       "section": "cyprus",
       "priority": 1
+    },
+    {
+      "story_id": "aykut-sons-arrest-warrants-clarification-2026-12-07",
+      "first_seen_at": "2026-12-07T17:28:53.034094+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "aykut-sons-warrants",
+          "source_story_id": "aykut-sons-arrest-warrants-clarification-2026-12-07",
+          "url": "articles/2026-12-07-evening/aykut-sons-warrants.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "aykut-sons-warrants",
+        "source_story_id": "aykut-sons-arrest-warrants-clarification-2026-12-07",
+        "url": "articles/2026-12-07-evening/aykut-sons-warrants.html"
+      },
+      "section": "cyprus",
+      "priority": 2
     },
     {
       "story_id": "famagusta-turkish-cypriot-mayoral-election-2026-12-06",
@@ -87,13 +139,19 @@
           "article_id": "paphos-remand",
           "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
           "url": "articles/2026-12-07-midday/paphos-remand.html"
+        },
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "paphos-remand",
+          "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+          "url": "articles/2026-12-07-evening/paphos-remand.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-midday",
+        "edition_id": "2026-12-07-evening",
         "article_id": "paphos-remand",
         "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
-        "url": "articles/2026-12-07-midday/paphos-remand.html"
+        "url": "articles/2026-12-07-evening/paphos-remand.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -115,6 +173,27 @@
         "article_id": "cyprus-competition-forum",
         "source_story_id": "cyprus-competition-policy-forum-2026-12-07",
         "url": "articles/2026-12-07-midday/cyprus-competition-forum.html"
+      },
+      "section": "cyprus",
+      "priority": 3
+    },
+    {
+      "story_id": "evrychou-lpg-fire-road-closure-2026-12-07",
+      "first_seen_at": "2026-12-07T17:28:53.034094+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "evrychou-fire",
+          "source_story_id": "evrychou-lpg-fire-road-closure-2026-12-07",
+          "url": "articles/2026-12-07-evening/evrychou-fire.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "evrychou-fire",
+        "source_story_id": "evrychou-lpg-fire-road-closure-2026-12-07",
+        "url": "articles/2026-12-07-evening/evrychou-fire.html"
       },
       "section": "cyprus",
       "priority": 3
@@ -177,13 +256,40 @@
           "article_id": "azure-cisa-deadline",
           "source_story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
           "url": "articles/2026-12-07-midday/azure-cisa-deadline.html"
+        },
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "azure-cisa-deadline",
+          "source_story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+          "url": "articles/2026-12-07-evening/azure-cisa-deadline.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-midday",
+        "edition_id": "2026-12-07-evening",
         "article_id": "azure-cisa-deadline",
         "source_story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
-        "url": "articles/2026-12-07-midday/azure-cisa-deadline.html"
+        "url": "articles/2026-12-07-evening/azure-cisa-deadline.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "us-exchanges-extended-trading-23-5-2026-12-07",
+      "first_seen_at": "2026-12-07T17:28:53.034094+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "us-exchanges-extended-hours",
+          "source_story_id": "us-exchanges-extended-trading-23-5-2026-12-07",
+          "url": "articles/2026-12-07-evening/us-exchanges-extended-hours.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "us-exchanges-extended-hours",
+        "source_story_id": "us-exchanges-extended-trading-23-5-2026-12-07",
+        "url": "articles/2026-12-07-evening/us-exchanges-extended-hours.html"
       },
       "section": "world",
       "priority": 4
@@ -198,13 +304,19 @@
           "article_id": "norway-budget-support",
           "source_story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
           "url": "articles/2026-12-07-midday/norway-budget-support.html"
+        },
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "norway-budget-support",
+          "source_story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
+          "url": "articles/2026-12-07-evening/norway-budget-support.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-midday",
+        "edition_id": "2026-12-07-evening",
         "article_id": "norway-budget-support",
         "source_story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
-        "url": "articles/2026-12-07-midday/norway-budget-support.html"
+        "url": "articles/2026-12-07-evening/norway-budget-support.html"
       },
       "section": "world",
       "priority": 5
@@ -231,6 +343,27 @@
       "priority": 5
     },
     {
+      "story_id": "zelenskyy-burnham-downing-street-meeting-2026-12-07",
+      "first_seen_at": "2026-12-07T17:28:53.034094+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "zelenskyy-burnham-meeting",
+          "source_story_id": "zelenskyy-burnham-downing-street-meeting-2026-12-07",
+          "url": "articles/2026-12-07-evening/zelenskyy-burnham-meeting.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "zelenskyy-burnham-meeting",
+        "source_story_id": "zelenskyy-burnham-downing-street-meeting-2026-12-07",
+        "url": "articles/2026-12-07-evening/zelenskyy-burnham-meeting.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
       "story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
       "first_seen_at": "2026-12-07T05:31:51.785631+00:00",
       "last_substantive_at": null,
@@ -246,13 +379,19 @@
           "article_id": "malaysia-myanmar-returns",
           "source_story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
           "url": "articles/2026-12-07-midday/malaysia-myanmar-returns.html"
+        },
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "malaysia-myanmar-returns",
+          "source_story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
+          "url": "articles/2026-12-07-evening/malaysia-myanmar-returns.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-midday",
+        "edition_id": "2026-12-07-evening",
         "article_id": "malaysia-myanmar-returns",
         "source_story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
-        "url": "articles/2026-12-07-midday/malaysia-myanmar-returns.html"
+        "url": "articles/2026-12-07-evening/malaysia-myanmar-returns.html"
       },
       "section": "world",
       "priority": 6
@@ -267,13 +406,19 @@
           "article_id": "goni-alonso-split",
           "source_story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
           "url": "articles/2026-12-07-midday/goni-alonso-split.html"
+        },
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "goni-alonso-split",
+          "source_story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
+          "url": "articles/2026-12-07-evening/goni-alonso-split.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-midday",
+        "edition_id": "2026-12-07-evening",
         "article_id": "goni-alonso-split",
         "source_story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
-        "url": "articles/2026-12-07-midday/goni-alonso-split.html"
+        "url": "articles/2026-12-07-evening/goni-alonso-split.html"
       },
       "section": "sports",
       "priority": 6
@@ -288,13 +433,19 @@
           "article_id": "filer-pace",
           "source_story_id": "england-cricket-lauren-filer-pace-2026-12-07",
           "url": "articles/2026-12-07-midday/filer-pace.html"
+        },
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "filer-pace",
+          "source_story_id": "england-cricket-lauren-filer-pace-2026-12-07",
+          "url": "articles/2026-12-07-evening/filer-pace.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-07-midday",
+        "edition_id": "2026-12-07-evening",
         "article_id": "filer-pace",
         "source_story_id": "england-cricket-lauren-filer-pace-2026-12-07",
-        "url": "articles/2026-12-07-midday/filer-pace.html"
+        "url": "articles/2026-12-07-evening/filer-pace.html"
       },
       "section": "sports",
       "priority": 7
@@ -324,6 +475,27 @@
         "url": "articles/2026-12-07-midday/riyadh-al-faisaliah-strike.html"
       },
       "section": "world",
+      "priority": 7
+    },
+    {
+      "story_id": "uefa-nations-league-finals-england-host-2026-12-07",
+      "first_seen_at": "2026-12-07T17:28:53.034094+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-07-evening",
+          "article_id": "nations-league-finals-host",
+          "source_story_id": "uefa-nations-league-finals-england-host-2026-12-07",
+          "url": "articles/2026-12-07-evening/nations-league-finals-host.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "nations-league-finals-host",
+        "source_story_id": "uefa-nations-league-finals-england-host-2026-12-07",
+        "url": "articles/2026-12-07-evening/nations-league-finals-host.html"
+      },
+      "section": "sports",
       "priority": 7
     },
     {
@@ -759,6 +931,188 @@
         "source_story_id": "riyadh-al-faisaliah-tower-strike-2026-12-07",
         "url": "articles/2026-12-07-midday/riyadh-al-faisaliah-strike.html"
       }
+    },
+    {
+      "id": "06fe6945a524109c87e646497609d736974ec2339b118e425ce7b2d114ae03cd",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-exchanges-extended-trading-23-5-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "us-exchanges-extended-hours",
+        "source_story_id": "us-exchanges-extended-trading-23-5-2026-12-07",
+        "url": "articles/2026-12-07-evening/us-exchanges-extended-hours.html"
+      }
+    },
+    {
+      "id": "0716213c80c6746bbd0bb4790e7662fafdb331161add831fac23423230f0219d",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "goni-alonso-split",
+        "source_story_id": "padel-aimar-goni-edu-alonso-split-2026-12-07",
+        "url": "articles/2026-12-07-evening/goni-alonso-split.html"
+      }
+    },
+    {
+      "id": "0d9032e8ce5078849bfadb51638ef5d5c4266086d6faed309f4671dc908ae9e1",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "norway-budget-support",
+        "source_story_id": "norway-2027-budget-parliamentary-support-2026-12-07",
+        "url": "articles/2026-12-07-evening/norway-budget-support.html"
+      }
+    },
+    {
+      "id": "2936533a928c702b0a94ec6ac9a04a136625f3b3614c2a02c0d892bdb4708cc1",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "england-cricket-lauren-filer-pace-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "filer-pace",
+        "source_story_id": "england-cricket-lauren-filer-pace-2026-12-07",
+        "url": "articles/2026-12-07-evening/filer-pace.html"
+      }
+    },
+    {
+      "id": "395161243435445c7402562dd4fb2afeb7cb5c9aa30db245ae15e483339c6c81",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "azure-cisa-deadline",
+        "source_story_id": "microsoft-azure-apim-cisa-deadline-2026-12-07",
+        "url": "articles/2026-12-07-evening/azure-cisa-deadline.html"
+      }
+    },
+    {
+      "id": "489d0b1bc8a43f8fdadeba3f02cba37d6b9a30da951677b885f2e6f7332fc9dc",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "malaysia-myanmar-returns",
+        "source_story_id": "malaysia-myanmar-second-repatriation-round-2026-12-07",
+        "url": "articles/2026-12-07-evening/malaysia-myanmar-returns.html"
+      }
+    },
+    {
+      "id": "53c34bf4e59788d07dba2c59369e0a20b52cdbb16974c02d6bdd18ecde7d5f0e",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "evrychou-lpg-fire-road-closure-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "evrychou-fire",
+        "source_story_id": "evrychou-lpg-fire-road-closure-2026-12-07",
+        "url": "articles/2026-12-07-evening/evrychou-fire.html"
+      }
+    },
+    {
+      "id": "73f8c74652a2fb681c98c11d1cc17825da55b3fb596c0b69121814f323406596",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "aykut-sons-arrest-warrants-clarification-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "aykut-sons-warrants",
+        "source_story_id": "aykut-sons-arrest-warrants-clarification-2026-12-07",
+        "url": "articles/2026-12-07-evening/aykut-sons-warrants.html"
+      }
+    },
+    {
+      "id": "8a0bced603eec1ca700a4ee2a0f05824a6250088cf6b8f6aa06e94552fd60cee",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "cyprus-schengen-green-line",
+        "source_story_id": "cyprus-schengen-green-line-ioannides-2026-12-06",
+        "url": "articles/2026-12-07-evening/cyprus-schengen-green-line.html"
+      }
+    },
+    {
+      "id": "9b5f154a6f9e06b65b20b573b67cbe9590aae722aa19bc48ea18cf0e4c84de09",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "paphos-remand",
+        "source_story_id": "paphos-suspected-contract-killings-third-arrest-2026-12-06",
+        "url": "articles/2026-12-07-evening/paphos-remand.html"
+      }
+    },
+    {
+      "id": "aa32ab70f284e7386402ec018fe7c4ef60e1315dc4f9f6a3a4aa7ed68fdf5304",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "northern-cyprus-legislative-election-2026-12-06",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "northern-cyprus-vote",
+        "source_story_id": "northern-cyprus-legislative-election-2026-12-06",
+        "url": "articles/2026-12-07-evening/northern-cyprus-vote.html"
+      }
+    },
+    {
+      "id": "c4def0867ae7a5aaf8d17ef5df376bd70b012a52a69c4ee7db59f213aee9d8db",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "zelenskyy-burnham-downing-street-meeting-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "zelenskyy-burnham-meeting",
+        "source_story_id": "zelenskyy-burnham-downing-street-meeting-2026-12-07",
+        "url": "articles/2026-12-07-evening/zelenskyy-burnham-meeting.html"
+      }
+    },
+    {
+      "id": "f5ad09ebe9d447159542781fd61ad56ae7553ab227e471bc43ed9099f24e3a30",
+      "kind": "provenance",
+      "at": "2026-12-07T17:28:53.034094+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "uefa-nations-league-finals-england-host-2026-12-07",
+      "origin": {
+        "edition_id": "2026-12-07-evening",
+        "article_id": "nations-league-finals-host",
+        "source_story_id": "uefa-nations-league-finals-england-host-2026-12-07",
+        "url": "articles/2026-12-07-evening/nations-league-finals-host.html"
+      }
     }
   ],
   "opportunities": [
@@ -967,16 +1321,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Μετά την κάλπη στα κατεχόμενα, η Άγκυρα δηλώνει ότι θα διατηρήσει τον στενό συντονισμό με τη διοίκηση που θα σχηματιστεί. Το πρώτο κόμμα χρειάζεται στήριξη για πλειοψηφία, οπότε μένει να φανεί ποιες προτεραιότητες θα συμφωνήσουν οι εταίροι και αν θα δώσουν κοινό στίγμα για τις συνομιλίες. Στην Πάφο, η πενθήμερη κράτηση του 23χρονου δίνει χρόνο για ανακρίσεις. Για τον ίδιο, το επόμενο κρίσιμο βήμα είναι αν η Αστυνομία θα ζητήσει παράταση της κράτησης ή αν θα προκύψει νέα δικαστική απόφαση.",
+        "text": "Η Λευκωσία δηλώνει έτοιμη να απαντήσει στις ερωτήσεις των κρατών μελών για τους ελέγχους στην Πράσινη Γραμμή. Το πρακτικό ζήτημα για όσους περνούν τακτικά είναι τι θα προβλέπεται στα σημεία διέλευσης, ιδίως στις Βάσεις. Αυτό θα φανεί όταν παρουσιαστούν οι ρυθμίσεις και οι απαντήσεις των κρατών μελών. Στην υπόθεση Αϊκούτ, ο υπουργός Δικαιοσύνης διευκρινίζει ότι η συμφωνία για τη μεταφορά του πατέρα στο Ισραήλ δεν κάλυψε τα εντάλματα για τους γιους του. Το επόμενο ελέγξιμο βήμα είναι αν θα υπάρξει επίσημη ενημέρωση για την εκτέλεσή τους.",
         "story_ids": [
-          "northern-cyprus-legislative-election-2026-12-06",
-          "paphos-suspected-contract-killings-third-arrest-2026-12-06"
+          "cyprus-schengen-green-line-ioannides-2026-12-06",
+          "aykut-sons-arrest-warrants-clarification-2026-12-07"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-07T05:33:59.833052+00:00",
-  "updated_at": "2026-12-07T11:40:08.596963+00:00",
-  "input_sha256": "45a2e2afa55e46c54e58d2d1ae2c0293ff6f5e61f49382c02880a659715e22b5"
+  "updated_at": "2026-12-07T17:36:03.666454+00:00",
+  "input_sha256": "2d6c09ea46d8f243a9315db802f05c9c2fbe38abd5c3f853c67f35f061e6c271"
 }
