@@ -16,13 +16,38 @@
       "type": "midday",
       "url": "midday/2026-12-12.html",
       "published_at": "2026-12-12T11:35:41.158249+00:00"
+    },
+    {
+      "id": "2026-12-12-evening",
+      "type": "evening",
+      "url": "evening/2026-12-12.html",
+      "published_at": "2026-12-12T17:34:13.731933+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "eu-russia-22nd-sanctions-package-2026-12-12",
+  "missing_slots": [],
+  "lead_story_id": "belgium-de-wever-resignation-budget-2027-2026-12-12",
   "stories": [
+    {
+      "story_id": "belgium-de-wever-resignation-budget-2027-2026-12-12",
+      "first_seen_at": "2026-12-12T17:34:13.731933+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "belgium-budget-resignation",
+          "source_story_id": "belgium-de-wever-resignation-budget-2027-2026-12-12",
+          "url": "articles/2026-12-12-evening/belgium-budget-resignation.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "belgium-budget-resignation",
+        "source_story_id": "belgium-de-wever-resignation-budget-2027-2026-12-12",
+        "url": "articles/2026-12-12-evening/belgium-budget-resignation.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "cyprus-great-sea-interconnector-imf-study-2026-12-12",
       "first_seen_at": "2026-12-12T05:33:04.875925+00:00",
@@ -60,13 +85,19 @@
           "article_id": "eu-russia-22nd-sanctions-package-2026-12-12",
           "source_story_id": "eu-russia-22nd-sanctions-package-2026-12-12",
           "url": "articles/2026-12-12-midday/eu-russia-22nd-sanctions-package-2026-12-12.html"
+        },
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "eu-russia-22nd-sanctions-package-2026-12-12",
+          "source_story_id": "eu-russia-22nd-sanctions-package-2026-12-12",
+          "url": "articles/2026-12-12-evening/eu-russia-22nd-sanctions-package-2026-12-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-12-midday",
+        "edition_id": "2026-12-12-evening",
         "article_id": "eu-russia-22nd-sanctions-package-2026-12-12",
         "source_story_id": "eu-russia-22nd-sanctions-package-2026-12-12",
-        "url": "articles/2026-12-12-midday/eu-russia-22nd-sanctions-package-2026-12-12.html"
+        "url": "articles/2026-12-12-evening/eu-russia-22nd-sanctions-package-2026-12-12.html"
       },
       "section": "world",
       "priority": 1
@@ -87,13 +118,19 @@
           "article_id": "eac-fuel-tender",
           "source_story_id": "eac-fuel-oil-tender-interim-suspension-2026-12-12",
           "url": "articles/2026-12-12-midday/eac-fuel-tender.html"
+        },
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "eac-fuel-tender",
+          "source_story_id": "eac-fuel-oil-tender-interim-suspension-2026-12-12",
+          "url": "articles/2026-12-12-evening/eac-fuel-tender.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-12-midday",
+        "edition_id": "2026-12-12-evening",
         "article_id": "eac-fuel-tender",
         "source_story_id": "eac-fuel-oil-tender-interim-suspension-2026-12-12",
-        "url": "articles/2026-12-12-midday/eac-fuel-tender.html"
+        "url": "articles/2026-12-12-evening/eac-fuel-tender.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -114,13 +151,40 @@
           "article_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
           "source_story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
           "url": "articles/2026-12-12-midday/ukraine-holiday-ceasefire-proposals-2026-12-11.html"
+        },
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+          "source_story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+          "url": "articles/2026-12-12-evening/ukraine-holiday-ceasefire-proposals-2026-12-11.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-12-midday",
+        "edition_id": "2026-12-12-evening",
         "article_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
         "source_story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
-        "url": "articles/2026-12-12-midday/ukraine-holiday-ceasefire-proposals-2026-12-11.html"
+        "url": "articles/2026-12-12-evening/ukraine-holiday-ceasefire-proposals-2026-12-11.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "yemen-coalition-strikes-2026-12-11",
+      "first_seen_at": "2026-12-12T17:34:13.731933+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "yemen-coalition-strikes-2026-12-11",
+          "source_story_id": "yemen-coalition-strikes-2026-12-11",
+          "url": "articles/2026-12-12-evening/yemen-coalition-strikes-2026-12-11.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "yemen-coalition-strikes-2026-12-11",
+        "source_story_id": "yemen-coalition-strikes-2026-12-11",
+        "url": "articles/2026-12-12-evening/yemen-coalition-strikes-2026-12-11.html"
       },
       "section": "world",
       "priority": 2
@@ -135,13 +199,19 @@
           "article_id": "european-airline-passenger-data-incidents-2026-12-12",
           "source_story_id": "european-airline-passenger-data-incidents-2026-12-12",
           "url": "articles/2026-12-12-midday/european-airline-passenger-data-incidents-2026-12-12.html"
+        },
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "european-airline-passenger-data-incidents-2026-12-12",
+          "source_story_id": "european-airline-passenger-data-incidents-2026-12-12",
+          "url": "articles/2026-12-12-evening/european-airline-passenger-data-incidents-2026-12-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-12-midday",
+        "edition_id": "2026-12-12-evening",
         "article_id": "european-airline-passenger-data-incidents-2026-12-12",
         "source_story_id": "european-airline-passenger-data-incidents-2026-12-12",
-        "url": "articles/2026-12-12-midday/european-airline-passenger-data-incidents-2026-12-12.html"
+        "url": "articles/2026-12-12-evening/european-airline-passenger-data-incidents-2026-12-12.html"
       },
       "section": "world",
       "priority": 3
@@ -163,6 +233,27 @@
         "article_id": "famagusta-remand-hearing",
         "source_story_id": "famagusta-alleged-staged-crash-remand-hearing-2026-12-12",
         "url": "articles/2026-12-12-morning/famagusta-remand-hearing.html"
+      },
+      "section": "cyprus",
+      "priority": 3
+    },
+    {
+      "story_id": "kfikv-loan-interest-consent-deadline-2026-12-31",
+      "first_seen_at": "2026-12-12T17:34:13.731933+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "kfikv-interest-consent",
+          "source_story_id": "kfikv-loan-interest-consent-deadline-2026-12-31",
+          "url": "articles/2026-12-12-evening/kfikv-interest-consent.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "kfikv-interest-consent",
+        "source_story_id": "kfikv-loan-interest-consent-deadline-2026-12-31",
+        "url": "articles/2026-12-12-evening/kfikv-interest-consent.html"
       },
       "section": "cyprus",
       "priority": 3
@@ -204,16 +295,64 @@
           "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
           "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
           "url": "articles/2026-12-12-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+        },
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "url": "articles/2026-12-12-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-12-midday",
+        "edition_id": "2026-12-12-evening",
         "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
         "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
-        "url": "articles/2026-12-12-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+        "url": "articles/2026-12-12-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
       },
       "section": "cyprus",
       "priority": 4
+    },
+    {
+      "story_id": "edek-15th-congress-christodoulou-makri-2026-12-12",
+      "first_seen_at": "2026-12-12T17:34:13.731933+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "edek-congress-makri",
+          "source_story_id": "edek-15th-congress-christodoulou-makri-2026-12-12",
+          "url": "articles/2026-12-12-evening/edek-congress-makri.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "edek-congress-makri",
+        "source_story_id": "edek-15th-congress-christodoulou-makri-2026-12-12",
+        "url": "articles/2026-12-12-evening/edek-congress-makri.html"
+      },
+      "section": "cyprus",
+      "priority": 4
+    },
+    {
+      "story_id": "paralimni-escape-investigation-2026-12-12",
+      "first_seen_at": "2026-12-12T17:34:13.731933+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "paralimni-escape-investigation",
+          "source_story_id": "paralimni-escape-investigation-2026-12-12",
+          "url": "articles/2026-12-12-evening/paralimni-escape-investigation.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "paralimni-escape-investigation",
+        "source_story_id": "paralimni-escape-investigation-2026-12-12",
+        "url": "articles/2026-12-12-evening/paralimni-escape-investigation.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "raouna-eu-enlargement-veto-rights-2026-12-11",
@@ -267,13 +406,19 @@
           "article_id": "yamal-barcelona-workload-return-2026-12-12",
           "source_story_id": "yamal-barcelona-workload-return-2026-12-12",
           "url": "articles/2026-12-12-midday/yamal-barcelona-workload-return-2026-12-12.html"
+        },
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "yamal-barcelona-workload-return-2026-12-12",
+          "source_story_id": "yamal-barcelona-workload-return-2026-12-12",
+          "url": "articles/2026-12-12-evening/yamal-barcelona-workload-return-2026-12-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-12-midday",
+        "edition_id": "2026-12-12-evening",
         "article_id": "yamal-barcelona-workload-return-2026-12-12",
         "source_story_id": "yamal-barcelona-workload-return-2026-12-12",
-        "url": "articles/2026-12-12-midday/yamal-barcelona-workload-return-2026-12-12.html"
+        "url": "articles/2026-12-12-evening/yamal-barcelona-workload-return-2026-12-12.html"
       },
       "section": "sports",
       "priority": 6
@@ -369,13 +514,19 @@
           "article_id": "triay-brea-honour",
           "source_story_id": "padel-triay-brea-2026-season-award-2026-12-11",
           "url": "articles/2026-12-12-midday/triay-brea-honour.html"
+        },
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "triay-brea-honour",
+          "source_story_id": "padel-triay-brea-2026-season-award-2026-12-11",
+          "url": "articles/2026-12-12-evening/triay-brea-honour.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-12-midday",
+        "edition_id": "2026-12-12-evening",
         "article_id": "triay-brea-honour",
         "source_story_id": "padel-triay-brea-2026-season-award-2026-12-11",
-        "url": "articles/2026-12-12-midday/triay-brea-honour.html"
+        "url": "articles/2026-12-12-evening/triay-brea-honour.html"
       },
       "section": "sports",
       "priority": 10
@@ -417,13 +568,19 @@
           "article_id": "rugby-head-injury-claims",
           "source_story_id": "rugby-head-injury-claims-dismissed-2026-12-11",
           "url": "articles/2026-12-12-midday/rugby-head-injury-claims.html"
+        },
+        {
+          "edition_id": "2026-12-12-evening",
+          "article_id": "rugby-head-injury-claims",
+          "source_story_id": "rugby-head-injury-claims-dismissed-2026-12-11",
+          "url": "articles/2026-12-12-evening/rugby-head-injury-claims.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-12-midday",
+        "edition_id": "2026-12-12-evening",
         "article_id": "rugby-head-injury-claims",
         "source_story_id": "rugby-head-injury-claims-dismissed-2026-12-11",
-        "url": "articles/2026-12-12-midday/rugby-head-injury-claims.html"
+        "url": "articles/2026-12-12-evening/rugby-head-injury-claims.html"
       },
       "section": "sports",
       "priority": 12
@@ -779,6 +936,188 @@
         "source_story_id": "cyprus-great-sea-interconnector-imf-study-2026-12-12",
         "url": "articles/2026-12-12-midday/interconnector-imf.html"
       }
+    },
+    {
+      "id": "0163903783ca381d668688bb973ae41dbcf074451c71ba9bc8e249a4af08fedf",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "padel-triay-brea-2026-season-award-2026-12-11",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "triay-brea-honour",
+        "source_story_id": "padel-triay-brea-2026-season-award-2026-12-11",
+        "url": "articles/2026-12-12-evening/triay-brea-honour.html"
+      }
+    },
+    {
+      "id": "117ad9d86785460ac9ad3f2a9dd353fef2bfe99a15ff0ff9f523ce4ac4c237d8",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "yamal-barcelona-workload-return-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "yamal-barcelona-workload-return-2026-12-12",
+        "source_story_id": "yamal-barcelona-workload-return-2026-12-12",
+        "url": "articles/2026-12-12-evening/yamal-barcelona-workload-return-2026-12-12.html"
+      }
+    },
+    {
+      "id": "384f3cf3f770d321e6413220bfa31664b5f766559f18457670cfb6cb48fcf8ab",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "rugby-head-injury-claims-dismissed-2026-12-11",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "rugby-head-injury-claims",
+        "source_story_id": "rugby-head-injury-claims-dismissed-2026-12-11",
+        "url": "articles/2026-12-12-evening/rugby-head-injury-claims.html"
+      }
+    },
+    {
+      "id": "5f3394d85630220d2b9a218b59bf039ca91670a21d357fc35bcaec409ceb2c49",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-12-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+      }
+    },
+    {
+      "id": "954da9d4cf9ca6b9e513a73244b5d1d2f50023c5571c202676b641af43b58bc4",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "european-airline-passenger-data-incidents-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "european-airline-passenger-data-incidents-2026-12-12",
+        "source_story_id": "european-airline-passenger-data-incidents-2026-12-12",
+        "url": "articles/2026-12-12-evening/european-airline-passenger-data-incidents-2026-12-12.html"
+      }
+    },
+    {
+      "id": "96111c3fdfa20d69e7e843a9766be5d080db78f8de084d847d60b8875788ee8b",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "eac-fuel-oil-tender-interim-suspension-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "eac-fuel-tender",
+        "source_story_id": "eac-fuel-oil-tender-interim-suspension-2026-12-12",
+        "url": "articles/2026-12-12-evening/eac-fuel-tender.html"
+      }
+    },
+    {
+      "id": "9f45f7c0bb80fb3731fac776ef8f7ed88f37978f5c05b70ee815f65f8f010f76",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "paralimni-escape-investigation-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "paralimni-escape-investigation",
+        "source_story_id": "paralimni-escape-investigation-2026-12-12",
+        "url": "articles/2026-12-12-evening/paralimni-escape-investigation.html"
+      }
+    },
+    {
+      "id": "a1718246715f71f122a65834ad04d39f3ddb4eef63e8728a2f6eb02c4dc1b6fd",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "belgium-de-wever-resignation-budget-2027-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "belgium-budget-resignation",
+        "source_story_id": "belgium-de-wever-resignation-budget-2027-2026-12-12",
+        "url": "articles/2026-12-12-evening/belgium-budget-resignation.html"
+      }
+    },
+    {
+      "id": "bac48e77d354c980e821935969b82342dbc0792975ec73f53d85d843d3b44ca8",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+        "source_story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+        "url": "articles/2026-12-12-evening/ukraine-holiday-ceasefire-proposals-2026-12-11.html"
+      }
+    },
+    {
+      "id": "da1246d70f64c17e920e0b8cdfd9bf8df8f3d61e8613bd42733a914ebead78ee",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "yemen-coalition-strikes-2026-12-11",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "yemen-coalition-strikes-2026-12-11",
+        "source_story_id": "yemen-coalition-strikes-2026-12-11",
+        "url": "articles/2026-12-12-evening/yemen-coalition-strikes-2026-12-11.html"
+      }
+    },
+    {
+      "id": "e03d66d695680772b5a01e3b5b5cbfc6de939d03c7c114fd7c5933b4df3f7c39",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "eu-russia-22nd-sanctions-package-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "eu-russia-22nd-sanctions-package-2026-12-12",
+        "source_story_id": "eu-russia-22nd-sanctions-package-2026-12-12",
+        "url": "articles/2026-12-12-evening/eu-russia-22nd-sanctions-package-2026-12-12.html"
+      }
+    },
+    {
+      "id": "e900efbf23fbfffddf7a7bdf1cfa66a3519d6fbe394951e4876b850ce7d563d9",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "edek-15th-congress-christodoulou-makri-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "edek-congress-makri",
+        "source_story_id": "edek-15th-congress-christodoulou-makri-2026-12-12",
+        "url": "articles/2026-12-12-evening/edek-congress-makri.html"
+      }
+    },
+    {
+      "id": "fde0162dd1104fa72c59fe6e7e4b316393d9c4a708946b18f74981e9866a4f51",
+      "kind": "provenance",
+      "at": "2026-12-12T17:34:13.731933+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "kfikv-loan-interest-consent-deadline-2026-12-31",
+      "origin": {
+        "edition_id": "2026-12-12-evening",
+        "article_id": "kfikv-interest-consent",
+        "source_story_id": "kfikv-loan-interest-consent-deadline-2026-12-31",
+        "url": "articles/2026-12-12-evening/kfikv-interest-consent.html"
+      }
     }
   ],
   "opportunities": [
@@ -987,16 +1326,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Οι ευρωπαϊκές κυρώσεις κατά της Ρωσίας και ο κυπριακός προϋπολογισμός του 2027 περνούν από διαφορετικά φίλτρα έγκρισης. Η προκαταρκτική συμφωνία στην ΕΕ δείχνει ποιους μπορεί να αφορούν οι νέοι περιορισμοί, αλλά για αθλητικές και πολιτιστικές ομοσπονδίες οι πρακτικές συνέπειες θα κριθούν από το κείμενο που θα εξετάσουν τη Δευτέρα οι υπουργοί. Στην Κύπρο, η εισήγηση του Πολιτικού Γραφείου του ΑΚΕΛ ξεκαθαρίζει την κατεύθυνση της κομματικής ηγεσίας. Η απόφαση της Κεντρικής Επιτροπής θα δείξει τι γραμμή θα ακολουθήσει το κόμμα και η ψηφοφορία στη Βουλή αν ο προϋπολογισμός συγκεντρώνει πλειοψηφία.",
+        "text": "Στο Βέλγιο, το αδιέξοδο για τον προϋπολογισμό οδήγησε στην παραίτηση του πρωθυπουργού και άφησε την κυβέρνηση να χειρίζεται τις τρέχουσες υποθέσεις. Για όσους περιμένουν δημοσιονομικές αποφάσεις, το επόμενο ορόσημο είναι αν θα ανοίξουν νέες συνομιλίες με κοινή βάση για τον προϋπολογισμό. Στην Κύπρο, όσοι εμπίπτουν στο σχέδιο επιδότησης επιτοκίου του Κεντρικού Φορέα έχουν προθεσμία έως τις 31 Δεκεμβρίου για να ανανεώσουν τη συγκατάθεσή τους. Για αυτούς έχει σημασία ποιος θα προσκομίσει τα στοιχεία του δανείου: αν δεν υποβληθεί το έντυπο, η υποχρέωση προσκόμισης βεβαίωσης παραμένει στον αιτητή.",
         "story_ids": [
-          "eu-russia-22nd-sanctions-package-2026-12-12",
-          "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12"
+          "belgium-de-wever-resignation-budget-2027-2026-12-12",
+          "kfikv-loan-interest-consent-deadline-2026-12-31"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-12T05:35:22.485852+00:00",
-  "updated_at": "2026-12-12T11:38:26.293854+00:00",
-  "input_sha256": "7114c09c8750c607af0aa1076bb104b8b29f2fbfd3d02802ff3ff7857e58d265"
+  "updated_at": "2026-12-12T17:36:39.215027+00:00",
+  "input_sha256": "a95ed515b9a18e91b1f80d0c8a5df928ed0e2c3c8dd0491861b727aacd6e29f8"
 }
