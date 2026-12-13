@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-13.html",
       "published_at": "2026-12-13T05:30:06.605343+00:00"
+    },
+    {
+      "id": "2026-12-13-midday",
+      "type": "midday",
+      "url": "midday/2026-12-13.html",
+      "published_at": "2026-12-13T11:30:02.837801+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
-  "lead_story_id": "european-airline-passenger-data-incidents-2026-12-12",
+  "lead_story_id": "sudan-darfur-drought-conflict-hunger-2026-12-13",
   "stories": [
     {
       "story_id": "european-airline-passenger-data-incidents-2026-12-12",
@@ -40,6 +45,27 @@
       "priority": 1
     },
     {
+      "story_id": "sudan-darfur-drought-conflict-hunger-2026-12-13",
+      "first_seen_at": "2026-12-13T11:30:02.837801+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "darfur-drought-hunger",
+          "source_story_id": "sudan-darfur-drought-conflict-hunger-2026-12-13",
+          "url": "articles/2026-12-13-midday/darfur-drought-hunger.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "darfur-drought-hunger",
+        "source_story_id": "sudan-darfur-drought-conflict-hunger-2026-12-13",
+        "url": "articles/2026-12-13-midday/darfur-drought-hunger.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
       "story_id": "australia-meta-news-bargaining-levy-2026-12-12",
       "first_seen_at": "2026-12-13T05:30:06.605343+00:00",
       "last_substantive_at": null,
@@ -49,16 +75,64 @@
           "article_id": "australian-news-levy",
           "source_story_id": "australia-meta-news-bargaining-levy-2026-12-12",
           "url": "articles/2026-12-13-morning/australian-news-levy.html"
+        },
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "australian-news-levy",
+          "source_story_id": "australia-meta-news-bargaining-levy-2026-12-12",
+          "url": "articles/2026-12-13-midday/australian-news-levy.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-13-morning",
+        "edition_id": "2026-12-13-midday",
         "article_id": "australian-news-levy",
         "source_story_id": "australia-meta-news-bargaining-levy-2026-12-12",
-        "url": "articles/2026-12-13-morning/australian-news-levy.html"
+        "url": "articles/2026-12-13-midday/australian-news-levy.html"
       },
       "section": "world",
       "priority": 2
+    },
+    {
+      "story_id": "europe-russia-hybrid-threats-wsj-assessment-2026-12-13",
+      "first_seen_at": "2026-12-13T11:30:02.837801+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "europe-hybrid-threats",
+          "source_story_id": "europe-russia-hybrid-threats-wsj-assessment-2026-12-13",
+          "url": "articles/2026-12-13-midday/europe-hybrid-threats.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "europe-hybrid-threats",
+        "source_story_id": "europe-russia-hybrid-threats-wsj-assessment-2026-12-13",
+        "url": "articles/2026-12-13-midday/europe-hybrid-threats.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "first_seen_at": "2026-12-13T11:30:02.837801+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "url": "articles/2026-12-13-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-13-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "uk-house-prices-lloyds-november-2026",
@@ -70,13 +144,19 @@
           "article_id": "uk-house-prices",
           "source_story_id": "uk-house-prices-lloyds-november-2026",
           "url": "articles/2026-12-13-morning/uk-house-prices.html"
+        },
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "uk-house-prices",
+          "source_story_id": "uk-house-prices-lloyds-november-2026",
+          "url": "articles/2026-12-13-midday/uk-house-prices.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-13-morning",
+        "edition_id": "2026-12-13-midday",
         "article_id": "uk-house-prices",
         "source_story_id": "uk-house-prices-lloyds-november-2026",
-        "url": "articles/2026-12-13-morning/uk-house-prices.html"
+        "url": "articles/2026-12-13-midday/uk-house-prices.html"
       },
       "section": "world",
       "priority": 3
@@ -91,16 +171,64 @@
           "article_id": "australia-heatwave",
           "source_story_id": "australia-mainland-heatwave-warnings-2026-12-13",
           "url": "articles/2026-12-13-morning/australia-heatwave.html"
+        },
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "australia-heatwave",
+          "source_story_id": "australia-mainland-heatwave-warnings-2026-12-13",
+          "url": "articles/2026-12-13-midday/australia-heatwave.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-13-morning",
+        "edition_id": "2026-12-13-midday",
         "article_id": "australia-heatwave",
         "source_story_id": "australia-mainland-heatwave-warnings-2026-12-13",
-        "url": "articles/2026-12-13-morning/australia-heatwave.html"
+        "url": "articles/2026-12-13-midday/australia-heatwave.html"
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-yellow-storm-warning-2026-12-13",
+      "first_seen_at": "2026-12-13T11:30:02.837801+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "cyprus-storm-warning",
+          "source_story_id": "cyprus-yellow-storm-warning-2026-12-13",
+          "url": "articles/2026-12-13-midday/cyprus-storm-warning.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "cyprus-storm-warning",
+        "source_story_id": "cyprus-yellow-storm-warning-2026-12-13",
+        "url": "articles/2026-12-13-midday/cyprus-storm-warning.html"
+      },
+      "section": "cyprus",
+      "priority": 4
+    },
+    {
+      "story_id": "cyprus-limassol-offshore-earthquake-2026-12-13",
+      "first_seen_at": "2026-12-13T11:30:02.837801+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "limassol-offshore-earthquake",
+          "source_story_id": "cyprus-limassol-offshore-earthquake-2026-12-13",
+          "url": "articles/2026-12-13-midday/limassol-offshore-earthquake.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "limassol-offshore-earthquake",
+        "source_story_id": "cyprus-limassol-offshore-earthquake-2026-12-13",
+        "url": "articles/2026-12-13-midday/limassol-offshore-earthquake.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "vance-business-roundtable-inequality-2026-12-13",
@@ -124,6 +252,27 @@
       "priority": 5
     },
     {
+      "story_id": "boxing-bivol-smith-title-defence-2026-12-13",
+      "first_seen_at": "2026-12-13T11:30:02.837801+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "bivol-smith-title-defence",
+          "source_story_id": "boxing-bivol-smith-title-defence-2026-12-13",
+          "url": "articles/2026-12-13-midday/bivol-smith-title-defence.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "bivol-smith-title-defence",
+        "source_story_id": "boxing-bivol-smith-title-defence-2026-12-13",
+        "url": "articles/2026-12-13-midday/bivol-smith-title-defence.html"
+      },
+      "section": "sports",
+      "priority": 6
+    },
+    {
       "story_id": "eu-psr-payment-rules-cyprus-timetable-2026-12-13",
       "first_seen_at": "2026-12-13T05:30:06.605343+00:00",
       "last_substantive_at": null,
@@ -133,13 +282,19 @@
           "article_id": "eu-payments-timing",
           "source_story_id": "eu-psr-payment-rules-cyprus-timetable-2026-12-13",
           "url": "articles/2026-12-13-morning/eu-payments-timing.html"
+        },
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "eu-payments-timing",
+          "source_story_id": "eu-psr-payment-rules-cyprus-timetable-2026-12-13",
+          "url": "articles/2026-12-13-midday/eu-payments-timing.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-13-morning",
+        "edition_id": "2026-12-13-midday",
         "article_id": "eu-payments-timing",
         "source_story_id": "eu-psr-payment-rules-cyprus-timetable-2026-12-13",
-        "url": "articles/2026-12-13-morning/eu-payments-timing.html"
+        "url": "articles/2026-12-13-midday/eu-payments-timing.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -196,13 +351,19 @@
           "article_id": "missing-persons-tree",
           "source_story_id": "cyprus-missing-persons-christmas-tree-faneromeni-2026-12-12",
           "url": "articles/2026-12-13-morning/missing-persons-tree.html"
+        },
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "missing-persons-tree",
+          "source_story_id": "cyprus-missing-persons-christmas-tree-faneromeni-2026-12-12",
+          "url": "articles/2026-12-13-midday/missing-persons-tree.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-13-morning",
+        "edition_id": "2026-12-13-midday",
         "article_id": "missing-persons-tree",
         "source_story_id": "cyprus-missing-persons-christmas-tree-faneromeni-2026-12-12",
-        "url": "articles/2026-12-13-morning/missing-persons-tree.html"
+        "url": "articles/2026-12-13-midday/missing-persons-tree.html"
       },
       "section": "cyprus",
       "priority": 9
@@ -238,13 +399,19 @@
           "article_id": "padel-finals-former-teammates",
           "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
           "url": "articles/2026-12-13-morning/padel-finals-former-teammates.html"
+        },
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "padel-finals-former-teammates",
+          "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+          "url": "articles/2026-12-13-midday/padel-finals-former-teammates.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-13-morning",
+        "edition_id": "2026-12-13-midday",
         "article_id": "padel-finals-former-teammates",
         "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
-        "url": "articles/2026-12-13-morning/padel-finals-former-teammates.html"
+        "url": "articles/2026-12-13-midday/padel-finals-former-teammates.html"
       },
       "section": "sports",
       "priority": 11
@@ -259,13 +426,19 @@
           "article_id": "fernandez-pardo-ipswich",
           "source_story_id": "newcastle-fernandez-pardo-brace-ipswich-2026-12-12",
           "url": "articles/2026-12-13-morning/fernandez-pardo-ipswich.html"
+        },
+        {
+          "edition_id": "2026-12-13-midday",
+          "article_id": "fernandez-pardo-ipswich",
+          "source_story_id": "newcastle-fernandez-pardo-brace-ipswich-2026-12-12",
+          "url": "articles/2026-12-13-midday/fernandez-pardo-ipswich.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-13-morning",
+        "edition_id": "2026-12-13-midday",
         "article_id": "fernandez-pardo-ipswich",
         "source_story_id": "newcastle-fernandez-pardo-brace-ipswich-2026-12-12",
-        "url": "articles/2026-12-13-morning/fernandez-pardo-ipswich.html"
+        "url": "articles/2026-12-13-midday/fernandez-pardo-ipswich.html"
       },
       "section": "sports",
       "priority": 12
@@ -473,6 +646,188 @@
         "article_id": "vance-business-roundtable",
         "source_story_id": "vance-business-roundtable-inequality-2026-12-13",
         "url": "articles/2026-12-13-morning/vance-business-roundtable.html"
+      }
+    },
+    {
+      "id": "2afaf9f6af435666c279da7b3ac8382dca5bbfecc84bf7feebe4f0684496fa31",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "padel-finals-former-teammates",
+        "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+        "url": "articles/2026-12-13-midday/padel-finals-former-teammates.html"
+      }
+    },
+    {
+      "id": "329fdc3d40410c9690d2f6ab3c8739100780e62070516e633d48d39a524bd923",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "europe-russia-hybrid-threats-wsj-assessment-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "europe-hybrid-threats",
+        "source_story_id": "europe-russia-hybrid-threats-wsj-assessment-2026-12-13",
+        "url": "articles/2026-12-13-midday/europe-hybrid-threats.html"
+      }
+    },
+    {
+      "id": "6db26bcbc8b856f092f3623cbc8108f3b0fb01011aaea558d25412c15be34315",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-missing-persons-christmas-tree-faneromeni-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "missing-persons-tree",
+        "source_story_id": "cyprus-missing-persons-christmas-tree-faneromeni-2026-12-12",
+        "url": "articles/2026-12-13-midday/missing-persons-tree.html"
+      }
+    },
+    {
+      "id": "7460d87ef25691cc46baf31bdc8b83d83d291288619e36418e26298491e08fa4",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "newcastle-fernandez-pardo-brace-ipswich-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "fernandez-pardo-ipswich",
+        "source_story_id": "newcastle-fernandez-pardo-brace-ipswich-2026-12-12",
+        "url": "articles/2026-12-13-midday/fernandez-pardo-ipswich.html"
+      }
+    },
+    {
+      "id": "8d2fe4b95af45af450c4a524620c5008c3409830db796fc84521f2acd50e8277",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "eu-psr-payment-rules-cyprus-timetable-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "eu-payments-timing",
+        "source_story_id": "eu-psr-payment-rules-cyprus-timetable-2026-12-13",
+        "url": "articles/2026-12-13-midday/eu-payments-timing.html"
+      }
+    },
+    {
+      "id": "8ee8d06919cce51e81778ae9f4993e3ab050990459c3ffacc9e0ef49dac5026d",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "sudan-darfur-drought-conflict-hunger-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "darfur-drought-hunger",
+        "source_story_id": "sudan-darfur-drought-conflict-hunger-2026-12-13",
+        "url": "articles/2026-12-13-midday/darfur-drought-hunger.html"
+      }
+    },
+    {
+      "id": "98b3a566330a89a6020988aaf6ecce8c51ff5581ade469a2e1b60bf4904a7358",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-yellow-storm-warning-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "cyprus-storm-warning",
+        "source_story_id": "cyprus-yellow-storm-warning-2026-12-13",
+        "url": "articles/2026-12-13-midday/cyprus-storm-warning.html"
+      }
+    },
+    {
+      "id": "a9bef46024a3c62759349fd0f14ab6ce580e2b00ecd31bf0fd03df0f19d18fb6",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-house-prices-lloyds-november-2026",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "uk-house-prices",
+        "source_story_id": "uk-house-prices-lloyds-november-2026",
+        "url": "articles/2026-12-13-midday/uk-house-prices.html"
+      }
+    },
+    {
+      "id": "b8c8992f2f37a635ab719722436c6e5d81b869a579b3ced96476a36d9bcef178",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "australia-mainland-heatwave-warnings-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "australia-heatwave",
+        "source_story_id": "australia-mainland-heatwave-warnings-2026-12-13",
+        "url": "articles/2026-12-13-midday/australia-heatwave.html"
+      }
+    },
+    {
+      "id": "c685a91c9b33b500d75145dce29cc6affdff677a4dc8eb20df8c102357229c62",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-limassol-offshore-earthquake-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "limassol-offshore-earthquake",
+        "source_story_id": "cyprus-limassol-offshore-earthquake-2026-12-13",
+        "url": "articles/2026-12-13-midday/limassol-offshore-earthquake.html"
+      }
+    },
+    {
+      "id": "e6d9d6764d309937b53ee30acebbdbe703820bbc24ef7bd9f2c2e7325a175cd4",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "australia-meta-news-bargaining-levy-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "australian-news-levy",
+        "source_story_id": "australia-meta-news-bargaining-levy-2026-12-12",
+        "url": "articles/2026-12-13-midday/australian-news-levy.html"
+      }
+    },
+    {
+      "id": "f2da40a75e146a0dd74bb1e01418015f586d6d4c65f48716292042a9e8083c11",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "boxing-bivol-smith-title-defence-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "bivol-smith-title-defence",
+        "source_story_id": "boxing-bivol-smith-title-defence-2026-12-13",
+        "url": "articles/2026-12-13-midday/bivol-smith-title-defence.html"
+      }
+    },
+    {
+      "id": "f8d527739801ef26f233cba946ecf3011fc5ae22bcea4906c522cd572f751dcf",
+      "kind": "provenance",
+      "at": "2026-12-13T11:30:02.837801+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-13-midday",
+        "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-13-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
       }
     }
   ],
@@ -682,16 +1037,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η Jet2 έδωσε δικό της απολογισμό για το περιστατικό στον πάροχο πληρωμών APEXX: περίπου 75.000 πελάτες επηρεάστηκαν, αλλά η εταιρεία αναφέρει πρόσβαση σε στοιχεία πληρωμής για 23. Οι επιβάτες χρειάζονται ενημέρωση με βάση τα δεδομένα της δικής τους κράτησης, γιατί ούτε η έκθεση ούτε το είδος των στοιχείων ήταν ίδια για όλους. Στην Κύπρο, το ευρωπαϊκό πλαίσιο για τις πληρωμές υπόσχεται περισσότερη διαφάνεια στις χρεώσεις, αλλά η επίσημη δημοσίευση είναι το ορόσημο που θα επιτρέψει σε καταναλωτές και επιχειρήσεις να ξεχωρίσουν πότε αρχίζει η ισχύς του και πότε αλλάζουν οι καθημερινές συναλλαγές.",
+        "text": "Στο Νταρφούρ, το ρεπορτάζ δείχνει πώς η ξηρασία επιβαρύνει οικογένειες που ήδη χρειάζονται συσσίτια και περίθαλψη μέσα στον πόλεμο. Η επόμενη πρακτική ένδειξη είναι αν οι διανομές τροφίμων μπορούν να συνεχιστούν σταθερά στις περιοχές όπου καταγράφεται υποσιτισμός. Στην Κύπρο, η Κεντρική Επιτροπή του ΑΚΕΛ υιοθέτησε ομόφωνα την εισήγηση καταψήφισης του προϋπολογισμού. Η απόφαση ξεκαθαρίζει τη στάση του κόμματος πριν από την ψηφοφορία. Για νοικοκυριά και επιχειρήσεις, σημασία έχει ποια μέτρα θα περιλαμβάνει ο τελικός προϋπολογισμός και ποια πλειοψηφία θα τα στηρίξει.",
         "story_ids": [
-          "european-airline-passenger-data-incidents-2026-12-12",
-          "eu-psr-payment-rules-cyprus-timetable-2026-12-13"
+          "sudan-darfur-drought-conflict-hunger-2026-12-13",
+          "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-13T05:33:35.823904+00:00",
-  "updated_at": "2026-12-13T05:33:35.823904+00:00",
-  "input_sha256": "ad953d807ffd0d6c202b3a09fab9fcacce94690a6d5750f584d8f7b0adcbf2a2"
+  "updated_at": "2026-12-13T11:32:49.194492+00:00",
+  "input_sha256": "6ce97212bd06e9bab681c5b410073f4143011de8252cf8436f6a1a130ae78f04"
 }
