@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-14.html",
       "published_at": "2026-12-14T05:30:32.270723+00:00"
+    },
+    {
+      "id": "2026-12-14-midday",
+      "type": "midday",
+      "url": "midday/2026-12-14.html",
+      "published_at": "2026-12-14T11:30:53.855362+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
-  "lead_story_id": "australia-albanese-ai-oversight-cyber-outages-2026-12-14",
+  "lead_story_id": "meta-platforms-outage-2026-12-14",
   "stories": [
     {
       "story_id": "australia-albanese-ai-oversight-cyber-outages-2026-12-14",
@@ -40,6 +45,27 @@
       "priority": 1
     },
     {
+      "story_id": "meta-platforms-outage-2026-12-14",
+      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "meta-platforms-outage",
+          "source_story_id": "meta-platforms-outage-2026-12-14",
+          "url": "articles/2026-12-14-midday/meta-platforms-outage.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "meta-platforms-outage",
+        "source_story_id": "meta-platforms-outage-2026-12-14",
+        "url": "articles/2026-12-14-midday/meta-platforms-outage.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
       "story_id": "china-deadly-earthquake-2026-12-14",
       "first_seen_at": "2026-12-14T05:30:32.270723+00:00",
       "last_substantive_at": null,
@@ -49,13 +75,40 @@
           "article_id": "china-earthquake",
           "source_story_id": "china-deadly-earthquake-2026-12-14",
           "url": "articles/2026-12-14-morning/china-earthquake.html"
+        },
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "china-earthquake",
+          "source_story_id": "china-deadly-earthquake-2026-12-14",
+          "url": "articles/2026-12-14-midday/china-earthquake.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-morning",
+        "edition_id": "2026-12-14-midday",
         "article_id": "china-earthquake",
         "source_story_id": "china-deadly-earthquake-2026-12-14",
-        "url": "articles/2026-12-14-morning/china-earthquake.html"
+        "url": "articles/2026-12-14-midday/china-earthquake.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "somali-airlines-relaunch-nairobi-2026-12-14",
+      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "somali-airlines-relaunch",
+          "source_story_id": "somali-airlines-relaunch-nairobi-2026-12-14",
+          "url": "articles/2026-12-14-midday/somali-airlines-relaunch.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "somali-airlines-relaunch",
+        "source_story_id": "somali-airlines-relaunch-nairobi-2026-12-14",
+        "url": "articles/2026-12-14-midday/somali-airlines-relaunch.html"
       },
       "section": "world",
       "priority": 2
@@ -70,16 +123,64 @@
           "article_id": "bp-north-sea-sale",
           "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
           "url": "articles/2026-12-14-morning/bp-north-sea-sale.html"
+        },
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "bp-north-sea-sale",
+          "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
+          "url": "articles/2026-12-14-midday/bp-north-sea-sale.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-morning",
+        "edition_id": "2026-12-14-midday",
         "article_id": "bp-north-sea-sale",
         "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
-        "url": "articles/2026-12-14-morning/bp-north-sea-sale.html"
+        "url": "articles/2026-12-14-midday/bp-north-sea-sale.html"
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
+      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "uk-fsb-sanctions",
+          "source_story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
+          "url": "articles/2026-12-14-midday/uk-fsb-sanctions.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "uk-fsb-sanctions",
+        "source_story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
+        "url": "articles/2026-12-14-midday/uk-fsb-sanctions.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
+      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "geri-affordable-homes",
+          "source_story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
+          "url": "articles/2026-12-14-midday/geri-affordable-homes.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "geri-affordable-homes",
+        "source_story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
+        "url": "articles/2026-12-14-midday/geri-affordable-homes.html"
+      },
+      "section": "cyprus",
+      "priority": 4
     },
     {
       "story_id": "microsoft-smith-us-ai-safety-rules-2026-12-14",
@@ -101,6 +202,27 @@
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "averof-social-contract-pledge-2026-12-14",
+      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "averof-social-contract",
+          "source_story_id": "averof-social-contract-pledge-2026-12-14",
+          "url": "articles/2026-12-14-midday/averof-social-contract.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "averof-social-contract",
+        "source_story_id": "averof-social-contract-pledge-2026-12-14",
+        "url": "articles/2026-12-14-midday/averof-social-contract.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "un-secretary-general-selection-talks-2026-12-14",
@@ -133,13 +255,40 @@
           "article_id": "cyprus-copenhagen-retrospective",
           "source_story_id": "cyprus-copenhagen-eu-accession-retrospective-2026-12-14",
           "url": "articles/2026-12-14-morning/cyprus-copenhagen-retrospective.html"
+        },
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "cyprus-copenhagen-retrospective",
+          "source_story_id": "cyprus-copenhagen-eu-accession-retrospective-2026-12-14",
+          "url": "articles/2026-12-14-midday/cyprus-copenhagen-retrospective.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-morning",
+        "edition_id": "2026-12-14-midday",
         "article_id": "cyprus-copenhagen-retrospective",
         "source_story_id": "cyprus-copenhagen-eu-accession-retrospective-2026-12-14",
-        "url": "articles/2026-12-14-morning/cyprus-copenhagen-retrospective.html"
+        "url": "articles/2026-12-14-midday/cyprus-copenhagen-retrospective.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "larnaca-artemidos-crash-court-2026-12-14",
+      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "larnaca-crash-court",
+          "source_story_id": "larnaca-artemidos-crash-court-2026-12-14",
+          "url": "articles/2026-12-14-midday/larnaca-crash-court.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "larnaca-crash-court",
+        "source_story_id": "larnaca-artemidos-crash-court-2026-12-14",
+        "url": "articles/2026-12-14-midday/larnaca-crash-court.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,15 +303,42 @@
           "article_id": "iliadis-donation-row",
           "source_story_id": "cypriot-doctor-iliadis-organ-donation-tribute-2026-12-14",
           "url": "articles/2026-12-14-morning/iliadis-donation-row.html"
+        },
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "iliadis-donation-row",
+          "source_story_id": "cypriot-doctor-iliadis-organ-donation-tribute-2026-12-14",
+          "url": "articles/2026-12-14-midday/iliadis-donation-row.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-morning",
+        "edition_id": "2026-12-14-midday",
         "article_id": "iliadis-donation-row",
         "source_story_id": "cypriot-doctor-iliadis-organ-donation-tribute-2026-12-14",
-        "url": "articles/2026-12-14-morning/iliadis-donation-row.html"
+        "url": "articles/2026-12-14-midday/iliadis-donation-row.html"
       },
       "section": "cyprus",
+      "priority": 7
+    },
+    {
+      "story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
+      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "india-cricket-media-guidelines",
+          "source_story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
+          "url": "articles/2026-12-14-midday/india-cricket-media-guidelines.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "india-cricket-media-guidelines",
+        "source_story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
+        "url": "articles/2026-12-14-midday/india-cricket-media-guidelines.html"
+      },
+      "section": "sports",
       "priority": 7
     },
     {
@@ -175,13 +351,19 @@
           "article_id": "padel-finals-former-teammates",
           "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
           "url": "articles/2026-12-14-morning/padel-finals-former-teammates.html"
+        },
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "padel-finals-former-teammates",
+          "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+          "url": "articles/2026-12-14-midday/padel-finals-former-teammates.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-morning",
+        "edition_id": "2026-12-14-midday",
         "article_id": "padel-finals-former-teammates",
         "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
-        "url": "articles/2026-12-14-morning/padel-finals-former-teammates.html"
+        "url": "articles/2026-12-14-midday/padel-finals-former-teammates.html"
       },
       "section": "sports",
       "priority": 8
@@ -196,13 +378,19 @@
           "article_id": "villa-coventry",
           "source_story_id": "aston-villa-coventry-six-goals-2026-12-13",
           "url": "articles/2026-12-14-morning/villa-coventry.html"
+        },
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "villa-coventry",
+          "source_story_id": "aston-villa-coventry-six-goals-2026-12-13",
+          "url": "articles/2026-12-14-midday/villa-coventry.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-morning",
+        "edition_id": "2026-12-14-midday",
         "article_id": "villa-coventry",
         "source_story_id": "aston-villa-coventry-six-goals-2026-12-13",
-        "url": "articles/2026-12-14-morning/villa-coventry.html"
+        "url": "articles/2026-12-14-midday/villa-coventry.html"
       },
       "section": "sports",
       "priority": 9
@@ -368,6 +556,188 @@
         "article_id": "villa-coventry",
         "source_story_id": "aston-villa-coventry-six-goals-2026-12-13",
         "url": "articles/2026-12-14-morning/villa-coventry.html"
+      }
+    },
+    {
+      "id": "1f20cf8ffc9216174ca39b78c93384d11ebd4a100b27945416321e173fa24f3a",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "padel-finals-former-teammates",
+        "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+        "url": "articles/2026-12-14-midday/padel-finals-former-teammates.html"
+      }
+    },
+    {
+      "id": "3053be0b34b1b37ebc7de23e2431f78eaff78d6c1063d4be82be12c29bcef00d",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "averof-social-contract-pledge-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "averof-social-contract",
+        "source_story_id": "averof-social-contract-pledge-2026-12-14",
+        "url": "articles/2026-12-14-midday/averof-social-contract.html"
+      }
+    },
+    {
+      "id": "3b93cc49b11757223a495b175719314f20d525753453af7beb289e1b61e7c6ff",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "china-deadly-earthquake-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "china-earthquake",
+        "source_story_id": "china-deadly-earthquake-2026-12-14",
+        "url": "articles/2026-12-14-midday/china-earthquake.html"
+      }
+    },
+    {
+      "id": "4cf7f4e2897ac5b8c4753a736bca4561544ecb9b88a7ad3357284253b46eca96",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cypriot-doctor-iliadis-organ-donation-tribute-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "iliadis-donation-row",
+        "source_story_id": "cypriot-doctor-iliadis-organ-donation-tribute-2026-12-14",
+        "url": "articles/2026-12-14-midday/iliadis-donation-row.html"
+      }
+    },
+    {
+      "id": "639097dd762c5d9c05bc0abc5d25bbbb7042bde96cb0e11e897e4f6a03b55d7c",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "india-cricket-media-guidelines",
+        "source_story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
+        "url": "articles/2026-12-14-midday/india-cricket-media-guidelines.html"
+      }
+    },
+    {
+      "id": "78f7a947ab63a61e6876d27a2f6316dec0595e462fe9463a8cc3674f7926fab7",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "aston-villa-coventry-six-goals-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "villa-coventry",
+        "source_story_id": "aston-villa-coventry-six-goals-2026-12-13",
+        "url": "articles/2026-12-14-midday/villa-coventry.html"
+      }
+    },
+    {
+      "id": "7964418eb4beac1519c9a21d14b13413d398c43632c4be944159fde9847c3c76",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "meta-platforms-outage-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "meta-platforms-outage",
+        "source_story_id": "meta-platforms-outage-2026-12-14",
+        "url": "articles/2026-12-14-midday/meta-platforms-outage.html"
+      }
+    },
+    {
+      "id": "bd3bc416fed9c8ec279a4bd50c13ad793f3c3a2d2a344f904490690c2064e306",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "uk-fsb-sanctions",
+        "source_story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
+        "url": "articles/2026-12-14-midday/uk-fsb-sanctions.html"
+      }
+    },
+    {
+      "id": "cc729cd7f3a3d260a0f196651452caf55798cbfff52a9c95bd611d476ee70c0a",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "somali-airlines-relaunch-nairobi-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "somali-airlines-relaunch",
+        "source_story_id": "somali-airlines-relaunch-nairobi-2026-12-14",
+        "url": "articles/2026-12-14-midday/somali-airlines-relaunch.html"
+      }
+    },
+    {
+      "id": "df9fa24e59d0dc5d5126cc1907410c458bc5b69f2fee41fb99f839f59a2d2ad8",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "geri-affordable-homes",
+        "source_story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
+        "url": "articles/2026-12-14-midday/geri-affordable-homes.html"
+      }
+    },
+    {
+      "id": "dfcd7f903629d2c686ea346a63d8be7e029377e330acf8e9cd90061865a9be62",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "larnaca-artemidos-crash-court-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "larnaca-crash-court",
+        "source_story_id": "larnaca-artemidos-crash-court-2026-12-14",
+        "url": "articles/2026-12-14-midday/larnaca-crash-court.html"
+      }
+    },
+    {
+      "id": "e75333f7399b6d3526d7600f18a49f231749358958a8a04e4d487f1c2694ff5d",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-copenhagen-eu-accession-retrospective-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "cyprus-copenhagen-retrospective",
+        "source_story_id": "cyprus-copenhagen-eu-accession-retrospective-2026-12-14",
+        "url": "articles/2026-12-14-midday/cyprus-copenhagen-retrospective.html"
+      }
+    },
+    {
+      "id": "eda0a9cbe15c479ca0eb9b3431e541e20ff83679b1faa9b85b453127dc1a5909",
+      "kind": "provenance",
+      "at": "2026-12-14T11:30:53.855362+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "bp-serica-north-sea-exit-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-midday",
+        "article_id": "bp-north-sea-sale",
+        "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
+        "url": "articles/2026-12-14-midday/bp-north-sea-sale.html"
       }
     }
   ],
@@ -577,16 +947,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η συζήτηση για την εποπτεία της τεχνητής νοημοσύνης στην Αυστραλία έχει άμεσο πρακτικό υπόβαθρο: η Woolworths αναφέρει περίπου μία εβδομάδα χωρίς παραδόσεις στο σπίτι. Η αποκατάσταση των παραδόσεων και οι τυχόν συγκεκριμένες δεσμεύσεις για ανθρώπινο έλεγχο είναι δύο χωριστά τεστ. Το πρώτο αφορά την εξυπηρέτηση των πελατών, το δεύτερο το τι θα αλλάξει στη λειτουργία συστημάτων τεχνητής νοημοσύνης. Στην Κύπρο, μια αναδρομή στην Κοπεγχάγη του 2002 ξεχωρίζει τη συμφωνία για την ευρωπαϊκή ένταξη από την ακόμη εκκρεμή πολιτική διευθέτηση του Κυπριακού. Η διάκριση βοηθά να τοποθετηθεί η επέτειος στο σωστό ιστορικό πλαίσιο.",
+        "text": "Η Meta αποκατέστησε τις υπηρεσίες της μετά τη διακοπή που επηρέασε και εργαλεία για επιχειρήσεις. Για όσους δέχονται παραγγελίες ή επικοινωνούν με πελάτες μέσω WhatsApp, έχει σημασία αν επανήλθαν όλες οι λειτουργίες και αν η Meta θα εξηγήσει την αιτία. Στην Κύπρο προκηρύχθηκαν προσφορές για τις πρώτες 124 προσιτές κατοικίες στο Γέρι. Το έργο περνά από τον σχεδιασμό στην αναζήτηση αναδόχου. Για τους ενδιαφερόμενους ενοικιαστές, τα επόμενα στοιχεία που χρειάζονται είναι πότε αρχίζει η κατασκευή και με ποιους όρους θα διατεθούν οι κατοικίες.",
         "story_ids": [
-          "australia-albanese-ai-oversight-cyber-outages-2026-12-14",
-          "cyprus-copenhagen-eu-accession-retrospective-2026-12-14"
+          "meta-platforms-outage-2026-12-14",
+          "cyprus-affordable-rent-geri-first-tenders-2026-12-14"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-14T05:34:05.166525+00:00",
-  "updated_at": "2026-12-14T05:34:05.166525+00:00",
-  "input_sha256": "6b555c8b08434dcfc2496cd725512ebcd23f3f3e7ab78d63001d12b493086341"
+  "updated_at": "2026-12-14T11:33:08.125722+00:00",
+  "input_sha256": "539849787373d81ec5014b5607255d43e8d67ca972147c629cad8a041beb8211"
 }
