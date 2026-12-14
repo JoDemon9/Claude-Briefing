@@ -47,6 +47,32 @@ class QuoteTests(unittest.TestCase):
         issues={}
         return prefetch.parse_quote(dict(instrument=key,asset_class='rate'),row,at,issues),issues
 
+    def test_euribor_requires_exact_day_first_dates(self):
+        def table(day):
+            return f'<table><tr><td>{day}</td><td>2.843 %</td></tr></table>'
+
+        for key in prefetch.EURIBOR:
+            self.assertEqual(prefetch.euribor_fixing(table('04/12/2026'),key),('2026-12-04',2.843))
+            for invalid in ('10/23/2026','2026-12-04','4/12/2026','04/2/2026'):
+                with self.subTest(key=key,date=invalid), self.assertRaisesRegex(ValueError,'invalid_fixing_date'):
+                    prefetch.euribor_fixing(table(invalid),key)
+
+    def test_expired_calendar_blocks_close_and_records_private_reason(self):
+        at=datetime.fromisoformat('2029-01-03T11:30:00Z')
+        close=datetime.fromisoformat('2029-01-02T21:00:00Z')
+        item=dict(instrument='AMZN',asset_class='equity',currency='USD',market_timezone='America/New_York')
+        with self.assertRaisesRegex(ValueError,'NYSE calendar ends in 2028'):
+            compose.module('build').validate_us_previous_close(
+                dict(item,status='previous_close',quoted_at=close.isoformat()),at.isoformat())
+        period=dict(start=close.timestamp()-23400,end=close.timestamp())
+        meta=dict(symbol='AMZN',currency='USD',regularMarketPrice=200,regularMarketTime=close.timestamp(),
+                  currentTradingPeriod={'regular':period})
+        row=dict(status='available',url=prefetch.endpoint('AMZN'),retrieved_at=at.isoformat(),
+                 text=json.dumps({'chart':{'result':[{'meta':meta}]}}))
+        issues={}
+        self.assertEqual(prefetch.parse_quote(item,row,at,issues)['status'],'unavailable')
+        self.assertIn('NYSE calendar ends in 2028',issues['AMZN'])
+
     def test_wrong_tenor_and_conflicting_rows_fail_closed(self):
         row='<tr><td>11/12/2026</td><td>2.843 %</td></tr>'
         for html,reason in [
@@ -84,6 +110,20 @@ class QuoteTests(unittest.TestCase):
 
 
 class SubmissionTests(unittest.TestCase):
+    def test_private_diagnostics_are_absent_from_public_compiler_and_render_inputs(self):
+        pack,payload,_=fixture()
+        pack=packmod.seal(dict(pack,metrics={'market_failures':{'euribor-3m':'PRIVATE_DIAGNOSTIC'}}))
+        payload['research_pack_sha256']=pack['sha256']
+        hydrated=packmod.hydrate(payload,pack,ROOT,AT.isoformat(),submission=True)
+        edition,articles,files=compose.compile_payload(hydrated,ROOT)
+        build=compose.module('build')
+        html=build.markets(edition)
+        self.assertTrue(html)
+        self.assertEqual(set(edition['prefetch_provenance']),{'sha256','prepared_at'})
+        for output in [json.dumps([edition,articles]),html,*[data.decode('utf8') for name,data in files.items() if name.endswith('.json')]]:
+            self.assertNotIn('market_failures',output)
+            self.assertNotIn('PRIVATE_DIAGNOSTIC',output)
+
     def test_duplicate_urls_and_stale_world_note_are_reported_together(self):
         pack,payload,_=fixture('morning')
         pack=packmod.seal(dict(pack,selection_policy='balanced-v1'))

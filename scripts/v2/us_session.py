@@ -22,7 +22,13 @@ HOLIDAYS = frozenset("""
 """.split())
 
 
+class CalendarUnavailable(ValueError):
+    """No reviewed NYSE schedule for the observation year."""
+
+
 def closing_time(day):
+    if day.year > 2028:
+        raise CalendarUnavailable(f'NYSE calendar ends in 2028; refresh before classifying {day}')
     if day.weekday() >= 5 or day.isoformat() in HOLIDAYS:
         return None
     hour = 13 if day.isoformat() in _US_EQUITY_EARLY_CLOSES else 16

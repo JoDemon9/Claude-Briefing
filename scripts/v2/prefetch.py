@@ -63,13 +63,10 @@ def euribor_fixing(html, instrument):
             raise ValueError('invalid_row')
         date,rate=cells
         try:
-            if '/' in date:
-                # Accept the legacy US format only when it is unambiguous.
-                fmt='%m/%d/%Y' if int(date.split('/')[1])>12 else '%d/%m/%Y'
-                day=datetime.strptime(date,fmt).date()
-            else:
-                day=datetime.strptime(date,'%Y-%m-%d').date()
-        except (ValueError,IndexError):
+            if not re.fullmatch(r'[0-9]{2}/[0-9]{2}/[0-9]{4}',date):
+                raise ValueError
+            day=datetime.strptime(date,'%d/%m/%Y').date()
+        except ValueError:
             raise ValueError('invalid_fixing_date') from None
         match=re.fullmatch(r'([+-]?\d+[.,]\d+)\s*%',rate)
         if not match:
@@ -164,7 +161,10 @@ def parse_quote(item,row,at,diagnostics=None):
                         period['start']<=timestamp<=period['end']+900 and at.timestamp()>period['end']+900):
                     # A finished provider period can still contain a stale intraday trade.
                     if item.get('market_timezone') == 'America/New_York':
-                        close=US.closing_time(datetime.fromtimestamp(timestamp,US.NY).date())
+                        try:
+                            close=US.closing_time(datetime.fromtimestamp(timestamp,US.NY).date())
+                        except US.CalendarUnavailable as error:
+                            return unavailable(str(error))
                         if close and period['end']==close.timestamp() and timestamp>=period['end']:
                             status='previous_close'
                     else:

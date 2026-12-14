@@ -15,3 +15,10 @@
   Structural parsing and pack trust checks remain prerequisites for dependent checks.
 - Verified 44 focused offline tests and 1,096 archived New York closing observations.
   Full browser and deployment checks remain with CI.
+
+- Pre-merge audit tightened Euribor dates to exactly DD/MM/YYYY, including
+  04/12/2026, and removed the legacy US and ISO fallbacks. An NYSE observation
+  after 2028 now blocks close validation and reports a private collection reason.
+  All 47 focused tests passed, including a private diagnostic marker checked
+  against compiled JSON and rendered market HTML. The private submit workflow
+  consumes only the successful edition_id output and the process exit status.
