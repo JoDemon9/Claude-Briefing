@@ -61,18 +61,25 @@ def validate_balanced(edition, articles):
     notes = review.get('coverage_notes', {})
     if review.get('version') != 2 or not isinstance(notes, dict) or set(notes) - set(TARGETS):
         raise ValueError('Balanced selection requires a version-2 review and valid coverage_notes')
+    issues = list(coverage_errors(counts, review))
+    if issues:
+        raise ValueError(' | '.join(issues))
+    if edition.get('daily', {}).get('lead_story_id') not in {a['story_id'] for a in articles}:
+        raise ValueError('Edition lead must identify a selected story; filenames do not define the lead')
+
+
+def coverage_errors(counts, review):
+    notes = review.get('coverage_notes', {})
     for desk in TARGETS:
         reason = notes.get(desk, '')
         if counts[desk] < 4 and (not isinstance(reason, str) or len(reason.strip()) < 20):
-            raise ValueError(f'{desk} coverage below four requires a specific @Coverage reason; do not pad')
+            yield f'{desk} coverage below four requires a specific @Coverage reason; do not pad'
         if counts[desk] >= 4 and reason:
-            raise ValueError(f'Remove stale {desk} coverage note after meeting the target')
+            yield f'Remove stale {desk} coverage note after meeting the target'
     if counts['cyprus'] > 5 or counts['world'] > 7:
-        raise ValueError('Balanced selection allows at most five Cyprus and seven world stories')
+        yield 'Balanced selection allows at most five Cyprus and seven world stories'
     if counts['world'] > 5 and len((review.get('global_exception_reason') or '').strip()) < 20:
-        raise ValueError('Six or seven world stories need an explicit editorial reason')
-    if edition.get('daily', {}).get('lead_story_id') not in {a['story_id'] for a in articles}:
-        raise ValueError('Edition lead must identify a selected story; filenames do not define the lead')
+        yield 'Six or seven world stories need an explicit editorial reason'
 
 
 def section(article):

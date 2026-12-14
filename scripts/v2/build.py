@@ -10,7 +10,7 @@ import shutil
 import tempfile
 import importlib.util
 from types import SimpleNamespace
-from datetime import datetime, time
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -229,31 +229,24 @@ def validate(e, articles):
         validate_us_previous_close(q, e['published_at'])
 
 
-# Official US cash equity early closes. Unlisted weekdays use regular hours.
-# https://www.nyse.com/trade/hours-calendars
-# https://www.nasdaq.com/holidayandtradinghours
-_US_EQUITY_EARLY_CLOSES = frozenset({
-    '2026-11-27', '2026-12-24',
-    '2027-11-26',
-    '2028-07-03', '2028-11-24',
-})
-
-
 def validate_us_previous_close(quote, published_at):
     if quote['status'] != 'previous_close' or quote.get('market_timezone') != 'America/New_York':
         return
-    ny = ZoneInfo('America/New_York')
-    quoted_at = quote['quoted_at']
-    timed = len(quoted_at) > 10
-    observed = datetime.fromisoformat(quoted_at)
+    calendar = load_module('us_session')
+    stamp = quote['quoted_at']
+    observed = datetime.fromisoformat(stamp)
+    timed = len(stamp) > 10
     if timed:
-        observed = observed.astimezone(ny)
-    if observed.weekday() >= 5:
-        return
-    close = time(13 if observed.date().isoformat() in _US_EQUITY_EARLY_CLOSES else 16)
-    published = datetime.fromisoformat(published_at).astimezone(ny) if published_at else None
-    if ((timed and observed.time() < close)
-            or (published and observed.date() == published.date() and published.time() < close)):
+        if observed.tzinfo is None:
+            raise ValueError('US close timestamp requires an offset')
+        observed = observed.astimezone(calendar.NY)
+    close = calendar.closing_time(observed.date())
+    if close is None:
+        raise ValueError('US close must identify a trading day')
+    published = datetime.fromisoformat(published_at) if published_at else None
+    if published and published.tzinfo is None:
+        raise ValueError('Publication timestamp requires an offset')
+    if (timed and observed < close) or (published and published < (observed if timed else close)):
         raise ValueError('Ongoing US session cannot be labelled daily close')
 
 

@@ -18,6 +18,7 @@ def module(name):
 
 
 HTTP=module('prefetch_http')
+US=module('us_session')
 ALIASES={'eurusd':'EURUSD=X','brent':'BZ=F'}
 ECB={'ecb-deposit':'DFR','ecb-mro':'MRR_FR','ecb-mlf':'MLFR'}
 EURIBOR={'euribor-3m':('2','3'), 'euribor-6m':('3','6'), 'euribor-12m':('4','12')}
@@ -43,12 +44,58 @@ def finite(value):
     return type(value) in (int,float) and math.isfinite(value)
 
 
-def parse_quote(item,row,at):
+def euribor_fixing(html, instrument):
+    """The English provider's daily table uses day/month/year, then percent."""
+    soup=BeautifulSoup(html,'html.parser')
+    heading=soup.find('h1')
+    months=EURIBOR[instrument][1]
+    if heading and not re.search(rf'\b{months}\s+months?\b',heading.get_text(' ',strip=True),re.I):
+        raise ValueError('tenor_mismatch')
+    table=soup.find('table')
+    if not table:
+        raise ValueError('missing_table')
+    points={}
+    for tr in table.select('tr'):
+        cells=[' '.join(c.stripped_strings) for c in tr.select('td')]
+        if not cells:
+            continue
+        if len(cells)!=2:
+            raise ValueError('invalid_row')
+        date,rate=cells
+        try:
+            if '/' in date:
+                # Accept the legacy US format only when it is unambiguous.
+                fmt='%m/%d/%Y' if int(date.split('/')[1])>12 else '%d/%m/%Y'
+                day=datetime.strptime(date,fmt).date()
+            else:
+                day=datetime.strptime(date,'%Y-%m-%d').date()
+        except (ValueError,IndexError):
+            raise ValueError('invalid_fixing_date') from None
+        match=re.fullmatch(r'([+-]?\d+[.,]\d+)\s*%',rate)
+        if not match:
+            raise ValueError('invalid_rate')
+        value=float(match[1].replace(',','.'))
+        if day in points and points[day]!=value:
+            raise ValueError('conflicting_fixing')
+        points[day]=value
+    if not points:
+        raise ValueError('missing_fixing')
+    day=max(points)
+    return day.isoformat(),points[day]
+
+
+def parse_quote(item,row,at,diagnostics=None):
     result={**item,'value':None,'change_pct':None,'quoted_at':None,'status':'unavailable','sources':[]}
     instrument=item['instrument']
+
+    def unavailable(reason):
+        if diagnostics is not None:
+            diagnostics[instrument]=reason
+        return {**result,'change_pct':None}
+
     try:
         if row.get('status') != 'available':
-            return result
+            return unavailable('transport: '+row.get('reason','unavailable'))
         if instrument in ECB:
             rows=list(csv.DictReader(io.StringIO(row['text'])))
             point=rows[-1]; value=float(point['OBS_VALUE']); stamp=point['TIME_PERIOD']
@@ -62,7 +109,15 @@ def parse_quote(item,row,at):
             value=float(index[1].replace(',',''));result['change_pct']=float(index[2])
             stamp=datetime.strptime(dated[1],'%d/%m/%Y %H:%M').replace(tzinfo=ZoneInfo(item['market_timezone'])).isoformat()
             publisher='StockWatch · ΧΑΚ (καθυστέρηση 15 λεπτών)';status='delayed'
-        elif instrument in EURIBOR or instrument == 'cse':
+        elif instrument in EURIBOR:
+            if row['url']!=endpoint(instrument):
+                return unavailable('tenor_mismatch')
+            try:
+                stamp,value=euribor_fixing(row['text'],instrument)
+            except ValueError as error:
+                return unavailable(str(error))
+            publisher='Euribor Rates'; status='reference'
+        elif instrument == 'cse':
             soup=BeautifulSoup(row['text'],'html.parser'); found=[]
             for tr in soup.select('tr'):
                 cells=[' '.join(c.get_text(' ',strip=True).split()) for c in tr.select('td')]
@@ -71,17 +126,13 @@ def parse_quote(item,row,at):
                 dates=re.findall(r'\b(20\d{2}-\d{2}-\d{2})\b',' '.join(cells))
                 if not dates:
                     dates=[datetime.strptime(d,'%m/%d/%Y').date().isoformat() for d in re.findall(r'\b\d{1,2}/\d{1,2}/20\d{2}\b',' '.join(cells))]
-                if instrument in EURIBOR:
-                    rates=re.findall(r'(-?\d+[.,]\d+)\s*%', ' '.join(cells))
-                    if dates and rates:
-                        found.append((dates[0],float(rates[0].replace(',','.'))))
-                elif re.search(r'general index|γενικ', ' '.join(cells),re.I) and dates:
+                if re.search(r'general index|γενικ', ' '.join(cells),re.I) and dates:
                     # A number without the provider's observation date is never a quote.
                     numbers=re.findall(r'(?<![\d-])(\d+[.,]\d+)(?![\d-])',' '.join(cells[1:]))
                     if numbers:
                         found.append((dates[0],float(numbers[0].replace(',','.'))))
             day,value=sorted(found)[-1]; stamp=day
-            publisher='Euribor Rates' if instrument in EURIBOR else 'Cyprus Stock Exchange'; status='reference'
+            publisher='Cyprus Stock Exchange'; status='reference'
         else:
             chart=HTTP.data(row)['chart']['result'][0]
             meta=chart['meta']
@@ -111,7 +162,13 @@ def parse_quote(item,row,at):
                 period=meta.get('currentTradingPeriod',{}).get('regular',{})
                 if (finite(period.get('start')) and finite(period.get('end')) and
                         period['start']<=timestamp<=period['end']+900 and at.timestamp()>period['end']+900):
-                    status='previous_close'
+                    # A finished provider period can still contain a stale intraday trade.
+                    if item.get('market_timezone') == 'America/New_York':
+                        close=US.closing_time(datetime.fromtimestamp(timestamp,US.NY).date())
+                        if close and period['end']==close.timestamp() and timestamp>=period['end']:
+                            status='previous_close'
+                    else:
+                        status='previous_close'
                 # Some providers return extended-session fields in the same response.
                 # Prefer only a real newer, non-future observation; never infer one.
                 extended=[]
@@ -126,15 +183,17 @@ def parse_quote(item,row,at):
                     result['session']=session
                     value=price;stamp=datetime.fromtimestamp(when,timezone.utc).isoformat();status='delayed'
         if not finite(value) or (item['asset_class']!='rate' and value<=0):
-            return {**result,'change_pct':None}
+            return unavailable('invalid_value')
         observed=datetime.fromisoformat(stamp)
         if observed.tzinfo is None:
             observed=observed.replace(tzinfo=timezone.utc)  # Ordering anchor only; public value stays date-only.
         retrieved=datetime.fromisoformat(row['retrieved_at'])
         # Missing/stale providers never trigger an AI price search. Historical snapshots stay dated.
         max_age=timedelta(days=10 if instrument in ECB else 5)
-        if observed>at or observed>retrieved or at-observed>max_age:
-            return {**result,'change_pct':None}
+        if observed>at or observed>retrieved:
+            return unavailable('future_observation')
+        if at-observed>max_age:
+            return unavailable('stale_observation')
         # Public schema calls rate/index observations 'delayed'; date is the observation, never retrieval.
         result.update(value=value,quoted_at=stamp,status='delayed' if status=='reference' else status,sources=[HTTP.source(publisher,row['url'],row['retrieved_at'],kind='reporting' if instrument in EURIBOR or row['url']==CSE_FALLBACK else 'primary')])
     except (ValueError,KeyError,IndexError,TypeError,OverflowError,AttributeError):
@@ -170,16 +229,23 @@ def collect(root,client,at):
     inventory=json.loads((Path(root)/'templates/v2/market-instruments.json').read_text(encoding='utf-8'))
     urls=[endpoint(q['instrument']) for q in inventory]
     rows=client.many(urls+[WEATHER])
-    quotes=[parse_quote(q,rows[endpoint(q['instrument'])],max(at,datetime.fromisoformat(rows[endpoint(q['instrument'])].get('retrieved_at',at.isoformat())))) for q in inventory]
+    diagnostics={}
+    quotes=[]
+    for item in inventory:
+        row=rows[endpoint(item['instrument'])]
+        cutoff=max(at,datetime.fromisoformat(row.get('retrieved_at',at.isoformat())))
+        quotes.append(parse_quote(item,row,cutoff,diagnostics))
     for index,q in enumerate(quotes):
         if q['instrument']=='cse' and q['status']=='unavailable':
             fallback=client.get(CSE_FALLBACK)
-            quotes[index]=parse_quote(inventory[index],fallback,max(at,datetime.fromisoformat(fallback.get('retrieved_at',at.isoformat()))))
+            quotes[index]=parse_quote(inventory[index],fallback,max(at,datetime.fromisoformat(fallback.get('retrieved_at',at.isoformat()))),diagnostics)
     forecast=weather(rows[WEATHER],max(at,datetime.fromisoformat(rows[WEATHER].get('retrieved_at',at.isoformat()))))
     if forecast['status']=='unavailable':
         forecast=met_weather(client.get(WEATHER_FALLBACK),at)
     context_at=max([at]+[datetime.fromisoformat(r['retrieved_at']) for r in rows.values() if r.get('retrieved_at')])
-    return {'markets':quotes,'weather':forecast,
+    failures={q['instrument']:diagnostics.get(q['instrument'],'invalid_provider_data')
+              for q in quotes if q['status']=='unavailable'}
+    return {'markets':quotes,'weather':forecast,'market_failures':failures,
             'market_context':module('financial_insights').context(inventory,rows,context_at,endpoint),
             'availability':{q['instrument']:q['status'] for q in quotes}}
 

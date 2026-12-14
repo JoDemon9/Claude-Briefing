@@ -34,3 +34,20 @@ class USMarketCloseTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Ongoing US session'):
                     build.validate_us_previous_close(q, f'{day}T{before}+00:00')
                 build.validate_us_previous_close(q, f'{day}T{close}+00:00')
+
+    def test_dst_boundaries_and_holiday_publication(self):
+        for day,hour in [('03-06',21),('03-09',20),('10-30',20),('11-02',21),('12-24',18)]:
+            with self.subTest(day=day):
+                q=dict(status='previous_close',market_timezone='America/New_York',
+                       quoted_at=f'2026-{day}T{hour}:00:00Z')
+                build.validate_us_previous_close(q,'2026-12-25T18:00:00Z')
+                q['quoted_at']=f'2026-{day}T{hour-1}:59:59Z'
+                with self.assertRaisesRegex(ValueError,'Ongoing US session'):
+                    build.validate_us_previous_close(q,'2026-12-25T18:00:00Z')
+
+    def test_non_sessions_future_and_naive_observations_are_not_closes(self):
+        for stamp in ('2026-11-28','2026-11-29','2026-11-26','2026-07-03','2026-04-03',
+                      '2027-12-24','2028-04-14','2026-11-27T18:00:00','2026-11-30T21:00:00Z'):
+            with self.subTest(stamp=stamp), self.assertRaises(ValueError):
+                build.validate_us_previous_close(dict(status='previous_close',
+                    market_timezone='America/New_York',quoted_at=stamp),'2026-11-29T11:30:00Z')

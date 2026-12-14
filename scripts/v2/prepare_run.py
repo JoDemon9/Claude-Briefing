@@ -54,7 +54,7 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None):
         candidates=news['candidates'],evidence=evidence,source_photos=photos,
         data=dict(markets=routine['markets'],sports=sports,panels=routine['weather']['panels'],freshness=routine['weather']['freshness'],opportunities=opportunities),
         weather_status=routine['weather']['status'],
-        metrics={**news['metrics'],'http_requests':len(client.records),'market_rows':len(routine['markets']),
+        metrics={**news['metrics'],'market_failures':routine.get('market_failures',{}),'http_requests':len(client.records),'market_rows':len(routine['markets']),
             'market_available':sum(q['status']!='unavailable' for q in routine['markets']),'ai_collection_calls':0},
         failures=[r for r in client.records if r['status']=='unavailable']))
     run=packet_path.parent
