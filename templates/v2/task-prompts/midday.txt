@@ -1,3 +1,4 @@
+prompt_version: v2.1-no-poll
 Oracle Midday · 13:30 Europe/Athens. Produce today's local YYYY-MM-DD-midday, mode=midday_delta, in clear Greek. Follow AGENTS.md; BRIEFING_SPEC.md is a targeted reference only; never emit unsupported fields. Generated from CHATGPT_TASK_INSTRUCTIONS.md; do not edit this copy.
 
 Determine today's date in Europe/Athens as RUN_DATE in YYYY-MM-DD form. Set EDITION_ID to RUN_DATE followed by -midday. Substitute that computed EDITION_ID in every path below; never send a placeholder or a path with an empty date.
@@ -12,7 +13,7 @@ Existing tasks remain 07:30 Morning, 13:30 Midday and 19:30 Evening in Europe/At
 4. Do one factual/editorial review within the same pass: support, source independence, chronology, geography, novelty, breadth, useful depth, Greek clarity and budget. Omit unsupported claims at the cap. No draft/research loop or continuation turn.
    Preflight within the same review: @Evidence lists only readable aliases from the sealed digest; declare @Source once inside its ### article, never in @Evidence, the edition header, @Insight evidence= or @SportBrief evidence=. Count whitespace-separated words across reported/meaning/watch for EACH @Insight; require 70–100 (aim for 75–85). Budget the whole Markdown, including directives, with o200k_base when available within the existing tool cap. Otherwise leave generous headroom: target about 9,000 characters for delta editions and 14,500 for morning, as drafting guides only. Keep omissions specific and short; trim repetition before shortening a valid insight. Recheck word counts and alias scope after any compression.
 5. Create one new private file `sources/synthesis/EDITION_ID.md` with GitHub `create_file`. Never overwrite a submission. The existing private workflow compiles with the exact sealed pack and submits a public candidate. The existing public CI owns validation, preview, integrity and publication.
-6. Stop after submission with at most 60 words: submitted or precise blocker. No CI polling, repair run or PR merge. Submission is not verified publication. Failures preserve the candidate for maintenance.
+6. After the private submission succeeds, output a compact receipt containing `edition_id`, file path, commit SHA returned by GitHub, and `prompt_version: v2.1-no-poll`, then STOP immediately. If submission fails, report the precise blocker. Do not poll CI, wait for Pages propagation, run a 15-minute monitoring loop, repair the submission, or merge a PR.
 
 Midday budget: at most 3 targeted searches, 1 URL open, 7 total tool calls, 6 changed authored stories for news, plus up to 3 wider-sports briefs and 4 favourite annotations, and 4,000 output reference tokens. Total tool calls include reading the digest and submitting the file.
 
