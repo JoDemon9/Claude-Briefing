@@ -16,12 +16,16 @@
       "type": "midday",
       "url": "midday/2026-12-14.html",
       "published_at": "2026-12-14T11:30:53.855362+00:00"
+    },
+    {
+      "id": "2026-12-14-evening",
+      "type": "evening",
+      "url": "evening/2026-12-14.html",
+      "published_at": "2026-12-14T17:31:37.518575+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "meta-platforms-outage-2026-12-14",
+  "missing_slots": [],
+  "lead_story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
   "stories": [
     {
       "story_id": "australia-albanese-ai-oversight-cyber-outages-2026-12-14",
@@ -45,22 +49,22 @@
       "priority": 1
     },
     {
-      "story_id": "meta-platforms-outage-2026-12-14",
-      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+      "first_seen_at": "2026-12-14T17:31:37.518575+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-14-midday",
-          "article_id": "meta-platforms-outage",
-          "source_story_id": "meta-platforms-outage-2026-12-14",
-          "url": "articles/2026-12-14-midday/meta-platforms-outage.html"
+          "edition_id": "2026-12-14-evening",
+          "article_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+          "source_story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+          "url": "articles/2026-12-14-evening/ukraine-holiday-ceasefire-proposals-2026-12-11.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-midday",
-        "article_id": "meta-platforms-outage",
-        "source_story_id": "meta-platforms-outage-2026-12-14",
-        "url": "articles/2026-12-14-midday/meta-platforms-outage.html"
+        "edition_id": "2026-12-14-evening",
+        "article_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+        "source_story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+        "url": "articles/2026-12-14-evening/ukraine-holiday-ceasefire-proposals-2026-12-11.html"
       },
       "section": "world",
       "priority": 1
@@ -81,13 +85,46 @@
           "article_id": "china-earthquake",
           "source_story_id": "china-deadly-earthquake-2026-12-14",
           "url": "articles/2026-12-14-midday/china-earthquake.html"
+        },
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "china-earthquake",
+          "source_story_id": "china-deadly-earthquake-2026-12-14",
+          "url": "articles/2026-12-14-evening/china-earthquake.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-midday",
+        "edition_id": "2026-12-14-evening",
         "article_id": "china-earthquake",
         "source_story_id": "china-deadly-earthquake-2026-12-14",
-        "url": "articles/2026-12-14-midday/china-earthquake.html"
+        "url": "articles/2026-12-14-evening/china-earthquake.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "meta-platforms-outage-2026-12-14",
+      "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-midday",
+          "article_id": "meta-platforms-outage",
+          "source_story_id": "meta-platforms-outage-2026-12-14",
+          "url": "articles/2026-12-14-midday/meta-platforms-outage.html"
+        },
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "meta-platforms-outage",
+          "source_story_id": "meta-platforms-outage-2026-12-14",
+          "url": "articles/2026-12-14-evening/meta-platforms-outage.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "meta-platforms-outage",
+        "source_story_id": "meta-platforms-outage-2026-12-14",
+        "url": "articles/2026-12-14-evening/meta-platforms-outage.html"
       },
       "section": "world",
       "priority": 2
@@ -129,13 +166,19 @@
           "article_id": "bp-north-sea-sale",
           "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
           "url": "articles/2026-12-14-midday/bp-north-sea-sale.html"
+        },
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "bp-north-sea-sale",
+          "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
+          "url": "articles/2026-12-14-evening/bp-north-sea-sale.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-midday",
+        "edition_id": "2026-12-14-evening",
         "article_id": "bp-north-sea-sale",
         "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
-        "url": "articles/2026-12-14-midday/bp-north-sea-sale.html"
+        "url": "articles/2026-12-14-evening/bp-north-sea-sale.html"
       },
       "section": "world",
       "priority": 3
@@ -150,16 +193,43 @@
           "article_id": "uk-fsb-sanctions",
           "source_story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
           "url": "articles/2026-12-14-midday/uk-fsb-sanctions.html"
+        },
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "uk-fsb-sanctions",
+          "source_story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
+          "url": "articles/2026-12-14-evening/uk-fsb-sanctions.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-midday",
+        "edition_id": "2026-12-14-evening",
         "article_id": "uk-fsb-sanctions",
         "source_story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
-        "url": "articles/2026-12-14-midday/uk-fsb-sanctions.html"
+        "url": "articles/2026-12-14-evening/uk-fsb-sanctions.html"
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "first_seen_at": "2026-12-14T17:31:37.518575+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "url": "articles/2026-12-14-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-14-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+      },
+      "section": "cyprus",
+      "priority": 4
     },
     {
       "story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
@@ -171,13 +241,19 @@
           "article_id": "geri-affordable-homes",
           "source_story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
           "url": "articles/2026-12-14-midday/geri-affordable-homes.html"
+        },
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "geri-affordable-homes",
+          "source_story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
+          "url": "articles/2026-12-14-evening/geri-affordable-homes.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-midday",
+        "edition_id": "2026-12-14-evening",
         "article_id": "geri-affordable-homes",
         "source_story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
-        "url": "articles/2026-12-14-midday/geri-affordable-homes.html"
+        "url": "articles/2026-12-14-evening/geri-affordable-homes.html"
       },
       "section": "cyprus",
       "priority": 4
@@ -220,6 +296,27 @@
         "article_id": "averof-social-contract",
         "source_story_id": "averof-social-contract-pledge-2026-12-14",
         "url": "articles/2026-12-14-midday/averof-social-contract.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
+      "story_id": "nicosia-general-neurology-stroke-ward-2026-12-14",
+      "first_seen_at": "2026-12-14T17:31:37.518575+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "nicosia-neurology-ward",
+          "source_story_id": "nicosia-general-neurology-stroke-ward-2026-12-14",
+          "url": "articles/2026-12-14-evening/nicosia-neurology-ward.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "nicosia-neurology-ward",
+        "source_story_id": "nicosia-general-neurology-stroke-ward-2026-12-14",
+        "url": "articles/2026-12-14-evening/nicosia-neurology-ward.html"
       },
       "section": "cyprus",
       "priority": 5
@@ -273,6 +370,27 @@
       "priority": 6
     },
     {
+      "story_id": "cyprus-pension-reform-unions-timing-2026-12-14",
+      "first_seen_at": "2026-12-14T17:31:37.518575+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "cyprus-pension-reform-unions",
+          "source_story_id": "cyprus-pension-reform-unions-timing-2026-12-14",
+          "url": "articles/2026-12-14-evening/cyprus-pension-reform-unions.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "cyprus-pension-reform-unions",
+        "source_story_id": "cyprus-pension-reform-unions-timing-2026-12-14",
+        "url": "articles/2026-12-14-evening/cyprus-pension-reform-unions.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
       "story_id": "larnaca-artemidos-crash-court-2026-12-14",
       "first_seen_at": "2026-12-14T11:30:53.855362+00:00",
       "last_substantive_at": null,
@@ -282,13 +400,19 @@
           "article_id": "larnaca-crash-court",
           "source_story_id": "larnaca-artemidos-crash-court-2026-12-14",
           "url": "articles/2026-12-14-midday/larnaca-crash-court.html"
+        },
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "larnaca-crash-court",
+          "source_story_id": "larnaca-artemidos-crash-court-2026-12-14",
+          "url": "articles/2026-12-14-evening/larnaca-crash-court.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-midday",
+        "edition_id": "2026-12-14-evening",
         "article_id": "larnaca-crash-court",
         "source_story_id": "larnaca-artemidos-crash-court-2026-12-14",
-        "url": "articles/2026-12-14-midday/larnaca-crash-court.html"
+        "url": "articles/2026-12-14-evening/larnaca-crash-court.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -330,13 +454,40 @@
           "article_id": "india-cricket-media-guidelines",
           "source_story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
           "url": "articles/2026-12-14-midday/india-cricket-media-guidelines.html"
+        },
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "india-cricket-media-guidelines",
+          "source_story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
+          "url": "articles/2026-12-14-evening/india-cricket-media-guidelines.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-midday",
+        "edition_id": "2026-12-14-evening",
         "article_id": "india-cricket-media-guidelines",
         "source_story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
-        "url": "articles/2026-12-14-midday/india-cricket-media-guidelines.html"
+        "url": "articles/2026-12-14-evening/india-cricket-media-guidelines.html"
+      },
+      "section": "sports",
+      "priority": 7
+    },
+    {
+      "story_id": "scotland-rangers-hibs-pyrotechnics-sanctions-2026-12-14",
+      "first_seen_at": "2026-12-14T17:31:37.518575+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "rangers-hibs-sanctions",
+          "source_story_id": "scotland-rangers-hibs-pyrotechnics-sanctions-2026-12-14",
+          "url": "articles/2026-12-14-evening/rangers-hibs-sanctions.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "rangers-hibs-sanctions",
+        "source_story_id": "scotland-rangers-hibs-pyrotechnics-sanctions-2026-12-14",
+        "url": "articles/2026-12-14-evening/rangers-hibs-sanctions.html"
       },
       "section": "sports",
       "priority": 7
@@ -357,13 +508,19 @@
           "article_id": "padel-finals-former-teammates",
           "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
           "url": "articles/2026-12-14-midday/padel-finals-former-teammates.html"
+        },
+        {
+          "edition_id": "2026-12-14-evening",
+          "article_id": "padel-finals-former-teammates",
+          "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+          "url": "articles/2026-12-14-evening/padel-finals-former-teammates.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-14-midday",
+        "edition_id": "2026-12-14-evening",
         "article_id": "padel-finals-former-teammates",
         "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
-        "url": "articles/2026-12-14-midday/padel-finals-former-teammates.html"
+        "url": "articles/2026-12-14-evening/padel-finals-former-teammates.html"
       },
       "section": "sports",
       "priority": 8
@@ -739,6 +896,188 @@
         "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
         "url": "articles/2026-12-14-midday/bp-north-sea-sale.html"
       }
+    },
+    {
+      "id": "011e7b8bcde2b619391ac968d3866d472682808ac61f442308d117e0e3281ebd",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "uk-fsb-sanctions",
+        "source_story_id": "uk-fsb-centre-16-sanctions-2026-12-14",
+        "url": "articles/2026-12-14-evening/uk-fsb-sanctions.html"
+      }
+    },
+    {
+      "id": "1a0334aa98949c96c196172b74ab5296b8e5b9d75a4ac27ce3fb2887a8af0eb8",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "china-deadly-earthquake-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "china-earthquake",
+        "source_story_id": "china-deadly-earthquake-2026-12-14",
+        "url": "articles/2026-12-14-evening/china-earthquake.html"
+      }
+    },
+    {
+      "id": "3636f8d928ae4c0f6215c74a6543086b200afcf629783c9f58ec86a64ac83f71",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nicosia-general-neurology-stroke-ward-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "nicosia-neurology-ward",
+        "source_story_id": "nicosia-general-neurology-stroke-ward-2026-12-14",
+        "url": "articles/2026-12-14-evening/nicosia-neurology-ward.html"
+      }
+    },
+    {
+      "id": "42b23cf4d68bd0581ef862e056706803cfe636ae41da6a713ece6ac611e275d0",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "scotland-rangers-hibs-pyrotechnics-sanctions-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "rangers-hibs-sanctions",
+        "source_story_id": "scotland-rangers-hibs-pyrotechnics-sanctions-2026-12-14",
+        "url": "articles/2026-12-14-evening/rangers-hibs-sanctions.html"
+      }
+    },
+    {
+      "id": "5bbc76b15976256ae9a077be619d30d0e496c07230461aa64a4338b74541e9b8",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "larnaca-artemidos-crash-court-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "larnaca-crash-court",
+        "source_story_id": "larnaca-artemidos-crash-court-2026-12-14",
+        "url": "articles/2026-12-14-evening/larnaca-crash-court.html"
+      }
+    },
+    {
+      "id": "7d6d4ffcb18179effdc6720cc863aa146d5a5354e09db66a72b32bb3a6cc2e0a",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "india-cricket-media-guidelines",
+        "source_story_id": "india-bcci-media-guidelines-gambhir-2026-12-14",
+        "url": "articles/2026-12-14-evening/india-cricket-media-guidelines.html"
+      }
+    },
+    {
+      "id": "838274ace95e34cf075bdddcc903eddba3af21cbce0ded7c2ef54bd67985b302",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "bp-serica-north-sea-exit-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "bp-north-sea-sale",
+        "source_story_id": "bp-serica-north-sea-exit-2026-12-14",
+        "url": "articles/2026-12-14-evening/bp-north-sea-sale.html"
+      }
+    },
+    {
+      "id": "9d7a2ce1bffe900d0a9555b7004898ad2cdb2d8f2e2f03ded822ab042ffec32d",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "meta-platforms-outage-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "meta-platforms-outage",
+        "source_story_id": "meta-platforms-outage-2026-12-14",
+        "url": "articles/2026-12-14-evening/meta-platforms-outage.html"
+      }
+    },
+    {
+      "id": "a25ff73a04c222780afa768a68055da4363a01bca131840231a3c6ea4805e0c2",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+        "source_story_id": "ukraine-holiday-ceasefire-proposals-2026-12-11",
+        "url": "articles/2026-12-14-evening/ukraine-holiday-ceasefire-proposals-2026-12-11.html"
+      }
+    },
+    {
+      "id": "b4401661cc7a4fd042459888727ebd06b338fbbbf1ca554dd16d251e8bc021d4",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-pension-reform-unions-timing-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "cyprus-pension-reform-unions",
+        "source_story_id": "cyprus-pension-reform-unions-timing-2026-12-14",
+        "url": "articles/2026-12-14-evening/cyprus-pension-reform-unions.html"
+      }
+    },
+    {
+      "id": "b44cafaa346d857c98fbc8e874258379e43bc3546f6ab950cb99026c68934bf4",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "padel-finals-former-teammates",
+        "source_story_id": "premier-padel-finals-women-former-teammates-2026-12-13",
+        "url": "articles/2026-12-14-evening/padel-finals-former-teammates.html"
+      }
+    },
+    {
+      "id": "dac551b65624518b1df868a2668c5b51bdbecc3deaa854ca53ff2968ad20a1e1",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-14-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+      }
+    },
+    {
+      "id": "dc971a67c66b90cd05763a62b530616a1f95d47e36bcbcb1f1565af0a9d0679a",
+      "kind": "provenance",
+      "at": "2026-12-14T17:31:37.518575+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-14-evening",
+        "article_id": "geri-affordable-homes",
+        "source_story_id": "cyprus-affordable-rent-geri-first-tenders-2026-12-14",
+        "url": "articles/2026-12-14-evening/geri-affordable-homes.html"
+      }
     }
   ],
   "opportunities": [
@@ -947,16 +1286,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η Meta αποκατέστησε τις υπηρεσίες της μετά τη διακοπή που επηρέασε και εργαλεία για επιχειρήσεις. Για όσους δέχονται παραγγελίες ή επικοινωνούν με πελάτες μέσω WhatsApp, έχει σημασία αν επανήλθαν όλες οι λειτουργίες και αν η Meta θα εξηγήσει την αιτία. Στην Κύπρο προκηρύχθηκαν προσφορές για τις πρώτες 124 προσιτές κατοικίες στο Γέρι. Το έργο περνά από τον σχεδιασμό στην αναζήτηση αναδόχου. Για τους ενδιαφερόμενους ενοικιαστές, τα επόμενα στοιχεία που χρειάζονται είναι πότε αρχίζει η κατασκευή και με ποιους όρους θα διατεθούν οι κατοικίες.",
+        "text": "Η Μόσχα έδωσε συγκεκριμένες ώρες για την παύση πυρός των Χριστουγέννων. Για όσους ζουν σε περιοχές που πλήττονται, η ανακοίνωση αποκτά πρακτική αξία αν φανεί ότι την τηρούν και οι δύο πλευρές. Οι ημερομηνίες από μόνες τους δεν λύνουν το αδιέξοδο της ευρύτερης διαπραγμάτευσης. Στην Κύπρο, το ΔΗΚΟ δήλωσε ότι θα υπερψηφίσει τον προϋπολογισμό του 2027, ενώ η Επιτροπή Οικονομικών εξέτασε 47 κυβερνητικές τροποποιήσεις. Για νοικοκυριά και επιχειρήσεις, τα επόμενα στοιχεία είναι ποιες τροποποιήσεις θα ενσωματωθούν στο τελικό κείμενο και τι θα εγκρίνει τελικά η Βουλή.",
         "story_ids": [
-          "meta-platforms-outage-2026-12-14",
-          "cyprus-affordable-rent-geri-first-tenders-2026-12-14"
+          "ukraine-holiday-ceasefire-proposals-2026-12-11",
+          "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-14T05:34:05.166525+00:00",
-  "updated_at": "2026-12-14T11:33:08.125722+00:00",
-  "input_sha256": "539849787373d81ec5014b5607255d43e8d67ca972147c629cad8a041beb8211"
+  "updated_at": "2026-12-14T17:34:20.808208+00:00",
+  "input_sha256": "191856dd0260742ad0b10584831c6d97668b0e25aef2dec8a3167439a721ec80"
 }
