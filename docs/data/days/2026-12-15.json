@@ -16,12 +16,16 @@
       "type": "midday",
       "url": "midday/2026-12-15.html",
       "published_at": "2026-12-15T11:33:55.818097+00:00"
+    },
+    {
+      "id": "2026-12-15-evening",
+      "type": "evening",
+      "url": "evening/2026-12-15.html",
+      "published_at": "2026-12-15T17:30:50.473193+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+  "missing_slots": [],
+  "lead_story_id": "sainsburys-christmas-preorder-data-breach-2026-12-15",
   "stories": [
     {
       "story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
@@ -33,13 +37,40 @@
           "article_id": "g20-ukraine-pressure",
           "source_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
           "url": "articles/2026-12-15-midday/g20-ukraine-pressure.html"
+        },
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "g20-ukraine-pressure",
+          "source_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+          "url": "articles/2026-12-15-evening/g20-ukraine-pressure.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-midday",
+        "edition_id": "2026-12-15-evening",
         "article_id": "g20-ukraine-pressure",
         "source_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
-        "url": "articles/2026-12-15-midday/g20-ukraine-pressure.html"
+        "url": "articles/2026-12-15-evening/g20-ukraine-pressure.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "sainsburys-christmas-preorder-data-breach-2026-12-15",
+      "first_seen_at": "2026-12-15T17:30:50.473193+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "sainsburys-preorder-breach",
+          "source_story_id": "sainsburys-christmas-preorder-data-breach-2026-12-15",
+          "url": "articles/2026-12-15-evening/sainsburys-preorder-breach.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "sainsburys-preorder-breach",
+        "source_story_id": "sainsburys-christmas-preorder-data-breach-2026-12-15",
+        "url": "articles/2026-12-15-evening/sainsburys-preorder-breach.html"
       },
       "section": "world",
       "priority": 1
@@ -60,13 +91,19 @@
           "article_id": "senegal-budget-decree",
           "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
           "url": "articles/2026-12-15-midday/senegal-budget-decree.html"
+        },
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "senegal-budget-decree",
+          "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
+          "url": "articles/2026-12-15-evening/senegal-budget-decree.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-midday",
+        "edition_id": "2026-12-15-evening",
         "article_id": "senegal-budget-decree",
         "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
-        "url": "articles/2026-12-15-midday/senegal-budget-decree.html"
+        "url": "articles/2026-12-15-evening/senegal-budget-decree.html"
       },
       "section": "world",
       "priority": 1
@@ -108,13 +145,40 @@
           "article_id": "lebanon-israel-strikes",
           "source_story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
           "url": "articles/2026-12-15-midday/lebanon-israel-strikes.html"
+        },
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "lebanon-israel-strikes",
+          "source_story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
+          "url": "articles/2026-12-15-evening/lebanon-israel-strikes.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-midday",
+        "edition_id": "2026-12-15-evening",
         "article_id": "lebanon-israel-strikes",
         "source_story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
-        "url": "articles/2026-12-15-midday/lebanon-israel-strikes.html"
+        "url": "articles/2026-12-15-evening/lebanon-israel-strikes.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "perimeter-seed-funding-building-data-centers-2026-12-15",
+      "first_seen_at": "2026-12-15T17:30:50.473193+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "perimeter-seed-round",
+          "source_story_id": "perimeter-seed-funding-building-data-centers-2026-12-15",
+          "url": "articles/2026-12-15-evening/perimeter-seed-round.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "perimeter-seed-round",
+        "source_story_id": "perimeter-seed-funding-building-data-centers-2026-12-15",
+        "url": "articles/2026-12-15-evening/perimeter-seed-round.html"
       },
       "section": "world",
       "priority": 2
@@ -168,6 +232,27 @@
       "priority": 3
     },
     {
+      "story_id": "paphos-marina-tender-shortlist-2026-12-15",
+      "first_seen_at": "2026-12-15T17:30:50.473193+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "paphos-marina-shortlist",
+          "source_story_id": "paphos-marina-tender-shortlist-2026-12-15",
+          "url": "articles/2026-12-15-evening/paphos-marina-shortlist.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "paphos-marina-shortlist",
+        "source_story_id": "paphos-marina-tender-shortlist-2026-12-15",
+        "url": "articles/2026-12-15-evening/paphos-marina-shortlist.html"
+      },
+      "section": "cyprus",
+      "priority": 3
+    },
+    {
       "story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
       "first_seen_at": "2026-12-15T11:33:55.818097+00:00",
       "last_substantive_at": null,
@@ -177,13 +262,40 @@
           "article_id": "ahk-ypsonas-trimiklini-line",
           "source_story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
           "url": "articles/2026-12-15-midday/ahk-ypsonas-trimiklini-line.html"
+        },
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "ahk-ypsonas-trimiklini-line",
+          "source_story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
+          "url": "articles/2026-12-15-evening/ahk-ypsonas-trimiklini-line.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-midday",
+        "edition_id": "2026-12-15-evening",
         "article_id": "ahk-ypsonas-trimiklini-line",
         "source_story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
-        "url": "articles/2026-12-15-midday/ahk-ypsonas-trimiklini-line.html"
+        "url": "articles/2026-12-15-evening/ahk-ypsonas-trimiklini-line.html"
+      },
+      "section": "cyprus",
+      "priority": 4
+    },
+    {
+      "story_id": "cyprus-police-pathologist-attendance-plan-2026-12-15",
+      "first_seen_at": "2026-12-15T17:30:50.473193+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "police-pathologist-decision",
+          "source_story_id": "cyprus-police-pathologist-attendance-plan-2026-12-15",
+          "url": "articles/2026-12-15-evening/police-pathologist-decision.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "police-pathologist-decision",
+        "source_story_id": "cyprus-police-pathologist-attendance-plan-2026-12-15",
+        "url": "articles/2026-12-15-evening/police-pathologist-decision.html"
       },
       "section": "cyprus",
       "priority": 4
@@ -225,13 +337,19 @@
           "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
           "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
           "url": "articles/2026-12-15-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+        },
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "url": "articles/2026-12-15-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-midday",
+        "edition_id": "2026-12-15-evening",
         "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
         "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
-        "url": "articles/2026-12-15-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+        "url": "articles/2026-12-15-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
       },
       "section": "cyprus",
       "priority": 5
@@ -253,6 +371,27 @@
         "article_id": "concrete-base-appeal",
         "source_story_id": "cyprus-concrete-base-contract-appeal-2026-12-15",
         "url": "articles/2026-12-15-midday/concrete-base-appeal.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
+      "story_id": "cyprus-entrepreneurship-competition-record-2026-12-15",
+      "first_seen_at": "2026-12-15T17:30:50.473193+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "cyec-2026-applications",
+          "source_story_id": "cyprus-entrepreneurship-competition-record-2026-12-15",
+          "url": "articles/2026-12-15-evening/cyec-2026-applications.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "cyec-2026-applications",
+        "source_story_id": "cyprus-entrepreneurship-competition-record-2026-12-15",
+        "url": "articles/2026-12-15-evening/cyec-2026-applications.html"
       },
       "section": "cyprus",
       "priority": 5
@@ -294,13 +433,19 @@
           "article_id": "premier-padel-season-titles",
           "source_story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
           "url": "articles/2026-12-15-midday/premier-padel-season-titles.html"
+        },
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "premier-padel-season-titles",
+          "source_story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
+          "url": "articles/2026-12-15-evening/premier-padel-season-titles.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-midday",
+        "edition_id": "2026-12-15-evening",
         "article_id": "premier-padel-season-titles",
         "source_story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
-        "url": "articles/2026-12-15-midday/premier-padel-season-titles.html"
+        "url": "articles/2026-12-15-evening/premier-padel-season-titles.html"
       },
       "section": "sports",
       "priority": 6
@@ -321,13 +466,19 @@
           "article_id": "tottenham-hull-finishing",
           "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
           "url": "articles/2026-12-15-midday/tottenham-hull-finishing.html"
+        },
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "tottenham-hull-finishing",
+          "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
+          "url": "articles/2026-12-15-evening/tottenham-hull-finishing.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-midday",
+        "edition_id": "2026-12-15-evening",
         "article_id": "tottenham-hull-finishing",
         "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
-        "url": "articles/2026-12-15-midday/tottenham-hull-finishing.html"
+        "url": "articles/2026-12-15-evening/tottenham-hull-finishing.html"
       },
       "section": "sports",
       "priority": 7
@@ -369,13 +520,19 @@
           "article_id": "fury-warren-future",
           "source_story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
           "url": "articles/2026-12-15-midday/fury-warren-future.html"
+        },
+        {
+          "edition_id": "2026-12-15-evening",
+          "article_id": "fury-warren-future",
+          "source_story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
+          "url": "articles/2026-12-15-evening/fury-warren-future.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-midday",
+        "edition_id": "2026-12-15-evening",
         "article_id": "fury-warren-future",
         "source_story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
-        "url": "articles/2026-12-15-midday/fury-warren-future.html"
+        "url": "articles/2026-12-15-evening/fury-warren-future.html"
       },
       "section": "sports",
       "priority": 9
@@ -689,6 +846,188 @@
         "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
         "url": "articles/2026-12-15-midday/tottenham-hull-finishing.html"
       }
+    },
+    {
+      "id": "000dea58e1d854f2b57d595147178a7fbf39723a2dc94d314d42358ffecbe510",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "premier-padel-season-titles",
+        "source_story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
+        "url": "articles/2026-12-15-evening/premier-padel-season-titles.html"
+      }
+    },
+    {
+      "id": "001242b780196567441d3e2d76702988730d20d4c31af7e87beb3bec68a4d258",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "paphos-marina-tender-shortlist-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "paphos-marina-shortlist",
+        "source_story_id": "paphos-marina-tender-shortlist-2026-12-15",
+        "url": "articles/2026-12-15-evening/paphos-marina-shortlist.html"
+      }
+    },
+    {
+      "id": "286e8b9c7d7cbd77a1aca5cc30266a9bc25b4dd54b60ad14836ecfd6c862c429",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-15-evening/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+      }
+    },
+    {
+      "id": "36d3ac0c5db5409ccd931884ab9cd02df42db2426f61a6761c30ffa26ae83e06",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "tottenham-hull-goalless-defeat-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "tottenham-hull-finishing",
+        "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
+        "url": "articles/2026-12-15-evening/tottenham-hull-finishing.html"
+      }
+    },
+    {
+      "id": "3bb942c8c0b9c49cbb8f1bd29d10caaa4a8ac2d80995670c64e7f9f041998c68",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-entrepreneurship-competition-record-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "cyec-2026-applications",
+        "source_story_id": "cyprus-entrepreneurship-competition-record-2026-12-15",
+        "url": "articles/2026-12-15-evening/cyec-2026-applications.html"
+      }
+    },
+    {
+      "id": "5bee09248ed25f1a8f5e9dc5393504ac3ad96813c1bd1e384330a0af7d07e35c",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-police-pathologist-attendance-plan-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "police-pathologist-decision",
+        "source_story_id": "cyprus-police-pathologist-attendance-plan-2026-12-15",
+        "url": "articles/2026-12-15-evening/police-pathologist-decision.html"
+      }
+    },
+    {
+      "id": "6a7d8f1ab5caff49fa782dea8e4c57cf55d44f69bceaf429b84fd70839361c73",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "g20-ukraine-pressure",
+        "source_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+        "url": "articles/2026-12-15-evening/g20-ukraine-pressure.html"
+      }
+    },
+    {
+      "id": "74cd0454b2055728a9837e709727fb752c070db8caf29fe9b79c13234891967c",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "fury-warren-future",
+        "source_story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
+        "url": "articles/2026-12-15-evening/fury-warren-future.html"
+      }
+    },
+    {
+      "id": "8396e83f5481b7e085bbceab574055356d8205f78cbb2001f2cb29766e8e1280",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "lebanon-israel-strikes",
+        "source_story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
+        "url": "articles/2026-12-15-evening/lebanon-israel-strikes.html"
+      }
+    },
+    {
+      "id": "aa1b7d013d2343a3698f1864f499c284f5fedcedf76b44681cd2621c6dbe6977",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "ahk-ypsonas-trimiklini-line",
+        "source_story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
+        "url": "articles/2026-12-15-evening/ahk-ypsonas-trimiklini-line.html"
+      }
+    },
+    {
+      "id": "b21b67cf2421410b216ab5ff13a161f9cbdfb19286fd4db7c63802f806aa924d",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "sainsburys-christmas-preorder-data-breach-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "sainsburys-preorder-breach",
+        "source_story_id": "sainsburys-christmas-preorder-data-breach-2026-12-15",
+        "url": "articles/2026-12-15-evening/sainsburys-preorder-breach.html"
+      }
+    },
+    {
+      "id": "d2bb002158a65faaaeab6bb3c465ff9c649311bf57bab2400fb3bcdddf9783cc",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "senegal-budget-decree",
+        "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
+        "url": "articles/2026-12-15-evening/senegal-budget-decree.html"
+      }
+    },
+    {
+      "id": "f9d3d4650d39bfb9f963548f3253a5578039c130d4548693747d8c068eb28ac1",
+      "kind": "provenance",
+      "at": "2026-12-15T17:30:50.473193+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "perimeter-seed-funding-building-data-centers-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-evening",
+        "article_id": "perimeter-seed-round",
+        "source_story_id": "perimeter-seed-funding-building-data-centers-2026-12-15",
+        "url": "articles/2026-12-15-evening/perimeter-seed-round.html"
+      }
     }
   ],
   "opportunities": [
@@ -897,16 +1236,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Στη G20, δυτικοί ηγέτες κάλεσαν τον Βλαντίμιρ Πούτιν να τερματίσει τον πόλεμο στην Ουκρανία. Η δημόσια πίεση έχει σημασία αν ακολουθήσει συγκεκριμένη πρόταση ή δέσμευση που μπορεί να ελεγχθεί στην πράξη. Στην Κύπρο, το γενικό διοικητικό προσωπικό προκήρυξε δίωρη στάση εργασίας για τις θέσεις που προβλέπεται να καταργηθούν με τον προϋπολογισμό. Για τους υπαλλήλους, το επίδικο είναι οι δυνατότητες προαγωγής και η στελέχωση του κλάδου. Η επόμενη ένδειξη θα είναι αν οι σχετικές πρόνοιες παραμείνουν στο κείμενο που θα τεθεί σε ψηφοφορία.",
+        "text": "Η Sainsbury’s συνδέει την έκθεση στοιχείων πελατών με ειδικό ιστότοπο για χριστουγεννιάτικες προπαραγγελίες. Για τους πελάτες, το επόμενο ουσιαστικό στοιχείο είναι αν η εταιρεία θα προσδιορίσει ποιες παραγγελίες και ποια δεδομένα αφορά το περιστατικό. Στην Πάφο, μία από τις τέσσερις δηλώσεις ενδιαφέροντος για τη μαρίνα πέρασε στην επόμενη φάση, σύμφωνα με τον Φιλελεύθερο. Η διαδικασία συνεχίζεται με έναν υποψήφιο, όμως η προεπιλογή δεν δεσμεύει ακόμη τον φορέα του έργου σε τελική ανάθεση. Για την πόλη και τις τοπικές επιχειρήσεις, το επόμενο ορόσημο είναι αν η πρόταση θα φτάσει σε κατακύρωση και με ποιους όρους.",
         "story_ids": [
-          "g20-miami-ukraine-western-leaders-putin-2026-12-15",
-          "cyprus-administrative-staff-budget-strike-2026-12-15"
+          "sainsburys-christmas-preorder-data-breach-2026-12-15",
+          "paphos-marina-tender-shortlist-2026-12-15"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-15T05:32:14.662574+00:00",
-  "updated_at": "2026-12-15T11:55:57.128950+00:00",
-  "input_sha256": "90b8236e418a3285db6ba0f78fc816d7a5f8cdcefc1d64d1c1c946ba39a30b3b"
+  "updated_at": "2026-12-15T17:34:38.026246+00:00",
+  "input_sha256": "06a753be16defa360991b8e774a3e96326fa7939c29f44418b47bab8f1377a23"
 }
