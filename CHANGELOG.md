@@ -16,6 +16,11 @@
   and simulated 429. Three archived morning/midday/evening packs passed
   deterministic compilation, schema and freshness replay. Evidence and
   release gates can still block publication. No live model call.
+- Expanded the replay to 15 archived packs with all checks above passing.
+  Two independent local Git clones racing a bare main accepted exactly one
+  submission. PR #64 run 49516457846 timed out during validation at 30
+  minutes. Allow 60 minutes for the same content-checks.yml job without
+  changing any gate, trigger, receipt or publication requirement.
 
 - Unify the repository task prompts under `prompt_version: v2.1-no-poll`, including the generated slot copies.
 - Require an immediate compact submission receipt and termination after private submission, removing post-submit polling and Pages wait instructions while preserving editorial and evidence rules.

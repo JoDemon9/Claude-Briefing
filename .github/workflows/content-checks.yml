@@ -19,7 +19,8 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Maintenance runs include repeated full-archive builds in the unit suite.
+    timeout-minutes: 60
     env:
       PYTHONUNBUFFERED: "1"
     steps:
