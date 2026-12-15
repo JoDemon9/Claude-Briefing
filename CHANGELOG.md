@@ -2,6 +2,21 @@
 
 ## 2026-12-15
 
+- Add private-host slot recovery in scripts/v2/resilience.py and submit_synthesis.py
+  for missed submissions and the no-poll compiler handoff. A single Gemini
+  selection of host-verified edits preserves article prose. Unrepairable
+  submissions fail closed. For an empty slot, try a projected digest then
+  dated publisher extracts with the original sealed tables, assets and SHA.
+  Backup titles identify the method. Keep reason codes in private summaries.
+- Update deployment examples for the shared Actions queue, main-branch
+  fast-forward guard and T+30 eligibility on existing ticks. Deploy the
+  engine before the private workflows. Use only a billing-disabled Gemini
+  project. Missing keys take the deterministic path.
+- Ten offline resilience tests passed in Python 3.12 including a writer race
+  and simulated 429. Three archived morning/midday/evening packs passed
+  deterministic compilation, schema and freshness replay. Evidence and
+  release gates can still block publication. No live model call.
+
 - Unify the repository task prompts under `prompt_version: v2.1-no-poll`, including the generated slot copies.
 - Require an immediate compact submission receipt and termination after private submission, removing post-submit polling and Pages wait instructions while preserving editorial and evidence rules.
 - Add a regression test for prompt version consistency and post-submit termination.

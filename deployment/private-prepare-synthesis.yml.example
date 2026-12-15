@@ -17,6 +17,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
+    outputs:
+      backup: ${{ steps.window.outputs.backup }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -90,6 +92,18 @@ jobs:
             echo 'Preparation window closed during setup; no collection or AI invocation.'
             exit 0
           fi
+
+  backup:
+    needs: prepare
+    if: always() && !cancelled() && github.event_name == 'schedule' && needs.prepare.outputs.backup != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/submit-synthesis.yml
+    with:
+      backup: ${{ needs.prepare.outputs.backup }}
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PUBLIC_BRIEFING_TOKEN: ${{ secrets.PUBLIC_BRIEFING_TOKEN }}
           python source/scripts/v2/pre_run.py --root source --private-root private --wire-root portal --slot "$PREP_SLOT" --github-output "$GITHUB_OUTPUT"
       - name: Save only the private pack and digest
         if: steps.prepare.outputs.edition_id != ''
