@@ -10,14 +10,40 @@
       "type": "morning",
       "url": "morning/2026-12-15.html",
       "published_at": "2026-12-15T05:29:19.611031+00:00"
+    },
+    {
+      "id": "2026-12-15-midday",
+      "type": "midday",
+      "url": "midday/2026-12-15.html",
+      "published_at": "2026-12-15T11:33:55.818097+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
     "evening"
   ],
-  "lead_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
+  "lead_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
   "stories": [
+    {
+      "story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+      "first_seen_at": "2026-12-15T11:33:55.818097+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "g20-ukraine-pressure",
+          "source_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+          "url": "articles/2026-12-15-midday/g20-ukraine-pressure.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "g20-ukraine-pressure",
+        "source_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+        "url": "articles/2026-12-15-midday/g20-ukraine-pressure.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
       "first_seen_at": "2026-12-15T05:29:19.611031+00:00",
@@ -28,16 +54,43 @@
           "article_id": "senegal-budget-decree",
           "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
           "url": "articles/2026-12-15-morning/senegal-budget-decree.html"
+        },
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "senegal-budget-decree",
+          "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
+          "url": "articles/2026-12-15-midday/senegal-budget-decree.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-morning",
+        "edition_id": "2026-12-15-midday",
         "article_id": "senegal-budget-decree",
         "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
-        "url": "articles/2026-12-15-morning/senegal-budget-decree.html"
+        "url": "articles/2026-12-15-midday/senegal-budget-decree.html"
       },
       "section": "world",
       "priority": 1
+    },
+    {
+      "story_id": "greece-2027-budget-parliament-vote-2026-12-15",
+      "first_seen_at": "2026-12-15T11:33:55.818097+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "greece-budget-vote",
+          "source_story_id": "greece-2027-budget-parliament-vote-2026-12-15",
+          "url": "articles/2026-12-15-midday/greece-budget-vote.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "greece-budget-vote",
+        "source_story_id": "greece-2027-budget-parliament-vote-2026-12-15",
+        "url": "articles/2026-12-15-midday/greece-budget-vote.html"
+      },
+      "section": "world",
+      "priority": 2
     },
     {
       "story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
@@ -49,16 +102,43 @@
           "article_id": "lebanon-israel-strikes",
           "source_story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
           "url": "articles/2026-12-15-morning/lebanon-israel-strikes.html"
+        },
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "lebanon-israel-strikes",
+          "source_story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
+          "url": "articles/2026-12-15-midday/lebanon-israel-strikes.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-morning",
+        "edition_id": "2026-12-15-midday",
         "article_id": "lebanon-israel-strikes",
         "source_story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
-        "url": "articles/2026-12-15-morning/lebanon-israel-strikes.html"
+        "url": "articles/2026-12-15-midday/lebanon-israel-strikes.html"
       },
       "section": "world",
       "priority": 2
+    },
+    {
+      "story_id": "cyprus-administrative-staff-budget-strike-2026-12-15",
+      "first_seen_at": "2026-12-15T11:33:55.818097+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "administrative-staff-strike",
+          "source_story_id": "cyprus-administrative-staff-budget-strike-2026-12-15",
+          "url": "articles/2026-12-15-midday/administrative-staff-strike.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "administrative-staff-strike",
+        "source_story_id": "cyprus-administrative-staff-budget-strike-2026-12-15",
+        "url": "articles/2026-12-15-midday/administrative-staff-strike.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "nvidia-ai-chip-competition-inference-2026-12-15",
@@ -70,16 +150,43 @@
           "article_id": "nvidia-chip-competition",
           "source_story_id": "nvidia-ai-chip-competition-inference-2026-12-15",
           "url": "articles/2026-12-15-morning/nvidia-chip-competition.html"
+        },
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "nvidia-chip-competition",
+          "source_story_id": "nvidia-ai-chip-competition-inference-2026-12-15",
+          "url": "articles/2026-12-15-midday/nvidia-chip-competition.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-morning",
+        "edition_id": "2026-12-15-midday",
         "article_id": "nvidia-chip-competition",
         "source_story_id": "nvidia-ai-chip-competition-inference-2026-12-15",
-        "url": "articles/2026-12-15-morning/nvidia-chip-competition.html"
+        "url": "articles/2026-12-15-midday/nvidia-chip-competition.html"
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
+      "first_seen_at": "2026-12-15T11:33:55.818097+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "ahk-ypsonas-trimiklini-line",
+          "source_story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
+          "url": "articles/2026-12-15-midday/ahk-ypsonas-trimiklini-line.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "ahk-ypsonas-trimiklini-line",
+        "source_story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
+        "url": "articles/2026-12-15-midday/ahk-ypsonas-trimiklini-line.html"
+      },
+      "section": "cyprus",
+      "priority": 4
     },
     {
       "story_id": "microsoft-365-brand-impersonation-fix-2026-12-14",
@@ -112,13 +219,40 @@
           "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
           "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
           "url": "articles/2026-12-15-morning/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+        },
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "url": "articles/2026-12-15-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-morning",
+        "edition_id": "2026-12-15-midday",
         "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
         "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
-        "url": "articles/2026-12-15-morning/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+        "url": "articles/2026-12-15-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
+      "story_id": "cyprus-concrete-base-contract-appeal-2026-12-15",
+      "first_seen_at": "2026-12-15T11:33:55.818097+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "concrete-base-appeal",
+          "source_story_id": "cyprus-concrete-base-contract-appeal-2026-12-15",
+          "url": "articles/2026-12-15-midday/concrete-base-appeal.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "concrete-base-appeal",
+        "source_story_id": "cyprus-concrete-base-contract-appeal-2026-12-15",
+        "url": "articles/2026-12-15-midday/concrete-base-appeal.html"
       },
       "section": "cyprus",
       "priority": 5
@@ -133,15 +267,42 @@
           "article_id": "cyprus-eu-long-term-budget",
           "source_story_id": "cyprus-eu-budget-2028-2034-negotiating-stance-2026-12-14",
           "url": "articles/2026-12-15-morning/cyprus-eu-long-term-budget.html"
+        },
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "cyprus-eu-long-term-budget",
+          "source_story_id": "cyprus-eu-budget-2028-2034-negotiating-stance-2026-12-14",
+          "url": "articles/2026-12-15-midday/cyprus-eu-long-term-budget.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-morning",
+        "edition_id": "2026-12-15-midday",
         "article_id": "cyprus-eu-long-term-budget",
         "source_story_id": "cyprus-eu-budget-2028-2034-negotiating-stance-2026-12-14",
-        "url": "articles/2026-12-15-morning/cyprus-eu-long-term-budget.html"
+        "url": "articles/2026-12-15-midday/cyprus-eu-long-term-budget.html"
       },
       "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
+      "first_seen_at": "2026-12-15T11:33:55.818097+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "premier-padel-season-titles",
+          "source_story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
+          "url": "articles/2026-12-15-midday/premier-padel-season-titles.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "premier-padel-season-titles",
+        "source_story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
+        "url": "articles/2026-12-15-midday/premier-padel-season-titles.html"
+      },
+      "section": "sports",
       "priority": 6
     },
     {
@@ -154,13 +315,19 @@
           "article_id": "tottenham-hull-finishing",
           "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
           "url": "articles/2026-12-15-morning/tottenham-hull-finishing.html"
+        },
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "tottenham-hull-finishing",
+          "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
+          "url": "articles/2026-12-15-midday/tottenham-hull-finishing.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-morning",
+        "edition_id": "2026-12-15-midday",
         "article_id": "tottenham-hull-finishing",
         "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
-        "url": "articles/2026-12-15-morning/tottenham-hull-finishing.html"
+        "url": "articles/2026-12-15-midday/tottenham-hull-finishing.html"
       },
       "section": "sports",
       "priority": 7
@@ -196,13 +363,19 @@
           "article_id": "fury-warren-future",
           "source_story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
           "url": "articles/2026-12-15-morning/fury-warren-future.html"
+        },
+        {
+          "edition_id": "2026-12-15-midday",
+          "article_id": "fury-warren-future",
+          "source_story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
+          "url": "articles/2026-12-15-midday/fury-warren-future.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-15-morning",
+        "edition_id": "2026-12-15-midday",
         "article_id": "fury-warren-future",
         "source_story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
-        "url": "articles/2026-12-15-morning/fury-warren-future.html"
+        "url": "articles/2026-12-15-midday/fury-warren-future.html"
       },
       "section": "sports",
       "priority": 9
@@ -333,6 +506,188 @@
         "article_id": "senegal-budget-decree",
         "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
         "url": "articles/2026-12-15-morning/senegal-budget-decree.html"
+      }
+    },
+    {
+      "id": "03b32acd24d4fa5ff9c6638d196e39ca0ade12e451518dd3c2a974a5f53a946d",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "g20-ukraine-pressure",
+        "source_story_id": "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+        "url": "articles/2026-12-15-midday/g20-ukraine-pressure.html"
+      }
+    },
+    {
+      "id": "1a66b1c23cbb11b6e17110e7467121ae674c5c22bcd1dec37d43a9ad5a4a7cdb",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-eu-budget-2028-2034-negotiating-stance-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "cyprus-eu-long-term-budget",
+        "source_story_id": "cyprus-eu-budget-2028-2034-negotiating-stance-2026-12-14",
+        "url": "articles/2026-12-15-midday/cyprus-eu-long-term-budget.html"
+      }
+    },
+    {
+      "id": "3cab831a2ddd4c5be08fdf073bc7b19e071dc54d0f81fa281e473bf640b348ea",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "greece-2027-budget-parliament-vote-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "greece-budget-vote",
+        "source_story_id": "greece-2027-budget-parliament-vote-2026-12-15",
+        "url": "articles/2026-12-15-midday/greece-budget-vote.html"
+      }
+    },
+    {
+      "id": "46f95e73e1be63ece76f159414b5dff84bbee88862ecaba78a342a236e7d4980",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-15-midday/cyprus-2027-budget-akel-rejection-recommendation-2026-12-12.html"
+      }
+    },
+    {
+      "id": "4e409e578ae097647c960d908c766b672b88963c53e94c520db6aca0304c62db",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "nvidia-ai-chip-competition-inference-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "nvidia-chip-competition",
+        "source_story_id": "nvidia-ai-chip-competition-inference-2026-12-15",
+        "url": "articles/2026-12-15-midday/nvidia-chip-competition.html"
+      }
+    },
+    {
+      "id": "71980116856fae7e92dafc2b647698f00fb78425861cad99d1adf53afc603006",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "fury-warren-future",
+        "source_story_id": "boxing-fury-warren-post-joshua-future-2026-12-14",
+        "url": "articles/2026-12-15-midday/fury-warren-future.html"
+      }
+    },
+    {
+      "id": "77fb6ac4df138bd233cc3dde455c31cf2e5e521fa7aec44419bdfed844bd0e25",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-concrete-base-contract-appeal-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "concrete-base-appeal",
+        "source_story_id": "cyprus-concrete-base-contract-appeal-2026-12-15",
+        "url": "articles/2026-12-15-midday/concrete-base-appeal.html"
+      }
+    },
+    {
+      "id": "a9a24979bdd0917f250c7a75ed67b4ec7a07d693ca0e99d99c1c5842282c49a1",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "senegal-budget-decree",
+        "source_story_id": "senegal-faye-2027-budget-imf-decree-2026-12-14",
+        "url": "articles/2026-12-15-midday/senegal-budget-decree.html"
+      }
+    },
+    {
+      "id": "c5725e0ddc6db4f209c8e306ca73b55527fbaf84dff21e1c8a8625fdec6c060e",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "premier-padel-season-titles",
+        "source_story_id": "premier-padel-2026-season-title-distribution-2026-12-15",
+        "url": "articles/2026-12-15-midday/premier-padel-season-titles.html"
+      }
+    },
+    {
+      "id": "c8959a3d48664357dd4f51b7784d55b32dce241843b866d92b4eeeeed8e19be7",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "ahk-ypsonas-trimiklini-line",
+        "source_story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
+        "url": "articles/2026-12-15-midday/ahk-ypsonas-trimiklini-line.html"
+      }
+    },
+    {
+      "id": "e19d31715e38adb66e3763b0db6fadbcbcdd267620b88563f3c055c8f8bb0323",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "lebanon-israel-strikes",
+        "source_story_id": "lebanon-israeli-strikes-eisenkot-government-2026-12-15",
+        "url": "articles/2026-12-15-midday/lebanon-israel-strikes.html"
+      }
+    },
+    {
+      "id": "e524a21e8dc718d0e71ffc7a6f6ea7807d7d532dab95e5708fc233b863a96a47",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-administrative-staff-budget-strike-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "administrative-staff-strike",
+        "source_story_id": "cyprus-administrative-staff-budget-strike-2026-12-15",
+        "url": "articles/2026-12-15-midday/administrative-staff-strike.html"
+      }
+    },
+    {
+      "id": "f589653c0b37f3460eaf430b9d6ba9f548edfd589fdf4188bf652235012ef9f4",
+      "kind": "provenance",
+      "at": "2026-12-15T11:33:55.818097+00:00",
+      "summary": "Συμμετοχή της midday έκδοσης.",
+      "source_urls": [],
+      "story_id": "tottenham-hull-goalless-defeat-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-15-midday",
+        "article_id": "tottenham-hull-finishing",
+        "source_story_id": "tottenham-hull-goalless-defeat-2026-12-14",
+        "url": "articles/2026-12-15-midday/tottenham-hull-finishing.html"
       }
     }
   ],
@@ -542,16 +897,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Οι προϋπολογισμοί του 2027 βρίσκονται σε διαφορετικό στάδιο στη Σενεγάλη και στην Κύπρο. Στη Σενεγάλη, ο πρόεδρος θέσπισε τον προϋπολογισμό με διάταγμα, ώστε να προχωρήσει η προσπάθεια εξασφάλισης στήριξης από το ΔΝΤ. Για όσους περιμένουν τα κεφάλαια, το επόμενο ορόσημο είναι η απόφαση του Ταμείου και οι όροι της. Στην Κύπρο, ο Φιλελεύθερος εκτιμά ότι συγκεντρώνονται 37 θετικές ψήφοι, αλλά η κοινοβουλευτική συζήτηση δεν έχει καταλήξει σε ψηφοφορία. Για νοικοκυριά και φορείς που περιμένουν αλλαγές στις δαπάνες, σημασία έχει ποιες πιστώσεις θα περιλαμβάνει το κείμενο που τελικά θα εγκριθεί.",
+        "text": "Στη G20, δυτικοί ηγέτες κάλεσαν τον Βλαντίμιρ Πούτιν να τερματίσει τον πόλεμο στην Ουκρανία. Η δημόσια πίεση έχει σημασία αν ακολουθήσει συγκεκριμένη πρόταση ή δέσμευση που μπορεί να ελεγχθεί στην πράξη. Στην Κύπρο, το γενικό διοικητικό προσωπικό προκήρυξε δίωρη στάση εργασίας για τις θέσεις που προβλέπεται να καταργηθούν με τον προϋπολογισμό. Για τους υπαλλήλους, το επίδικο είναι οι δυνατότητες προαγωγής και η στελέχωση του κλάδου. Η επόμενη ένδειξη θα είναι αν οι σχετικές πρόνοιες παραμείνουν στο κείμενο που θα τεθεί σε ψηφοφορία.",
         "story_ids": [
-          "senegal-faye-2027-budget-imf-decree-2026-12-14",
-          "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12"
+          "g20-miami-ukraine-western-leaders-putin-2026-12-15",
+          "cyprus-administrative-staff-budget-strike-2026-12-15"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-15T05:32:14.662574+00:00",
-  "updated_at": "2026-12-15T05:32:14.662574+00:00",
-  "input_sha256": "2593502a2221b2f461fcfbea67e30128a152721700f8238f97653e746364f6f6"
+  "updated_at": "2026-12-15T11:55:57.128950+00:00",
+  "input_sha256": "90b8236e418a3285db6ba0f78fc816d7a5f8cdcefc1d64d1c1c946ba39a30b3b"
 }
