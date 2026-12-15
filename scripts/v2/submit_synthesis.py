@@ -22,14 +22,17 @@ def changed_synthesis(private,before,after):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,required=True);p.add_argument('--private-root',type=Path,required=True)
-    p.add_argument('--before',required=True);p.add_argument('--after',required=True);p.add_argument('--github-output',type=Path)
-    args=p.parse_args();path=changed_synthesis(args.private_root,args.before,args.after)
-    edition=path.stem;pack=args.private_root/'research/runs'/edition/'research_pack.json'
-    if path.stat().st_size>60000:
+    p.add_argument('--before');p.add_argument('--after');p.add_argument('--github-output',type=Path)
+    p.add_argument('--backup')
+    args=p.parse_args()
+    path=None if args.backup else changed_synthesis(args.private_root,args.before,args.after)
+    edition=args.backup or path.stem
+    if path and path.stat().st_size>60000:
         raise ValueError('Oversized synthesis')
-    spec=importlib.util.spec_from_file_location('synthesis_compose',Path(__file__).with_name('compose.py'))
+    spec=importlib.util.spec_from_file_location('synthesis_resilience',Path(__file__).with_name('resilience.py'))
     value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value)
-    value.compose_edition(path,root=args.root,research_pack=pack)
+    if not value.compile_slot(args.root,args.private_root,edition,path):
+        return
     if args.github_output:
         with args.github_output.open('a',encoding='utf-8') as stream:
             stream.write('edition_id='+edition+'\n')

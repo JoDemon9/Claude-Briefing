@@ -1,6 +1,22 @@
 # INACTIVE REVIEW TEMPLATE. Activation in the private repository requires approval.
 name: Compile reviewed single-turn synthesis
 on:
+  workflow_call:
+    inputs:
+      backup:
+        type: string
+        required: true
+    secrets:
+      PUBLIC_BRIEFING_TOKEN:
+        required: true
+      GEMINI_API_KEY:
+        required: false
+  workflow_dispatch:
+    inputs:
+      backup:
+        description: Dry run only, enter a fresh unsubmitted YYYY-MM-DD-slot
+        type: string
+        required: true
   push:
     branches: [main]
     paths: ['sources/synthesis/*.md']
@@ -11,16 +27,21 @@ concurrency:
   cancel-in-progress: false
 jobs:
   compile:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           path: private
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
           fetch-depth: 0
           persist-credentials: false
       - name: Require the cross-repository publication credential
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BACKUP: ${{ inputs.backup }}
           TOKEN: ${{ secrets.PUBLIC_BRIEFING_TOKEN }}
         run: test -n "$TOKEN" || { echo 'Set PUBLIC_BRIEFING_TOKEN in this private repository (Claude-Briefing, Contents read/write).'; exit 1; }
       - uses: actions/checkout@v4
@@ -33,13 +54,20 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r source/requirements-v2.txt
-      - name: Compile once; no network research
+      - name: Compile with bounded repair and sealed backup
         id: compile
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
-        run: python source/scripts/v2/submit_synthesis.py --root source --private-root private --before "$BEFORE" --after "$AFTER" --github-output "$GITHUB_OUTPUT"
+        run: |
+          args=(--before "$BEFORE" --after "$AFTER")
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            test -n "$BACKUP"
+            args=(--backup "$BACKUP")
+          fi
+          python source/scripts/v2/submit_synthesis.py --root source --private-root private "${args[@]}" --github-output "$GITHUB_OUTPUT"
       - name: Submit composed source candidate to existing public checks
+        if: github.event_name != 'workflow_dispatch' && steps.compile.outputs.edition_id != ''
         working-directory: source
         env:
           EDITION: ${{ steps.compile.outputs.edition_id }}
@@ -51,6 +79,8 @@ jobs:
             git add -- docs/assets/editorial/source/
           fi
           if ! git diff --cached --quiet; then
-            git commit -m "Submit $EDITION reviewed synthesis"
+            # The branch tip is the cross-run compare-and-swap. Never rebase a
+            # competing edition or replace the winner after a non-fast-forward.
+            git commit -m "Submit $EDITION compiled synthesis"
             git push origin HEAD:main
           fi
