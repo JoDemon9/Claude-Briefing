@@ -1,0 +1,76 @@
+{
+  "analysis_sources": [
+    "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack"
+  ],
+  "category": "Πρώτο θέμα",
+  "change_status": "NEW",
+  "daily": {
+    "events": [],
+    "priority": 1,
+    "section": "world"
+  },
+  "delta_update": "Το ρεπορτάζ προσδιορίζει την υπηρεσία προπαραγγελιών και δύο κατηγορίες δεδομένων που εκτέθηκαν.",
+  "driver_tags": [
+    "uk",
+    "retail",
+    "cybersecurity"
+  ],
+  "edition_id": "2026-12-15-evening",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Η Sainsbury’s συνδέει την έκθεση στοιχείων πελατών με τις χριστουγεννιάτικες προπαραγγελίες",
+  "id": "sainsburys-preorder-breach",
+  "image": {
+    "alt": "Hackers access Sainsbury’s customers’ personal data after cyber-attack",
+    "attribution": "the Guardian",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · Hackers access Sainsbury’s customers’ personal data after cyber-attack · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack",
+    "original_url": "https://i.guim.co.uk/img/media/fbaf59ce12ee3edef5ca35f8f2ccc0457b5ec7f4/414_192_3995_3197/master/3995.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=1c919c0105527b5cc6e0a5950e21ec97",
+    "retrieved_at": "2026-12-15T16:21:40.436082+00:00",
+    "source_review": {
+      "checked_at": "2026-12-15T16:21:40.436082+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "9cdc64f450d6f4fc",
+      "rights_basis": "publisher-attribution",
+      "sha256": "70a99112f485a6f77f22bb9a4a08b6e886d7c70c6e973ab9e6f0c2b82b086897"
+    },
+    "source_url": "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack",
+    "url": "assets/editorial/source/70a99112f485a6f77f22bb9a4a08b6e886d7c70c6e973ab9e6f0c2b82b086897.webp"
+  },
+  "mechanics_and_incentives": "Ο συσχετισμός με έναν ειδικό ιστότοπο προσδιορίζει ποια υπηρεσία αφορά η ανακοίνωση. Δεν δείχνει από μόνος του ότι επηρεάστηκαν τα υπόλοιπα συστήματα της αλυσίδας.",
+  "published_at": "2026-12-15T17:30:50.473193+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "scenarios": {
+    "alternative_case": "Αν εντοπιστούν και άλλα επηρεαζόμενα συστήματα, η έκταση θα πρέπει να επανεκτιμηθεί.",
+    "base_case": "Αν η έκθεση περιορίζεται στον συγκεκριμένο ιστότοπο, η ενημέρωση μπορεί να αφορά τους χρήστες του.",
+    "watch_next": "Αν η εταιρεία δώσει ακριβέστερο αριθμό ή διευκρινίσει ποιες κατηγορίες δεδομένων εκτέθηκαν."
+  },
+  "second_order_effects": "Για όσους έκαναν προπαραγγελία έχει σημασία αν η εταιρεία συνδέσει την έκθεση δεδομένων με τη δική τους συναλλαγή και προσδιορίσει ποια στοιχεία αφορά.",
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η βρετανική αλυσίδα Sainsbury’s συνέδεσε περιστατικό παραβίασης δεδομένων με ειδικό ιστότοπο για χριστουγεννιάτικες προπαραγγελίες τροφίμων, σύμφωνα με τον Guardian. Το δημοσίευμα αναφέρει ότι τρίτοι απέκτησαν πρόσβαση σε προσωπικά δεδομένα χιλιάδων πελατών, μεταξύ τους ονόματα και διευθύνσεις. Δεν προσδιορίζει αν εκτέθηκαν δεδομένα πληρωμών ούτε δίνει ακριβή αριθμό πελατών."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-15T16:08:57+00:00",
+      "publisher": "The Guardian",
+      "reporting_group": "The Guardian",
+      "retrieved_at": "2026-12-15T16:21:33.678784+00:00",
+      "url": "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "sainsburys-christmas-preorder-data-breach-2026-12-15",
+  "story_identity": "sainsburys-christmas-preorder-data-breach-2026-12-15",
+  "summary": "Η βρετανική αλυσίδα Sainsbury’s συνέδεσε περιστατικό παραβίασης δεδομένων με ειδικό ιστότοπο για χριστουγεννιάτικες προπαραγγελίες τροφίμων, σύμφωνα με τον Guardian. Το δημοσίευμα αναφέρει ότι τρίτοι απέκτησαν πρόσβαση σε προσωπικά δεδομένα χιλιάδων πελατών, μεταξύ τους ονόματα και διευθύνσεις. Δεν προσδιορίζει αν εκτέθηκαν δεδομένα πληρωμών ούτε δίνει ακριβή αριθμό πελατών.",
+  "updated_at": "2026-12-15T17:30:50.473193+00:00",
+  "url": "articles/2026-12-15-evening/sainsburys-preorder-breach.html"
+}
