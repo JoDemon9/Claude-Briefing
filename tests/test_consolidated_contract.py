@@ -87,6 +87,20 @@ class CoverageTests(unittest.TestCase):
     def test_generated_prompts_cannot_drift_from_execution_contract(self):
         load('task_prompts').generate(ROOT,check=True)
 
+    def test_prompt_version_and_post_submission_termination_are_consistent(self):
+        paths = [ROOT/'CHATGPT_TASK_INSTRUCTIONS.md'] + sorted((ROOT/'prompts').glob('*.md'))
+        self.assertEqual({path.name for path in paths[1:]}, {'evening.md','midday.md','morning.md'})
+        for path in paths:
+            text = path.read_text(encoding='utf-8')
+            with self.subTest(path=path.name):
+                self.assertIn('prompt_version: v2.1-no-poll', text)
+                self.assertIn('STOP immediately', text)
+                self.assertIn('Do not poll CI', text)
+                self.assertIn('wait for Pages propagation', text)
+                self.assertNotIn('Check compact run/job results', text)
+                self.assertNotIn('Continue automatically through delivery', text)
+                self.assertNotIn('Allow at most 15 minutes', text)
+
 
 class ContinuityTests(unittest.TestCase):
     def fixture(self,root):
