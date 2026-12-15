@@ -82,7 +82,7 @@ class PrefetchTests(unittest.TestCase):
     def test_ecb_and_euribor_keep_observation_dates_and_negative_rates(self):
         items=json.loads((ROOT/'templates/v2/market-instruments.json').read_text(encoding='utf-8'))
         for key,text,value in [('ecb-deposit','TIME_PERIOD,OBS_VALUE\n2026-10-23,2.5\n',2.5),
-                               ('euribor-3m','<table><tr><td>10/23/2026</td><td>-0.150 %</td></tr></table>',-0.15)]:
+                               ('euribor-3m','<table><tr><td>23/10/2026</td><td>-0.150 %</td></tr></table>',-0.15)]:
             item=next(q for q in items if q['instrument']==key)
             q=prefetch.parse_quote(item,row(text,prefetch.endpoint(key)),AT)
             self.assertEqual(q['value'],value);self.assertTrue(q['quoted_at'].startswith('2026-10-23'))

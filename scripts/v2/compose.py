@@ -393,10 +393,21 @@ def compose_edition(payload_path, publish=False, portal_root=None, root=ROOT, re
     path = Path(payload_path)
     text = path.read_text(encoding='utf-8')
     pack = module('research_pack').load(research_pack) if research_pack else None
-    payload = module('markdown_input').parse(text, root, pack=pack) if path.suffix.lower() == '.md' else json.loads(text)
+    errors = []
     if pack:
-        module('research_pack').output_budget(text,payload['edition_id'].rsplit('-',1)[1])
-        payload = module('research_pack').hydrate(payload, pack, root)
+        handoff = module('research_pack')
+        try:
+            handoff.output_budget(text, pack['edition_id'].rsplit('-', 1)[1])
+        except ValueError as error:
+            errors.append(str(error))
+    try:
+        payload = module('markdown_input').parse(text, root, pack=pack) if path.suffix.lower() == '.md' else json.loads(text)
+        if pack:
+            payload = handoff.hydrate(payload, pack, root, submission=True)
+    except ValueError as error:
+        errors.append(str(error))
+    if errors:
+        raise ValueError(' | '.join(errors)) from None
     with module('atomic').lock(root/'.work/compose.lock'):
         edition, docs, files = compile_payload(payload, root)
         # Validate target paths before recording or writing any bytes.

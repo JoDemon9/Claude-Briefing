@@ -81,6 +81,12 @@ class MarketBriefingTests(unittest.TestCase):
         self.assertEqual(prefetch.parse_quote(item,row,AT)['session'],'regular')
         meta['currentTradingPeriod']={'regular':{'start':regular-7200,'end':regular}}
         row['text']=json.dumps({'chart':{'result':[{'meta':meta}]}})
+        self.assertEqual(prefetch.parse_quote(item,row,AT)['status'],'delayed')
+        # Use a completed regular session for the close assertion.
+        regular=int(AT.replace(day=23,hour=20).timestamp())
+        meta['regularMarketTime']=regular
+        meta['currentTradingPeriod']={'regular':{'start':regular-23400,'end':regular}}
+        row['text']=json.dumps({'chart':{'result':[{'meta':meta}]}})
         self.assertEqual(prefetch.parse_quote(item,row,AT)['status'],'previous_close')
 
     def test_split_or_inconsistent_reference_does_not_create_false_crash(self):

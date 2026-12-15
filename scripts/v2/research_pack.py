@@ -31,7 +31,7 @@ def load(path):
     return pack
 
 
-def hydrate(payload,pack,root,at=None):
+def hydrate(payload,pack,root,at=None,*,submission=False):
     """No web access, inferred source review, price lookup, or implicit story inheritance."""
     payload=copy.deepcopy(payload)
     at=at or datetime.now(timezone.utc).isoformat()
@@ -62,57 +62,75 @@ def hydrate(payload,pack,root,at=None):
         payload['reading_review']['completed_at']=at
     for key in routine:
         payload[key]=copy.deepcopy(pack['data'][key])
+    errors=[]
     if pack.get('financial_policy')=='news-insights-v1' and payload.get('market_briefs'):
-        raise ValueError('Use financial insights instead of duplicate @Market explanations')
-    review_candidates(payload,pack,old_records)
-    module('market_briefing').hydrate(payload,pack,old_records)
-    module('financial_insights').hydrate(payload,pack,module('market_briefing'))
-    module('sports_briefing').hydrate(payload,pack)
+        errors.append('Use financial insights instead of duplicate @Market explanations')
+    try:
+        module('sports_briefing').article_budget(payload['articles'],slot,payload['sports'])
+    except ValueError as error:
+        errors.append(str(error))
+    if any(not a.get('story_id') for a in payload['articles']):
+        raise ValueError(' | '.join(errors+['Every article requires a story ID']))
+    if submission:
+        errors.extend(submission_errors(payload,old_records))
+    # Independent checks operate on the private copy. Never return partial hydration.
+    markets=module('market_briefing')
+    checks=((review_candidates,(payload,pack,old_records)),
+            (markets.hydrate,(payload,pack,old_records)),
+            (module('financial_insights').hydrate,(payload,pack,markets)),
+            (module('sports_briefing').hydrate,(payload,pack)))
+    for check,args in checks:
+        try:
+            check(*args)
+        except ValueError as error:
+            errors.append(str(error))
     if module('sports_briefing').active(payload['sports']):
         payload['sports']['major_stories_reason']=payload.pop('sports_shortfall_reason','')
-    # Structured UEFA facts are rendered by Python, without AI re-emission.
-    module('sports_briefing').article_budget(payload['articles'],slot,payload['sports'])
     if slot=='morning' and payload.get('carry_story_ids'):
-        raise ValueError('Morning selects at most ten stories; carries belong to delta editions')
+        errors.append('Morning selects at most ten stories; carries belong to delta editions')
     if slot!='morning':
         baseline_ids={s['story_id'] for s in pack['baseline_stories']}
         emitted={a['story_id'] for a in payload['articles']}
         omitted=payload.get('selection_review',{}).get('omitted_stories',{})
         carries=set(payload.get('carry_story_ids',[]))
         if not isinstance(omitted,dict) or any(not isinstance(v,str) or len(v.strip())<20 for v in omitted.values()):
-            raise ValueError('Each omitted baseline story needs a specific reason')
-        if set(omitted)-baseline_ids or set(omitted)&(emitted|carries):
-            raise ValueError('Omitted stories must belong only to the unselected baseline')
-        if baseline_ids - emitted - carries - set(omitted):
-            raise ValueError('Each baseline story needs an update, @CarryOver id=... or @Omit id=... reason="..."')
+            errors.append('Each omitted baseline story needs a specific reason')
+        elif set(omitted)-baseline_ids or set(omitted)&(emitted|carries):
+            errors.append('Omitted stories must belong only to the unselected baseline')
+        if isinstance(omitted,dict) and baseline_ids - emitted - carries - set(omitted):
+            errors.append('Each baseline story needs an update, @CarryOver id=... or @Omit id=... reason="..."')
     for article in payload['articles']:
         if article.get('change_status') not in ('NEW','UPDATED','REVERSAL','CORRECTION'):
-            raise ValueError('Only new/materially changed articles may be emitted; use @CarryOver for unchanged')
+            errors.append('Only new/materially changed articles may be emitted; use @CarryOver for unchanged')
+            continue
         previous=old_records.get(article['story_id'])
         if article['change_status']!='NEW':
             if not previous or article['story_identity']!=previous['story_identity']:
-                raise ValueError('Updated stories require the baseline story ID and identity')
+                errors.append('Updated stories require the baseline story ID and identity')
+                continue
             if article.get('published_at',previous['published_at'])!=previous['published_at']:
-                raise ValueError('Updated story must preserve original publication time')
+                errors.append('Updated story must preserve original publication time')
             article['published_at']=previous['published_at']
         elif previous:
-            raise ValueError('A baseline story is an update, not a new identity')
+            errors.append('A baseline story is an update, not a new identity')
     budget=payload.get('tool_usage')
     if not isinstance(budget,dict) or set(budget)!={'searches','reads'} or any(type(v)!=int or v<0 for v in budget.values()):
-        raise ValueError('Declare search/read counts, including retries and each batched query')
-    if budget['searches']>(5 if slot=='morning' else 3) or budget['reads']>(2 if slot=='morning' else 1):
-        raise ValueError('Declared web tool budget exceeded')
+        errors.append('Declare search/read counts, including retries and each batched query')
+    elif budget['searches']>(5 if slot=='morning' else 3) or budget['reads']>(2 if slot=='morning' else 1):
+        errors.append('Declared web tool budget exceeded')
     points=payload.pop('synthesis_points',[])
     if not 1<=len(points)<=3 or sum(len(p['text'].split()) for p in points)>160:
-        raise ValueError('Executive synthesis needs 1–3 points, at most 160 words')
+        errors.append('Executive synthesis needs 1–3 points, at most 160 words')
     known={a['story_id'] for a in payload['articles']} | set(payload.get('carry_story_ids',[]))
     if any(not p['stories'] or not set(p['stories'])<=known for p in points):
-        raise ValueError('Executive synthesis must reference selected or explicitly carried stories')
-    payload['daily']={'summary_60s':[p['text'] for p in points],'summary_story_ids':[p['stories'] for p in points], 'follow_ups':[]}
+        errors.append('Executive synthesis must reference selected or explicitly carried stories')
     scan={k:[] for k in ('geopolitics_macro','cyprus_institutions','markets_tech')}
+    if any(p.get('axis') not in scan for p in points):
+        errors.append('Unknown synthesis axis')
+    if errors:
+        raise ValueError(' | '.join(dict.fromkeys(errors)))
+    payload['daily']={'summary_60s':[p['text'] for p in points],'summary_story_ids':[p['stories'] for p in points], 'follow_ups':[]}
     for p in points:
-        if p['axis'] not in scan:
-            raise ValueError('Unknown synthesis axis')
         scan[p['axis']].append(p['text'])
     payload['executive_scan']={k:' '.join(v) for k,v in scan.items()} | {'day_catalysts':[]}
     market_scan=payload.pop('_market_scan','')
@@ -123,6 +141,30 @@ def hydrate(payload,pack,root,at=None):
     payload['prefetch_provenance']={'sha256':pack['sha256'],'prepared_at':pack['prepared_at']}
     module('source_photos').attach(payload,pack)
     return payload
+
+
+def submission_errors(payload,old_records):
+    """Report independent source and desk defects before schema validation."""
+    articles=payload['articles']
+    if sum(bool(a.get('is_lead')) for a in articles)>1:
+        yield 'Articles need a single unambiguous lead'
+    seen=set()
+    for article in articles:
+        if article['story_id'] in seen:
+            yield f"Duplicate story ID: {article['story_id']}"
+        seen.add(article['story_id'])
+        urls=article.get('analysis_sources',[])
+        if len(urls)!=len(set(urls)):
+            yield f"{article['story_id']}: duplicate analysis_sources URL; check @AnalysisSources aliases"
+    if payload.get('selection_policy')=='balanced-v1':
+        selection=module('selection')
+        selected=articles+[old_records[sid] for sid in payload.get('carry_story_ids',[]) if sid in old_records]
+        counts={key:0 for key in selection.TARGETS}
+        for article in selected:
+            desk=article.get('section') or selection.section(article)
+            if desk in counts:
+                counts[desk]+=1
+        yield from selection.coverage_errors(counts,payload.get('selection_review',{}))
 
 
 def review_candidates(payload,pack,old_records):
@@ -141,22 +183,25 @@ def review_candidates(payload,pack,old_records):
     digest=module('context_view').synthesis(pack)
     visible={json.loads(line)['id'] for line in digest.splitlines() if line.startswith('{"id":') and '"section":' in line}
     audit={}
+    errors=[]
     for cid,candidate in candidates.items():
         if candidate['section'] not in counts:continue
         ev=candidate['evidence'];readable=[e for e in ev if e.get('access')=='article_excerpt' and e.get('source') and e.get('excerpt')]
         evidence_urls={news.canonical(e['source']['url']) for e in readable}
         owners={sid for sid,links in urls.items() if links & evidence_urls}
         if len(owners)>1 and news.event_hint(candidate['title']):
-            raise ValueError('Distinct story slots reuse one explicit event: '+cid+'; review identity, never auto-merge')
+            errors.append('Distinct story slots reuse one explicit event: '+cid+'; review identity, never auto-merge')
         if owners:
-            if cid in reasons:raise ValueError('Selected candidate cannot also be excluded: '+cid)
+            if cid in reasons:errors.append('Selected candidate cannot also be excluded: '+cid)
             continue
         if not readable:
             audit[cid]='evidence: '+', '.join(sorted({e.get('rejection_reason','feed_only') for e in ev}))
         elif cid not in visible:audit[cid]='input_byte_cap: not visible to synthesis'
         elif cid in reasons:audit[cid]=reasons[cid]
         elif counts[candidate['section']]<4:
-            raise ValueError('Coverage below four needs @Exclude candidate='+cid+' reason="..."')
+            errors.append('Coverage below four needs @Exclude candidate='+cid+' reason="..."')
+    if errors:
+        raise ValueError(' | '.join(errors))
     payload.setdefault('selection_review',dict(version=2,completed_at=None,global_exception_reason=None,section_shortfalls={}))['candidate_exclusions']=audit
 
 
