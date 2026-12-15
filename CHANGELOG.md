@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+- Unify the repository task prompts under `prompt_version: v2.1-no-poll`, including the generated slot copies.
+- Require an immediate compact submission receipt and termination after private submission, removing post-submit polling and Pages wait instructions while preserving editorial and evidence rules.
+- Add a regression test for prompt version consistency and post-submit termination.
+
 - Share the 2026–2028 NYSE calendar between prefetch and build validation.
   The November 28–29 packs used the November 27 early close, already addressed
   in 52340d09. A finished provider interval alone cannot prove a closing trade.

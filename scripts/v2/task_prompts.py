@@ -17,7 +17,8 @@ def generate(root=ROOT, check=False):
         budget_labels = tuple(name.title()+' budget:' for name in SLOTS)
         slot_contract = '\n'.join(line for line in contract.splitlines()
             if not line.startswith(budget_labels) or line.startswith(slot.title()+' budget:'))
-        text = (f'Oracle {slot.title()} · {time} Europe/Athens. Produce today\'s local YYYY-MM-DD-{slot}, '
+        text = (f'prompt_version: v2.1-no-poll\n'
+                f'Oracle {slot.title()} · {time} Europe/Athens. Produce today\'s local YYYY-MM-DD-{slot}, '
                 f'mode={mode}, in clear Greek. Follow AGENTS.md; BRIEFING_SPEC.md is a targeted reference only; '
                 'never emit unsupported fields. Generated from CHATGPT_TASK_INSTRUCTIONS.md; do not edit this copy.\n\n'
                 f'Determine today\'s date in Europe/Athens as RUN_DATE in YYYY-MM-DD form. '
