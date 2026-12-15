@@ -1,0 +1,67 @@
+{
+  "analysis_sources": [],
+  "category": "Διεθνή",
+  "change_status": "NEW",
+  "daily": {
+    "events": [],
+    "priority": 4,
+    "section": "world"
+  },
+  "delta_update": "Η δημοσιευμένη ανάλυση συνδέει την εκστρατεία με πρόβλημα που είχε ήδη διορθωθεί.",
+  "driver_tags": [
+    "technology",
+    "cybersecurity",
+    "microsoft"
+  ],
+  "edition_id": "2026-12-15-morning",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Microsoft 365: ερευνητές κατέγραψαν παραπλανητικά μηνύματα που μιμούνταν 101 επωνυμίες",
+  "id": "microsoft-365-phishing-fix",
+  "image": {
+    "alt": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
+    "attribution": "BleepingComputer",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails",
+    "original_url": "https://www.bleepstatic.com/content/hl-images/2026/12/03/microsoft365.jpg",
+    "retrieved_at": "2026-12-14T16:21:50.215184+00:00",
+    "source_review": {
+      "checked_at": "2026-12-14T16:21:50.215184+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "78c10669694ef0c2",
+      "rights_basis": "publisher-attribution",
+      "sha256": "975834989d6c467fa1e86cdb01673e73b35f1fd203a3b97c11f2ef2429f1ebb2"
+    },
+    "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails",
+    "url": "assets/editorial/source/975834989d6c467fa1e86cdb01673e73b35f1fd203a3b97c11f2ef2429f1ebb2.webp"
+  },
+  "published_at": "2026-12-15T05:29:19.611031+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η εταιρεία ασφαλείας Guardio εντόπισε εκστρατεία παραπλανητικών μηνυμάτων που μιμούνταν 101 επωνυμίες, σύμφωνα με το BleepingComputer. Η Microsoft διέθεσε διόρθωση στις 6 Δεκεμβρίου και δημοσίευσε ενημέρωση στις 10 Δεκεμβρίου. Το πλήθος των επωνυμιών που μιμήθηκαν τα μηνύματα δεν ισοδυναμεί με αριθμό παραβιασμένων εταιρειών ή λογαριασμών."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-14T14:04:56+00:00",
+      "publisher": "BleepingComputer",
+      "reporting_group": "BleepingComputer",
+      "retrieved_at": "2026-12-15T04:21:33.133243+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "microsoft-365-brand-impersonation-fix-2026-12-14",
+  "story_identity": "microsoft-365-brand-impersonation-fix-2026-12-14",
+  "summary": "Η εταιρεία ασφαλείας Guardio εντόπισε εκστρατεία παραπλανητικών μηνυμάτων που μιμούνταν 101 επωνυμίες, σύμφωνα με το BleepingComputer. Η Microsoft διέθεσε διόρθωση στις 6 Δεκεμβρίου και δημοσίευσε ενημέρωση στις 10 Δεκεμβρίου. Το πλήθος των επωνυμιών που μιμήθηκαν τα μηνύματα δεν ισοδυναμεί με αριθμό παραβιασμένων εταιρειών ή λογαριασμών.",
+  "updated_at": "2026-12-15T05:29:19.611031+00:00",
+  "url": "articles/2026-12-15-morning/microsoft-365-phishing-fix.html"
+}
