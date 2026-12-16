@@ -20,7 +20,7 @@ OPTIONAL = ('executive_scan', 'daily', 'markets', 'sports', 'panels', 'opportuni
             'freshness', 'selection_review', 'image_review', 'changes', 'market_summary',
             'market_next_event', 'market_movers', 'market_core', 'market_notes',
             'calculator', 'fast_wire', 'delta_log', 'baseline', 'synthesis_profile', 'prefetch_provenance', 'selection_policy', 'briefing_policy', 'technology_briefing',
-            'financial_policy', 'financial_insights', 'financial_review')
+            'financial_policy', 'financial_insights', 'financial_review', 'editorial_profile')
 
 
 def module(name):

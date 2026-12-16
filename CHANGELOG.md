@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-16
+
+- Begin Oracle V3 editorial phases 1 and 2. Keep the three Cyprus feeds.
+  Prioritise local housing, permits, finance, taxation, grants, energy and
+  Limassol. Reopen safe, timely links discovered in a sealed midday pack
+  during evening research. Retain the 24 article reads and 48 KB digest cap.
+- International reporting comes first in both editions. Five events are
+  normal. Allow up to ten with a documented impact score of 8/10 or higher
+  per extra event. Preserve old budgets on archived inputs. Keep favourite
+  sports ahead of the watchlist. Make wider sports optional.
+- Rank five eligible provider moves with timestamps, separate benchmark
+  comparisons and current related analysis. Accept concise 30–100 word
+  insights for V3. Show a personal topic index and only current verified
+  deadlines. Morning official-page checks cannot renew verification.
+- Update the schema, collection, digest, compiler, readers, generated task
+  prompts and deployment example together. The private scheduler separately
+  excludes midday recovery. The midday task is paused. Existing published
+  editions and the Wire remain intact.
+- Local checks included 26 targeted tests, ten offline fallback compilations
+  with schema and image checks, and a two-edition reader preview at 390px
+  with JS and 1440px without JS. Seven of ten original submissions also
+  passed when reprojected. Three correctly required additional exclusion
+  decisions for newly visible stories. No historical submission was changed.
+  Account usage and live editorial quality require new scheduled editions.
+- GitHub Actions ran 386 tests with one failure from the former Cyprus
+  specification wording. Update the contract assertion to check the V3 target.
+
 ## 2026-12-15
 
 - Add private-host slot recovery in scripts/v2/resilience.py and submit_synthesis.py

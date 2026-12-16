@@ -80,11 +80,14 @@ def validate(sports, articles=()):
         raise ValueError('Sports overview exceeds 450 words')
 
 
-def article_budget(articles, slot, sports):
+def article_budget(articles, slot, sports, v3=False):
     changed = [a for a in articles if a.get('change_status') != 'UNCHANGED']
     limit = 10 if slot == 'morning' else 6
     if active(sports):
         news = [a for a in changed if a.get('daily', {}).get('section', a.get('section')) != 'sports']
+        if v3:
+            world = sum(a.get('daily', {}).get('section', a.get('section')) == 'world' for a in news)
+            limit += min(5, max(0, world - 5))
         extra = [a for a in changed if a not in news]
         if len(news) > limit or len(extra) > 3:
             raise ValueError('Separate news/sports story budget exceeded')

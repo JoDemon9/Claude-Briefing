@@ -133,12 +133,68 @@ def feed_section(item,feed):
     return feed['section']
 
 
+LOCAL_TOPICS = {
+    'Στέγαση και ακίνητα': r'στεγασ|κατοικι|ακινητ|πολεοδομ|οικοδομ|ενοικι|housing|property|building permits?|rentals?',
+    'Δάνεια και επιτόκια': r'δανει|επιτοκι|τραπεζ|euribor|mortgage|lending|interest rates?|banks?\b',
+    'Επιχειρήσεις και φορολογία': r'φορολ|φοροι|φπα|χορηγι|επιδοτη|μικρομεσαι|tax(?:es|ation)?\b|vat\b|grants?|smes?\b',
+    'Ενέργεια και κόστος ζωής': r'ηλεκτρισ|ρευμα|καυσιμ|αηκ|ακριβεια|πληθωρισ|electricity|inflation|fuel prices|cost of living',
+    'Λεμεσός': r'λεμεσ|υψωνα|limassol|ypsonas',
+}
+
+
+def local_topics(title):
+    text=normalized(title)
+    return [label for label,pattern in LOCAL_TOPICS.items() if re.search(r'\b(?:'+pattern+')',text)]
+
+
+def impact(title):
+    """Discovery estimate only. A single keyword cannot trigger extended coverage."""
+    text=normalized(title)
+    signals=(
+        (4,r'invasion|ceasefire|earthquake|tsunami|pandemic|default|bank collapse|mass casualties|emergency|kills?|killed|deadly|war\b|εισβολ|εκεχειρ|σεισμ|νεκρ|πολεμ'),
+        (3,r'global|international|worldwide|cross.border|nato|united nations|european union|eu\b|strait of hormuz|παγκοσμ|διεθν|ευρωπαικ|νατο'),
+        (2,r'millions?|billions?|thousands?|evacuat|shutdown|blackout|sanctions?|supply|oil|gas\b|nuclear|εκατομμυρ|χιλιαδ|πυρην|εκκενω|κυρωσ|πετρελ'),
+        (1,r'declares?|approves?|signs?|launches?|closes?|halts?|imposes?|orders?|confirmed|αποφασι|κηρυσσ|εγκρι|ανακοινω'),
+    )
+    return sum(weight for weight,pattern in signals if re.search(r'\b(?:'+pattern+')',text))
+
+
+def midday_discovery(folder, edition, at, hosts):
+    """Recover discovery links that rotated out of RSS. Re-fetch before use."""
+    if not edition.endswith('-evening'):
+        return []
+    key=edition[:10]+'-midday'
+    try:
+        pack=module('research_pack').load(Path(folder)/'runs'/key/'research_pack.json')
+        prepared=datetime.fromisoformat(pack['prepared_at'])
+        if pack['edition_id']!=key or not timedelta(0)<=at-prepared<timedelta(hours=12):
+            return []
+        rows=[]
+        for ev in pack['evidence'].values():
+            if ev.get('access')!='article_excerpt' or ev.get('section') not in ('world','cyprus'):
+                continue
+            if not HTTP.safe(ev['url'],hosts) or not ev.get('published_at'):
+                continue
+            if not at-timedelta(hours=48)<=datetime.fromisoformat(ev['published_at'])<=at:
+                continue
+            rows.append(dict(title=ev['title'],url=canonical(ev['url']),section=ev['section'],
+                             publisher=ev['source']['publisher'],published_at=ev['published_at'],
+                             feed_excerpt='',feed_retrieved_at=pack['prepared_at']))
+        return rows
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        return []
+
+
 def priority(group,stories):
     """Transparent discovery hints, never a claim of importance, independence or identity."""
     title=normalized(group[0]['title'])
     tokens=words(title)
     reasons=[]
     score=0
+    if group[0].get('section')=='cyprus' and local_topics(title):
+        score+=8;reasons.append('local_relevance')
+    if group[0].get('section')=='world':
+        score+=impact(title)
     if group[0].get('market_priority'):
         score+=group[0]['market_priority'];reasons.append('finance_technology_security')
     if any(len(tokens & words(normalized(s.get('headline',''))))>=3 and
@@ -366,9 +422,15 @@ def financial_collection(groups,client,at):
     """Spend the same 24 reads: six Cyprus, four general world, three finance,
     seven sports lanes, then confirmation/repairs. Vacancies return to the queue.
     """
-    finance=[g for g in groups if g[0].get('finance_candidate')]
-    cyprus=[g for g in groups if g[0]['section']=='cyprus' and not g[0].get('finance_candidate')]
-    world=[g for g in groups if g[0]['section']=='world' and not g[0].get('finance_candidate')]
+    # A major macro shock or a local mortgage story must also compete in its own desk.
+    def finance_lane(g):
+        item=g[0]
+        return (item.get('finance_candidate') and
+                not (item['section']=='world' and impact(item['title'])>=8) and
+                not (item['section']=='cyprus' and local_topics(item['title'])))
+    finance=[g for g in groups if finance_lane(g)]
+    cyprus=[g for g in groups if g[0]['section']=='cyprus' and not finance_lane(g)]
+    world=[g for g in groups if g[0]['section']=='world' and not finance_lane(g)]
     sports=[g for g in groups if g[0]['section']=='sports']
     lanes=('omonoia','manutd','realmadrid','formula1','padel','football','other')
     # Diversify finance before allocating scarce article reads. Metadata is not independence proof.
@@ -384,14 +446,21 @@ def financial_collection(groups,client,at):
             counts[chain]=counts.get(chain,0)+1
             (first if counts[chain]<=2 else rest).append(group)
         return first+rest
-    cyprus=diversified(cyprus)
+    cyprus=sorted(diversified(cyprus),key=lambda g:not local_topics(g[0]['title']))
     world=diversified(world)
     broad=[g for g in world if g[0].get('topic') not in ('security','technology','markets-tech')]
     specialist=[g for g in world if g not in broad]
     # Reserve general international reporting before high-scoring specialist alerts.
     initial_world=broad[:3]+specialist[:1]
     initial_world+=(broad[3:]+specialist[1:])[:4-len(initial_world)]
-    world=broad+specialist
+    # Keep five even on quiet days. Major developments outrank optional sports.
+    urgent=[g for g in world if impact(g[0]['title'])>=8][:10]
+    world=urgent+[g for g in broad+specialist if g not in urgent]
+    initial_world=urgent+[g for g in initial_world if g not in urgent]
+    if len(initial_world)<5:
+        initial_world+=[g for g in world if g not in initial_world][:5-len(initial_world)]
+    initial_world=initial_world[:max(5,len(urgent))]
+    lanes=lanes[:max(4,MAX_ARTICLE_REQUESTS-9-len(initial_world))]
     chosen=[g[0] for g in cyprus[:6]+initial_world+finance[:3]]
     chosen.extend(next(g[0] for g in sports if g[0].get('sports_lane','other')==lane)
                   for lane in lanes if any(g[0].get('sports_lane','other')==lane for g in sports))
@@ -409,7 +478,7 @@ def financial_collection(groups,client,at):
            g[0].get('reporting_group',g[0]['publisher'])),None)
     if confirmation and len(chosen)<MAX_ARTICLE_REQUESTS:fetch(confirmation)
     while len(chosen)<MAX_ARTICLE_REQUESTS:
-        targets=[(finance,3),(cyprus,6),(world,4)]
+        targets=[(finance,3),(cyprus,6),(world,len(initial_world))]
         group=next((g for queue,target in targets
                     if sum(any(usable(i) for i in row) for row in queue)<target
                     for g in queue if not any(usable(i) for i in g) and any(i['url'] not in pages for i in g)),None)
@@ -417,7 +486,7 @@ def financial_collection(groups,client,at):
             group=next((g for lane in lanes if not any(usable(i) and i.get('sports_lane','other')==lane for i in chosen)
                         for g in sports if g[0].get('sports_lane','other')==lane and g[0]['url'] not in pages),None)
         if group is None:
-            group=next((g for g in cyprus+world+finance if not any(i['url'] in pages for i in g)),None)
+            group=next((g for g in world+cyprus+finance if not any(i['url'] in pages for i in g)),None)
         if group is None:break
         fetch(next(i for i in group if i['url'] not in pages))
     return chosen,pages,fetched
@@ -428,6 +497,7 @@ def collect(root,packet,client,at,private_folder):
     rows=client.many(f['url'] for f in feeds)
     items=[item for f in feeds for item in feed_items(rows[f['url']],f,at)]
     hosts=set(h for f in feeds for h in f['hosts'])
+    items.extend(midday_discovery(private_folder,packet.get('edition_id',''),at,hosts))
     for row in packet.get('discovery',{}).get('items',[]):
         url=row.get('link') or ''
         if HTTP.safe(url,hosts):
@@ -448,7 +518,8 @@ def collect(root,packet,client,at,private_folder):
     groups=cluster([item for item in unique.values() if news_report(item['title'])])
     for group in groups:
         group.sort(key=lambda item:item.get('market_priority',0),reverse=True)
-    groups.sort(key=lambda g:(priority(g,packet.get('stories',[]))[0],g[0].get('published_at') or '',g[0]['url']),reverse=True)
+    prior={canonical(s['url']) for story in packet.get('stories',[]) for s in story['sources']}
+    groups.sort(key=lambda g:(g[0]['url'] not in prior,priority(g,packet.get('stories',[]))[0],g[0].get('published_at') or '',g[0]['url']),reverse=True)
     # Diversify before spending scarce article requests; soft cap never blocks a desk.
     def diverse(rows):
         counts={};first=[];rest=[]
@@ -526,6 +597,11 @@ def collect(root,packet,client,at,private_folder):
                               priority_hint=priority(group,packet.get('stories',[]))[1],
                               evidence=group,baseline_matches=[s['story_id'] for s in packet.get('stories',[]) if any(canonical(src['url']) in {e['url'] for e in group} for src in s['sources'])]))
     clustered=module('story_continuity').annotate(root,clustered,at,packet.get('edition_id'))
+    for candidate in clustered:
+        if candidate['section']=='world':
+            candidate['impact_hint']=impact(candidate['title'])
+        elif candidate['section']=='cyprus':
+            candidate['local_topics']=local_topics(candidate['title'])
     required=sorted([c for c in clustered if c['section']!='sports' and c['market_priority']>=6
                      and any(e['access']=='article_excerpt' for e in c['evidence'])],key=lambda c:c['market_priority'],reverse=True)[:2]
     for c in required:c['priority_required']=True

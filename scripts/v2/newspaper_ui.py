@@ -86,6 +86,19 @@ def decorate(b, text, edition, day=None):
         markets=nav.select_one('a[href="#markets"]')
         if markets:markets.insert_before(anchor)
         else:nav.append(anchor)
+    if edition.get('editorial_profile')=='oracle-v3':
+        if nav:
+            world=nav.select_one('a[href="#world"]')
+            cyprus=nav.select_one('a[href="#cyprus"]')
+            if world and cyprus:cyprus.insert_before(world.extract())
+            dossier=nav.select_one('a[href="#opportunities"]')
+            if dossier:
+                dossier.string='Ο φάκελός μου'
+                nav.append(dossier.extract())
+        if day:
+            doc.select_one('.hub-identity p').string='Η πρωινή έκδοση και οι βραδινές εξελίξεις σε μία σελίδα.'
+            about=doc.select_one('.edition-about p')
+            if about:about.string='Η εφημερίδα συγκεντρώνει τις δημοσιευμένες εκδόσεις της ημέρας. Κάθε έκδοση έχει το δικό της αρχείο.'
     if nav and not doc.select_one('.section-menu'):
         # One complete native menu replaces the horizontally clipped mobile links.
         links=BeautifulSoup(str(nav),'html.parser').nav
