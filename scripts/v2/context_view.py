@@ -21,6 +21,7 @@ def synthesis(pack,max_bytes=48000):
     spec=importlib.util.spec_from_file_location('view_news_digest',Path(__file__).with_name('news_digest.py'))
     news=importlib.util.module_from_spec(spec);spec.loader.exec_module(news)
     modern=pack['data']['sports'].get('briefing_policy')=='intelligence-v1'
+    v3=pack.get('editorial_profile')=='oracle-v3'
     enriched=pack.get('briefing_policy')=='depth-markets-v1'
     financial=pack.get('financial_policy')=='news-insights-v1'
     preflight=pack.get('authoring_preflight')=='scope-and-length-v1'
@@ -83,6 +84,21 @@ def synthesis(pack,max_bytes=48000):
                           if preflight else "70–100 Greek words TOTAL across reported/meaning/watch, at most 300 overall.")
         lines.insert(-1,'After articles write 2–3 distinct @Insight instruments=AMZN,^IXIC evidence=e1,e2 stats=m1 reported="Reported development and sourced explanation" meaning="Conditional editorial interpretation and practical implication" watch="Sourced next test or unresolved question" | Short Greek headline. Usually two insights; add a third only for a distinct material development within the remaining output budget. '+insight_length+' Instruments=none supports broad macro/security reporting without an inventory company; stats=none when comparable observations are unavailable. Statistics aliases resolve to Python charts; do not retype prices/tables. An article may also be selected as news, but insights must add meaning instead of repeating it. Use @FinanceReason specific evidence/novelty limitation (at least 20 characters) if fewer than two insights; never pad.')
         lines.insert(-1,'Later slots update only material new reporting. @CarryInsight index=1 preserves an unchanged SAME-DAY baseline financial insight, including original analysis/source/chart times. At most 3 new+carried insights total; never carry yesterday or duplicate one event in several insights. These replace @Market and percentage-only overview prose within the unchanged 48,000-byte digest, 6500/4000 output, search and single-pass caps. Required priority evidence may be covered in an insight or selected news article.')
+    if v3:
+        # Replace legacy guidance, keeping the exact old grammar for archived pack replays.
+        lines=[line for line in lines if not line.startswith((
+            'Coverage contract:', 'Editorial focus within', 'Executive:', 'Beyond my four:',
+            'If either news desk','News depth:', 'Financial reporting is','After articles write 2–3',
+            'Later slots update only'))]
+        lines[-1:-1]=[
+            'Oracle V3. World first, Cyprus second, then favourites, markets and personal follow-ups. Lead with the greatest consequence. @Executive 1–3 crisp points. Morning explains the day. Evening prioritises material changes since morning. Use exact same-day carries only where useful and @Omit for superseded baseline stories.',
+            'Read every visible candidate. Five distinct world events normally. Score evidence 0–10: direct harm or disruption 0–4, reach across borders 0–3, scale or duration 0–2, confirmed change 0–1. impact_hint is headline triage only. Reassess, consolidate repeats, cover every distinct event scoring 8+ up to ten total. Above five add ONE @WorldException reason="8/10 event and impact, 9/10 event and impact" listing a score and reason per extra event.',
+            'Aim for five Cyprus stories, prioritising local_topics and consequences for Limassol. No publisher quota. Prefer independent corroboration on consequential or contested claims. Below four per desk include @Coverage section=world reason="specific limitation of at least 20 characters" (or cyprus) and exclusions.',
+            'First changed report per desk gets analysis, a concrete counterargument and observable next test where supported. Secondary @Fact 2 short sentences, optionally @Meaning up to 25 words with @AnalysisSources. Fact max 75 words, combined max 90. Use 25–40 words on busy days. Never pad. Base 10 morning or 6 evening new/changed news, plus one per changed world story beyond five (maximum +5). Keep 6500/4000 output tokens.',
+            'Omonoia first. Wider sports optional (0–3), interest=other tagged padel, football or other-sport once each. @Fact plus @Effects and @AnalysisSources, max 70 words together. Below two add @SportsReason followed by the editorial or evidence reason (20+ characters).',
+            'After articles write 0–3 distinct @Insight instruments=AMZN,^IXIC evidence=e1,e2 stats=m1 reported="Sourced development" meaning="Conditional transmission and what might contradict it" watch="Next measurable test" | Short Greek headline. Use instruments=none or stats=none when appropriate. 30–100 words total per insight. If fewer than two add @FinanceReason followed by a specific evidence or novelty reason (20+ characters). Avoid repeating morning analysis.',
+            'Use market signals for context. Prefer verified catalysts for ranked moves, comparable sessions, sector breadth and consequences for Europe or Cyprus. Separate reported cause from inference. Price changes alone prove no cause. Python supplies quotes and up to five moves. No extra tables or research loops.'
+        ]
     for story in pack.get('baseline_stories',[]):
         view={k:v for k,v in story.items() if k!='identity' or v!=story.get('story_id')}
         view['finding']=short(story.get('finding',''),100 if financial else 160 if modern else 240)
@@ -93,7 +109,9 @@ def synthesis(pack,max_bytes=48000):
                 'eurusd', 'brent', 'GC=F', 'BTC-USD', 'ecb-deposit', 'euribor-3m', 'euribor-12m')
         markets=news.module('market_briefing')
         alerts=markets.alerts(pack['data']['markets'],pack['prepared_at'])
-        symbols=dict.fromkeys((*core, *(alert['instrument'] for alert in alerts[:3])))
+        if v3:
+            alerts=markets.alerts(pack['data']['markets'],pack['prepared_at'],rank_all=True)
+        symbols=dict.fromkeys((*core, *(alert['instrument'] for alert in alerts[:5 if v3 else 3])))
         signals=['\n## Market signals: instrument | value | provider change % | quote time | status | session',
                  'Compare only matching observation windows. Rate levels are percentages; null changes are unavailable.']
         for symbol in symbols:
@@ -155,6 +173,10 @@ def synthesis(pack,max_bytes=48000):
     queues=[[c for c in pack['candidates'] if c['section']==s and usable(c)] for s in ('cyprus','world')]
     if enriched:
         queues=[sorted(queue,key=lambda c:(not c.get('priority_required',False),not c.get('finance_candidate',False))) for queue in queues]
+    if v3:
+        queues[0].sort(key=lambda c:not c.get('local_topics'))
+        queues[1].sort(key=lambda c:-c.get('impact_hint',0))
+        queues.reverse()
     ordered=[]
     while any(queues):
         for queue in queues:
@@ -163,11 +185,16 @@ def synthesis(pack,max_bytes=48000):
     protected=[]
     if modern:
         if financial:protected.extend([c for c in ordered if c.get('finance_candidate')][:3])
+        if v3:
+            urgent=[c for c in ordered if c['section']=='world' and c.get('impact_hint',0)>=8][:10]
+            protected.extend(c for c in urgent if c not in protected)
         for desk in ('cyprus','world'):
             protected.extend(c for c in [c for c in ordered if c['section']==desk][:5] if c not in protected)
         lanes=set()
         for c in ordered:
             lane=c.get('sports_lane') or usable(c)[0].get('sports_lane')
+            if v3 and lane not in ('omonoia','manutd','realmadrid','formula1'):
+                continue
             if c['section']=='sports' and lane not in lanes:
                 protected.append(c);lanes.add(lane)
         ordered=protected+[c for c in ordered if c not in protected]
@@ -187,6 +214,8 @@ def synthesis(pack,max_bytes=48000):
             seen.add(c['section'])
             metadata={k:v for k,v in c.items() if k!='evidence'}
             if financial:metadata={k:v for k,v in metadata.items() if k in ('id','section','title','sports_lane','finance_candidate','priority_required','baseline_matches','known_story_matches') and v is not None}
+            if v3:
+                metadata.update({k:c[k] for k in ('impact_hint','local_topics') if c.get(k)})
             blocks.append([encoded(metadata),evidence_line(usable(c)[0],limit)])
         return blocks
     # Keep an explicit inventory even when a genuinely oversized pack needs omissions.
@@ -203,6 +232,7 @@ def synthesis(pack,max_bytes=48000):
     def fits(extra):return len(('\n'.join(lines+extra)+'\n').encode('utf-8'))<=max_bytes-footer_reserve
     sizes=((2400,1600),(1800,1200),(1400,1000),(1000,700))
     if modern:sizes+=((800,600),)
+    if v3:sizes+=((660,440),(540,320))
     def choose_blocks(required):
         for lead_limit,secondary_limit in sizes:
             blocks=primary_blocks(lead_limit,secondary_limit)

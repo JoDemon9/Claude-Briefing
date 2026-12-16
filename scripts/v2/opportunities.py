@@ -39,6 +39,34 @@ def validate(records):
         if bool(url)!=(r['application_kind']!='none'):raise ValueError('Application link kind mismatch')
         if r['status'] in ('open','upcoming') and not url:raise ValueError('Actionable calls need an official form or instructions')
 
+OFFICIAL_HOSTS={'www.industry.gov.cy','www.businessincyprus.gov.cy','eic.ec.europa.eu',
+                'sme-vat-rules.ec.europa.eu','www.erasmus-entrepreneurs.eu'}
+
+
+def review_queue(items,client):
+    """Keep a private change signal. HTTP availability can never renew an award."""
+    import hashlib
+    from bs4 import BeautifulSoup
+    pending={}
+    for item in items:
+        record=item['record']
+        if not item['review']['due'] or record['status']=='closed':
+            continue
+        url=next((s['url'] for s in record['sources'] if s.get('kind')=='primary'
+                  and urlsplit(s['url']).scheme=='https' and urlsplit(s['url']).hostname in OFFICIAL_HOSTS),None)
+        if url:pending[record['id']]=url
+    pages=client.many(list(dict.fromkeys(pending.values()))[:5]) if pending else {}
+    results=[]
+    for key,url in pending.items():
+        page=pages.get(url,{})
+        text=BeautifulSoup(page.get('text') or '','html.parser').get_text(' ',strip=True)
+        readable=page.get('status')=='available' and bool(text)
+        results.append(dict(id=key,url=url,checked_at=page.get('retrieved_at'),
+                            status='review_required' if readable else 'unavailable',
+                            text_sha256=hashlib.sha256(text.encode()).hexdigest() if readable else None))
+    return results
+
+
 def collect(bundles):
     records={}
     for e,_ in bundles:
@@ -47,7 +75,38 @@ def collect(bundles):
             if previous is None or instant(r['verified_at'])>=instant(previous['verified_at']):records[r['id']]=r
     return sorted(records.values(),key=lambda r:(r['deadline'] or '9999',r['id']))
 
-def render(b, records):
+def dossier(b,edition,articles,records,day=False):
+    """Index the reviewed stories. Only verified open calls can prompt action."""
+    news=b.load_module('news_digest')
+    links=[]
+    for article in articles:
+        if article['daily']['section']!='cyprus':
+            continue
+        topics=news.local_topics(article['headline'])
+        if not topics or (not day and article.get('change_status')=='UNCHANGED'):
+            continue
+        label=topics[0]
+        links.append('<li><strong>'+b.esc(label)+'</strong> · <a href="../'+b.esc(article['url'])+'">'+b.esc(article['headline'])+'</a></li>')
+    html='<section class="edition-panel opportunities" id="opportunities"><div class="sectionhead"><h2>Ο φάκελός μου</h2></div>'
+    if links:html+='<ul>'+''.join(links)+'</ul>'
+    validate(records)
+    at=instant(edition['published_at'])
+    deadlines=[]
+    for r in records:
+        if r.get('review_due') or r['status']!='open' or not r['deadline'] or instant(r['verified_at'])>at:
+            continue
+        due=r['deadline']
+        if (date.fromisoformat(due)<at.astimezone(ZONE).date() if len(due)==10 else instant(due)<=at):
+            continue
+        deadlines.append(r)
+    if deadlines:
+        html+='<h3>Τι να κάνω · ενεργές προθεσμίες</h3>'+render(b,deadlines,cards_only=True)
+    else:
+        html+='<p>Δεν έχει επιβεβαιωθεί ενεργή προθεσμία για αυτή την έκδοση.</p>'
+    return html+'</section>'
+
+
+def render(b, records, cards_only=False):
     if not records:return ''
     validate(records)
     def card(r):
@@ -61,6 +120,8 @@ def render(b, records):
         rows.extend([('Προθεσμία αίτησης',due),('Όροι προθεσμίας',r['deadline_note']),('Επόμενο βήμα',r['action'])])
         status = 'Παλιότερη ενημέρωση · απαιτείται επανέλεγχος' if r.get('review_due') else STATUS[r['status']]
         return '<article class="opportunity-card" id="opportunity-'+b.esc(r['id'])+'"><p class="opportunity-type">'+b.esc(KIND[r['kind']])+' · '+b.esc(r['jurisdiction'])+'</p><h3>'+b.esc(r['title'])+'</h3><p class="opportunity-status">'+b.esc(status)+' <small>κατά τον έλεγχο '+b.stamp(r['verified_at'],'Asia/Nicosia')+'</small></p><p>'+b.esc(r['summary'])+'</p><dl>'+''.join('<div><dt>'+label+'</dt><dd>'+b.esc(value)+'</dd></div>' for label,value in rows)+'</dl>'+link+b.source_disclosure(r['sources'],'Επίσημες πηγές')+'</article>'
+    if cards_only:
+        return '<div class="opportunities-grid">'+''.join(card(r) for r in sorted(records,key=lambda r:r['deadline']))+'</div>'
     active=[r for r in records if r['status'] in ('open','upcoming') and not r.get('review_due')]
     watch=[r for r in records if r not in active]
     html='<section class="edition-panel opportunities" id="opportunities"><div class="sectionhead"><h2>Πραγματική Οικονομία, Ακίνητα &amp; Θεσμικό Ραντάρ</h2></div><p>Χρηματοδότηση για επιχειρήσεις, παροχές για νοικοκυριά, ακίνητα και δικαιώματα από Κύπρο και ΕΕ. Δες κριτήρια, επίσημη διαδικασία και προθεσμίες· η επιλεξιμότητά σου δεν έχει αξιολογηθεί.</p><div class="opportunities-grid">'+''.join(card(r) for r in active[:3])+'</div>'

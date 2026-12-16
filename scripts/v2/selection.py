@@ -1,6 +1,7 @@
 """Editorial selection gates; existing snapshots retain their original inventory."""
 
 from urllib.parse import urlsplit
+import re
 import importlib.util
 from pathlib import Path
 
@@ -61,14 +62,14 @@ def validate_balanced(edition, articles):
     notes = review.get('coverage_notes', {})
     if review.get('version') != 2 or not isinstance(notes, dict) or set(notes) - set(TARGETS):
         raise ValueError('Balanced selection requires a version-2 review and valid coverage_notes')
-    issues = list(coverage_errors(counts, review))
+    issues = list(coverage_errors(counts, review, edition.get('editorial_profile')=='oracle-v3'))
     if issues:
         raise ValueError(' | '.join(issues))
     if edition.get('daily', {}).get('lead_story_id') not in {a['story_id'] for a in articles}:
         raise ValueError('Edition lead must identify a selected story; filenames do not define the lead')
 
 
-def coverage_errors(counts, review):
+def coverage_errors(counts, review, v3=False):
     notes = review.get('coverage_notes', {})
     for desk in TARGETS:
         reason = notes.get(desk, '')
@@ -76,10 +77,14 @@ def coverage_errors(counts, review):
             yield f'{desk} coverage below four requires a specific @Coverage reason; do not pad'
         if counts[desk] >= 4 and reason:
             yield f'Remove stale {desk} coverage note after meeting the target'
-    if counts['cyprus'] > 5 or counts['world'] > 7:
-        yield 'Balanced selection allows at most five Cyprus and seven world stories'
+    if counts['cyprus'] > 5 or counts['world'] > (10 if v3 else 7):
+        yield 'Balanced selection allows at most five Cyprus and '+('ten' if v3 else 'seven')+' world stories'
     if counts['world'] > 5 and len((review.get('global_exception_reason') or '').strip()) < 20:
-        yield 'Six or seven world stories need an explicit editorial reason'
+        yield 'Extra world stories need an explicit editorial reason' if v3 else 'Six or seven world stories need an explicit editorial reason'
+    if v3 and counts['world'] > 5:
+        scores=re.findall(r'(?<![\d.])(?:8|9|10)/10\b',review.get('global_exception_reason') or '')
+        if len(scores)<counts['world']-5:
+            yield 'Give an impact score of 8/10 or higher for each additional world event in @WorldException'
 
 
 def section(article):
@@ -151,7 +156,7 @@ def validate_synthesis(edition, articles):
     if review.get('version')!=2 or not edition.get('prefetch_provenance'):
         raise ValueError('Synthesis requires a selection review and prepared data provenance')
     changed=[a for a in articles if a.get('change_status')!='UNCHANGED']
-    sports_briefing.article_budget(articles,edition['type'],edition['sports'])
+    sports_briefing.article_budget(articles,edition['type'],edition['sports'],edition.get('editorial_profile')=='oracle-v3')
     if not sports_briefing.active(edition['sports']) and edition['type']=='morning' and len(articles)>10:
         raise ValueError('Morning has at most ten selected stories')
     if edition['type']!='morning' and not edition.get('baseline'):

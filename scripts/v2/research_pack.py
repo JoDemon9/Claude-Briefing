@@ -44,6 +44,9 @@ def hydrate(payload,pack,root,at=None,*,submission=False):
     slot=payload['edition_id'].rsplit('-',1)[1]
     if pack.get('selection_policy') == 'balanced-v1' or payload['edition_id'][:10] >= '2026-10-28':
         payload['selection_policy'] = 'balanced-v1'
+    v3=pack.get('editorial_profile')=='oracle-v3'
+    if v3:
+        payload['editorial_profile']='oracle-v3'
     if payload.get('baseline')!=pack['baseline']:
         raise ValueError('Synthesis baseline differs from the pre-run baseline')
     if slot!='morning' and not pack['baseline']:
@@ -66,7 +69,7 @@ def hydrate(payload,pack,root,at=None,*,submission=False):
     if pack.get('financial_policy')=='news-insights-v1' and payload.get('market_briefs'):
         errors.append('Use financial insights instead of duplicate @Market explanations')
     try:
-        module('sports_briefing').article_budget(payload['articles'],slot,payload['sports'])
+        module('sports_briefing').article_budget(payload['articles'],slot,payload['sports'],v3)
     except ValueError as error:
         errors.append(str(error))
     if any(not a.get('story_id') for a in payload['articles']):
@@ -164,7 +167,7 @@ def submission_errors(payload,old_records):
             desk=article.get('section') or selection.section(article)
             if desk in counts:
                 counts[desk]+=1
-        yield from selection.coverage_errors(counts,payload.get('selection_review',{}))
+        yield from selection.coverage_errors(counts,payload.get('selection_review',{}),payload.get('editorial_profile')=='oracle-v3')
 
 
 def review_candidates(payload,pack,old_records):

@@ -385,6 +385,11 @@ def card(e, a, hero=False):
         reader='<a class="read-link original-report" href="'+esc(source['url'])+'" rel="noopener noreferrer">'+icon('book')+'Πλήρες ρεπορτάζ · '+esc(source['publisher'])+' ↗</a>'
     delta = '<p class="article-delta-callout"><strong>Τι άλλαξε:</strong> '+esc(a['delta_update'])+'</p>' if a.get('delta_update') and a['delta_update']!=a['summary'] else ''
     copy=delta+abstract+context+more+'<div class="story-actions">'+reader+'</div>'+sources
+    if e.get('editorial_profile')=='oracle-v3':
+        chains={s.get('reporting_group') or s['publisher'] for s in a['sources']
+                if s.get('access')=='read' and s.get('used_for_claims')}
+        evidence='Μονή πηγή' if len(chains)==1 else f'{len(chains)} πηγές αναφοράς'
+        copy='<p class="muted">'+evidence+'</p>'+copy
     label='Πρώτο θέμα' if hero else 'Κύπρος' if a['category']=='Πρώτο θέμα' else a['category']
     heading=f'<div class="eyebrow">'+(emblem('lead') if hero else '')+f'{esc(label)}</div><h{2 if hero else 3}>{esc(a["headline"])}</h{2 if hero else 3}>'
     overview='<div class="lead-overview"><div class="lead-copy">'+heading+copy+'</div>'+image(a,'../')+'</div>' if hero else heading+copy
@@ -504,12 +509,18 @@ def _render(root=ROOT, affected=None):
             body += '<div class="hero-grid">'+card(e,lead,True)+'<aside class="hero-side"><div class="brief-panel"><div class="heading">Η επιλογή της έκδοσης</div><h3>Όσα αξίζουν<br><em>την προσοχή σου.</em></h3>'+picks+'</div></aside></div>'
         if e.get('summary_60s'):
             body += load_module('newspaper_ui').summary(SimpleNamespace(**globals()),e['summary_60s'],'Η έκδοση σε 60 δευτερόλεπτα')
-        for category, anchor in [('Κύπρος','cyprus'),('Διεθνή','world')]:
+        v3=e.get('editorial_profile')=='oracle-v3'
+        desks=[('Κύπρος','cyprus'),('Διεθνή','world')]
+        for category, anchor in (reversed(desks) if v3 else desks):
             body += f'<section class="section" id="{anchor}"><div class="sectionhead"><h2>'+emblem(anchor)+f'{category}.</h2></div><div class="g3">'+''.join(card(e,a) for a in ordered if a!=lead and (a['category']==category or category=='Κύπρος' and a['category']=='Πρώτο θέμα'))+'</div></section>'
         body += load_module('newspaper_ui').changes(SimpleNamespace(**globals()),e['changes'])
         if not e.get('calculator'):
             body = body.replace('<a href="#rates">Δόση</a>', '<a href="#watch">Στη συνέχεια</a>' if any(p['id']=='watch' for p in e.get('panels',[])) else '')
-        body += load_module('opportunities').render(SimpleNamespace(**globals()),e.get('opportunities',[]))+sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
+        if v3:
+            body += sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
+            body += load_module('opportunities').dossier(SimpleNamespace(**globals()),e,aa,e.get('opportunities',[]))
+        else:
+            body += load_module('opportunities').render(SimpleNamespace(**globals()),e.get('opportunities',[]))+sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
         body += '<p class="warning">Η προσβασιμότητα συνδέσμων και η πραγματολογική διασταύρωση είναι διαφορετικοί έλεγχοι. Οι σελίδες διατηρούν την εικόνα της δικής τους έκδοσης.</p></main><footer class="footer"><div class="wrap">THE ORACLE SOVEREIGN · '+date+'</div></footer></body></html>'
         body=load_module('newspaper_ui').decorate(SimpleNamespace(**globals()),body,e)
         if not e.get('preserve_legacy_html') or e.get('photo_policy')=='real-photos-v1' or not (ROOT/'docs'/e['url']).is_file():

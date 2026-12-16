@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 
 ZONE = ZoneInfo('Europe/Athens')
 EDITIONS = {7: 'morning', 13: 'midday', 19: 'evening'}
+# Midday collects evidence for evening. There is no missing submission to recover.
+PUBLICATIONS = {hour: slot for hour, slot in EDITIONS.items() if slot != 'midday'}
 PACK_LIFE = timedelta(minutes=90)
 RECOVERY_WINDOW = timedelta(hours=2)
 
@@ -32,7 +34,7 @@ def backup_edition(at):
     if at.tzinfo is None:
         raise ValueError('An aware clock is required')
     local = at.astimezone(ZONE)
-    for hour, slot in EDITIONS.items():
+    for hour, slot in PUBLICATIONS.items():
         scheduled = local.replace(hour=hour, minute=30, second=0, microsecond=0)
         if timedelta(minutes=30) <= local - scheduled <= RECOVERY_WINDOW:
             return local.date().isoformat() + '-' + slot
@@ -44,7 +46,7 @@ def recovery_slot(at, root):
     if at.tzinfo is None:
         raise ValueError('An aware clock is required')
     local = at.astimezone(ZONE)
-    for hour, slot in EDITIONS.items():
+    for hour, slot in PUBLICATIONS.items():
         task_at = local.replace(hour=hour, minute=30, second=0, microsecond=0)
         if not timedelta(0) <= local - task_at <= RECOVERY_WINDOW:
             continue

@@ -37,6 +37,8 @@ def capabilities(root):
             'archive_browser_audit':'Explicit full profile only; not a daily publication requirement.',
             'producer_model_policy':'User-selected ChatGPT model, including Luna; identical editorial and release requirements. No external model API.',
             'section_targets': {'world': 4, 'cyprus': 4},
+            'editorial_profile':'oracle-v3',
+            'world_expansion':{'normal':5,'minimum_impact':8,'maximum':10},
             'section_preferred_range': [4, 5],
             'selection_policy': 'balanced-v1',
             'selection_policy_required_from': '2026-10-28',

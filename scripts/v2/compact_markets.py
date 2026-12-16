@@ -51,6 +51,8 @@ def markets(b, e):
     core = []
     configured = e.get('market_core')
     targets = [(key,(key,)) for key in configured] if configured else CORE
+    if e.get('editorial_profile')=='oracle-v3':
+        targets=[(key,(key,)) for key in ('^GSPC','^IXIC','eurusd','euribor-3m','BTC-USD','ETH-USD')]
     for _, keys in targets[:6]:
         candidates = [(i,q) for i,q in enumerate(quotes) if quote_key(q) in keys and q['status'] != 'unavailable' and q['value'] is not None]
         if candidates:
@@ -116,8 +118,13 @@ def markets(b, e):
     if not movers:
         movers = [n for n in e.get('market_notes',[]) if n.get('kind') != 'Τεκμηρίωση τιμών']
     if movers:
-        html += '<div class="market-movers"><h3>Κινήσεις και τεκμηριωμένη εξήγηση</h3>'+''.join(note(n) for n in movers[:3])
-        if len(movers)>3: html += '<details class="more-movers"><summary>Περισσότερες κινήσεις</summary>'+''.join(note(n) for n in movers[3:])+'</details>'
+        v3=e.get('editorial_profile')=='oracle-v3'
+        heading='Κινήσεις που ξεχώρισαν' if v3 else 'Κινήσεις και τεκμηριωμένη εξήγηση'
+        html += '<div class="market-movers"><h3>'+heading+'</h3>'
+        if v3:
+            html+='<p>Κατάταξη με βάση τη μεταβολή σε σχέση με το όριο κάθε κατηγορίας. Δείκτες και συμβόλαια δεικτών 1,5%, μετοχές και Brent 3%, χρυσός 2%, EUR/USD 1%, κρυπτονομίσματα 5%. Οι χρόνοι αναφοράς διαφέρουν.</p>'
+        html+=''.join(note(n) for n in movers[:5 if v3 else 3])
+        if len(movers)>3 and not v3: html += '<details class="more-movers"><summary>Περισσότερες κινήσεις</summary>'+''.join(note(n) for n in movers[3:])+'</details>'
         html += '</div>'
     documentation = e.get('market_notes',[]) if e.get('market_movers') else [n for n in e.get('market_notes',[]) if n.get('kind') == 'Τεκμηρίωση τιμών']
     if documentation: html += '<details class="market-documentation"><summary>Κοινή τεκμηρίωση τιμών και μεθοδολογία</summary>'+''.join(note(n) for n in documentation)+'</details>'

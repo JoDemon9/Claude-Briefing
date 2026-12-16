@@ -40,29 +40,33 @@ def threshold(quote):
     return {'equity':3, 'index':1.5, 'futures_index':1.5, 'crypto':5}.get(quote.get('asset_class'))
 
 
-def alerts(quotes, at):
+def alerts(quotes, at, *, rank_all=False):
     """Use dated provider observations; rank by threshold multiples, with no cause claim."""
     moment = datetime.fromisoformat(at.replace('Z', '+00:00'))
     result = []
     for q in quotes:
         limit = threshold(q)
+        if rank_all and not limit:
+            limit = {'eurusd':1, 'brent':3, 'GC=F':2}.get(q.get('instrument'))
         change, value = q.get('change_pct'), q.get('value')
         if not limit or any(type(v) not in (int, float) or not math.isfinite(v) for v in (change, value)):
             continue
-        if value <= 0 or abs(change) < limit or q.get('status') not in ('live', 'delayed', 'previous_close'):
+        if value <= 0 or (not rank_all and abs(change)<limit) or not change or q.get('status') not in ('live', 'delayed', 'previous_close'):
             continue
         try:
             observed = datetime.fromisoformat(q['quoted_at'].replace('Z', '+00:00'))
             if not observed.tzinfo or not moment.tzinfo: continue
             max_age = timedelta(hours=2 if q.get('asset_class') == 'crypto' else 96)
             if not timedelta(0) <= moment-observed <= max_age: continue
-        except (ValueError, TypeError, KeyError):
+        except (ValueError, TypeError, KeyError, AttributeError):
             continue
         sources = [s for s in q.get('sources', []) if s.get('access') == 'read' and s.get('used_for_claims')]
         if not sources: continue
         result.append(dict(instrument=q['instrument'], name=q['name'], change_pct=change, quoted_at=q['quoted_at'],
                            status=q['status'], priority=q.get('asset_class') == 'equity' and abs(change) >= 5,
                            session=q.get('session'),score=abs(change)/limit, sources=copy.deepcopy(sources)))
+    if rank_all:
+        return sorted(result,key=lambda a:(-a['score'],a['instrument']))
     return sorted(result, key=lambda a:(not a['priority'], -a['score'], a['instrument']))
 
 
@@ -84,7 +88,7 @@ def reserve(groups, count=2):
     return picked + [g for g in groups if not g[0].get('topic')] + [g for g in groups if g[0].get('topic') and g not in picked]
 
 
-def quote_note(alert):
+def quote_note(alert, *, related=False):
     delta = f'{alert["change_pct"]:+.2f}'.replace('.', ',')
     # A delayed observation is not automatically an exchange close.
     status = {'live':'ενδοσυνεδριακή', 'delayed':'με καθυστέρηση', 'previous_close':'κλείσιμο'}[alert['status']]
@@ -92,8 +96,9 @@ def quote_note(alert):
     if session:status+=' · '+session
     reference='το κλείσιμο της κανονικής συνεδρίασης' if alert.get('session') in ('pre','post') else 'την προηγούμενη τιμή αναφοράς του παρόχου'
     display_time=datetime.fromisoformat(alert['quoted_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Asia/Nicosia')).strftime('%d/%m/%Y %H:%M %Z')
+    qualifier='.' if related else '· η αιτία δεν έχει επιβεβαιωθεί.'
     return {'text':f'{alert["name"]} ({alert["instrument"]}): {delta}% · {status}, χρόνος τιμής {display_time}. '
-                   f'Μεταβολή έναντι {reference}· η αιτία δεν έχει επιβεβαιωθεί.',
+                   f'Μεταβολή έναντι {reference}{qualifier}',
             'sources':copy.deepcopy(alert['sources'])}
 
 

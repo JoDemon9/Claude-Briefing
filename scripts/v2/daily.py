@@ -334,8 +334,12 @@ def render(b, model, bundles):
         for panel in e.get('panels', []):
             panels['watch' if panel['id'] in ('watch','risk-radar') else panel['id']] = panel
     market_edition = dict(latest, markets=list(quotes.values()), panels=list(panels.values()))
-    html += b.load_module('opportunities').render(b,model.get('opportunities',[]))
+    v3=latest.get('editorial_profile')=='oracle-v3'
+    if not v3:
+        html += b.load_module('opportunities').render(b,model.get('opportunities',[]))
     html += b.markets(market_edition) + b.calculator(latest) + b.edition_panels(market_edition)
+    if v3:
+        html += b.load_module('opportunities').dossier(b,latest,[selected(s)[1] for s in model['stories']],model.get('opportunities',[]),day=True)
     html += '<footer class="day-footer"><span>THE ORACLE SOVEREIGN · '+model['date']+'</span><a href="../'+model['url']+'">'+b.icon('book')+'Μόνιμο αρχείο αυτής της ημέρας</a><a href="../daily/index.html">'+b.icon('archive')+'Αρχείο ημερών</a><details class="edition-about"><summary>Τι αποθηκεύεται εδώ;</summary><p>Η εφημερίδα ημέρας συγκεντρώνει τα κύρια νέα των δημοσιευμένων πρωινών, μεσημεριανών και βραδινών εκδόσεων, χωρίς διπλές ιστορίες. Ανανεώνεται στην ίδια διεύθυνση και διατηρείται στο αρχείο ανά ημερομηνία. Τα τρία briefings και οι αναλυτικοί readers παραμένουν στα δικά τους URLs.</p><p>Δημιουργία ημερήσιου αρχείου: ' + b.stamp(model['created_at']) + ' · ' + model['timezone'] + '. Οι ώρες πηγών και τιμών διατηρούνται. Κάθε reader ανήκει στη συγκεκριμένη έκδοση.</p></details></footer></main></body></html>'
     return b.load_module('newspaper_ui').decorate(b,html,latest,model)
 

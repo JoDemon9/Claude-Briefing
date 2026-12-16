@@ -24,8 +24,9 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None):
     packet,packet_path=research.prepare(root,day,slot,at,private_root,wire_root)
     feeds=json.loads((root/'templates/v2/prefetch-feeds.json').read_text(encoding='utf-8'))
     sports_news=module('sports_news')
+    grants=module('opportunities')
     hosts=module('prefetch').HOSTS | module('sports_data').HOSTS | {h for f in feeds for h in f['hosts']} | {urlsplit(u).hostname for urls in sports_news.FEEDS.values() for u in urls}
-    client=client or transport.Client(folder/'source-cache',hosts)
+    client=client or transport.Client(folder/'source-cache',hosts | grants.OFFICIAL_HOSTS)
     cutoff=research.instant(at)
     routine=module('prefetch').collect(root,client,cutoff)
     packet['market_alerts']=module('market_briefing').alerts(routine['markets'],at)
@@ -39,11 +40,12 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None):
     for candidate in news['candidates']:
         for row in candidate['evidence']:
             count+=1; row['id']='e'+str(count); evidence[row['id']]=row
-    opportunities=[{**o['record'],'review_due':True} for o in packet['opportunities']]
+    opportunities=[{**o['record'],'review_due':o['review']['due']} for o in packet['opportunities']]
+    pending=grants.review_queue(packet['opportunities'],client) if slot=='morning' else []
     baseline_edition,baseline_records=module('baseline').load(root,packet['baseline']) if packet.get('baseline') else ({},[])
     photos=module('source_photos').prepare(evidence,root,folder/'source-cache/images')
     pack=module('research_pack').seal(dict(version=1,protocol='oracle-synthesis/1',selection_policy='balanced-v1',coverage_policy='auditable-v1',briefing_policy='depth-markets-v1',edition_id=packet['edition_id'],
-        authoring_preflight='scope-and-length-v1',projection_policy='evidence-first-v1',
+        editorial_profile='oracle-v3',authoring_preflight='scope-and-length-v1',projection_policy='evidence-first-v1',
         financial_policy=module('financial_insights').POLICY,market_context=routine.get('market_context',[]),
         baseline_financial=baseline_edition.get('financial_insights',[]),
         submission_workflow_installed=(Path(private_root)/'.github/workflows/submit-synthesis.yml').is_file(),
@@ -54,7 +56,7 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None):
         candidates=news['candidates'],evidence=evidence,source_photos=photos,
         data=dict(markets=routine['markets'],sports=sports,panels=routine['weather']['panels'],freshness=routine['weather']['freshness'],opportunities=opportunities),
         weather_status=routine['weather']['status'],
-        metrics={**news['metrics'],'market_failures':routine.get('market_failures',{}),'http_requests':len(client.records),'market_rows':len(routine['markets']),
+        metrics={**news['metrics'],'opportunity_checks':pending,'market_failures':routine.get('market_failures',{}),'http_requests':len(client.records),'market_rows':len(routine['markets']),
             'market_available':sum(q['status']!='unavailable' for q in routine['markets']),'ai_collection_calls':0},
         failures=[r for r in client.records if r['status']=='unavailable']))
     run=packet_path.parent

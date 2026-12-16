@@ -93,6 +93,27 @@ def context(inventory, rows, at, endpoint):
     return result
 
 
+def movers(pack, markets, insights):
+    """Rank provider moves separately from dated, like-for-like benchmark returns."""
+    ranked=markets.alerts(pack['data']['markets'],pack['prepared_at'],rank_all=True)
+    stats={s['instrument']:s for s in pack.get('market_context',[])}
+    result=[]
+    for alert in ranked[:5]:
+        symbol=alert['instrument']
+        related=next((i for i in insights if symbol in i['instruments'] and i['as_of']==pack['prepared_at']),None)
+        row=markets.quote_note(alert,related=bool(related))
+        stat=stats.get(symbol)
+        if stat:
+            excess=f"{stat['excess_pp']:+.2f}".replace('.',',')
+            row['text']+=f" Σε κοινές ολοκληρωμένες συνεδριάσεις ({stat['start']} – {stat['end']}), η διαφορά απόδοσης έναντι {stat['benchmark']} ήταν {excess} ποσοστιαίες μονάδες."
+            row['sources'].extend(s for s in stat['sources'] if s not in row['sources'])
+        if related:
+            row['text']+=' Σχετική ανάλυση στην ενότητα «'+related['headline']+'».'
+            row['sources'].extend(s for s in related['sources'] if s not in row['sources'])
+        result.append(row)
+    return result
+
+
 def hydrate(payload, pack, markets):
     """Resolve model aliases offline; keep full chart arrays out of the model digest."""
     if pack.get('financial_policy') != POLICY:
@@ -119,9 +140,11 @@ def hydrate(payload, pack, markets):
         urls = frozenset(s['url'] for s in insight['sources'] if '/finance/chart/' not in s['url'])
         if urls in used: raise ValueError('Duplicate carried financial insight')
         used.add(urls); insights.append(insight)
+    v3=pack.get('editorial_profile')=='oracle-v3'
+    minimum=30 if v3 else 70
     for brief in briefs:
-        if not 70 <= sum(len(brief[k].split()) for k in ('reported', 'meaning', 'watch')) <= 100:
-            raise ValueError('Financial insight must contain 70–100 words across reported, meaning and watch')
+        if not minimum <= sum(len(brief[k].split()) for k in ('reported', 'meaning', 'watch')) <= 100:
+            raise ValueError(f'Financial insight must contain {minimum}–100 words across reported, meaning and watch')
         if not 3 <= len(brief['headline'].split()) <= 16 or any(not brief[k].strip() for k in ('reported', 'meaning', 'watch')):
             raise ValueError('Financial insight needs a short headline, reported explanation, meaning and next test')
         aliases = brief['evidence']
@@ -158,7 +181,7 @@ def hydrate(payload, pack, markets):
     payload['financial_review'] = reason or ('Δεν υπήρχε διαθέσιμη τεκμηρίωση οικονομικών άρθρων.' if not insights else '')
     # Evidence-first overview: no automatic percentage-only highlights under this policy.
     payload['market_summary'] = []
-    payload['market_movers'] = []
+    payload['market_movers'] = movers(pack,markets,insights) if v3 else []
     payload['_market_scan'] = ' '.join(i['reported'] for i in insights[:1])
 
 
@@ -172,8 +195,9 @@ def validate(edition):
     published=datetime.fromisoformat(edition['published_at'].replace('Z','+00:00'))
     known={q['instrument'] for q in edition['markets']}
     for insight in insights:
-        if not 70<=sum(len(insight[k].split()) for k in ('reported','meaning','watch'))<=100:
-            raise ValueError('Financial insight must contain 70–100 words')
+        minimum=30 if edition.get('editorial_profile')=='oracle-v3' else 70
+        if not minimum<=sum(len(insight[k].split()) for k in ('reported','meaning','watch'))<=100:
+            raise ValueError(f'Financial insight must contain {minimum}–100 words')
         at=datetime.fromisoformat(insight['as_of'].replace('Z','+00:00'))
         if not at.tzinfo or at>published or not set(insight['instruments'])<=known:
             raise ValueError('Financial insight has future time or unknown instruments')
