@@ -1,7 +1,7 @@
 {
   "contract_version": 1,
   "producer_protocol": "oracle-briefing/3",
-  "content_schema_sha256": "7f39559bb42296d71910dc869195cc6fd8bf82d17dc1a4139a2cfafeb62360fe",
+  "content_schema_sha256": "15430c8a7411bc56ac5cfc9452e0f03a4f95bce5f0704a23fd1ebfc14f3b3c77",
   "edition_schema_versions": [
     2
   ],
@@ -20,6 +20,7 @@
     "delta_log",
     "edition_mode",
     "editorial_completed_at",
+    "editorial_profile",
     "executive_scan",
     "fast_wire",
     "financial_insights",
@@ -137,6 +138,12 @@
     "world": 4,
     "cyprus": 4
   },
+  "editorial_profile": "oracle-v3",
+  "world_expansion": {
+    "normal": 5,
+    "minimum_impact": 8,
+    "maximum": 10
+  },
   "section_preferred_range": [
     4,
     5
@@ -148,7 +155,7 @@
   "favourite_news_required_from": "2026-10-19",
   "favourite_news_max_age_minutes": 720,
   "editorial_protocol": "oracle-editorial/1",
-  "runtime_policy_sha256": "858cd5e438a02249bcd38729c8fc98e0fa3e5846b75e3442080323b9ec3e4000",
+  "runtime_policy_sha256": "be06e5d57239e6e5cda231761c79b21c85975cd2e726162aaa49f58b2d726ad9",
   "required_from_local_date": "2026-10-16",
   "reading_review_version": 2,
   "image_review_version": 2,
