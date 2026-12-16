@@ -16,13 +16,38 @@
       "type": "midday",
       "url": "midday/2026-12-16.html",
       "published_at": "2026-12-16T11:29:36.571695+00:00"
+    },
+    {
+      "id": "2026-12-16-evening",
+      "type": "evening",
+      "url": "evening/2026-12-16.html",
+      "published_at": "2026-12-16T17:37:37.276499+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "cyprus-widower-pension-appeal-2026-12-16",
+  "missing_slots": [],
+  "lead_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
   "stories": [
+    {
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "first_seen_at": "2026-12-16T17:37:37.276499+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "cyprus-budget-2027-approved",
+          "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "url": "articles/2026-12-16-evening/cyprus-budget-2027-approved.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "cyprus-budget-2027-approved",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-16-evening/cyprus-budget-2027-approved.html"
+      },
+      "section": "cyprus",
+      "priority": 1
+    },
     {
       "story_id": "cyprus-eac-ypsonas-trimiklini-line-completion-2026-12-15",
       "first_seen_at": "2026-12-16T05:29:40.748788+00:00",
@@ -60,13 +85,19 @@
           "article_id": "widower-pension-appeal",
           "source_story_id": "cyprus-widower-pension-appeal-2026-12-16",
           "url": "articles/2026-12-16-midday/widower-pension-appeal.html"
+        },
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "widower-pension-appeal",
+          "source_story_id": "cyprus-widower-pension-appeal-2026-12-16",
+          "url": "articles/2026-12-16-evening/widower-pension-appeal.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-16-midday",
+        "edition_id": "2026-12-16-evening",
         "article_id": "widower-pension-appeal",
         "source_story_id": "cyprus-widower-pension-appeal-2026-12-16",
-        "url": "articles/2026-12-16-midday/widower-pension-appeal.html"
+        "url": "articles/2026-12-16-evening/widower-pension-appeal.html"
       },
       "section": "cyprus",
       "priority": 1
@@ -81,13 +112,19 @@
           "article_id": "golden-passports-trial",
           "source_story_id": "cyprus-golden-passports-naturalisation-trial-2026-12-16",
           "url": "articles/2026-12-16-midday/golden-passports-trial.html"
+        },
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "golden-passports-trial",
+          "source_story_id": "cyprus-golden-passports-naturalisation-trial-2026-12-16",
+          "url": "articles/2026-12-16-evening/golden-passports-trial.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-16-midday",
+        "edition_id": "2026-12-16-evening",
         "article_id": "golden-passports-trial",
         "source_story_id": "cyprus-golden-passports-naturalisation-trial-2026-12-16",
-        "url": "articles/2026-12-16-midday/golden-passports-trial.html"
+        "url": "articles/2026-12-16-evening/golden-passports-trial.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -115,6 +152,27 @@
         "article_id": "cyprus-household-lending",
         "source_story_id": "cyprus-household-lending-standards-q3-2026",
         "url": "articles/2026-12-16-midday/cyprus-household-lending.html"
+      },
+      "section": "cyprus",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-registrar-efiling-esearch-outage-2026-12-16",
+      "first_seen_at": "2026-12-16T17:37:37.276499+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "registrar-efiling-esearch-outage",
+          "source_story_id": "cyprus-registrar-efiling-esearch-outage-2026-12-16",
+          "url": "articles/2026-12-16-evening/registrar-efiling-esearch-outage.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "registrar-efiling-esearch-outage",
+        "source_story_id": "cyprus-registrar-efiling-esearch-outage-2026-12-16",
+        "url": "articles/2026-12-16-evening/registrar-efiling-esearch-outage.html"
       },
       "section": "cyprus",
       "priority": 2
@@ -162,6 +220,48 @@
       "priority": 3
     },
     {
+      "story_id": "eu-pay-transparency-formal-notice-cyprus-2026-12-16",
+      "first_seen_at": "2026-12-16T17:37:37.276499+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "eu-pay-transparency-notice-cyprus",
+          "source_story_id": "eu-pay-transparency-formal-notice-cyprus-2026-12-16",
+          "url": "articles/2026-12-16-evening/eu-pay-transparency-notice-cyprus.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "eu-pay-transparency-notice-cyprus",
+        "source_story_id": "eu-pay-transparency-formal-notice-cyprus-2026-12-16",
+        "url": "articles/2026-12-16-evening/eu-pay-transparency-notice-cyprus.html"
+      },
+      "section": "cyprus",
+      "priority": 3
+    },
+    {
+      "story_id": "apple-micron-virginia-memory-supply-deal-2026-12-16",
+      "first_seen_at": "2026-12-16T17:37:37.276499+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "apple-micron-memory-supply",
+          "source_story_id": "apple-micron-virginia-memory-supply-deal-2026-12-16",
+          "url": "articles/2026-12-16-evening/apple-micron-memory-supply.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "apple-micron-memory-supply",
+        "source_story_id": "apple-micron-virginia-memory-supply-deal-2026-12-16",
+        "url": "articles/2026-12-16-evening/apple-micron-memory-supply.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
       "story_id": "cyprus-presidential-election-party-talks-2026-12-15",
       "first_seen_at": "2026-12-16T05:29:40.748788+00:00",
       "last_substantive_at": null,
@@ -192,13 +292,19 @@
           "article_id": "g20-final-declaration",
           "source_story_id": "g20-miami-final-declaration-2026-12-16",
           "url": "articles/2026-12-16-midday/g20-final-declaration.html"
+        },
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "g20-final-declaration",
+          "source_story_id": "g20-miami-final-declaration-2026-12-16",
+          "url": "articles/2026-12-16-evening/g20-final-declaration.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-16-midday",
+        "edition_id": "2026-12-16-evening",
         "article_id": "g20-final-declaration",
         "source_story_id": "g20-miami-final-declaration-2026-12-16",
-        "url": "articles/2026-12-16-midday/g20-final-declaration.html"
+        "url": "articles/2026-12-16-evening/g20-final-declaration.html"
       },
       "section": "world",
       "priority": 4
@@ -213,13 +319,19 @@
           "article_id": "kyiv-strikes-prisoner-swap",
           "source_story_id": "kyiv-heating-strikes-prisoner-swap-2026-12-15",
           "url": "articles/2026-12-16-midday/kyiv-strikes-prisoner-swap.html"
+        },
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "kyiv-strikes-prisoner-swap",
+          "source_story_id": "kyiv-heating-strikes-prisoner-swap-2026-12-15",
+          "url": "articles/2026-12-16-evening/kyiv-strikes-prisoner-swap.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-16-midday",
+        "edition_id": "2026-12-16-evening",
         "article_id": "kyiv-strikes-prisoner-swap",
         "source_story_id": "kyiv-heating-strikes-prisoner-swap-2026-12-15",
-        "url": "articles/2026-12-16-midday/kyiv-strikes-prisoner-swap.html"
+        "url": "articles/2026-12-16-evening/kyiv-strikes-prisoner-swap.html"
       },
       "section": "world",
       "priority": 5
@@ -246,6 +358,48 @@
       "priority": 5
     },
     {
+      "story_id": "us-homebuilder-confidence-fifteen-year-low-2026-12-16",
+      "first_seen_at": "2026-12-16T17:37:37.276499+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "us-homebuilder-confidence",
+          "source_story_id": "us-homebuilder-confidence-fifteen-year-low-2026-12-16",
+          "url": "articles/2026-12-16-evening/us-homebuilder-confidence.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "us-homebuilder-confidence",
+        "source_story_id": "us-homebuilder-confidence-fifteen-year-low-2026-12-16",
+        "url": "articles/2026-12-16-evening/us-homebuilder-confidence.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
+      "story_id": "padel-gonzalez-josemaria-split-2026-12-16",
+      "first_seen_at": "2026-12-16T17:37:37.276499+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "gonzalez-josemaria-split",
+          "source_story_id": "padel-gonzalez-josemaria-split-2026-12-16",
+          "url": "articles/2026-12-16-evening/gonzalez-josemaria-split.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "gonzalez-josemaria-split",
+        "source_story_id": "padel-gonzalez-josemaria-split-2026-12-16",
+        "url": "articles/2026-12-16-evening/gonzalez-josemaria-split.html"
+      },
+      "section": "sports",
+      "priority": 6
+    },
+    {
       "story_id": "us-lutnick-chip-export-controls-hearing-2026-12-17",
       "first_seen_at": "2026-12-16T11:29:36.571695+00:00",
       "last_substantive_at": null,
@@ -255,13 +409,19 @@
           "article_id": "lutnick-chip-export-oversight",
           "source_story_id": "us-lutnick-chip-export-controls-hearing-2026-12-17",
           "url": "articles/2026-12-16-midday/lutnick-chip-export-oversight.html"
+        },
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "lutnick-chip-export-oversight",
+          "source_story_id": "us-lutnick-chip-export-controls-hearing-2026-12-17",
+          "url": "articles/2026-12-16-evening/lutnick-chip-export-oversight.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-16-midday",
+        "edition_id": "2026-12-16-evening",
         "article_id": "lutnick-chip-export-oversight",
         "source_story_id": "us-lutnick-chip-export-controls-hearing-2026-12-17",
-        "url": "articles/2026-12-16-midday/lutnick-chip-export-oversight.html"
+        "url": "articles/2026-12-16-evening/lutnick-chip-export-oversight.html"
       },
       "section": "world",
       "priority": 6
@@ -316,6 +476,27 @@
         "article_id": "khelif-professional-return",
         "source_story_id": "imane-khelif-paris-professional-debut-2026-12-15",
         "url": "articles/2026-12-16-midday/khelif-professional-return.html"
+      },
+      "section": "sports",
+      "priority": 7
+    },
+    {
+      "story_id": "rugby-rfu-poppy-cleall-warning-2026-12-16",
+      "first_seen_at": "2026-12-16T17:37:37.276499+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-16-evening",
+          "article_id": "cleall-rfu-warning",
+          "source_story_id": "rugby-rfu-poppy-cleall-warning-2026-12-16",
+          "url": "articles/2026-12-16-evening/cleall-rfu-warning.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "cleall-rfu-warning",
+        "source_story_id": "rugby-rfu-poppy-cleall-warning-2026-12-16",
+        "url": "articles/2026-12-16-evening/cleall-rfu-warning.html"
       },
       "section": "sports",
       "priority": 7
@@ -669,6 +850,174 @@
         "source_story_id": "spain-redsys-payment-gateway-breach-2026-11-30",
         "url": "articles/2026-12-16-midday/redsys-payment-gateway.html"
       }
+    },
+    {
+      "id": "0378a8a0e8f3d77e02fb0ec566567f860b104308c05e6507196b6f4210a1e66c",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-lutnick-chip-export-controls-hearing-2026-12-17",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "lutnick-chip-export-oversight",
+        "source_story_id": "us-lutnick-chip-export-controls-hearing-2026-12-17",
+        "url": "articles/2026-12-16-evening/lutnick-chip-export-oversight.html"
+      }
+    },
+    {
+      "id": "36fa360b471753bf21f4d07151b343a9a0b774a858d4c33a8f20573c94997aa0",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-widower-pension-appeal-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "widower-pension-appeal",
+        "source_story_id": "cyprus-widower-pension-appeal-2026-12-16",
+        "url": "articles/2026-12-16-evening/widower-pension-appeal.html"
+      }
+    },
+    {
+      "id": "3f34ed8b099fb46999bea16c03405d921aca60e529084d06c7041f59acb97c54",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-homebuilder-confidence-fifteen-year-low-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "us-homebuilder-confidence",
+        "source_story_id": "us-homebuilder-confidence-fifteen-year-low-2026-12-16",
+        "url": "articles/2026-12-16-evening/us-homebuilder-confidence.html"
+      }
+    },
+    {
+      "id": "4c793485af55958419546c0da82f3e87557e82ddd02c2e0f18523e3e5a2c9f87",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "cyprus-budget-2027-approved",
+        "source_story_id": "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+        "url": "articles/2026-12-16-evening/cyprus-budget-2027-approved.html"
+      }
+    },
+    {
+      "id": "6071d2adcf7831706d881972874d7c283bccabe1b75e835149331e475fd7e172",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "padel-gonzalez-josemaria-split-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "gonzalez-josemaria-split",
+        "source_story_id": "padel-gonzalez-josemaria-split-2026-12-16",
+        "url": "articles/2026-12-16-evening/gonzalez-josemaria-split.html"
+      }
+    },
+    {
+      "id": "7af6e64565e1d1ed3512b3d0048e8628311b04af777f6a879d5ba24a06f67e2b",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "apple-micron-virginia-memory-supply-deal-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "apple-micron-memory-supply",
+        "source_story_id": "apple-micron-virginia-memory-supply-deal-2026-12-16",
+        "url": "articles/2026-12-16-evening/apple-micron-memory-supply.html"
+      }
+    },
+    {
+      "id": "8558d60afc643c055360188b1ee30fc12265408d8881c7cdd455fb76726385f5",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-registrar-efiling-esearch-outage-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "registrar-efiling-esearch-outage",
+        "source_story_id": "cyprus-registrar-efiling-esearch-outage-2026-12-16",
+        "url": "articles/2026-12-16-evening/registrar-efiling-esearch-outage.html"
+      }
+    },
+    {
+      "id": "89a2b5244ed017093bb2eaa8ef31e4937fea5cf5982ddbb39e38c4319bc42499",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "kyiv-heating-strikes-prisoner-swap-2026-12-15",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "kyiv-strikes-prisoner-swap",
+        "source_story_id": "kyiv-heating-strikes-prisoner-swap-2026-12-15",
+        "url": "articles/2026-12-16-evening/kyiv-strikes-prisoner-swap.html"
+      }
+    },
+    {
+      "id": "92cd17b9cd4757d5d854824032d4debcac9570a8379b783bbd918b94ead1a04f",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "rugby-rfu-poppy-cleall-warning-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "cleall-rfu-warning",
+        "source_story_id": "rugby-rfu-poppy-cleall-warning-2026-12-16",
+        "url": "articles/2026-12-16-evening/cleall-rfu-warning.html"
+      }
+    },
+    {
+      "id": "9aadbb0add29a841c5b47491857c5f4b77352310f392ae305577dad29a66e69d",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-golden-passports-naturalisation-trial-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "golden-passports-trial",
+        "source_story_id": "cyprus-golden-passports-naturalisation-trial-2026-12-16",
+        "url": "articles/2026-12-16-evening/golden-passports-trial.html"
+      }
+    },
+    {
+      "id": "c742a64a4cd10ae80e76734bc60b779222f382991960e5e4429c139554ee991c",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "g20-miami-final-declaration-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "g20-final-declaration",
+        "source_story_id": "g20-miami-final-declaration-2026-12-16",
+        "url": "articles/2026-12-16-evening/g20-final-declaration.html"
+      }
+    },
+    {
+      "id": "f187d1c9f6f33b79ea5759f915444f919da56e01b2da660df17473d6b218b922",
+      "kind": "provenance",
+      "at": "2026-12-16T17:37:37.276499+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "eu-pay-transparency-formal-notice-cyprus-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-16-evening",
+        "article_id": "eu-pay-transparency-notice-cyprus",
+        "source_story_id": "eu-pay-transparency-formal-notice-cyprus-2026-12-16",
+        "url": "articles/2026-12-16-evening/eu-pay-transparency-notice-cyprus.html"
+      }
     }
   ],
   "opportunities": [
@@ -877,16 +1226,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Δύο δικαστικές εξελίξεις στην Κύπρο δείχνουν τι μένει να κριθεί μετά την πρώτη απόφαση. Στη σύνταξη χηρείας, το Εφετείο δικαίωσε χήρο του οποίου η αίτηση είχε απορριφθεί. Για όσους έχουν παρόμοια υπόθεση, σημασία έχει αν η διοίκηση θα εξηγήσει πώς θα χειριστεί αιτήσεις με αντίστοιχες ημερομηνίες και περιστάσεις. Στη δίκη για πολιτογράφηση μέσω του επενδυτικού προγράμματος, η υπεράσπιση γνωστοποίησε στο δικαστήριο πώς θα τοποθετηθούν οι τέσσερις κατηγορούμενοι που είναι φυσικά πρόσωπα. Η συνεδρίαση της 11ης Ιανουαρίου είναι το επόμενο σημείο παρακολούθησης· η σημερινή ενημέρωση αφορά τη διαδικασία και δεν προδικάζει την κρίση του δικαστηρίου.",
+        "text": "Η Βουλή ενέκρινε τον κυπριακό προϋπολογισμό του 2027. Ο Μάκης Κεραυνός προανήγγειλε πρόσθετη στήριξη και αλλαγές στις αναπτυξιακές δαπάνες. Για τα νοικοκυριά, το ουσιαστικό επόμενο βήμα είναι να ανακοινωθεί ποιοι δικαιούνται τη στήριξη και πότε θα τη λάβουν. Στις ΗΠΑ, η Apple συμφώνησε με τη Micron για παραγωγή ειδικών μνημών στη Βιρτζίνια. Η συμφωνία δίνει στην Apple μια νέα πηγή προμήθειας για τα μόντεμ της όταν ξεκινήσει η παραγωγή, που αναμένεται το 2028. Μέχρι τότε, αξίζει να παρακολουθούμε αν τηρούνται τα ορόσημα της μονάδας και αν οι κατασκευαστές ηλεκτρονικών αναφέρουν ότι οι ελλείψεις υποχωρούν.",
         "story_ids": [
-          "cyprus-widower-pension-appeal-2026-12-16",
-          "cyprus-golden-passports-naturalisation-trial-2026-12-16"
+          "cyprus-2027-budget-akel-rejection-recommendation-2026-12-12",
+          "apple-micron-virginia-memory-supply-deal-2026-12-16"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-16T05:32:00.287309+00:00",
-  "updated_at": "2026-12-16T11:32:31.309458+00:00",
-  "input_sha256": "77693a486ad2965515d19e55fc9b9614afb2fee65c8e115f2408994c99502ac4"
+  "updated_at": "2026-12-16T17:40:56.651652+00:00",
+  "input_sha256": "1e86e3d3e22691cb434012ace6cbd8f1012d16b87d2cce220732f81d861d4840"
 }
