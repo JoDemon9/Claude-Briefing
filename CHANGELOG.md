@@ -24,6 +24,8 @@
   passed when reprojected. Three correctly required additional exclusion
   decisions for newly visible stories. No historical submission was changed.
   Account usage and live editorial quality require new scheduled editions.
+- GitHub Actions ran 386 tests with one failure from the former Cyprus
+  specification wording. Update the contract assertion to check the V3 target.
 
 ## 2026-12-15
 

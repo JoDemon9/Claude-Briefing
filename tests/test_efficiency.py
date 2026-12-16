@@ -283,7 +283,7 @@ class EfficiencyTests(unittest.TestCase):
     def test_compact_runtime_keeps_critical_contracts_and_avoids_old_startup(self):
         runtime=(ROOT/'BRIEFING_SPEC.md').read_text(encoding='utf-8')
         for phrase in ('source/quote times','image_review.version=2','unchanged historical',
-                       '4–5 supported Cyprus','real-photos-v1','same-day'):
+                       'Aim for five Cyprus stories','real-photos-v1','same-day'):
             self.assertIn(phrase,runtime)
         self.assertFalse((ROOT/'BRIEFING_RUNTIME.md').exists())
         spec=importlib.util.spec_from_file_location('generated_prompts',ROOT/'scripts/v2/task_prompts.py')
