@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SLOTS = {'morning': ('07:30', 'morning_scan'), 'midday': ('13:30', 'midday_delta'),
+SLOTS = {'morning': ('07:30', 'morning_scan'),
          'evening': ('19:30', 'evening_synthesis')}
 
 

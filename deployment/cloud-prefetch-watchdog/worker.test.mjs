@@ -53,8 +53,12 @@ test('all editions and UTC cron coverage survive the October DST transition', ()
       assert.equal(windowAt(new Date(task.getTime()-4*60000)), null);
       for (const delay of [0, 25, 65, 120]) {
         const at = new Date(task.getTime()+delay*60000);
-        assert.deepEqual(windowAt(at), { slot, edition: `${date}-${slot}`, taskAt: task, canDispatch: true, late: true });
-        assert.ok(cronCovers(at));
+        if (slot === 'midday') {
+          assert.equal(windowAt(at), null);
+        } else {
+          assert.deepEqual(windowAt(at), { slot, edition: `${date}-${slot}`, taskAt: task, canDispatch: true, late: true });
+          assert.ok(cronCovers(at));
+        }
       }
       assert.equal(windowAt(new Date(task.getTime()+121*60000)), null);
     }

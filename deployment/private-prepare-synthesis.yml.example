@@ -2,8 +2,8 @@
 name: Prepare private synthesis pack (Python only)
 on:
   schedule:
-    # Four preparation attempts per edition; Python selects Athens time across DST.
-    - cron: '7,22,37,52 3-5,9-11,15-17 * * *'
+    # Preparation and T+30 emergency backup windows across Athens DST.
+    - cron: '7,22,37,52 3-6,9-11,15-18 * * *'
   workflow_dispatch:
     inputs:
       slot:
@@ -92,18 +92,6 @@ jobs:
             echo 'Preparation window closed during setup; no collection or AI invocation.'
             exit 0
           fi
-
-  backup:
-    needs: prepare
-    if: always() && !cancelled() && github.event_name == 'schedule' && needs.prepare.outputs.backup != ''
-    permissions:
-      contents: read
-    uses: ./.github/workflows/submit-synthesis.yml
-    with:
-      backup: ${{ needs.prepare.outputs.backup }}
-    secrets:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      PUBLIC_BRIEFING_TOKEN: ${{ secrets.PUBLIC_BRIEFING_TOKEN }}
           python source/scripts/v2/pre_run.py --root source --private-root private --wire-root portal --slot "$PREP_SLOT" --github-output "$GITHUB_OUTPUT"
       - name: Save only the private pack and digest
         if: steps.prepare.outputs.edition_id != ''
@@ -119,3 +107,15 @@ jobs:
             git pull --rebase --autostash origin main
             git push origin HEAD:main
           fi
+
+  backup:
+    needs: prepare
+    if: always() && !cancelled() && github.event_name == 'schedule' && needs.prepare.outputs.backup != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/submit-synthesis.yml
+    with:
+      backup: ${{ needs.prepare.outputs.backup }}
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PUBLIC_BRIEFING_TOKEN: ${{ secrets.PUBLIC_BRIEFING_TOKEN }}

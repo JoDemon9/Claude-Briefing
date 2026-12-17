@@ -39,9 +39,6 @@ jobs:
           persist-credentials: false
       - name: Require the cross-repository publication credential
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          BACKUP: ${{ inputs.backup }}
           TOKEN: ${{ secrets.PUBLIC_BRIEFING_TOKEN }}
         run: test -n "$TOKEN" || { echo 'Set PUBLIC_BRIEFING_TOKEN in this private repository (Claude-Briefing, Contents read/write).'; exit 1; }
       - uses: actions/checkout@v4
@@ -57,6 +54,9 @@ jobs:
       - name: Compile with bounded repair and sealed backup
         id: compile
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BACKUP: ${{ inputs.backup }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
         run: |

@@ -261,6 +261,9 @@ def summary(edition, route, code):
 def compile_slot(root, private, edition, submission=None, *, ask=gemini, report=summary):
     if not re.fullmatch(r'\d{4}-\d\d-\d\d-(morning|midday|evening)',edition):
         raise ValueError('invalid_slot')
+    if edition.endswith('-midday'):
+        report(edition,'skip','midday_disabled')
+        return None
     with module('atomic').lock(root/'.work'/(edition+'.lock')):
         if (root/'content/editions'/(edition+'.json')).exists():
             report(edition,'skip','already_composed')

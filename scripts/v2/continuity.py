@@ -27,7 +27,8 @@ def validate(edition, articles, root):
     old_ids = {a['story_id'] for a in previous}
     if set(omitted) - old_ids or set(omitted) & selected:
         raise ValueError('Omission must reference an unselected baseline story')
-    if edition['type'] != 'morning' and reference and old_ids - selected - set(omitted):
+    same_day = bool(reference and reference['edition_id'][:10] == edition['date'])
+    if edition['type'] != 'morning' and reference and (same_day or edition.get('editorial_profile') != 'oracle-v3') and old_ids - selected - set(omitted):
         raise ValueError('Account for every baseline story with an update, exact carry or explicit omission')
     if edition['type'] == 'morning' and omitted:
         raise ValueError('Morning selects afresh; baseline omissions belong to later editions')

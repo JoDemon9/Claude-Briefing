@@ -20,7 +20,7 @@ export function windowAt(now) {
     // Keep the original preparation window and final audit. A delayed
     // scheduled run can use a replacement only after the old pack expires.
     const before = lead <= 70 * MINUTE && lead >= 5 * MINUTE;
-    const late = lead <= 0 && lead >= -LATE_RECOVERY;
+    const late = slot !== 'midday' && lead <= 0 && lead >= -LATE_RECOVERY;
     if (before || late) {
       return { slot, edition: `${parts.year}-${parts.month}-${parts.day}-${slot}`,
         taskAt: new Date(now.getTime() + lead), late,

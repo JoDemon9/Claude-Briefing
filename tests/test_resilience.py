@@ -177,3 +177,10 @@ class Resilience(unittest.TestCase):
         fixed = r.repair(text,issues,self.pack,self.ask)
         self.assertEqual(fixed.rstrip(),self.text.rstrip())
         self.ask.assert_called_once()
+
+    def test_midday_ai_and_recovery_are_disabled(self):
+        midday = '2026-12-16-midday'
+        self.assertIsNone(r.compile_slot(self.root, self.private, midday, ask=self.ask,
+                                         report=lambda *event: self.events.append(event)))
+        self.assertIn((midday, 'skip', 'midday_disabled'), self.events)
+        self.ask.assert_not_called()

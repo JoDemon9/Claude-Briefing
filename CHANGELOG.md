@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17
+
+- Add Implementation Plan.md with the five agreed Oracle V3 phases,
+  deployment status, remaining work and the seven-day quota measurement.
+- Record the verified PR #65 publication and preserve historical editions.
+
 ## 2026-12-16
 
 - Begin Oracle V3 editorial phases 1 and 2. Keep the three Cyprus feeds.

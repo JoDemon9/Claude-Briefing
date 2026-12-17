@@ -112,16 +112,34 @@ def hydrate(payload, pack, old_records):
     quotes = {q['instrument']:q for q in pack['data']['markets']}
     current_alerts = alerts(pack['data']['markets'], pack['prepared_at'])
     lookup = {a['instrument']:a for a in current_alerts}
-    records = payload['articles'] + [old_records[sid] for sid in payload.get('carry_story_ids', []) if sid in old_records]
+    fresh_records = [a for a in payload['articles'] if a.get('change_status') != 'UNCHANGED']
+    carried_records = [old_records[sid] for sid in payload.get('carry_story_ids', []) if sid in old_records]
+    records = fresh_records + carried_records
     required = [c for c in pack['candidates'] if c.get('priority_required')]
     skips = payload.pop('priority_skips', {})
     if set(skips) - {c['id'] for c in required}:
         raise ValueError('Priority omission must refer to a required visible candidate')
     review = {}
+    def _aware(value):
+        if not value:
+            return None
+        try:
+            dt = datetime.fromisoformat(value.replace('Z', '+00:00'))
+            return dt if dt.tzinfo is not None else None
+        except ValueError:
+            return None
     for candidate in required:
-        urls = {e['source']['url'] for e in candidate['evidence'] if e.get('source') and e.get('access') == 'article_excerpt'}
-        covered = next((a['story_id'] for a in records if any(s.get('url') in urls and s.get('access') == 'read'
+        cand_evs = [e for e in candidate['evidence'] if e.get('source') and e.get('access') == 'article_excerpt']
+        urls = {e['source']['url'] for e in cand_evs}
+        covered = next((a['story_id'] for a in fresh_records if any(s.get('url') in urls and s.get('access') == 'read'
                        and s.get('used_for_claims') for s in a.get('sources', []))), None)
+        if not covered:
+            covered = next((a['story_id'] for a in carried_records if any(
+                s.get('url') == e['source']['url'] and s.get('access') == 'read' and s.get('used_for_claims')
+                and (cand_at := _aware(e['source'].get('retrieved_at'))) is not None
+                and (carried_at := _aware(s.get('retrieved_at'))) is not None
+                and cand_at <= carried_at
+                for e in cand_evs for s in a.get('sources', []))), None)
         if not covered and pack.get('financial_policy')=='news-insights-v1':
             covered=next(('financial-insight' for brief in payload.get('financial_briefs',[]) if any(
                 (pack['evidence'].get(alias,{}).get('source') or {}).get('url') in urls for alias in brief['evidence'])),None)
