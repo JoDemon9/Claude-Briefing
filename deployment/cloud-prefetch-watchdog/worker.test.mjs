@@ -168,15 +168,15 @@ test('the observed evening delay dispatches only the existing Python workflow fo
 });
 
 test('late recovery leaves a still-valid pack alone even just before expiry', async () => {
-  const now = new Date('2026-10-25T11:31:00Z');
-  const api = mock([missing, { value: files }, { value: encoded(digest('2026-10-25T10:02:00Z')) }]);
+  const now = new Date('2026-10-25T17:31:00Z');
+  const api = mock([missing, { value: files }, { value: encoded(digest('2026-10-25T16:02:00Z').replace(edition, '2026-10-25-evening')) }]);
   const result = await ensurePack({ GITHUB_PREFETCH_TOKEN: token }, { now, fetcher: api.fetcher });
   assert.equal(result.status, 'ready');
   assert.ok(api.calls.every(call => !call.method));
 });
 
 test('late recovery does not dispatch if a submission appears during the readiness check', async () => {
-  const now = new Date('2026-10-25T12:35:00Z');
+  const now = new Date('2026-10-25T18:35:00Z');
   const api = mock([missing, missing, { value: { workflow_runs: [] } }, { value: { type: 'file' } }]);
   const result = await ensurePack({ GITHUB_PREFETCH_TOKEN: token }, { now, fetcher: api.fetcher });
   assert.equal(result.status, 'already_submitted');

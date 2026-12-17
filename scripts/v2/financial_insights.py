@@ -159,7 +159,7 @@ def hydrate(payload, pack, markets):
     v3=pack.get('editorial_profile')=='oracle-v3'
     minimum=30 if v3 else 70
     prior_day_fps = set()
-    if pack.get('baseline') and pack['baseline']['edition_id'][:10] != pack['edition_id'][:10]:
+    if v3 and pack.get('baseline') and pack['baseline']['edition_id'][:10] != pack['edition_id'][:10]:
         prior_day_fps = {_insight_fingerprint(b) for b in pack.get('baseline_financial', [])}
     for brief in briefs:
         if _insight_fingerprint(brief) in prior_day_fps:
@@ -191,7 +191,7 @@ def hydrate(payload, pack, markets):
             if not stat or stat['instrument'] not in instruments:
                 raise ValueError('Financial statistics must resolve to the explained instrument')
             if stat not in selected_stats: selected_stats.append(copy.deepcopy(stat))
-        if _has_comparative_claim(brief) and not selected_stats:
+        if v3 and _has_comparative_claim(brief) and not selected_stats:
             raise ValueError('Comparative performance claim requires supporting statistics')
         sources = []
         for source in ([e['source'] for e in evidence] + [s for stat in selected_stats for s in stat['sources']] +
@@ -217,15 +217,16 @@ def validate(edition, baseline_insights=None):
         raise ValueError('Explain a financial insight shortfall')
     published=datetime.fromisoformat(edition['published_at'].replace('Z','+00:00'))
     known={q['instrument'] for q in edition['markets']}
+    v3 = edition.get('editorial_profile') == 'oracle-v3'
     prior_day_fps = set()
-    if baseline_insights and edition.get('baseline') and edition['baseline'].get('edition_id', '')[:10] != edition['date']:
+    if v3 and baseline_insights and edition.get('baseline') and edition['baseline'].get('edition_id', '')[:10] != edition['date']:
         prior_day_fps = {_insight_fingerprint(b) for b in baseline_insights}
     for insight in insights:
         if _insight_fingerprint(insight) in prior_day_fps:
             raise ValueError('Cross-day duplicate financial insight must not be re-emitted with a refreshed timestamp')
-        if _has_comparative_claim(insight) and not insight.get('statistics'):
+        if v3 and _has_comparative_claim(insight) and not insight.get('statistics'):
             raise ValueError('Comparative performance claim requires supporting statistics')
-        minimum=30 if edition.get('editorial_profile')=='oracle-v3' else 70
+        minimum = 30 if v3 else 70
         if not minimum<=sum(len(insight[k].split()) for k in ('reported','meaning','watch'))<=100:
             raise ValueError(f'Financial insight must contain {minimum}–100 words')
         at=datetime.fromisoformat(insight['as_of'].replace('Z','+00:00'))
