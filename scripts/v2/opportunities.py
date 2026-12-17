@@ -1,18 +1,93 @@
 """DEC-007: evidence-backed opportunities, with explicit application stages/dates."""
 from datetime import datetime,date
+import re
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 ZONE=ZoneInfo('Asia/Nicosia')
 STATUS={'open':'Δέχεται αιτήσεις','upcoming':'Ανοίγει σύντομα','closed':'Έκλεισε','proposed':'Πρόταση · δεν ισχύει ακόμη','needs_verification':'Χρειάζεται επιβεβαίωση'}
 KIND={'grant':'Χρηματοδότηση','benefit':'Παροχή','legal_right':'Δικαίωμα / φορολογικό όφελος'}
+GREEK_MONTHS={
+    'ιανουαριου':1,'ιανουαριος':1,'φεβρουαριου':2,'φεβρουαριος':2,
+    'μαρτιου':3,'μαρτιος':3,'απριλιου':4,'απριλιος':4,
+    'μαιου':5,'μαιος':5,'μαϊου':5,'μαϊος':5,
+    'ιουνιου':6,'ιουνιος':6,'ιουλιου':7,'ιουλιος':7,
+    'αυγουστου':8,'αυγουστος':8,'σεπτεμβριου':9,'σεπτεμβριος':9,
+    'οκτωβριου':10,'οκτωβριος':10,'νοεμβριου':11,'νοεμβριος':11,
+    'δεκεμβριου':12,'δεκεμβριος':12,
+}
+_ACCENTS=str.maketrans('άέήίόύώΐΰΆΈΉΊΌΎΏ','αεηιουωιυΑΕΗΙΟΥΩ')
+
+
+def _strip_accents(text):
+    return (text or '').translate(_ACCENTS).casefold()
+
+
+def parse_greek_dates(text, default_year):
+    """Extract (date, raw_span) pairs for Greek day-month phrases like '4 Νοεμβρίου'."""
+    norm=_strip_accents(text)
+    results=[]
+    for m in re.finditer(r'\b(\d{1,2})\s+([α-ω]+)(?:\s+(\d{4}))?\b', norm):
+        month=GREEK_MONTHS.get(m.group(2))
+        if not month:
+            continue
+        day=int(m.group(1))
+        year=int(m.group(3)) if m.group(3) else default_year
+        try:
+            results.append((date(year, month, day), m.group(0)))
+        except ValueError:
+            continue
+    return results
+
+
+def expired_at(record, edition_date):
+    """Return True if a record's ISO deadline or Greek 'next deadline' text is before edition_date."""
+    if not edition_date:
+        return False
+    ref=date.fromisoformat(edition_date[:10])
+    due=record.get('deadline')
+    if due:
+        due_date=date.fromisoformat(due[:10]) if len(due)==10 else instant(due).astimezone(ZONE).date()
+        if due_date<ref:
+            return True
+    # Check Greek 'επόμενη ... <day> <month>' or deadline_note phrases against edition_date
+    verified_year=ref.year
+    if record.get('verified_at'):
+        try:
+            verified_year=instant(record['verified_at']).astimezone(ZONE).year
+        except ValueError:
+            pass
+    for field in ('title','deadline_note'):
+        txt=record.get(field) or ''
+        if field=='title' or 'επομενη' in _strip_accents(txt):
+            for dt_val,_ in parse_greek_dates(txt, verified_year):
+                if dt_val<ref:
+                    return True
+    return False
+
+
+def demote_expired(record, edition_date):
+    """Demote an expired open/upcoming opportunity to non-actionable needs_verification."""
+    if expired_at(record, edition_date) and record.get('status') in ('open','upcoming'):
+        record['status']='needs_verification'
+        record['review_due']=True
+        title=record.get('title') or ''
+        if 'επομενη' in _strip_accents(title):
+            cleaned=re.sub(r'\s*[:·-]\s*επόμενη[^·|]*$','',title,flags=re.I).strip()
+            if cleaned:
+                record['title']=cleaned
+        record['action']='Η προθεσμία του καταχωρισμένου γύρου έχει παρέλθει· απαιτείται επανέλεγχος της επίσημης σελίδας πριν από οποιαδήποτε ενέργεια.'
+        record['deadline_note']='Η καταχωρισμένη προθεσμία έχει παρέλθει· απαιτείται επιβεβαίωση νέου γύρου από την επίσημη πηγή.'
+        if 'change_note' in record:
+            record['change_note']='Απαιτείται επανέλεγχος της επίσημης σελίδας· η προηγούμενη καταχωρισμένη προθεσμία έχει παρέλθει.'
+    return record
 
 def instant(value):
     moment=datetime.fromisoformat(value.replace('Z','+00:00'))
     if moment.tzinfo is None:raise ValueError('Opportunity times require an explicit UTC offset')
     return moment
 
-def validate(records):
+def validate(records, edition_date=None):
     if len({r['id'] for r in records})!=len(records):raise ValueError('Duplicate opportunity ID')
     for r in records:
         checked=instant(r['verified_at'])
@@ -25,6 +100,8 @@ def validate(records):
         if deadline:
             expired=(instant(deadline)<checked) if len(deadline)>10 else (date.fromisoformat(deadline)<checked.astimezone(ZONE).date())
             if expired and r['status'] in ('open','upcoming'):raise ValueError('Expired call cannot be open at verification')
+        if edition_date and r['status'] in ('open','upcoming') and expired_at(r, edition_date):
+            raise ValueError('Expired opportunity cannot remain open/upcoming for edition date')
         opens=r['opens_at']
         if opens:
             future=(instant(opens)>checked) if len(opens)>10 else (date.fromisoformat(opens)>checked.astimezone(ZONE).date())
@@ -131,7 +208,18 @@ def dossier(b,edition,articles,records,day=False):
         html+='<p class="muted">Δεν έχει επιβεβαιωθεί ενεργή προθεσμία για αυτή την έκδοση.</p>'
     html+='</div></div>'
     if watch:
-        watch_items=''.join('<li><strong>'+b.esc(r.get('title',''))+'</strong> · <span>'+b.esc(STATUS.get(r.get('status',''),'Προς έλεγχο'))+'</span></li>' for r in watch[:6])
+        def _watch_row(r):
+            title=r.get('title','')
+            is_exp=expired_at(r, edition.get('date'))
+            if is_exp and 'επομενη' in _strip_accents(title):
+                cleaned=re.sub(r'\s*[:·-]\s*επόμενη[^·|]*$','',title,flags=re.I).strip()
+                if cleaned:
+                    title=cleaned
+            status_label=('Έληξε · απαιτείται επανέλεγχος' if is_exp else
+                          'Απαιτείται επανέλεγχος' if r.get('review_due') and r.get('status') in ('open','upcoming') else
+                          STATUS.get(r.get('status',''),'Προς έλεγχο'))
+            return '<li><strong>'+b.esc(title)+'</strong> · <span>'+b.esc(status_label)+'</span></li>'
+        watch_items=''.join(_watch_row(r) for r in watch[:6])
         html+='<details class="opportunity-watch"><summary>Παρακολούθηση προγραμμάτων και αρχείο ('+str(len(watch))+')</summary><ul class="dossier-watch-list">'+watch_items+'</ul></details>'
     return html+'</section>'
 

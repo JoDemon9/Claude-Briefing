@@ -230,12 +230,16 @@ def compile_payload(payload, root=ROOT):
         edition['panels'] = [p for p in edition['panels'] if p['id'] != 'weather']
         notes.append('Καιρός: δεν είναι διαθέσιμη νεότερη επαληθευμένη πρόγνωση.')
     policy = json.loads((root/'templates/v2/research-policy.json').read_text(encoding='utf-8'))
+    opps_mod = module('opportunities')
     for record in edition['opportunities']:
+        opps_mod.demote_expired(record, date)
         if module('research').opportunity_due(record, completed, policy)['due']:
             record['review_due'] = True
             notes.append('Χορηγίες και δικαιώματα: διατηρούνται παλιότερα στοιχεία με σαφή ένδειξη επανελέγχου.')
-        else:
+        elif not opps_mod.expired_at(record, date):
             record.pop('review_due', None)
+    if edition.get('editorial_profile') == 'oracle-v3' and edition['opportunities']:
+        opps_mod.validate(edition['opportunities'], edition_date=date)
     sports = edition['sports']
     for key in TEAMS:
         sports.setdefault('coverage', {}).setdefault(key, copy.deepcopy(draft['sports']['coverage'][key]))
@@ -386,7 +390,7 @@ def scaffold(edition_id, root=ROOT):
             'reading_review':{'version':2,'completed_at':None}, 'image_review':{'version':2,'completed_at':None}, 'articles':[]}
 
 
-def compose_edition(payload_path, publish=False, portal_root=None, root=ROOT, research_pack=None):
+def compose_edition(payload_path, publish=False, portal_root=None, root=ROOT, research_pack=None, at=None):
     root = Path(root).resolve()
     if publish and (portal_root is None or not (Path(portal_root)/'.git').exists()):
         raise ValueError('--publish requires an explicit --portal-root Git checkout')
@@ -403,7 +407,7 @@ def compose_edition(payload_path, publish=False, portal_root=None, root=ROOT, re
     try:
         payload = module('markdown_input').parse(text, root, pack=pack) if path.suffix.lower() == '.md' else json.loads(text)
         if pack:
-            payload = handoff.hydrate(payload, pack, root, submission=True)
+            payload = handoff.hydrate(payload, pack, root, at=at, submission=True)
     except ValueError as error:
         errors.append(str(error))
     if errors:

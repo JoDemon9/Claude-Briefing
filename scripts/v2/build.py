@@ -111,7 +111,7 @@ def validate(e, articles):
     from jsonschema import Draft202012Validator, FormatChecker
     schema = read(ROOT/'templates/v2/content.schema.json')
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(e)
-    load_module('opportunities').validate(e.get('opportunities',[]))
+    load_module('opportunities').validate(e.get('opportunities',[]), edition_date=e['date'] if e.get('editorial_profile')=='oracle-v3' else None)
     load_module('research').validate_opportunity_reviews(ROOT,e)
     load_module('backend').check_contract(ROOT,e,articles)
     load_module('intelligence').validate(e, articles, ROOT)
@@ -275,8 +275,8 @@ def load_module(name):
 def quote_key(q):
     return load_module('compact_markets').quote_key(q)
 
-def markets(e):
-    return load_module('compact_markets').markets(SimpleNamespace(**globals()),e)
+def markets(e, excluded_urls=(), excluded_story_ids=()):
+    return load_module('compact_markets').markets(SimpleNamespace(**globals()),e,excluded_urls=excluded_urls,excluded_story_ids=excluded_story_ids)
 
 
 def calculator(e):
@@ -513,23 +513,30 @@ def _render(root=ROOT, affected=None):
         requested_lead=(e.get('daily') or {}).get('lead_story_id')
         lead=next((a for a in aa if a['story_id']==requested_lead),None) if requested_lead else aa[0] if aa and aa[0]['category']=='Πρώτο θέμα' else None
         ordered=sorted(aa,key=lambda a:(a.get('daily') or {}).get('priority',1000+aa.index(a)))
+        v3=e.get('editorial_profile')=='oracle-v3'
+        hide_unchanged=v3 and e['type']=='evening'
+        visible_ordered=[a for a in ordered if a.get('change_status')!='UNCHANGED'] if hide_unchanged else ordered
+        unchanged_ordered=[a for a in ordered if a.get('change_status')=='UNCHANGED'] if hide_unchanged else []
+        if hide_unchanged and lead and lead.get('change_status')=='UNCHANGED':
+            lead=next((a for a in visible_ordered if a['category'] in ('Πρώτο θέμα','Κύπρος','Διεθνή')), visible_ordered[0] if visible_ordered else None)
         if lead:
-            selected=[a for a in ordered if a!=lead and a['category'] in ['Πρώτο θέμα','Κύπρος','Διεθνή']][:5]
+            selected=[a for a in visible_ordered if a!=lead and a['category'] in ['Πρώτο θέμα','Κύπρος','Διεθνή']][:5]
             picks=''.join(f'<div class="brief-line"><b>{i+1:02}</b><p><a href="#{a["id"]}">{esc(a["headline"])}</a></p></div>' for i,a in enumerate(selected))
             body += '<div class="hero-grid">'+card(e,lead,True)+'<aside class="hero-side"><div class="brief-panel"><div class="heading">Η επιλογή της έκδοσης</div><h3>Όσα αξίζουν<br><em>την προσοχή σου.</em></h3>'+picks+'</div></aside></div>'
         if e.get('summary_60s'):
             body += load_module('newspaper_ui').summary(SimpleNamespace(**globals()),e['summary_60s'],'Η έκδοση σε 60 δευτερόλεπτα')
-        v3=e.get('editorial_profile')=='oracle-v3'
         if v3:
             body += load_module('opportunities').dossier(SimpleNamespace(**globals()),e,aa,e.get('opportunities') or [])
         desks=[('Κύπρος','cyprus'),('Διεθνή','world')]
         for category, anchor in (reversed(desks) if v3 else desks):
-            body += f'<section class="section" id="{anchor}"><div class="sectionhead"><h2>'+emblem(anchor)+f'{category}.</h2></div><div class="g3">'+''.join(card(e,a) for a in ordered if a!=lead and (a['category']==category or category=='Κύπρος' and a['category']=='Πρώτο θέμα'))+'</div></section>'
+            body += f'<section class="section" id="{anchor}"><div class="sectionhead"><h2>'+emblem(anchor)+f'{category}.</h2></div><div class="g3">'+''.join(card(e,a) for a in visible_ordered if a!=lead and (a['category']==category or category=='Κύπρος' and a['category']=='Πρώτο θέμα'))+'</div></section>'
+        if unchanged_ordered:
+            body += f'<details class="edition-unchanged section" id="unchanged-morning"><summary>Αμετάβλητες από το πρωί ({len(unchanged_ordered)})</summary><div class="g3">'+''.join(card(e,a) for a in unchanged_ordered)+'</div></details>'
         body += load_module('newspaper_ui').changes(SimpleNamespace(**globals()),e.get('changes') or [])
         if not e.get('calculator'):
             body = body.replace('<a href="#rates">Δόση</a>', '<a href="#watch">Στη συνέχεια</a>' if any(p['id']=='watch' for p in (e.get('panels') or [])) else '')
         if v3:
-            body += sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
+            body += sports(e,visible_ordered)+markets(e,excluded_urls={a['url'] for a in unchanged_ordered},excluded_story_ids={a['story_id'] for a in unchanged_ordered})+calculator(e)+edition_panels(e)
         else:
             body += load_module('opportunities').render(SimpleNamespace(**globals()),e.get('opportunities') or [])+sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
         body += '<p class="warning">Η προσβασιμότητα συνδέσμων και η πραγματολογική διασταύρωση είναι διαφορετικοί έλεγχοι. Οι σελίδες διατηρούν την εικόνα της δικής τους έκδοσης.</p></main><footer class="footer"><div class="wrap">THE ORACLE SOVEREIGN · '+date+'</div></footer></body></html>'

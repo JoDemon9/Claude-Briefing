@@ -500,3 +500,118 @@ class Phase4ReadingExperienceTests(unittest.TestCase):
         model = daily.compose(edition['date'], [(edition, articles)])
         daily_html = daily.render(build, model, [(edition, articles)])
         self.assertIn('id="main"', daily_html)
+
+
+class Phase5AuditRegressionTests(unittest.TestCase):
+    def test_expired_greek_deadline_cannot_remain_open_or_actionable(self):
+        ed = json.loads((ROOT / 'content/editions/2026-12-14-evening.json').read_text(encoding='utf-8'))
+        eic = next(o for o in ed['opportunities'] if o['id'] == 'eu-eic-accelerator-2026')
+        self.assertTrue(grants.expired_at(eic, '2026-12-14'))
+        with self.assertRaises(ValueError):
+            grants.validate([eic], edition_date='2026-12-14')
+        demoted = grants.demote_expired(dict(eic), '2026-12-14')
+        self.assertEqual(demoted['status'], 'needs_verification')
+        for field in ('title', 'action', 'change_note', 'deadline_note'):
+            self.assertNotIn('4 Νοεμβρίου', demoted.get(field, ''))
+            self.assertNotIn('4/11', demoted.get(field, ''))
+            self.assertNotIn('γύρο Νοεμβρίου', demoted.get(field, ''))
+        grants.validate([demoted], edition_date='2026-12-14')
+        dossier_html = grants.dossier(build, dict(ed, date='2026-12-14'), [], [demoted])
+        self.assertNotIn('Δέχεται αιτήσεις', dossier_html)
+        self.assertNotIn('4 Νοεμβρίου', dossier_html)
+
+    def test_v3_evening_hides_unchanged_cards_in_closed_details(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            shutil.copytree(ROOT / 'templates', tmp / 'templates')
+            shutil.copyfile(ROOT / 'BRIEFING_SPEC.md', tmp / 'BRIEFING_SPEC.md')
+            (tmp / 'content/editions').mkdir(parents=True)
+            (tmp / 'content/articles').mkdir(parents=True)
+            (tmp / 'content/legacy-editions.json').write_text('[]', encoding='utf-8')
+            shutil.copytree(ROOT / 'docs/assets', tmp / 'docs/assets')
+            (tmp / 'docs/data').mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / 'docs/data/edition-contracts.json', tmp / 'docs/data/edition-contracts.json')
+
+            pack, payload, _ = current()
+            pack['editorial_profile'] = 'oracle-v3'
+            pack = packmod.seal(pack)
+            payload['research_pack_sha256'] = pack['sha256']
+            data = packmod.hydrate(payload, pack, ROOT, AT.isoformat())
+            ed, arts, _ = compose.compile_payload(data, ROOT)
+            for a in arts:
+                a['change_status'] = 'NEW'
+                a.setdefault('delta_update', a['summary'])
+                a.pop('baseline_origin', None)
+            baseline_mod = load('baseline')
+            m_ed = dict(ed, id=f"{ed['date']}-morning", type='morning', edition_mode='morning_scan', url=f"morning/{ed['date']}.html",
+                        published_at='2026-10-26T05:30:00+00:00', editorial_completed_at='2026-10-26T05:25:00+00:00',
+                        articles=[f"articles/{ed['date']}-morning/{a['id']}.json" for a in arts])
+            m_ed.pop('baseline', None)
+            m_ed.pop('synthesis_profile', None)
+            m_ed.pop('financial_policy', None)
+            m_ed.pop('financial_insights', None)
+            m_arts = [dict(a, edition_id=m_ed['id'], url=f"articles/{m_ed['id']}/{a['id']}.html",
+                           published_at='2026-10-26T05:30:00+00:00', updated_at='2026-10-26T05:25:00+00:00') for a in arts]
+            (tmp / 'content/editions' / f"{m_ed['id']}.json").write_text(json.dumps(m_ed, ensure_ascii=False), encoding='utf-8')
+            for a in m_arts:
+                p = tmp / 'content' / f"articles/{m_ed['id']}/{a['id']}.json"
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(json.dumps(a, ensure_ascii=False), encoding='utf-8')
+            fp = baseline_mod.fingerprint(m_ed, m_arts)
+            ref = {'edition_id': m_ed['id'], 'fingerprint': fp}
+            ed['type'] = 'evening'
+            ed['edition_mode'] = 'evening_synthesis'
+            ed['url'] = f"evening/{ed['date']}.html"
+            ed['baseline'] = ref
+            ed['technology_briefing'] = [{'story_id': arts[5]['story_id'], 'url': arts[5]['url'], 'headline': arts[5]['headline']}]
+            ed.pop('synthesis_profile', None)
+            for a in arts[5:]:
+                a['change_status'] = 'UNCHANGED'
+                a['baseline_origin'] = ref
+                a.pop('delta_update', None)
+                m_match = next(x for x in m_arts if x['story_id'] == a['story_id'])
+                a['published_at'] = m_match['published_at']
+                a['updated_at'] = m_match['updated_at']
+            (tmp / 'content/editions' / f"{ed['id']}.json").write_text(json.dumps(ed, ensure_ascii=False), encoding='utf-8')
+            for a in arts:
+                p = tmp / 'content' / f"articles/{ed['id']}/{a['id']}.json"
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(json.dumps(a, ensure_ascii=False), encoding='utf-8')
+                im = a.get('image')
+                if im and im.get('url') and not im['url'].startswith(('https://', 'data:')):
+                    isrc = ROOT / 'docs' / im['url']
+                    idst = tmp / 'docs' / im['url']
+                    if isrc.exists():
+                        idst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(isrc, idst)
+            build._render(tmp)
+            doc = BeautifulSoup((tmp / 'docs' / ed['url']).read_text(encoding='utf-8'), 'html.parser')
+            unchanged_box = doc.select_one('details#unchanged-morning')
+            self.assertIsNotNone(unchanged_box)
+            self.assertNotIn('open', unchanged_box.attrs)
+            self.assertIsNotNone(unchanged_box.select_one(f"#{arts[5]['id']}"))
+            main_cards = [c.get('id') for c in doc.select('main .newscard') if c.find_parent('details', id='unchanged-morning') is None]
+            self.assertNotIn(arts[5]['id'], main_cards)
+            unchanged_box.decompose()
+            main_text = doc.select_one('main').get_text(' ', strip=True)
+            for ua in arts[5:]:
+                self.assertNotIn(ua['headline'], main_text)
+
+    def test_financial_validator_rejects_unsupported_comparative_and_cross_day_duplicate(self):
+        pack, payload, _ = current()
+        pack['editorial_profile'] = 'oracle-v3'
+        pack = packmod.seal(pack)
+        payload['research_pack_sha256'] = pack['sha256']
+        data = packmod.hydrate(payload, pack, ROOT, AT.isoformat())
+        ed, _, _ = compose.compile_payload(data, ROOT)
+        ed['financial_insights'][0]['statistics'] = []
+        ed['financial_insights'][0]['reported'] = 'Η Alphabet υστέρησε έναντι του Nasdaq στις τελευταίες συνεδριάσεις.'
+        with self.assertRaisesRegex(ValueError, 'Comparative performance claim requires supporting statistics'):
+            finance.validate(ed)
+
+        # Cross-day duplicate rejection
+        ed2, _, _ = compose.compile_payload(data, ROOT)
+        ed2['baseline'] = {'edition_id': '2026-10-25-evening', 'fingerprint': '0' * 64}
+        with self.assertRaisesRegex(ValueError, 'Cross-day duplicate financial insight'):
+            finance.validate(ed2, baseline_insights=ed2['financial_insights'])

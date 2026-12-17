@@ -26,7 +26,7 @@ def quote_key(q):
     if 'brent' in name: return 'brent'
     return re.sub(r'\s+', ' ', name).strip()
 
-def markets(b, e):
+def markets(b, e, excluded_urls=(), excluded_story_ids=()):
     enriched=e.get('briefing_policy')=='depth-markets-v1'
     financial=e.get('financial_policy')=='news-insights-v1'
     companies=TECH if enriched else [item for item in TECH if item[1]!='AMZN']
@@ -93,9 +93,10 @@ def markets(b, e):
         html += '<h3>'+category+'</h3><div class="quote-grid">'+''.join(quote(q) for q in items)+'</div>'
     if not groups: html += '<p>Οι διαθέσιμες τιμές βρίσκονται στις βασικές κάρτες, στο Tech watch ή στα επιτόκια.</p>'
     html += '</details>'
-    if enriched and e.get('technology_briefing'):
+    tech_items = [item for item in (e.get('technology_briefing') or []) if item.get('url') not in excluded_urls and item.get('story_id') not in excluded_story_ids]
+    if enriched and tech_items:
         html+='<div class="technology-briefing"><h3>Τεχνολογία και κυβερνοασφάλεια</h3><ul>'+''.join(
-            '<li><a href="../'+b.esc(item['url'])+'">'+b.esc(item['headline'])+'</a></li>' for item in e['technology_briefing'])+'</ul></div>'
+            '<li><a href="../'+b.esc(item['url'])+'">'+b.esc(item['headline'])+'</a></li>' for item in tech_items)+'</ul></div>'
     html += '<details class="tech-quotes"><summary>'+b.emblem('tech')+'Tech watch · '+('οκτώ' if enriched else 'επτά')+' εταιρείες</summary><table class="tech-table"><caption>Ελεγμένα στιγμιότυπα τεχνολογικών εταιρειών</caption><thead><tr><th scope="col">Εταιρεία</th><th scope="col">Τιμή · μονάδα · μεταβολή</th><th scope="col">Κατάσταση · χρόνος · πηγή</th></tr></thead><tbody>'
     from bs4 import BeautifulSoup
     for name,key in companies:
