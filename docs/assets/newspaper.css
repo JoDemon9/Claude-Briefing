@@ -182,3 +182,13 @@ figure.photo img[hidden],figure.photo .image-fallback[hidden]{display:none}
 @media(max-width: 800px) {
   .scan-grid { grid-template-columns: 1fr; }
 }
+@media(max-width: 699px) {
+  .executive-scan { padding: 16px; margin: 14px 0 20px; }
+  .scan-col { padding: 14px; }
+  .market-hero { grid-template-columns: 1fr; gap: 14px; }
+  .market-glance { border-left: 0; border-top: 1px solid #ffffff55; padding-left: 0; padding-top: 14px; }
+  .calc-result { flex-wrap: wrap; }
+}
+@media(max-width: 420px) {
+  .rate-stat { grid-template-columns: 1fr; }
+}
