@@ -282,3 +282,35 @@ html[data-reading-mode=executive] main>.section:not(.compact-markets),html[data-
 
 .sport-brief>figure{width:88px;flex-shrink:0;margin:0}.sport-brief figcaption{font:10px/1.4 Arial,sans-serif;color:var(--muted);margin-top:4px}
 @media(max-width:599px){.sport-brief>figure{width:60px}}
+
+/* Phase 4: Personal dossier dashboard, collapsible secondary panels, and mobile overflow prevention. */
+html,body{overflow-x:clip;max-width:100%}
+main.wrap{min-width:0}
+.quote-card,.opportunity-card,.panel-item,.newscard,.hero,.brief-panel,.edition-changes,.personal-dossier{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.sport-table,.financial-chart{max-width:100%;overflow-x:auto}
+.personal-dossier{background:color-mix(in srgb,var(--forest) 4%,var(--card));border:1px solid var(--line);border-top:3px solid var(--forest);border-radius:var(--ui-radius);padding:22px 24px;margin:20px 0 28px}
+.personal-dossier .sectionhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dossier-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:20px;font:700 12px/1.4 Arial,sans-serif;background:color-mix(in srgb,var(--forest) 12%,var(--card));color:var(--forest);border:1px solid color-mix(in srgb,var(--forest) 30%,var(--line))}
+.dossier-badge-muted{background:var(--surface-soft);color:var(--muted);border-color:var(--line)}
+.dossier-weather{padding:10px 14px;margin:0 0 16px;border-left:3px solid var(--amber);background:var(--card);border-radius:0 5px 5px 0;font:14px/1.6 Arial,sans-serif}
+.dossier-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+.dossier-topics h3,.dossier-deadlines h3{font:700 15px/1.4 Arial,sans-serif;color:var(--forest);margin:0 0 12px;text-transform:uppercase;letter-spacing:.04em}
+.dossier-topic-list,.dossier-watch-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dossier-topic-list li{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:5px;font:15px/1.55 Arial,sans-serif}
+.dossier-topic-list li a{display:block;margin-top:4px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.dossier-topic-tag{display:inline-block;padding:2px 8px;border-radius:3px;background:color-mix(in srgb,var(--amber) 18%,var(--card));color:var(--forest);font:700 11px/1.4 Arial,sans-serif}
+.dossier-deadlines .opportunities-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.dossier-watch-list li{padding:8px 0;border-bottom:1px solid var(--line);font:14px/1.5 Arial,sans-serif}
+.panel-details,.wire-more,.availability-notes{border-top:1px solid var(--line);margin-top:10px}
+.panel-details>summary,.wire-more>summary,.availability-notes>summary{display:flex;align-items:center;gap:7px;list-style:none;min-height:44px;padding:10px 4px;cursor:pointer;font:600 13px/1.5 Arial,sans-serif;color:var(--forest)}
+.panel-details>summary::-webkit-details-marker,.wire-more>summary::-webkit-details-marker,.availability-notes>summary::-webkit-details-marker{display:none}
+.panel-details>summary::after,.wire-more>summary::after,.availability-notes>summary::after{content:'+';margin-left:auto;font:400 20px/1 Arial,sans-serif;color:var(--muted)}
+.panel-details[open]>summary::after,.wire-more[open]>summary::after,.availability-notes[open]>summary::after{content:'−'}
+.wire-more>summary{color:var(--amber2)}
+@media(max-width:859px){.dossier-layout{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:699px){
+ .masthead .brand h1{font-size:clamp(19px,5.8vw,24px)}
+ .personal-dossier{padding:16px;margin:14px 0 20px}
+ .hero .abstract p,.newscard .abstract p,.card-context p,.newscard .card-context p{font-size:16.5px;line-height:1.68}
+ .dossier-deadlines .opportunities-grid{grid-template-columns:minmax(0,1fr)}
+}

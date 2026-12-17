@@ -274,6 +274,9 @@ def render(b, model, bundles):
     picks.sort(key=lambda story: (story['priority'], story['story_id']))
     brief = ''.join('<div class="brief-line"><b>' + f'{i+1:02}' + '</b><p><a href="#story-' + digest(story['story_id'])[:12] + '">' + b.esc(selected(story)[1]['headline']) + '</a></p></div>' for i, story in enumerate(picks))
     html += '<div class="hero-grid day-lead">' + card(lead, True) + '<aside class="hero-side"><div class="brief-panel"><div class="heading">Η επιλογή της ημέρας</div><h3>Σημαντικά<br><em>σε μία ματιά.</em></h3>' + brief + '</div></aside></div>'
+    v3=latest.get('editorial_profile')=='oracle-v3'
+    if v3:
+        html += b.load_module('opportunities').dossier(b,latest,[selected(s)[1] for s in model['stories']],model.get('opportunities') or [],day=True)
     changes_html = '<details class="section day-changes" id="changes"><summary>'+b.emblem('changes')+'Το χρονικό της ημέρας <span>Ενημερώσεις και προηγούμενες αναφορές</span></summary>'
     changes = [x for x in model['updates'] if x['kind'] != 'provenance']
     def event_html(event):
@@ -326,20 +329,17 @@ def render(b, model, bundles):
     quotes = {}
     panels = {}
     for e, _ in bundles:
-        for q in e['markets']:
+        for q in (e.get('markets') or []):
             key = b.quote_key(q)
             old = quotes.get(key)
             if old is None or newer_quote(q,old,model['timezone']):
                 quotes[key] = q
-        for panel in e.get('panels', []):
+        for panel in (e.get('panels') or []):
             panels['watch' if panel['id'] in ('watch','risk-radar') else panel['id']] = panel
     market_edition = dict(latest, markets=list(quotes.values()), panels=list(panels.values()))
-    v3=latest.get('editorial_profile')=='oracle-v3'
     if not v3:
-        html += b.load_module('opportunities').render(b,model.get('opportunities',[]))
+        html += b.load_module('opportunities').render(b,model.get('opportunities') or [])
     html += b.markets(market_edition) + b.calculator(latest) + b.edition_panels(market_edition)
-    if v3:
-        html += b.load_module('opportunities').dossier(b,latest,[selected(s)[1] for s in model['stories']],model.get('opportunities',[]),day=True)
     html += '<footer class="day-footer"><span>THE ORACLE SOVEREIGN · '+model['date']+'</span><a href="../'+model['url']+'">'+b.icon('book')+'Μόνιμο αρχείο αυτής της ημέρας</a><a href="../daily/index.html">'+b.icon('archive')+'Αρχείο ημερών</a><details class="edition-about"><summary>Τι αποθηκεύεται εδώ;</summary><p>Η εφημερίδα ημέρας συγκεντρώνει τα κύρια νέα των δημοσιευμένων πρωινών, μεσημεριανών και βραδινών εκδόσεων, χωρίς διπλές ιστορίες. Ανανεώνεται στην ίδια διεύθυνση και διατηρείται στο αρχείο ανά ημερομηνία. Τα τρία briefings και οι αναλυτικοί readers παραμένουν στα δικά τους URLs.</p><p>Δημιουργία ημερήσιου αρχείου: ' + b.stamp(model['created_at']) + ' · ' + model['timezone'] + '. Οι ώρες πηγών και τιμών διατηρούνται. Κάθε reader ανήκει στη συγκεκριμένη έκδοση.</p></details></footer></main></body></html>'
     return b.load_module('newspaper_ui').decorate(b,html,latest,model)
 

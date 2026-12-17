@@ -32,7 +32,7 @@ def markets(b, e):
     companies=TECH if enriched else [item for item in TECH if item[1]!='AMZN']
     labels = {'live':'Ενδοσυνεδριακή', 'delayed':'Με καθυστέρηση · ενδοσυνεδριακή', 'previous_close':'Κλείσιμο', 'unavailable':'Μη διαθέσιμη'}
     if enriched:labels['delayed']='Με καθυστέρηση'
-    quotes = e['markets']
+    quotes = e.get('markets') or []
     used = set()
     def details(q):
         metadata = '<dl class="quote-metadata">' + ''.join('<dt>'+b.esc(k)+'</dt><dd>'+b.esc(v)+'</dd>' for k,v in q.items() if k != 'sources') + '</dl>'
@@ -58,7 +58,7 @@ def markets(b, e):
         if candidates:
             i,q = max(candidates, key=lambda pair: datetime.fromisoformat(pair[1]['quoted_at']).timestamp())
             if i not in used: core.append(q); used.add(i)
-    overview = e.get('market_summary', [])
+    overview = e.get('market_summary') or []
     if not overview and not financial:
         if enriched:
             market_briefing=b.load_module('market_briefing')
@@ -114,9 +114,9 @@ def markets(b, e):
             row.select_one('.quote-status').string='Μη διαθέσιμη' if q['status']=='unavailable' else 'Fixing' if 'euribor' in q['name'].casefold() else 'Ημερομηνία παρατήρησης' if e.get('synthesis_profile')=='single-turn-v1' else 'Ημερομηνία ισχύος'
             return str(row.article)
         html += '<div class="rate-summary"><div class="support-heading"><h3>'+b.emblem('rates')+'Επιτόκια · ΕΚΤ & Euribor</h3><p>Κάθε διάρκεια και ημερομηνία αναφοράς διαβάζονται χωριστά.</p></div><details class="rate-disclosure"><summary>Επιτόκια ανά διάρκεια και πηγές <span class="disclosure-count">'+str(len(rates))+'</span></summary><div class="quote-grid">'+''.join(rate(q) for q in rates)+'</div></details></div>'
-    movers = e.get('market_movers', [])
+    movers = e.get('market_movers') or []
     if not movers:
-        movers = [n for n in e.get('market_notes',[]) if n.get('kind') != 'Τεκμηρίωση τιμών']
+        movers = [n for n in (e.get('market_notes') or []) if n.get('kind') != 'Τεκμηρίωση τιμών']
     if movers:
         v3=e.get('editorial_profile')=='oracle-v3'
         heading='Κινήσεις που ξεχώρισαν' if v3 else 'Κινήσεις και τεκμηριωμένη εξήγηση'
@@ -126,7 +126,7 @@ def markets(b, e):
         html+=''.join(note(n) for n in movers[:5 if v3 else 3])
         if len(movers)>3 and not v3: html += '<details class="more-movers"><summary>Περισσότερες κινήσεις</summary>'+''.join(note(n) for n in movers[3:])+'</details>'
         html += '</div>'
-    documentation = e.get('market_notes',[]) if e.get('market_movers') else [n for n in e.get('market_notes',[]) if n.get('kind') == 'Τεκμηρίωση τιμών']
+    documentation = (e.get('market_notes') or []) if e.get('market_movers') else [n for n in (e.get('market_notes') or []) if n.get('kind') == 'Τεκμηρίωση τιμών']
     if documentation: html += '<details class="market-documentation"><summary>Κοινή τεκμηρίωση τιμών και μεθοδολογία</summary>'+''.join(note(n) for n in documentation)+'</details>'
     html += '<p class="market-method">Σταθερά στιγμιότυπα με τους αρχικούς χρόνους αναφοράς. Το χρώμα δεν είναι το μοναδικό σήμα μεταβολής. Οι αποδιδόμενες εξηγήσεις διακρίνονται από συντακτικές εκτιμήσεις.</p></section>'
     return html

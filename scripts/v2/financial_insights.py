@@ -222,7 +222,7 @@ def validate(edition):
 def render(b, edition):
     """Accessible inline charts from sealed observations; no browser fetch or JS needed."""
     output = '<div class="financial-insights"><h3>Τι κινεί τις αγορές · και γιατί έχει σημασία</h3>'
-    for index, insight in enumerate(edition.get('financial_insights', []), 1):
+    for index, insight in enumerate(edition.get('financial_insights') or [], 1):
         output += '<article class="financial-insight" id="financial-insight-'+str(index)+'"><h4>'+b.esc(insight['headline'])+'</h4>'
         output += '<p class="financial-as-of">Ανάλυση με στοιχεία έως '+b.stamp(insight['as_of'])+'</p>'
         for label, key in (('Τι συνέβη και γιατί', 'reported'), ('Σημασία · συντακτική εκτίμηση', 'meaning'), ('Τι παρακολουθούμε', 'watch')):
@@ -248,6 +248,6 @@ def render(b, edition):
             output += '<details><summary>Συνεδριάσεις και τιμές γραφήματος</summary><table><caption>'+b.esc(stat['basis'])+'</caption><thead><tr><th>Ημερομηνία</th><th>'+b.esc(stat['instrument'])+'</th><th>'+b.esc(stat['benchmark'])+'</th></tr></thead><tbody>'
             output += ''.join('<tr><th>'+b.esc(r['date'])+'</th><td>'+b.esc(str(round(r['value'], 4)))+'</td><td>'+b.esc(str(round(r['benchmark'], 4)))+'</td></tr>' for r in rows)+'</tbody></table></details></figure>'
         output += b.source_disclosure(insight['sources'], 'Άρθρα και τεκμηρίωση')+'</article>'
-    if len(edition.get('financial_insights', [])) < 2 and edition.get('financial_review'):
+    if len(edition.get('financial_insights') or []) < 2 and edition.get('financial_review'):
         output += '<p class="financial-limitation">'+b.esc(edition['financial_review'])+'</p>'
     return output+'</div>'

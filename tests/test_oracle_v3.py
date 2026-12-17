@@ -387,3 +387,116 @@ class Phase3IntegrationTests(unittest.TestCase):
         compile_step = next(s for s in sub['jobs']['compile']['steps'] if s.get('id') == 'compile')
         for var in ('GEMINI_API_KEY', 'GEMINI_MODEL', 'BACKUP'):
             self.assertIn(var, compile_step.get('env', {}))
+
+
+class Phase4ReadingExperienceTests(unittest.TestCase):
+    def test_v3_hierarchy_url_photo_preservation_and_legacy_archive_build(self):
+        import shutil
+        from urllib.parse import urljoin, urlsplit
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            shutil.copytree(ROOT / 'templates', tmp / 'templates')
+            shutil.copyfile(ROOT / 'BRIEFING_SPEC.md', tmp / 'BRIEFING_SPEC.md')
+            (tmp / 'content/editions').mkdir(parents=True)
+            (tmp / 'content/articles').mkdir(parents=True)
+            (tmp / 'content/legacy-editions.json').write_text('[]', encoding='utf-8')
+            shutil.copytree(ROOT / 'docs/assets', tmp / 'docs/assets')
+            (tmp / 'docs/data').mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / 'docs/data/edition-contracts.json', tmp / 'docs/data/edition-contracts.json')
+
+            pack, payload, _ = current()
+            pack['editorial_profile'] = 'oracle-v3'
+            pack = packmod.seal(pack)
+            payload['research_pack_sha256'] = pack['sha256']
+            data = packmod.hydrate(payload, pack, ROOT, AT.isoformat())
+            v3_ed, v3_arts, _ = compose.compile_payload(data, ROOT)
+
+            old_urls = []
+            for prefix in ('2026-10-14-', '2026-10-24-'):
+                for p in sorted((ROOT / 'content/editions').glob(prefix + '*.json')):
+                    ed = json.loads(p.read_text(encoding='utf-8'))
+                    old_urls.append(ed['url'])
+                    shutil.copyfile(p, tmp / 'content/editions' / p.name)
+                    for ap in ed['articles']:
+                        src = ROOT / 'content' / ap
+                        dst = tmp / 'content' / ap
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(src, dst)
+                        art = json.loads(src.read_text(encoding='utf-8'))
+                        im = art.get('image')
+                        if im and im.get('url') and not im['url'].startswith(('https://', 'data:')):
+                            isrc = ROOT / 'docs' / im['url']
+                            idst = tmp / 'docs' / im['url']
+                            if isrc.exists():
+                                idst.parent.mkdir(parents=True, exist_ok=True)
+                                shutil.copyfile(isrc, idst)
+
+            (tmp / 'content/editions' / f"{v3_ed['id']}.json").write_text(json.dumps(v3_ed, ensure_ascii=False, indent=2), encoding='utf-8')
+            for a in v3_arts:
+                dst = tmp / 'content' / f"articles/{v3_ed['id']}/{a['id']}.json"
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_text(json.dumps(a, ensure_ascii=False, indent=2), encoding='utf-8')
+                im = a.get('image')
+                if im and im.get('url') and not im['url'].startswith(('https://', 'data:')):
+                    isrc = ROOT / 'docs' / im['url']
+                    idst = tmp / 'docs' / im['url']
+                    if isrc.exists():
+                        idst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(isrc, idst)
+
+            build.build(tmp)
+            for page_rel in old_urls + [v3_ed['url'], f"daily/{v3_ed['date']}.html", 'daily/2026-10-14.html', 'daily/2026-10-24.html']:
+                page_path = tmp / 'docs' / page_rel
+                self.assertTrue(page_path.is_file(), f'Missing rendered page: {page_rel}')
+                doc = BeautifulSoup(page_path.read_text(encoding='utf-8'), 'html.parser')
+                for node in doc.select('img[src], link[href], script[src]'):
+                    val = node.get('src') or node.get('href')
+                    if not val or val.startswith(('http://', 'https://', 'data:', '#')):
+                        continue
+                    resolved = urlsplit(urljoin('https://example.com/' + page_rel, val)).path.lstrip('/')
+                    self.assertTrue((tmp / 'docs' / resolved).is_file(), f'Broken asset {val} in {page_rel}')
+                for anchor in doc.select('a[href]'):
+                    href = anchor['href']
+                    if href.startswith(('http://', 'https://', 'data:', '#', 'mailto:', 'tel:')):
+                        continue
+                    resolved = urlsplit(urljoin('https://example.com/' + page_rel, href)).path.lstrip('/')
+                    if resolved.startswith('articles/'):
+                        self.assertTrue((tmp / 'docs' / resolved).is_file(), f'Broken article link {href} in {page_rel}')
+
+            v3_doc = BeautifulSoup((tmp / 'docs' / v3_ed['url']).read_text(encoding='utf-8'), 'html.parser')
+            section_ids = [n.get('id') for n in v3_doc.select('main > section, main > details')]
+            self.assertLess(section_ids.index('opportunities'), section_ids.index('world'))
+            self.assertLess(section_ids.index('world'), section_ids.index('cyprus'))
+            self.assertTrue(v3_doc.select('.personal-dossier'))
+            panel_doc = BeautifulSoup(build.edition_panels(dict(v3_ed, panels=[{'id': 'tech-watch', 'heading': 'Τεχνολογία', 'paragraphs': ['Σημείωση'], 'sources': []}])), 'html.parser')
+            self.assertTrue(panel_doc.select('details.panel-details'))
+
+            v3_daily = BeautifulSoup((tmp / 'docs' / f"daily/{v3_ed['date']}.html").read_text(encoding='utf-8'), 'html.parser')
+            daily_ids = [n.get('id') for n in v3_daily.select('main > section, main > details')]
+            self.assertLess(daily_ids.index('opportunities'), daily_ids.index('world'))
+            self.assertLess(daily_ids.index('world'), daily_ids.index('cyprus'))
+
+    def test_legacy_edition_missing_v3_fields_graceful_degradation(self):
+        daily = load('daily')
+        edition = json.loads((ROOT / 'content/editions/2026-10-14-evening.json').read_text(encoding='utf-8'))
+        articles = [json.loads((ROOT / 'content' / p).read_text(encoding='utf-8')) for p in edition['articles']]
+        for key in ('editorial_profile', 'executive_scan', 'delta_log', 'fast_wire', 'availability_notes',
+                    'market_movers', 'financial_insights', 'reading_review', 'daily'):
+            edition.pop(key, None)
+        edition['opportunities'] = None
+        edition['panels'] = None
+        for a in articles:
+            a.pop('daily', None)
+        self.assertEqual(build.edition_scan(edition), '')
+        self.assertEqual(build.edition_panels(edition), '')
+        markets_html = build.markets(edition)
+        self.assertIn('id="markets"', markets_html)
+        dossier_html = grants.dossier(build, edition, articles, edition['opportunities'])
+        self.assertIn('Ο φάκελός μου', dossier_html)
+        card_html = build.card(edition, articles[0])
+        self.assertIn(articles[0]['url'], card_html)
+        if articles[0].get('image'):
+            self.assertIn(articles[0]['image']['url'], card_html)
+        model = daily.compose(edition['date'], [(edition, articles)])
+        daily_html = daily.render(build, model, [(edition, articles)])
+        self.assertIn('id="main"', daily_html)

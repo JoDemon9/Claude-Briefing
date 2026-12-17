@@ -326,7 +326,7 @@ def article_layers(a):
 def edition_scan(e):
     """The same executive scan, delta and wire on the edition and central day."""
     out = []
-    scan = e.get('executive_scan', {})
+    scan = e.get('executive_scan') or {}
     if scan:
         out.append('<section class="executive-scan" aria-label="Επισκόπηση έκδοσης"><div class="scan-grid">')
         axes = [('geopolitics_macro','Γεωπολιτική και μακροοικονομία'), ('cyprus_institutions','Κύπρος και θεσμοί'), ('markets_tech','Αγορές και τεχνολογία')]
@@ -337,7 +337,7 @@ def edition_scan(e):
             value = scan.get(key)
             if not value:
                 continue
-            text = '<p>'+esc(value)+'</p>' if isinstance(value, str) else '<p>'+esc(value.get('headline',''))+'</p><ul>'+''.join('<li>'+esc(p)+'</li>' for p in value.get('bullets', []))+'</ul>'
+            text = '<p>'+esc(value)+'</p>' if isinstance(value, str) else '<p>'+esc(value.get('headline',''))+'</p><ul>'+''.join('<li>'+esc(p)+'</li>' for p in (value.get('bullets') or []))+'</ul>'
             out.append('<div class="scan-col"><h3>'+title+'</h3>'+text+'</div>')
         out.append('</div>')
         if scan.get('day_catalysts'):
@@ -345,11 +345,15 @@ def edition_scan(e):
         out.append('</section>')
     if e.get('delta_log'):
         out.append('<section class="midday-delta-callout"><h3>Τι άλλαξε από την πρωινή έκδοση</h3><ul>'+''.join('<li>'+esc(p)+'</li>' for p in e['delta_log'])+'</ul></section>')
-    if e.get('fast_wire'):
-        out.append('<section class="fast-wire-ticker"><h3>Τηλεγραφικές εξελίξεις</h3><div class="ticker-content">')
-        for row in e['fast_wire']:
+    fast_wire = e.get('fast_wire') or []
+    if fast_wire:
+        def wire_row(row):
             link = ' <a href="'+esc(row['source_url'])+'" rel="noopener noreferrer">'+esc(row.get('source_name') or 'Πηγή')+'</a>' if row.get('source_url') else ''
-            out.append('<div class="wire-item"><strong class="wire-badge">'+esc(row['category'])+'</strong> <span>'+esc(row['summary'])+'</span>'+link+'</div>')
+            return '<div class="wire-item"><strong class="wire-badge">'+esc(row.get('category',''))+'</strong> <span>'+esc(row.get('summary',''))+'</span>'+link+'</div>'
+        out.append('<section class="fast-wire-ticker"><h3>Τηλεγραφικές εξελίξεις</h3><div class="ticker-content">')
+        out.extend(wire_row(row) for row in fast_wire[:3])
+        if len(fast_wire) > 3:
+            out.append('<details class="wire-more"><summary>Περισσότερες τηλεγραφικές εξελίξεις ('+str(len(fast_wire)-3)+')</summary><div class="ticker-content">'+''.join(wire_row(row) for row in fast_wire[3:])+'</div></details>')
         out.append('</div></section>')
     if e.get('availability_notes'):
         out.append('<details class="availability-notes"><summary>Διαθεσιμότητα ενημέρωσης</summary><ul>'+''.join('<li>'+esc(note)+'</li>' for note in e['availability_notes'])+'</ul></details>')
@@ -358,7 +362,7 @@ def edition_scan(e):
 
 def card(e, a, hero=False):
     cl = 'hero' if hero else 'newscard'
-    layered=e.get('reading_review',{}).get('version')==2
+    layered=(e.get('reading_review') or {}).get('version')==2
     abstract='<details class="story-findings"><summary>'+icon('news')+'Ευρήματα</summary>'+f'<div class="abstract"><p>{esc(a["summary"])}</p></div></details>'
     shown=[]
     context=''
@@ -421,25 +425,31 @@ def head(title, canonical, css, depth='', edition=None):
 
 def edition_panels(e):
     out=[]
-    for panel in e.get('panels', []):
+    v3=e.get('editorial_profile')=='oracle-v3'
+    for panel in (e.get('panels') or []):
         kind='weather' if panel['id']=='weather' else 'calendar' if panel['id'] in ('watch','risk-radar') else 'tech' if panel['id']=='tech-watch' else 'info'
-        out.append('<section class="section edition-panel panel-'+kind+'" id="'+esc(panel['id'])+'"><div class="sectionhead"><h2>'+emblem(kind)+esc(panel['heading'])+'</h2></div>')
+        paragraphs=panel.get('paragraphs') or []
+        sources=panel.get('sources') or []
+        inner=''
         if kind=='calendar':
-            out.append('<ol class="calendar-list">')
-            for paragraph in panel['paragraphs']:
+            inner+='<ol class="calendar-list">'
+            for paragraph in paragraphs:
                 when, separator, text=paragraph.partition(' · ')
                 # Only separate the date/time already explicitly written by the editor.
                 dated=bool(separator and re.match(r'^\d{1,2}/\d{1,2}',when))
-                out.append('<li class="calendar-event">'+('<div class="event-when">'+icon('clock')+esc(when)+'</div><span class="event-separator"> · </span><p>'+esc(text)+'</p>' if dated else '<p>'+esc(paragraph)+'</p>')+'</li>')
-            out.append('</ol>')
+                inner+='<li class="calendar-event">'+('<div class="event-when">'+icon('clock')+esc(when)+'</div><span class="event-separator"> · </span><p>'+esc(text)+'</p>' if dated else '<p>'+esc(paragraph)+'</p>')+'</li>'
+            inner+='</ol>'
         else:
-            out.append('<div class="panel-items">')
-            for index,paragraph in enumerate(panel['paragraphs']):
-                warning=kind=='weather' and paragraph.startswith('Πορτοκαλί προειδοποίηση')
+            inner+='<div class="panel-items">'
+            for index,paragraph in enumerate(paragraphs):
+                warning=kind=='weather' and paragraph.startswith(('Κίτρινη προειδοποίηση','Πορτοκαλί προειδοποίηση','Ερυθρά προειδοποίηση'))
                 title='Προειδοποίηση' if warning else 'Πρόγνωση' if kind=='weather' else paragraph.partition(':')[0] if ':' in paragraph and len(paragraph.partition(':')[0])<=40 else ''
-                out.append('<article class="panel-item'+(' panel-advisory' if warning else '')+'">'+('<h3>'+('<span aria-hidden="true">⚠️</span> ' if warning else '')+esc(title)+'</h3>' if title else '')+'<p>'+esc(paragraph)+'</p></article>')
-            out.append('</div>')
-        out.append(source_disclosure(panel['sources'], 'Πηγές της ενότητας')+'</section>')
+                inner+='<article class="panel-item'+(' panel-advisory' if warning else '')+'">'+('<h3>'+('<span aria-hidden="true">⚠️</span> ' if warning else '')+esc(title)+'</h3>' if title else '')+'<p>'+esc(paragraph)+'</p></article>'
+            inner+='</div>'
+        inner+=source_disclosure(sources, 'Πηγές της ενότητας')
+        collapsible=v3 and kind!='weather'
+        body_html=('<details class="panel-details"><summary>Άνοιγμα ενότητας ('+str(len(paragraphs))+' στοιχεία)</summary>'+inner+'</details>') if collapsible else inner
+        out.append('<section class="section edition-panel panel-'+kind+'" id="'+esc(panel['id'])+'"><div class="sectionhead"><h2>'+emblem(kind)+esc(panel['heading'])+'</h2></div>'+body_html+'</section>')
     return ''.join(out)
 
 def _render(root=ROOT, affected=None):
@@ -500,9 +510,9 @@ def _render(root=ROOT, affected=None):
         if e.get('analysis_revision_at'):
             body += '<p class="revision-note">'+icon('photo')+' Εμπλουτισμός εικόνων και ανάλυσης: '+stamp(e['analysis_revision_at'])+' · Οι αρχικοί χρόνοι ειδήσεων και τιμών διατηρούνται.</p>'
         body += edition_scan(e)
-        requested_lead=e.get('daily',{}).get('lead_story_id')
+        requested_lead=(e.get('daily') or {}).get('lead_story_id')
         lead=next((a for a in aa if a['story_id']==requested_lead),None) if requested_lead else aa[0] if aa and aa[0]['category']=='Πρώτο θέμα' else None
-        ordered=sorted(aa,key=lambda a:a.get('daily',{}).get('priority',1000+aa.index(a)))
+        ordered=sorted(aa,key=lambda a:(a.get('daily') or {}).get('priority',1000+aa.index(a)))
         if lead:
             selected=[a for a in ordered if a!=lead and a['category'] in ['Πρώτο θέμα','Κύπρος','Διεθνή']][:5]
             picks=''.join(f'<div class="brief-line"><b>{i+1:02}</b><p><a href="#{a["id"]}">{esc(a["headline"])}</a></p></div>' for i,a in enumerate(selected))
@@ -510,17 +520,18 @@ def _render(root=ROOT, affected=None):
         if e.get('summary_60s'):
             body += load_module('newspaper_ui').summary(SimpleNamespace(**globals()),e['summary_60s'],'Η έκδοση σε 60 δευτερόλεπτα')
         v3=e.get('editorial_profile')=='oracle-v3'
+        if v3:
+            body += load_module('opportunities').dossier(SimpleNamespace(**globals()),e,aa,e.get('opportunities') or [])
         desks=[('Κύπρος','cyprus'),('Διεθνή','world')]
         for category, anchor in (reversed(desks) if v3 else desks):
             body += f'<section class="section" id="{anchor}"><div class="sectionhead"><h2>'+emblem(anchor)+f'{category}.</h2></div><div class="g3">'+''.join(card(e,a) for a in ordered if a!=lead and (a['category']==category or category=='Κύπρος' and a['category']=='Πρώτο θέμα'))+'</div></section>'
-        body += load_module('newspaper_ui').changes(SimpleNamespace(**globals()),e['changes'])
+        body += load_module('newspaper_ui').changes(SimpleNamespace(**globals()),e.get('changes') or [])
         if not e.get('calculator'):
-            body = body.replace('<a href="#rates">Δόση</a>', '<a href="#watch">Στη συνέχεια</a>' if any(p['id']=='watch' for p in e.get('panels',[])) else '')
+            body = body.replace('<a href="#rates">Δόση</a>', '<a href="#watch">Στη συνέχεια</a>' if any(p['id']=='watch' for p in (e.get('panels') or [])) else '')
         if v3:
             body += sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
-            body += load_module('opportunities').dossier(SimpleNamespace(**globals()),e,aa,e.get('opportunities',[]))
         else:
-            body += load_module('opportunities').render(SimpleNamespace(**globals()),e.get('opportunities',[]))+sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
+            body += load_module('opportunities').render(SimpleNamespace(**globals()),e.get('opportunities') or [])+sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
         body += '<p class="warning">Η προσβασιμότητα συνδέσμων και η πραγματολογική διασταύρωση είναι διαφορετικοί έλεγχοι. Οι σελίδες διατηρούν την εικόνα της δικής τους έκδοσης.</p></main><footer class="footer"><div class="wrap">THE ORACLE SOVEREIGN · '+date+'</div></footer></body></html>'
         body=load_module('newspaper_ui').decorate(SimpleNamespace(**globals()),body,e)
         if not e.get('preserve_legacy_html') or e.get('photo_policy')=='real-photos-v1' or not (ROOT/'docs'/e['url']).is_file():

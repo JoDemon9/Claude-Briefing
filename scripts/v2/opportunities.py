@@ -70,7 +70,7 @@ def review_queue(items,client):
 def collect(bundles):
     records={}
     for e,_ in bundles:
-        for r in e.get('opportunities',[]):
+        for r in (e.get('opportunities') or []):
             previous=records.get(r['id'])
             if previous is None or instant(r['verified_at'])>=instant(previous['verified_at']):records[r['id']]=r
     return sorted(records.values(),key=lambda r:(r['deadline'] or '9999',r['id']))
@@ -78,31 +78,61 @@ def collect(bundles):
 def dossier(b,edition,articles,records,day=False):
     """Index the reviewed stories. Only verified open calls can prompt action."""
     news=b.load_module('news_digest')
+    articles=articles or []
+    records=records or []
     links=[]
     for article in articles:
-        if article['daily']['section']!='cyprus':
+        section=(article.get('daily') or {}).get('section')
+        if not section:
+            cat=article.get('category','')
+            section='cyprus' if cat in ('Κύπρος','Πρώτο θέμα') else 'world' if cat=='Διεθνή' else 'other'
+        if section!='cyprus':
             continue
-        topics=news.local_topics(article['headline'])
-        if not topics or (not day and article.get('change_status')=='UNCHANGED'):
+        headline=article.get('headline') or ''
+        url=article.get('url') or ''
+        topics=news.local_topics(headline)
+        if not topics or (not day and article.get('change_status')=='UNCHANGED') or not url:
             continue
         label=topics[0]
-        links.append('<li><strong>'+b.esc(label)+'</strong> · <a href="../'+b.esc(article['url'])+'">'+b.esc(article['headline'])+'</a></li>')
-    html='<section class="edition-panel opportunities" id="opportunities"><div class="sectionhead"><h2>Ο φάκελός μου</h2></div>'
-    if links:html+='<ul>'+''.join(links)+'</ul>'
-    validate(records)
-    at=instant(edition['published_at'])
+        links.append('<li><span class="dossier-topic-tag">'+b.esc(label)+'</span> <a href="../'+b.esc(url)+'">'+b.esc(headline)+'</a></li>')
+    if records:
+        validate(records)
+    published_at=edition.get('published_at')
+    at=instant(published_at) if published_at else None
     deadlines=[]
+    watch=[]
     for r in records:
-        if r.get('review_due') or r['status']!='open' or not r['deadline'] or instant(r['verified_at'])>at:
-            continue
-        due=r['deadline']
-        if (date.fromisoformat(due)<at.astimezone(ZONE).date() if len(due)==10 else instant(due)<=at):
-            continue
-        deadlines.append(r)
-    if deadlines:
-        html+='<h3>Τι να κάνω · ενεργές προθεσμίες</h3>'+render(b,deadlines,cards_only=True)
+        if at and not r.get('review_due') and r.get('status')=='open' and r.get('deadline') and instant(r['verified_at'])<=at:
+            due=r['deadline']
+            expired=(date.fromisoformat(due)<at.astimezone(ZONE).date() if len(due)==10 else instant(due)<=at)
+            if not expired:
+                deadlines.append(r)
+                continue
+        watch.append(r)
+    badge_text=f'{len(deadlines)} ενεργές προθεσμίες' if len(deadlines)!=1 else '1 ενεργή προθεσμία'
+    badge='<span class="dossier-badge'+(' dossier-badge-muted' if not deadlines else '')+'">'+badge_text+'</span>'
+    weather_summary=''
+    for panel in (edition.get('panels') or []):
+        if panel.get('id')=='weather' and panel.get('paragraphs'):
+            weather_summary='<div class="dossier-weather"><strong>Λεμεσός · Καιρός:</strong> '+b.esc(panel['paragraphs'][0])+'</div>'
+            break
+    html='<section class="edition-panel opportunities personal-dossier" id="opportunities"><div class="sectionhead"><h2>'+b.emblem('info')+'Ο φάκελός μου</h2>'+badge+'</div>'
+    if weather_summary:
+        html+=weather_summary
+    html+='<div class="dossier-layout"><div class="dossier-topics"><h3>Κυπριακές εξελίξεις που σε αφορούν</h3>'
+    if links:
+        html+='<ul class="dossier-topic-list">'+''.join(links)+'</ul>'
     else:
-        html+='<p>Δεν έχει επιβεβαιωθεί ενεργή προθεσμία για αυτή την έκδοση.</p>'
+        html+='<p class="muted">Δεν υπάρχουν νέες τοπικές αναφορές στα θέματα του φακέλου σε αυτή την έκδοση.</p>'
+    html+='</div><div class="dossier-deadlines"><h3>Τι να κάνω · ενεργές προθεσμίες</h3>'
+    if deadlines:
+        html+=render(b,deadlines,cards_only=True)
+    else:
+        html+='<p class="muted">Δεν έχει επιβεβαιωθεί ενεργή προθεσμία για αυτή την έκδοση.</p>'
+    html+='</div></div>'
+    if watch:
+        watch_items=''.join('<li><strong>'+b.esc(r.get('title',''))+'</strong> · <span>'+b.esc(STATUS.get(r.get('status',''),'Προς έλεγχο'))+'</span></li>' for r in watch[:6])
+        html+='<details class="opportunity-watch"><summary>Παρακολούθηση προγραμμάτων και αρχείο ('+str(len(watch))+')</summary><ul class="dossier-watch-list">'+watch_items+'</ul></details>'
     return html+'</section>'
 
 
