@@ -11,8 +11,8 @@ def changed_synthesis(private,before,after):
     if any(not re.fullmatch(r'[0-9a-f]{40}',v) for v in (before,after)):
         raise ValueError('Exact input commit SHAs required')
     paths=subprocess.check_output(['git','diff','--name-only',before,after,'--','sources/synthesis/'],cwd=private,text=True).splitlines()
-    if len(paths)!=1 or not re.fullmatch(r'sources/synthesis/\d{4}-\d{2}-\d{2}-(morning|midday|evening)\.md',paths[0]):
-        raise ValueError('Submit exactly one edition Markdown file')
+    if len(paths)!=1 or not re.fullmatch(r'sources/synthesis/\d{4}-\d{2}-\d{2}-(morning|evening)\.md',paths[0]):
+        raise ValueError('Submit exactly one morning or evening edition Markdown file')
     original=Path(private)/paths[0];path=original.resolve()
     if original.is_symlink() or not path.is_relative_to(Path(private).resolve()) or not path.is_file():
         raise ValueError('Unsafe synthesis path')
@@ -27,6 +27,8 @@ def main():
     args=p.parse_args()
     path=None if args.backup else changed_synthesis(args.private_root,args.before,args.after)
     edition=args.backup or path.stem
+    if edition.endswith('-midday'):
+        raise ValueError('Midday AI synthesis and recovery are disabled')
     if path and path.stat().st_size>60000:
         raise ValueError('Oversized synthesis')
     spec=importlib.util.spec_from_file_location('synthesis_resilience',Path(__file__).with_name('resilience.py'))

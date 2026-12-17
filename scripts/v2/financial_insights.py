@@ -114,6 +114,22 @@ def movers(pack, markets, insights):
     return result
 
 
+_COMPARATIVE_RE = re.compile(
+    r'(?:υστέρησ[εα]|υπεραπέδωσ[εα]|υπεραπόδοση|υστέρηση\s+έναντι|έναντι\s+του\s+(?:δείκτη|nasdaq|s&p|stoxx|euro\s+stoxx|dax|ftse|dow)|ποσοστιαίες\s+μονάδες|outperform(?:ed|ance)?|underperform(?:ed|ance)?|excess\s+(?:return|pp))',
+    re.I,
+)
+
+
+def _has_comparative_claim(item):
+    text = ' '.join(str(item.get(k, '')) for k in ('headline', 'reported', 'meaning', 'watch'))
+    return bool(_COMPARATIVE_RE.search(text))
+
+
+def _insight_fingerprint(item):
+    norm = lambda s: re.sub(r'\s+', ' ', str(s or '').strip().casefold())
+    return (norm(item.get('headline')), norm(item.get('reported')), norm(item.get('meaning')))
+
+
 def hydrate(payload, pack, markets):
     """Resolve model aliases offline; keep full chart arrays out of the model digest."""
     if pack.get('financial_policy') != POLICY:
@@ -142,7 +158,12 @@ def hydrate(payload, pack, markets):
         used.add(urls); insights.append(insight)
     v3=pack.get('editorial_profile')=='oracle-v3'
     minimum=30 if v3 else 70
+    prior_day_fps = set()
+    if v3 and pack.get('baseline') and pack['baseline']['edition_id'][:10] != pack['edition_id'][:10]:
+        prior_day_fps = {_insight_fingerprint(b) for b in pack.get('baseline_financial', [])}
     for brief in briefs:
+        if _insight_fingerprint(brief) in prior_day_fps:
+            raise ValueError('Cross-day duplicate financial insight must not be re-emitted with a refreshed timestamp')
         if not minimum <= sum(len(brief[k].split()) for k in ('reported', 'meaning', 'watch')) <= 100:
             raise ValueError(f'Financial insight must contain {minimum}–100 words across reported, meaning and watch')
         if not 3 <= len(brief['headline'].split()) <= 16 or any(not brief[k].strip() for k in ('reported', 'meaning', 'watch')):
@@ -170,6 +191,8 @@ def hydrate(payload, pack, markets):
             if not stat or stat['instrument'] not in instruments:
                 raise ValueError('Financial statistics must resolve to the explained instrument')
             if stat not in selected_stats: selected_stats.append(copy.deepcopy(stat))
+        if v3 and _has_comparative_claim(brief) and not selected_stats:
+            raise ValueError('Comparative performance claim requires supporting statistics')
         sources = []
         for source in ([e['source'] for e in evidence] + [s for stat in selected_stats for s in stat['sources']] +
                        [s for key in instruments for s in quotes[key].get('sources',[])]):
@@ -185,7 +208,7 @@ def hydrate(payload, pack, markets):
     payload['_market_scan'] = ' '.join(i['reported'] for i in insights[:1])
 
 
-def validate(edition):
+def validate(edition, baseline_insights=None):
     """Validate public insights too, including direct JSON submissions and chart math."""
     if edition.get('financial_policy') != POLICY: return
     insights=edition.get('financial_insights',[])
@@ -194,8 +217,16 @@ def validate(edition):
         raise ValueError('Explain a financial insight shortfall')
     published=datetime.fromisoformat(edition['published_at'].replace('Z','+00:00'))
     known={q['instrument'] for q in edition['markets']}
+    v3 = edition.get('editorial_profile') == 'oracle-v3'
+    prior_day_fps = set()
+    if v3 and baseline_insights and edition.get('baseline') and edition['baseline'].get('edition_id', '')[:10] != edition['date']:
+        prior_day_fps = {_insight_fingerprint(b) for b in baseline_insights}
     for insight in insights:
-        minimum=30 if edition.get('editorial_profile')=='oracle-v3' else 70
+        if _insight_fingerprint(insight) in prior_day_fps:
+            raise ValueError('Cross-day duplicate financial insight must not be re-emitted with a refreshed timestamp')
+        if v3 and _has_comparative_claim(insight) and not insight.get('statistics'):
+            raise ValueError('Comparative performance claim requires supporting statistics')
+        minimum = 30 if v3 else 70
         if not minimum<=sum(len(insight[k].split()) for k in ('reported','meaning','watch'))<=100:
             raise ValueError(f'Financial insight must contain {minimum}–100 words')
         at=datetime.fromisoformat(insight['as_of'].replace('Z','+00:00'))
@@ -222,7 +253,7 @@ def validate(edition):
 def render(b, edition):
     """Accessible inline charts from sealed observations; no browser fetch or JS needed."""
     output = '<div class="financial-insights"><h3>Τι κινεί τις αγορές · και γιατί έχει σημασία</h3>'
-    for index, insight in enumerate(edition.get('financial_insights', []), 1):
+    for index, insight in enumerate(edition.get('financial_insights') or [], 1):
         output += '<article class="financial-insight" id="financial-insight-'+str(index)+'"><h4>'+b.esc(insight['headline'])+'</h4>'
         output += '<p class="financial-as-of">Ανάλυση με στοιχεία έως '+b.stamp(insight['as_of'])+'</p>'
         for label, key in (('Τι συνέβη και γιατί', 'reported'), ('Σημασία · συντακτική εκτίμηση', 'meaning'), ('Τι παρακολουθούμε', 'watch')):
@@ -248,6 +279,6 @@ def render(b, edition):
             output += '<details><summary>Συνεδριάσεις και τιμές γραφήματος</summary><table><caption>'+b.esc(stat['basis'])+'</caption><thead><tr><th>Ημερομηνία</th><th>'+b.esc(stat['instrument'])+'</th><th>'+b.esc(stat['benchmark'])+'</th></tr></thead><tbody>'
             output += ''.join('<tr><th>'+b.esc(r['date'])+'</th><td>'+b.esc(str(round(r['value'], 4)))+'</td><td>'+b.esc(str(round(r['benchmark'], 4)))+'</td></tr>' for r in rows)+'</tbody></table></details></figure>'
         output += b.source_disclosure(insight['sources'], 'Άρθρα και τεκμηρίωση')+'</article>'
-    if len(edition.get('financial_insights', [])) < 2 and edition.get('financial_review'):
+    if len(edition.get('financial_insights') or []) < 2 and edition.get('financial_review'):
         output += '<p class="financial-limitation">'+b.esc(edition['financial_review'])+'</p>'
     return output+'</div>'

@@ -28,7 +28,7 @@ def header(pack):
             '@Pack sha256='+pack['sha256'], '@Review version=2 completed=auto', '@Tools searches=0 reads=0']
 
 
-def deterministic(pack):
+def deterministic(pack, root=compose.ROOT):
     """Use one intact, attributed extract per distinct eligible news cluster."""
     news = module('news_digest')
     lines = header(pack)
@@ -79,12 +79,27 @@ def deterministic(pack):
             exclusions[candidate['id']] = reason
     if not selected:
         raise ValueError('no_eligible_reporting')
+    # Coverage notes and exclusions describe the hydrated edition, not the delta.
+    auto_carry = not morning and pack.get('editorial_profile') == 'oracle-v3'
+    if auto_carry and pack.get('baseline'):
+        _, records = module('baseline').load(root,pack['baseline'])
+        old = {a['story_id']:a for a in records}
+        payload = module('markdown_input').parse('\n'.join(lines),root,pack=pack)
+        errors = []
+        packs._apply_evening_auto_carries(payload,pack,old,errors)
+        if errors:
+            raise ValueError(' | '.join(errors))
+        selection = module('selection')
+        for sid in payload['carry_story_ids']:
+            desk = selection.section(old[sid])
+            if desk in counts:
+                counts[desk] += 1
     for desk, axis in [('cyprus','cyprus_institutions'), ('world','geopolitics_macro')]:
         first = next((s for s in selected if s[0] == desk), None)
         if first:
             lines.append(f'@Executive axis={axis} stories={first[1]} | {first[2]}')
         if counts[desk] < 4:
-            lines.append(f'@Coverage section={desk} reason="Επιλέχθηκαν {counts[desk]} αυτοτελή αποσπάσματα με χρονολογημένη πηγή και διακριτή εικόνα. Οι υπόλοιπες επιλογές καταγράφονται χωριστά."')
+            lines.append(f'@Coverage section={desk} reason="Η ενότητα περιλαμβάνει {counts[desk]} θέματα με χρονολογημένη πηγή και διακριτή εικόνα. Οι υπόλοιπες επιλογές καταγράφονται χωριστά."')
     for candidate in pack['candidates']:
         cid = candidate['id']
         if any((e.get('source') or {}).get('url') in urls for e in candidate['evidence']):
@@ -93,7 +108,7 @@ def deterministic(pack):
             lines.append(f'@Exclude candidate={cid} reason="{exclusions[cid]}"')
         if candidate.get('priority_required'):
             lines.append(f'@SkipPriority candidate={cid} reason="Δεν επιλέχθηκε αυτοτελές τεκμήριο για την εξέλιξη στην περιορισμένη ανασκόπηση."')
-    if not morning:
+    if not morning and not auto_carry:
         for story in pack['baseline_stories']:
             lines.append(f'@Omit id={story["story_id"]} reason="Η αυτόματη επιλογή δεν τεκμηριώνει νέα εξέλιξη για την προηγούμενη ιστορία."')
     lines.extend(['@FinanceReason Οι παρατηρήσεις τιμών παρατίθενται χωρίς αιτιώδη ερμηνεία που απαιτεί πρόσθετη αξιολόγηση.',
@@ -261,6 +276,9 @@ def summary(edition, route, code):
 def compile_slot(root, private, edition, submission=None, *, ask=gemini, report=summary):
     if not re.fullmatch(r'\d{4}-\d\d-\d\d-(morning|midday|evening)',edition):
         raise ValueError('invalid_slot')
+    if edition.endswith('-midday'):
+        report(edition,'skip','midday_disabled')
+        return None
     with module('atomic').lock(root/'.work'/(edition+'.lock')):
         if (root/'content/editions'/(edition+'.json')).exists():
             report(edition,'skip','already_composed')
@@ -283,7 +301,7 @@ def compile_slot(root, private, edition, submission=None, *, ask=gemini, report=
         def compile_text(text, route):
             if len(text.encode()) > 60000:
                 raise ValueError('oversized')
-            if submission is None:
+            if route in ('gemini-backup','deterministic-fallback'):
                 title = 'Εφεδρική έκδοση · '+('Αποσπάσματα πηγών' if route == 'deterministic-fallback' else 'Gemini')
                 text = text.replace('\n', ' title="'+title+' · '+edition+'"\n', 1)
             with tempfile.TemporaryDirectory() as work:
@@ -292,26 +310,30 @@ def compile_slot(root, private, edition, submission=None, *, ask=gemini, report=
                 compose.compose_edition(md,root=root,research_pack=path)
             return route
 
-        route = 'chatgpt' if submission else 'gemini-backup'
-        try:
-            text = submission.read_text(encoding='utf-8') if submission else generate(pack,run/'digest.md',ask)
+        # A rejected file still freezes the pack. Recover under the same lock
+        # before the scheduled backup sees that file or the pack expires.
+        for route in (('chatgpt','gemini-backup') if submission else ('gemini-backup',)):
+            authored = route == 'chatgpt'
             try:
-                compiled = compile_text(text,route)
-            except ValueError as error:
-                report(edition,route,'compiler_rejection')
-                if submission:
-                    route = 'chatgpt+gemini-repair'
-                text = repair(text,error,pack,ask)
-                compiled = compile_text(text,route)
-        except Exception as error:
-            report(edition,route,str(error) if isinstance(error,Unavailable) else 'candidate_failed')
-            if submission:
-                raise
-        else:
-            report(edition,compiled,'compiled')
-            return compiled
+                text = submission.read_text(encoding='utf-8') if authored else generate(pack,run/'digest.md',ask)
+                try:
+                    compiled = compile_text(text,route)
+                except ValueError as error:
+                    report(edition,route,'compiler_rejection')
+                    if authored:
+                        route = 'chatgpt+gemini-repair'
+                    text = repair(text,error,pack,ask)
+                    compiled = compile_text(text,route)
+            except Exception as error:
+                report(edition,route,str(error) if isinstance(error,Unavailable) else 'candidate_failed')
+                if authored and (route == 'chatgpt' or not isinstance(error,(Unavailable,ValueError))
+                                 or isinstance(error,Unavailable) and str(error) in ('pack_mismatch','unsafe_input')):
+                    raise
+            else:
+                report(edition,compiled,'compiled')
+                return compiled
         try:
-            compiled = compile_text(deterministic(pack),'deterministic-fallback')
+            compiled = compile_text(deterministic(pack,root),'deterministic-fallback')
         except Exception:
             report(edition,'deterministic-fallback','compiler_failed')
             raise

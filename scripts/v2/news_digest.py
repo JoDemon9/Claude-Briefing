@@ -446,7 +446,7 @@ def financial_collection(groups,client,at):
             counts[chain]=counts.get(chain,0)+1
             (first if counts[chain]<=2 else rest).append(group)
         return first+rest
-    cyprus=sorted(diversified(cyprus),key=lambda g:not local_topics(g[0]['title']))
+    cyprus=sorted(diversified(cyprus),key=lambda g:(not local_topics(g[0]['title']),not any(i.get('midday_only') for i in g)))
     world=diversified(world)
     broad=[g for g in world if g[0].get('topic') not in ('security','technology','markets-tech')]
     specialist=[g for g in world if g not in broad]
@@ -455,8 +455,9 @@ def financial_collection(groups,client,at):
     initial_world+=(broad[3:]+specialist[1:])[:4-len(initial_world)]
     # Keep five even on quiet days. Major developments outrank optional sports.
     urgent=[g for g in world if impact(g[0]['title'])>=8][:10]
-    world=urgent+[g for g in broad+specialist if g not in urgent]
-    initial_world=urgent+[g for g in initial_world if g not in urgent]
+    midday_world=[g for g in world if any(i.get('midday_only') for i in g) and g not in urgent]
+    world=urgent+midday_world+[g for g in broad+specialist if g not in urgent and g not in midday_world]
+    initial_world=urgent+midday_world+[g for g in initial_world if g not in urgent and g not in midday_world]
     if len(initial_world)<5:
         initial_world+=[g for g in world if g not in initial_world][:5-len(initial_world)]
     initial_world=initial_world[:max(5,len(urgent))]
@@ -496,8 +497,11 @@ def collect(root,packet,client,at,private_folder):
     feeds=json.loads((Path(root)/'templates/v2/prefetch-feeds.json').read_text(encoding='utf-8'))
     rows=client.many(f['url'] for f in feeds)
     items=[item for f in feeds for item in feed_items(rows[f['url']],f,at)]
+    rss_urls={item['url'] for item in items}
     hosts=set(h for f in feeds for h in f['hosts'])
-    items.extend(midday_discovery(private_folder,packet.get('edition_id',''),at,hosts))
+    for row in midday_discovery(private_folder,packet.get('edition_id',''),at,hosts):
+        row['midday_only']=row['url'] not in rss_urls
+        items.append(row)
     for row in packet.get('discovery',{}).get('items',[]):
         url=row.get('link') or ''
         if HTTP.safe(url,hosts):
@@ -573,13 +577,22 @@ def collect(root,packet,client,at,private_folder):
     except (OSError,ValueError):
         seen={}
     baseline_urls={canonical(s['url']) for story in packet.get('stories',[]) for s in story['sources']}
+    baseline_hashes={seen[u]['sha256'] for u in baseline_urls if u in seen and seen[u].get('sha256')}
     candidates=[]; unchanged=[];excluded=[]
     for item in chosen:
         ev=fetched[item['url']]; old=seen.get(item['url'],{})
         if ev.get('source'):
             baseline_dates=[datetime.fromisoformat(s['retrieved_at'].replace('Z','+00:00')) for story in packet.get('stories',[]) for s in story['sources'] if canonical(s['url'])==item['url'] and s.get('retrieved_at')]
             old_at=datetime.fromisoformat(old['retrieved_at'].replace('Z','+00:00')) if old.get('retrieved_at') else None
-            if item['url'] in baseline_urls and ev['content_sha256']==old.get('sha256') and baseline_dates and old_at and old_at<=min(baseline_dates):
+            same_url_unchanged=(
+                item['url'] in baseline_urls and ev['content_sha256']==old.get('sha256')
+                and baseline_dates and old_at and old_at<=min(baseline_dates)
+            )
+            exact_body_duplicate=(
+                item['url'] not in baseline_urls and bool(ev.get('content_sha256'))
+                and ev['content_sha256'] in baseline_hashes
+            )
+            if same_url_unchanged or exact_body_duplicate:
                 unchanged.append(item['url']);excluded.append(dict(url=item['url'],section=item['section'],reason='unchanged_baseline'));continue
             seen[item['url']]={'sha256':ev['content_sha256'],'retrieved_at':ev['source']['retrieved_at']}
         # Exclude future-dated evidence, but keep missing dates explicitly unknown.

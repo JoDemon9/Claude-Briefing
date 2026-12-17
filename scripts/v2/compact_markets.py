@@ -26,13 +26,13 @@ def quote_key(q):
     if 'brent' in name: return 'brent'
     return re.sub(r'\s+', ' ', name).strip()
 
-def markets(b, e):
+def markets(b, e, excluded_urls=(), excluded_story_ids=()):
     enriched=e.get('briefing_policy')=='depth-markets-v1'
     financial=e.get('financial_policy')=='news-insights-v1'
     companies=TECH if enriched else [item for item in TECH if item[1]!='AMZN']
     labels = {'live':'Ενδοσυνεδριακή', 'delayed':'Με καθυστέρηση · ενδοσυνεδριακή', 'previous_close':'Κλείσιμο', 'unavailable':'Μη διαθέσιμη'}
     if enriched:labels['delayed']='Με καθυστέρηση'
-    quotes = e['markets']
+    quotes = e.get('markets') or []
     used = set()
     def details(q):
         metadata = '<dl class="quote-metadata">' + ''.join('<dt>'+b.esc(k)+'</dt><dd>'+b.esc(v)+'</dd>' for k,v in q.items() if k != 'sources') + '</dl>'
@@ -58,7 +58,7 @@ def markets(b, e):
         if candidates:
             i,q = max(candidates, key=lambda pair: datetime.fromisoformat(pair[1]['quoted_at']).timestamp())
             if i not in used: core.append(q); used.add(i)
-    overview = e.get('market_summary', [])
+    overview = e.get('market_summary') or []
     if not overview and not financial:
         if enriched:
             market_briefing=b.load_module('market_briefing')
@@ -93,9 +93,10 @@ def markets(b, e):
         html += '<h3>'+category+'</h3><div class="quote-grid">'+''.join(quote(q) for q in items)+'</div>'
     if not groups: html += '<p>Οι διαθέσιμες τιμές βρίσκονται στις βασικές κάρτες, στο Tech watch ή στα επιτόκια.</p>'
     html += '</details>'
-    if enriched and e.get('technology_briefing'):
+    tech_items = [item for item in (e.get('technology_briefing') or []) if item.get('url') not in excluded_urls and item.get('story_id') not in excluded_story_ids]
+    if enriched and tech_items:
         html+='<div class="technology-briefing"><h3>Τεχνολογία και κυβερνοασφάλεια</h3><ul>'+''.join(
-            '<li><a href="../'+b.esc(item['url'])+'">'+b.esc(item['headline'])+'</a></li>' for item in e['technology_briefing'])+'</ul></div>'
+            '<li><a href="../'+b.esc(item['url'])+'">'+b.esc(item['headline'])+'</a></li>' for item in tech_items)+'</ul></div>'
     html += '<details class="tech-quotes"><summary>'+b.emblem('tech')+'Tech watch · '+('οκτώ' if enriched else 'επτά')+' εταιρείες</summary><table class="tech-table"><caption>Ελεγμένα στιγμιότυπα τεχνολογικών εταιρειών</caption><thead><tr><th scope="col">Εταιρεία</th><th scope="col">Τιμή · μονάδα · μεταβολή</th><th scope="col">Κατάσταση · χρόνος · πηγή</th></tr></thead><tbody>'
     from bs4 import BeautifulSoup
     for name,key in companies:
@@ -114,9 +115,9 @@ def markets(b, e):
             row.select_one('.quote-status').string='Μη διαθέσιμη' if q['status']=='unavailable' else 'Fixing' if 'euribor' in q['name'].casefold() else 'Ημερομηνία παρατήρησης' if e.get('synthesis_profile')=='single-turn-v1' else 'Ημερομηνία ισχύος'
             return str(row.article)
         html += '<div class="rate-summary"><div class="support-heading"><h3>'+b.emblem('rates')+'Επιτόκια · ΕΚΤ & Euribor</h3><p>Κάθε διάρκεια και ημερομηνία αναφοράς διαβάζονται χωριστά.</p></div><details class="rate-disclosure"><summary>Επιτόκια ανά διάρκεια και πηγές <span class="disclosure-count">'+str(len(rates))+'</span></summary><div class="quote-grid">'+''.join(rate(q) for q in rates)+'</div></details></div>'
-    movers = e.get('market_movers', [])
+    movers = e.get('market_movers') or []
     if not movers:
-        movers = [n for n in e.get('market_notes',[]) if n.get('kind') != 'Τεκμηρίωση τιμών']
+        movers = [n for n in (e.get('market_notes') or []) if n.get('kind') != 'Τεκμηρίωση τιμών']
     if movers:
         v3=e.get('editorial_profile')=='oracle-v3'
         heading='Κινήσεις που ξεχώρισαν' if v3 else 'Κινήσεις και τεκμηριωμένη εξήγηση'
@@ -126,7 +127,7 @@ def markets(b, e):
         html+=''.join(note(n) for n in movers[:5 if v3 else 3])
         if len(movers)>3 and not v3: html += '<details class="more-movers"><summary>Περισσότερες κινήσεις</summary>'+''.join(note(n) for n in movers[3:])+'</details>'
         html += '</div>'
-    documentation = e.get('market_notes',[]) if e.get('market_movers') else [n for n in e.get('market_notes',[]) if n.get('kind') == 'Τεκμηρίωση τιμών']
+    documentation = (e.get('market_notes') or []) if e.get('market_movers') else [n for n in (e.get('market_notes') or []) if n.get('kind') == 'Τεκμηρίωση τιμών']
     if documentation: html += '<details class="market-documentation"><summary>Κοινή τεκμηρίωση τιμών και μεθοδολογία</summary>'+''.join(note(n) for n in documentation)+'</details>'
     html += '<p class="market-method">Σταθερά στιγμιότυπα με τους αρχικούς χρόνους αναφοράς. Το χρώμα δεν είναι το μοναδικό σήμα μεταβολής. Οι αποδιδόμενες εξηγήσεις διακρίνονται από συντακτικές εκτιμήσεις.</p></section>'
     return html

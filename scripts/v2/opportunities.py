@@ -1,18 +1,93 @@
 """DEC-007: evidence-backed opportunities, with explicit application stages/dates."""
 from datetime import datetime,date
+import re
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 ZONE=ZoneInfo('Asia/Nicosia')
 STATUS={'open':'Δέχεται αιτήσεις','upcoming':'Ανοίγει σύντομα','closed':'Έκλεισε','proposed':'Πρόταση · δεν ισχύει ακόμη','needs_verification':'Χρειάζεται επιβεβαίωση'}
 KIND={'grant':'Χρηματοδότηση','benefit':'Παροχή','legal_right':'Δικαίωμα / φορολογικό όφελος'}
+GREEK_MONTHS={
+    'ιανουαριου':1,'ιανουαριος':1,'φεβρουαριου':2,'φεβρουαριος':2,
+    'μαρτιου':3,'μαρτιος':3,'απριλιου':4,'απριλιος':4,
+    'μαιου':5,'μαιος':5,'μαϊου':5,'μαϊος':5,
+    'ιουνιου':6,'ιουνιος':6,'ιουλιου':7,'ιουλιος':7,
+    'αυγουστου':8,'αυγουστος':8,'σεπτεμβριου':9,'σεπτεμβριος':9,
+    'οκτωβριου':10,'οκτωβριος':10,'νοεμβριου':11,'νοεμβριος':11,
+    'δεκεμβριου':12,'δεκεμβριος':12,
+}
+_ACCENTS=str.maketrans('άέήίόύώΐΰΆΈΉΊΌΎΏ','αεηιουωιυΑΕΗΙΟΥΩ')
+
+
+def _strip_accents(text):
+    return (text or '').translate(_ACCENTS).casefold()
+
+
+def parse_greek_dates(text, default_year):
+    """Extract (date, raw_span) pairs for Greek day-month phrases like '4 Νοεμβρίου'."""
+    norm=_strip_accents(text)
+    results=[]
+    for m in re.finditer(r'\b(\d{1,2})\s+([α-ω]+)(?:\s+(\d{4}))?\b', norm):
+        month=GREEK_MONTHS.get(m.group(2))
+        if not month:
+            continue
+        day=int(m.group(1))
+        year=int(m.group(3)) if m.group(3) else default_year
+        try:
+            results.append((date(year, month, day), m.group(0)))
+        except ValueError:
+            continue
+    return results
+
+
+def expired_at(record, edition_date):
+    """Return True if a record's ISO deadline or Greek 'next deadline' text is before edition_date."""
+    if not edition_date:
+        return False
+    ref=date.fromisoformat(edition_date[:10])
+    due=record.get('deadline')
+    if due:
+        due_date=date.fromisoformat(due[:10]) if len(due)==10 else instant(due).astimezone(ZONE).date()
+        if due_date<ref:
+            return True
+    # Check Greek 'επόμενη ... <day> <month>' or deadline_note phrases against edition_date
+    verified_year=ref.year
+    if record.get('verified_at'):
+        try:
+            verified_year=instant(record['verified_at']).astimezone(ZONE).year
+        except ValueError:
+            pass
+    for field in ('title','deadline_note'):
+        txt=record.get(field) or ''
+        if field=='title' or 'επομενη' in _strip_accents(txt):
+            for dt_val,_ in parse_greek_dates(txt, verified_year):
+                if dt_val<ref:
+                    return True
+    return False
+
+
+def demote_expired(record, edition_date):
+    """Demote an expired open/upcoming opportunity to non-actionable needs_verification."""
+    if expired_at(record, edition_date) and record.get('status') in ('open','upcoming'):
+        record['status']='needs_verification'
+        record['review_due']=True
+        title=record.get('title') or ''
+        if 'επομενη' in _strip_accents(title):
+            cleaned=re.sub(r'\s*[:·-]\s*επόμενη[^·|]*$','',title,flags=re.I).strip()
+            if cleaned:
+                record['title']=cleaned
+        record['action']='Η προθεσμία του καταχωρισμένου γύρου έχει παρέλθει· απαιτείται επανέλεγχος της επίσημης σελίδας πριν από οποιαδήποτε ενέργεια.'
+        record['deadline_note']='Η καταχωρισμένη προθεσμία έχει παρέλθει· απαιτείται επιβεβαίωση νέου γύρου από την επίσημη πηγή.'
+        if 'change_note' in record:
+            record['change_note']='Απαιτείται επανέλεγχος της επίσημης σελίδας· η προηγούμενη καταχωρισμένη προθεσμία έχει παρέλθει.'
+    return record
 
 def instant(value):
     moment=datetime.fromisoformat(value.replace('Z','+00:00'))
     if moment.tzinfo is None:raise ValueError('Opportunity times require an explicit UTC offset')
     return moment
 
-def validate(records):
+def validate(records, edition_date=None):
     if len({r['id'] for r in records})!=len(records):raise ValueError('Duplicate opportunity ID')
     for r in records:
         checked=instant(r['verified_at'])
@@ -25,6 +100,8 @@ def validate(records):
         if deadline:
             expired=(instant(deadline)<checked) if len(deadline)>10 else (date.fromisoformat(deadline)<checked.astimezone(ZONE).date())
             if expired and r['status'] in ('open','upcoming'):raise ValueError('Expired call cannot be open at verification')
+        if edition_date and r['status'] in ('open','upcoming') and expired_at(r, edition_date):
+            raise ValueError('Expired opportunity cannot remain open/upcoming for edition date')
         opens=r['opens_at']
         if opens:
             future=(instant(opens)>checked) if len(opens)>10 else (date.fromisoformat(opens)>checked.astimezone(ZONE).date())
@@ -70,7 +147,7 @@ def review_queue(items,client):
 def collect(bundles):
     records={}
     for e,_ in bundles:
-        for r in e.get('opportunities',[]):
+        for r in (e.get('opportunities') or []):
             previous=records.get(r['id'])
             if previous is None or instant(r['verified_at'])>=instant(previous['verified_at']):records[r['id']]=r
     return sorted(records.values(),key=lambda r:(r['deadline'] or '9999',r['id']))
@@ -78,31 +155,72 @@ def collect(bundles):
 def dossier(b,edition,articles,records,day=False):
     """Index the reviewed stories. Only verified open calls can prompt action."""
     news=b.load_module('news_digest')
+    articles=articles or []
+    records=records or []
     links=[]
     for article in articles:
-        if article['daily']['section']!='cyprus':
+        section=(article.get('daily') or {}).get('section')
+        if not section:
+            cat=article.get('category','')
+            section='cyprus' if cat in ('Κύπρος','Πρώτο θέμα') else 'world' if cat=='Διεθνή' else 'other'
+        if section!='cyprus':
             continue
-        topics=news.local_topics(article['headline'])
-        if not topics or (not day and article.get('change_status')=='UNCHANGED'):
+        headline=article.get('headline') or ''
+        url=article.get('url') or ''
+        topics=news.local_topics(headline)
+        if not topics or (not day and article.get('change_status')=='UNCHANGED') or not url:
             continue
         label=topics[0]
-        links.append('<li><strong>'+b.esc(label)+'</strong> · <a href="../'+b.esc(article['url'])+'">'+b.esc(article['headline'])+'</a></li>')
-    html='<section class="edition-panel opportunities" id="opportunities"><div class="sectionhead"><h2>Ο φάκελός μου</h2></div>'
-    if links:html+='<ul>'+''.join(links)+'</ul>'
-    validate(records)
-    at=instant(edition['published_at'])
+        links.append('<li><span class="dossier-topic-tag">'+b.esc(label)+'</span> <a href="../'+b.esc(url)+'">'+b.esc(headline)+'</a></li>')
+    if records:
+        validate(records)
+    published_at=edition.get('published_at')
+    at=instant(published_at) if published_at else None
     deadlines=[]
+    watch=[]
     for r in records:
-        if r.get('review_due') or r['status']!='open' or not r['deadline'] or instant(r['verified_at'])>at:
-            continue
-        due=r['deadline']
-        if (date.fromisoformat(due)<at.astimezone(ZONE).date() if len(due)==10 else instant(due)<=at):
-            continue
-        deadlines.append(r)
-    if deadlines:
-        html+='<h3>Τι να κάνω · ενεργές προθεσμίες</h3>'+render(b,deadlines,cards_only=True)
+        if at and not r.get('review_due') and r.get('status')=='open' and r.get('deadline') and instant(r['verified_at'])<=at:
+            due=r['deadline']
+            expired=(date.fromisoformat(due)<at.astimezone(ZONE).date() if len(due)==10 else instant(due)<=at)
+            if not expired:
+                deadlines.append(r)
+                continue
+        watch.append(r)
+    badge_text=f'{len(deadlines)} ενεργές προθεσμίες' if len(deadlines)!=1 else '1 ενεργή προθεσμία'
+    badge='<span class="dossier-badge'+(' dossier-badge-muted' if not deadlines else '')+'">'+badge_text+'</span>'
+    weather_summary=''
+    for panel in (edition.get('panels') or []):
+        if panel.get('id')=='weather' and panel.get('paragraphs'):
+            weather_summary='<div class="dossier-weather"><strong>Λεμεσός · Καιρός:</strong> '+b.esc(panel['paragraphs'][0])+'</div>'
+            break
+    html='<section class="edition-panel opportunities personal-dossier" id="opportunities"><div class="sectionhead"><h2>'+b.emblem('info')+'Ο φάκελός μου</h2>'+badge+'</div>'
+    if weather_summary:
+        html+=weather_summary
+    html+='<div class="dossier-layout"><div class="dossier-topics"><h3>Κυπριακές εξελίξεις που σε αφορούν</h3>'
+    if links:
+        html+='<ul class="dossier-topic-list">'+''.join(links)+'</ul>'
     else:
-        html+='<p>Δεν έχει επιβεβαιωθεί ενεργή προθεσμία για αυτή την έκδοση.</p>'
+        html+='<p class="muted">Δεν υπάρχουν νέες τοπικές αναφορές στα θέματα του φακέλου σε αυτή την έκδοση.</p>'
+    html+='</div><div class="dossier-deadlines"><h3>Τι να κάνω · ενεργές προθεσμίες</h3>'
+    if deadlines:
+        html+=render(b,deadlines,cards_only=True)
+    else:
+        html+='<p class="muted">Δεν έχει επιβεβαιωθεί ενεργή προθεσμία για αυτή την έκδοση.</p>'
+    html+='</div></div>'
+    if watch:
+        def _watch_row(r):
+            title=r.get('title','')
+            is_exp=expired_at(r, edition.get('date'))
+            if is_exp and 'επομενη' in _strip_accents(title):
+                cleaned=re.sub(r'\s*[:·-]\s*επόμενη[^·|]*$','',title,flags=re.I).strip()
+                if cleaned:
+                    title=cleaned
+            status_label=('Έληξε · απαιτείται επανέλεγχος' if is_exp else
+                          'Απαιτείται επανέλεγχος' if r.get('review_due') and r.get('status') in ('open','upcoming') else
+                          STATUS.get(r.get('status',''),'Προς έλεγχο'))
+            return '<li><strong>'+b.esc(title)+'</strong> · <span>'+b.esc(status_label)+'</span></li>'
+        watch_items=''.join(_watch_row(r) for r in watch[:6])
+        html+='<details class="opportunity-watch"><summary>Παρακολούθηση προγραμμάτων και αρχείο ('+str(len(watch))+')</summary><ul class="dossier-watch-list">'+watch_items+'</ul></details>'
     return html+'</section>'
 
 

@@ -94,7 +94,10 @@ def decorate(b, text, edition, day=None):
             dossier=nav.select_one('a[href="#opportunities"]')
             if dossier:
                 dossier.string='Ο φάκελός μου'
-                nav.append(dossier.extract())
+                lead_link=nav.select_one('a[href="#main"]')
+                if lead_link:lead_link.insert_after(dossier.extract())
+                elif world:world.insert_before(dossier.extract())
+                else:nav.append(dossier.extract())
         if day:
             doc.select_one('.hub-identity p').string='Η πρωινή έκδοση και οι βραδινές εξελίξεις σε μία σελίδα.'
             about=doc.select_one('.edition-about p')

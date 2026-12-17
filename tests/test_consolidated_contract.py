@@ -89,7 +89,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_prompt_version_and_post_submission_termination_are_consistent(self):
         paths = [ROOT/'CHATGPT_TASK_INSTRUCTIONS.md'] + sorted((ROOT/'prompts').glob('*.md'))
-        self.assertEqual({path.name for path in paths[1:]}, {'evening.md','midday.md','morning.md'})
+        self.assertEqual({path.name for path in paths[1:]}, {'evening.md','morning.md'})
         for path in paths:
             text = path.read_text(encoding='utf-8')
             with self.subTest(path=path.name):

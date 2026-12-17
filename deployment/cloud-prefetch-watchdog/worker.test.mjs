@@ -53,8 +53,12 @@ test('all editions and UTC cron coverage survive the October DST transition', ()
       assert.equal(windowAt(new Date(task.getTime()-4*60000)), null);
       for (const delay of [0, 25, 65, 120]) {
         const at = new Date(task.getTime()+delay*60000);
-        assert.deepEqual(windowAt(at), { slot, edition: `${date}-${slot}`, taskAt: task, canDispatch: true, late: true });
-        assert.ok(cronCovers(at));
+        if (slot === 'midday') {
+          assert.equal(windowAt(at), null);
+        } else {
+          assert.deepEqual(windowAt(at), { slot, edition: `${date}-${slot}`, taskAt: task, canDispatch: true, late: true });
+          assert.ok(cronCovers(at));
+        }
       }
       assert.equal(windowAt(new Date(task.getTime()+121*60000)), null);
     }
@@ -164,15 +168,15 @@ test('the observed evening delay dispatches only the existing Python workflow fo
 });
 
 test('late recovery leaves a still-valid pack alone even just before expiry', async () => {
-  const now = new Date('2026-10-25T11:31:00Z');
-  const api = mock([missing, { value: files }, { value: encoded(digest('2026-10-25T10:02:00Z')) }]);
+  const now = new Date('2026-10-25T17:31:00Z');
+  const api = mock([missing, { value: files }, { value: encoded(digest('2026-10-25T16:02:00Z').replace(edition, '2026-10-25-evening')) }]);
   const result = await ensurePack({ GITHUB_PREFETCH_TOKEN: token }, { now, fetcher: api.fetcher });
   assert.equal(result.status, 'ready');
   assert.ok(api.calls.every(call => !call.method));
 });
 
 test('late recovery does not dispatch if a submission appears during the readiness check', async () => {
-  const now = new Date('2026-10-25T12:35:00Z');
+  const now = new Date('2026-10-25T18:35:00Z');
   const api = mock([missing, missing, { value: { workflow_runs: [] } }, { value: { type: 'file' } }]);
   const result = await ensurePack({ GITHUB_PREFETCH_TOKEN: token }, { now, fetcher: api.fetcher });
   assert.equal(result.status, 'already_submitted');

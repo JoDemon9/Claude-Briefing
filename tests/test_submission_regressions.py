@@ -160,15 +160,13 @@ class SubmissionTests(unittest.TestCase):
             sealed=path.with_suffix('.json')
             sealed.write_text(json.dumps(pack),encoding='utf8')
             original=compose.module
-            real=packmod.hydrate
             view=mock.Mock()
             view.synthesis.return_value='{"id":"c3","section":"world"}'
             loader=packmod.module
             with mock.patch.object(compose,'module',side_effect=lambda n: packmod if n=='research_pack' else original(n)), \
                  mock.patch.object(packmod,'module',side_effect=lambda n: view if n=='context_view' else loader(n)), \
-                 mock.patch.object(packmod,'hydrate',side_effect=lambda *a,**kw: real(*a,at=AT.isoformat(),**kw)), \
                  mock.patch.object(compose,'compile_payload') as compile_payload, self.assertRaises(ValueError) as caught:
-                compose.compose_edition(path,root=ROOT,research_pack=sealed)
+                compose.compose_edition(path,root=ROOT,research_pack=sealed,at=AT.isoformat())
             self.assertIn('exceeds 4000',str(caught.exception))
             self.assertIn('Selected candidate cannot also be excluded: c3',str(caught.exception))
             compile_payload.assert_not_called()

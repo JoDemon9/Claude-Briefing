@@ -42,6 +42,12 @@ figure.photo figcaption{padding:10px 14px 4px;font:12px/1.5 Arial,sans-serif}.ph
 .scenario-card.tail strong { color: #b34a45; }
 .scenario-card.watch strong { color: var(--accent); }
 .scenario-card p { font-size: 14.5px; line-height: 1.5; margin: 0; }
+html, body { overflow-x: clip; max-width: 100%; }
+.prose { overflow-wrap: anywhere; }
+@media(max-width: 760px) {
+  .scenario-grid { grid-template-columns: 1fr; }
+  .article-layer { padding: 16px; margin: 22px 0; }
+}
 
 @media(max-width: 700px) {
   .scenario-grid { grid-template-columns: 1fr; }

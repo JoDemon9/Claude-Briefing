@@ -66,6 +66,8 @@ def hydrate(payload,pack,root,at=None,*,submission=False):
     for key in routine:
         payload[key]=copy.deepcopy(pack['data'][key])
     errors=[]
+    if v3 and slot=='evening':
+        _apply_evening_auto_carries(payload, pack, old_records, errors)
     if pack.get('financial_policy')=='news-insights-v1' and payload.get('market_briefs'):
         errors.append('Use financial insights instead of duplicate @Market explanations')
     try:
@@ -96,11 +98,12 @@ def hydrate(payload,pack,root,at=None,*,submission=False):
         emitted={a['story_id'] for a in payload['articles']}
         omitted=payload.get('selection_review',{}).get('omitted_stories',{})
         carries=set(payload.get('carry_story_ids',[]))
+        same_day=bool(pack.get('baseline') and pack['baseline']['edition_id'][:10]==payload['edition_id'][:10])
         if not isinstance(omitted,dict) or any(not isinstance(v,str) or len(v.strip())<20 for v in omitted.values()):
             errors.append('Each omitted baseline story needs a specific reason')
         elif set(omitted)-baseline_ids or set(omitted)&(emitted|carries):
             errors.append('Omitted stories must belong only to the unselected baseline')
-        if isinstance(omitted,dict) and baseline_ids - emitted - carries - set(omitted):
+        if (same_day or not v3) and isinstance(omitted,dict) and baseline_ids - emitted - carries - set(omitted):
             errors.append('Each baseline story needs an update, @CarryOver id=... or @Omit id=... reason="..."')
     for article in payload['articles']:
         if article.get('change_status') not in ('NEW','UPDATED','REVERSAL','CORRECTION'):
@@ -182,7 +185,15 @@ def review_candidates(payload,pack,old_records):
         raise ValueError('Candidate exclusions need known IDs and specific reasons')
     selected=payload['articles']+[old_records[sid] for sid in payload.get('carry_story_ids',[]) if sid in old_records]
     counts={desk:sum((a.get('section') or module('selection').section(a))==desk for a in selected) for desk in ('world','cyprus')}
-    urls={a['story_id']:{news.canonical(s['url']) for s in a.get('sources',[])} for a in selected}
+    def _aware(value):
+        if not value:return None
+        try:
+            dt=datetime.fromisoformat(value.replace('Z','+00:00'))
+            return dt if dt.tzinfo is not None else None
+        except ValueError:return None
+    fresh_urls={a['story_id']:{news.canonical(s['url']) for s in a.get('sources',[])} for a in payload['articles']}
+    carried_times={sid:{news.canonical(s['url']):_aware(s.get('retrieved_at')) for s in old_records[sid].get('sources',[])}
+                   for sid in payload.get('carry_story_ids',[]) if sid in old_records}
     digest=module('context_view').synthesis(pack)
     visible={json.loads(line)['id'] for line in digest.splitlines() if line.startswith('{"id":') and '"section":' in line}
     audit={}
@@ -191,7 +202,14 @@ def review_candidates(payload,pack,old_records):
         if candidate['section'] not in counts:continue
         ev=candidate['evidence'];readable=[e for e in ev if e.get('access')=='article_excerpt' and e.get('source') and e.get('excerpt')]
         evidence_urls={news.canonical(e['source']['url']) for e in readable}
-        owners={sid for sid,links in urls.items() if links & evidence_urls}
+        owners={sid for sid,links in fresh_urls.items() if links & evidence_urls}
+        if not owners:
+            for sid,url_times in carried_times.items():
+                for e in readable:
+                    u=news.canonical(e['source']['url'])
+                    cand_at=_aware(e['source'].get('retrieved_at'))
+                    if u in url_times and cand_at is not None and url_times[u] is not None and cand_at<=url_times[u]:
+                        owners.add(sid)
         if len(owners)>1 and news.event_hint(candidate['title']):
             errors.append('Distinct story slots reuse one explicit event: '+cid+'; review identity, never auto-merge')
         if owners:
@@ -206,6 +224,80 @@ def review_candidates(payload,pack,old_records):
     if errors:
         raise ValueError(' | '.join(errors))
     payload.setdefault('selection_review',dict(version=2,completed_at=None,global_exception_reason=None,section_shortfalls={}))['candidate_exclusions']=audit
+
+
+def _apply_evening_auto_carries(payload, pack, old_records, errors):
+    """Compute same-day evening auto-carries deterministically with URL & section-cap eviction."""
+    same_day=bool(pack.get('baseline') and pack['baseline']['edition_id'][:10]==payload['edition_id'][:10])
+    explicit_carries=list(dict.fromkeys(payload.get('carry_story_ids',[])))
+    if not same_day:
+        if explicit_carries and payload.get('selection_policy')=='balanced-v1':
+            errors.append('Cross-day carries are not permitted when morning edition is missing')
+            payload['carry_story_ids']=[]
+        return
+    news=module('news_digest')
+    selection=module('selection')
+    sports_mod=module('sports_briefing')
+    review=payload.setdefault('selection_review',{'version':2,'completed_at':None,'global_exception_reason':None,'section_shortfalls':{}})
+    omitted=review.setdefault('omitted_stories',{})
+    authored_ids={a.get('story_id') for a in payload['articles'] if a.get('story_id')}
+    authored_slugs={a.get('slug') or a.get('id') for a in payload['articles'] if (a.get('slug') or a.get('id'))}
+    if set(explicit_carries) & set(omitted):
+        errors.append('Conflicting @CarryOver and @Omit for the same story')
+        return
+    if set(explicit_carries) & authored_ids:
+        errors.append('A story cannot be both rewritten and carried')
+        return
+    authored_urls={news.canonical(s['url']) for a in payload['articles'] for s in a.get('sources',[]) if s.get('url')}
+    fresh_counts={'cyprus':0,'world':0,'sports':0}
+    fresh_sports_topics=set()
+    for a in payload['articles']:
+        desk=a.get('section') or selection.section(a)
+        if desk in fresh_counts:
+            fresh_counts[desk]+=1
+        if desk=='sports':
+            fresh_sports_topics |= (set(a.get('driver_tags',[])) & set(sports_mod.TOPICS))
+    world_reason=(review.get('global_exception_reason') or '').strip()
+    world_scores=re.findall(r'(?<![\d.])(?:8|9|10)/10\b',world_reason)
+    world_cap=min(10,5+len(world_scores)) if len(world_reason)>=20 and world_scores else 5
+    caps={'cyprus':5,'world':world_cap,'sports':3}
+    counts=dict(fresh_counts)
+    sports_topics=set(fresh_sports_topics)
+    candidate_ids=list(dict.fromkeys(explicit_carries+[s['story_id'] for s in pack.get('baseline_stories',[]) if s['story_id'] in old_records]))
+    kept=[]
+    for sid in candidate_ids:
+        if sid in authored_ids or sid in omitted:
+            continue
+        rec=old_records.get(sid)
+        if not rec:
+            kept.append(sid);continue
+        rec_urls={news.canonical(s['url']) for s in rec.get('sources',[]) if s.get('url')}
+        if rec_urls & authored_urls:
+            omitted[sid]='Αντικαταστάθηκε από νεότερο βραδινό άρθρο στην ίδια πηγή.'
+            continue
+        rec_slug=rec.get('slug') or rec.get('id')
+        if rec_slug and rec_slug in authored_slugs:
+            omitted[sid]='Αποσύρθηκε αυτόματα λόγω σύγκρουσης αναγνωριστικού (slug) με νεότερο βραδινό άρθρο.'
+            continue
+        if payload['edition_id'][:10]>='2026-10-26' and not rec.get('image'):
+            omitted[sid]='Αποσύρθηκε αυτόματα λόγω έλλειψης ελεγμένης φωτογραφίας.'
+            continue
+        desk=rec.get('daily',{}).get('section') or selection.section(rec)
+        if desk=='sports':
+            topic_tags=set(rec.get('driver_tags',[])) & set(sports_mod.TOPICS)
+            if rec.get('sports_interest')!='other' or len(topic_tags)!=1 or (topic_tags & sports_topics) or counts['sports']>=caps['sports']:
+                omitted[sid]='Αποσύρθηκε αυτόματα λόγω συμπλήρωσης του ορίου αθλητικών από νεότερες ειδήσεις.'
+                continue
+            sports_topics |= topic_tags
+            counts['sports']+=1
+            kept.append(sid)
+        elif desk in ('cyprus','world'):
+            if counts[desk]>=caps[desk]:
+                omitted[sid]='Αποσύρθηκε αυτόματα λόγω συμπλήρωσης του ορίου ενότητας από νεότερες βραδινές ειδήσεις.'
+                continue
+            counts[desk]+=1
+            kept.append(sid)
+    payload['carry_story_ids']=kept
 
 
 def output_budget(text,slot):

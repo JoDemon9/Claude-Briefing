@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-17
+
+- PR #66 cutover audit against 3dd96218. The sealed December 17 evening
+  submission compiled unchanged with four automatic carries. No historical
+  files or private inputs are included here.
+- In scripts/v2/resilience.py, recover a compiler rejection after unsuccessful
+  repair under the existing slot lock. Waiting for the scheduled job loses
+  the recovery window because the submitted file freezes the pack. Preserve
+  the original, reject unsafe or mismatched inputs and label backup editions.
+  Count V3 evening carries before generating deterministic coverage notes.
+- Added recovery, pack mismatch and coverage cases in tests/test_resilience.py.
+  Pass the replay clock once through compose in tests/test_submission_regressions.py
+  to fix the remaining CI error. Local checks passed for 44 targeted Python
+  tests and 15 watchdog tests. Hosted checks remain the merge gate.
+
+- Add Implementation Plan.md with the five agreed Oracle V3 phases,
+  deployment status, remaining work and the seven-day quota measurement.
+- Record the verified PR #65 publication and preserve historical editions.
+
 ## 2026-12-16
 
 - Begin Oracle V3 editorial phases 1 and 2. Keep the three Cyprus feeds.
