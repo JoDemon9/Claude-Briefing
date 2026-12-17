@@ -466,6 +466,9 @@ def _render(root=ROOT, affected=None):
             if not re.fullmatch(r'articles/[a-z0-9-]+/[a-z0-9-]+\.json',p):
                 raise ValueError('Unsafe article path')
         articles = [read(ROOT/'content'/p) for p in e['articles']]
+        if e.get('status') == 'published' and e.get('editorial_profile') == 'oracle-v3':
+            opp_mod = load_module('opportunities')
+            e['opportunities'] = [opp_mod.demote_expired(dict(o), e['date']) for o in e.get('opportunities', [])]
         validate(e, articles)
         if e['status'] == 'published':
             registry.append({k:e[k] for k in ['id','date','type','status','published_at','title','url']})
