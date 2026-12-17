@@ -100,6 +100,40 @@ class Resilience(unittest.TestCase):
         self.assertNotIn('private-canary',self.ask.call_args.args[0])
         self.assertEqual(self.submission.read_text(encoding='utf-8'),broken)
 
+    def test_rejected_file_recovers_once_without_overwriting_submission(self):
+        broken = self.text.replace('@Evidence ', '@Evidence missing-', 1)
+        self.submission.write_text(broken,encoding='utf-8')
+        self.assertEqual(self.submit(self.submission),'gemini-backup')
+        self.assertEqual(self.events,[(ID,'chatgpt','compiler_rejection'),
+            (ID,'chatgpt+gemini-repair','no_safe_edit'),(ID,'gemini-backup','compiled')])
+        self.assertIn('Gemini',read(self.target)['title'])
+        self.assertEqual(self.submission.read_text(encoding='utf-8'),broken)
+        self.assertIsNone(self.submit())
+        self.ask.assert_called_once()
+
+    def test_v3_emergency_evening_counts_carries_before_coverage(self):
+        morning = read(ROOT/'content/editions'/f'{ID}.json')
+        articles = [read(ROOT/'content'/path) for path in morning['articles']]
+        baseline = dict(edition_id=ID,fingerprint=r.module('baseline').fingerprint(morning,articles))
+        pack = r.packs.seal(dict(self.pack,edition_id=ID.replace('morning','evening'),
+            editorial_profile='oracle-v3',baseline=baseline,
+            baseline_stories=[dict(story_id=a['story_id']) for a in articles]))
+        text = r.deterministic(pack,ROOT)
+        self.assertNotIn('@Omit ',text)
+        # Three fresh world extracts plus one carry. Only two Cyprus stories exist.
+        self.assertNotIn('@Coverage section=world',text)
+        self.assertIn('@Coverage section=cyprus',text)
+        for candidate in pack['candidates']:
+            if candidate['section'] == 'world':
+                self.assertNotIn('@Exclude candidate='+candidate['id']+' ',text)
+
+    def test_wrong_pack_does_not_trigger_generation(self):
+        self.submission.write_text(self.text.replace(self.pack['sha256'],'0'*64),encoding='utf-8')
+        with self.assertRaisesRegex(r.Unavailable,'pack_mismatch'):
+            self.submit(self.submission)
+        self.ask.assert_not_called()
+        self.assertFalse(self.target.exists())
+
     def test_backup(self):
         self.assertEqual(self.submit(),'gemini-backup')
         prompt = self.ask.call_args.args[0]
