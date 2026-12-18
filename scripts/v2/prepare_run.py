@@ -16,23 +16,31 @@ def module(name):
     value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 
 
-def prepare(root,day,slot,at,private_root,wire_root=None,client=None):
+def prepare(root,day,slot,at,private_root,wire_root=None,client=None,discovery_policy=None,ranking_policy=None):
     """Run outside the model task. Persist one sealed pack and one bounded digest."""
     root=Path(root).resolve()
+    policy=discovery_policy or os.environ.get('ORACLE_DISCOVERY_POLICY') or 'legacy'
+    rpolicy=ranking_policy or os.environ.get('ORACLE_RANKING_POLICY') or 'legacy'
+    module('news_digest')._validate_policies(policy,rpolicy)
     research=module('research'); atomic=module('atomic'); transport=module('prefetch_http')
     folder=research.private_folder(root,private_root)
     packet,packet_path=research.prepare(root,day,slot,at,private_root,wire_root)
     feeds=json.loads((root/'templates/v2/prefetch-feeds.json').read_text(encoding='utf-8'))
     sports_news=module('sports_news')
     grants=module('opportunities')
-    hosts=module('prefetch').HOSTS | module('sports_data').HOSTS | {h for f in feeds for h in f['hosts']} | {urlsplit(u).hostname for urls in sports_news.FEEDS.values() for u in urls}
+    feed_hosts={h for f in feeds for h in f['hosts']} | {h for f in feeds for fb in f.get('fallback_feeds',[]) for h in fb.get('hosts',[])}
+    hosts=module('prefetch').HOSTS | module('sports_data').HOSTS | feed_hosts | {urlsplit(u).hostname for urls in sports_news.FEEDS.values() for u in urls}
     client=client or transport.Client(folder/'source-cache',hosts | grants.OFFICIAL_HOSTS)
     cutoff=research.instant(at)
-    routine=module('prefetch').collect(root,client,cutoff)
+    routine=module('prefetch').collect(root,client,cutoff,discovery_policy=policy)
     packet['market_alerts']=module('market_briefing').alerts(routine['markets'],at)
     packet['financial_policy']=module('financial_insights').POLICY
+    if policy!='legacy':
+        packet['discovery_policy']=policy
+    if rpolicy!='legacy':
+        packet['ranking_policy']=rpolicy
     sports=module('sports').prefetch(client,cutoff)
-    sports['news_links']=sports_news.prefetch(client,cutoff)
+    sports['news_links']=sports_news.prefetch(client,cutoff,discovery_policy=policy)
     sports['briefing_policy']='intelligence-v1'
     sports['briefings']={}
     news=research.ingest(root,packet,client,cutoff,folder)
@@ -44,7 +52,10 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None):
     pending=grants.review_queue(packet['opportunities'],client) if slot=='morning' else []
     baseline_edition,baseline_records=module('baseline').load(root,packet['baseline']) if packet.get('baseline') else ({},[])
     photos=module('source_photos').prepare(evidence,root,folder/'source-cache/images')
-    pack=module('research_pack').seal(dict(version=1,protocol='oracle-synthesis/1',selection_policy='balanced-v1',coverage_policy='auditable-v1',briefing_policy='depth-markets-v1',edition_id=packet['edition_id'],
+    data_block=dict(markets=routine['markets'],sports=sports,panels=routine['weather']['panels'],freshness=routine['weather']['freshness'],opportunities=opportunities)
+    if policy!='legacy' and 'ecb_announcements' in routine:
+        data_block['ecb_announcements']=routine['ecb_announcements']
+    pack_body=dict(version=1,protocol='oracle-synthesis/1',selection_policy='balanced-v1',coverage_policy='auditable-v1',briefing_policy='depth-markets-v1',edition_id=packet['edition_id'],
         editorial_profile='oracle-v3',authoring_preflight='scope-and-length-v1',projection_policy='evidence-first-v1',
         financial_policy=module('financial_insights').POLICY,market_context=routine.get('market_context',[]),
         baseline_financial=baseline_edition.get('financial_insights',[]),
@@ -54,11 +65,19 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None):
         baseline_stories=[dict(story_id=a['story_id'],identity=a['story_identity'],headline=a['headline'],finding=a['summary'],
                               section=a['daily']['section'],published_at=a['published_at']) for a in baseline_records],
         candidates=news['candidates'],evidence=evidence,source_photos=photos,
-        data=dict(markets=routine['markets'],sports=sports,panels=routine['weather']['panels'],freshness=routine['weather']['freshness'],opportunities=opportunities),
+        discovery_inventory=news.get('discovery_inventory',[]),
+        data=data_block,
         weather_status=routine['weather']['status'],
         metrics={**news['metrics'],'opportunity_checks':pending,'market_failures':routine.get('market_failures',{}),'http_requests':len(client.records),'market_rows':len(routine['markets']),
             'market_available':sum(q['status']!='unavailable' for q in routine['markets']),'ai_collection_calls':0},
-        failures=[r for r in client.records if r['status']=='unavailable']))
+        failures=[r for r in client.records if r['status']=='unavailable'])
+    if policy!='legacy':
+        pack_body['discovery_policy']=policy
+    if rpolicy!='legacy':
+        pack_body['ranking_policy']=rpolicy
+        if 'ranking_report' in news:
+            pack_body['ranking_report']=news['ranking_report']
+    pack=module('research_pack').seal(pack_body)
     run=packet_path.parent
     pack_path=run/'research_pack.json'; atomic.write_json(pack_path,pack)
     digest_path=run/'digest.md'
@@ -76,5 +95,7 @@ if __name__=='__main__':
     parser.add_argument('--slot',choices=('morning','midday','evening'),required=True)
     parser.add_argument('--at',required=True,help='Actual research time with UTC offset')
     parser.add_argument('--private-root',type=Path,required=True);parser.add_argument('--wire-root',type=Path)
+    parser.add_argument('--discovery-policy',choices=('legacy','phase2-v1'),default=None)
+    parser.add_argument('--ranking-policy',choices=('legacy','phase3-v1'),default=None)
     args=parser.parse_args()
-    print(json.dumps(prepare(args.root,args.date,args.slot,args.at,args.private_root,args.wire_root),ensure_ascii=False))
+    print(json.dumps(prepare(args.root,args.date,args.slot,args.at,args.private_root,args.wire_root,discovery_policy=args.discovery_policy,ranking_policy=args.ranking_policy),ensure_ascii=False))

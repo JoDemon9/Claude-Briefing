@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta, date
 from email.utils import parsedate_to_datetime
 import html
+import unicodedata
 import hashlib
 import importlib.util
 import json
@@ -62,7 +63,21 @@ FEEDS = {
 }
 
 
-def prefetch(client, at):
+def _relevant_headline(key, title, discovery_policy='legacy'):
+    if discovery_policy == 'legacy':
+        return key != 'realmadrid' or bool(re.search(r'real madrid|ρεάλ|real-madrid', title, re.I))
+    if key == 'realmadrid':
+        return bool(re.search(r'\breal madrid\b|ρεάλ\s+μαδρί|real-madrid', title, re.I))
+    if key == 'manutd':
+        return bool(re.search(r'\bmanchester united\b|\bman\.?\s*utd\b|μάντσεστερ\s+γιουνάιτεντ', title, re.I))
+    if key == 'omonoia':
+        text = ''.join(c for c in unicodedata.normalize('NFD', title.casefold()) if not unicodedata.combining(c))
+        rest, removed = re.subn(r'[οo]μονοιασ?\s+(?:αραδιππου|29)|omono?ia[- ](?:aradipp\w*|29\w*)', ' ', text)
+        return not removed or bool(re.search(r'\b(?:[οo]μονοιασ?|omono?ia)\b', rest))
+    return True
+
+
+def prefetch(client, at, *, discovery_policy='legacy'):
     """Eight bounded feed reads before synthesis; headline metadata, never full-text review."""
     rows = client.many([url for feeds in FEEDS.values() for url in feeds])
     result = {}
@@ -82,7 +97,7 @@ def prefetch(client, at):
                 title = clean(node.findtext('title'))
                 link = (node.findtext('link') or '').strip()
                 pub = published(node.findtext('pubDate'))
-                relevant = key != 'realmadrid' or bool(re.search(r'real madrid|ρεάλ|real-madrid', title, re.I))
+                relevant = _relevant_headline(key, title, discovery_policy)
                 if not relevant or not pub or not not_future(pub, moment) or SKIP.search(title) or GENERIC.search(title) or not article_url(key, link):
                     continue
                 if instant(moment).date() - date.fromisoformat(pub[:10]) > timedelta(days=3):
