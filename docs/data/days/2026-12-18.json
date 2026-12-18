@@ -10,31 +10,36 @@
       "type": "morning",
       "url": "morning/2026-12-18.html",
       "published_at": "2026-12-18T05:30:42.862924+00:00"
+    },
+    {
+      "id": "2026-12-18-evening",
+      "type": "evening",
+      "url": "evening/2026-12-18.html",
+      "published_at": "2026-12-18T17:28:12.693889+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+  "lead_story_id": "lampedusa-migrant-boat-shipwreck-2026-12-18",
   "stories": [
     {
-      "story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
-      "first_seen_at": "2026-12-18T05:30:42.862924+00:00",
+      "story_id": "lampedusa-migrant-boat-shipwreck-2026-12-18",
+      "first_seen_at": "2026-12-18T17:28:12.693889+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-18-morning",
-          "article_id": "syria-undof-mandate-extension",
-          "source_story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
-          "url": "articles/2026-12-18-morning/syria-undof-mandate-extension.html"
+          "edition_id": "2026-12-18-evening",
+          "article_id": "lampedusa-shipwreck",
+          "source_story_id": "lampedusa-migrant-boat-shipwreck-2026-12-18",
+          "url": "articles/2026-12-18-evening/lampedusa-shipwreck.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-18-morning",
-        "article_id": "syria-undof-mandate-extension",
-        "source_story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
-        "url": "articles/2026-12-18-morning/syria-undof-mandate-extension.html"
+        "edition_id": "2026-12-18-evening",
+        "article_id": "lampedusa-shipwreck",
+        "source_story_id": "lampedusa-migrant-boat-shipwreck-2026-12-18",
+        "url": "articles/2026-12-18-evening/lampedusa-shipwreck.html"
       },
       "section": "world",
       "priority": 1
@@ -49,13 +54,46 @@
           "article_id": "amnesty-gulf-hotel-report",
           "source_story_id": "amnesty-us-personnel-gulf-hotels-report-2026-12-17",
           "url": "articles/2026-12-18-morning/amnesty-gulf-hotel-report.html"
+        },
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "amnesty-gulf-hotel-report",
+          "source_story_id": "amnesty-us-personnel-gulf-hotels-report-2026-12-17",
+          "url": "articles/2026-12-18-evening/amnesty-gulf-hotel-report.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-18-morning",
+        "edition_id": "2026-12-18-evening",
         "article_id": "amnesty-gulf-hotel-report",
         "source_story_id": "amnesty-us-personnel-gulf-hotels-report-2026-12-17",
-        "url": "articles/2026-12-18-morning/amnesty-gulf-hotel-report.html"
+        "url": "articles/2026-12-18-evening/amnesty-gulf-hotel-report.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+      "first_seen_at": "2026-12-18T05:30:42.862924+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-18-morning",
+          "article_id": "syria-undof-mandate-extension",
+          "source_story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+          "url": "articles/2026-12-18-morning/syria-undof-mandate-extension.html"
+        },
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "nepal-undof-investigation-call",
+          "source_story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+          "url": "articles/2026-12-18-evening/nepal-undof-investigation-call.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "nepal-undof-investigation-call",
+        "source_story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+        "url": "articles/2026-12-18-evening/nepal-undof-investigation-call.html"
       },
       "section": "world",
       "priority": 2
@@ -82,6 +120,48 @@
       "priority": 3
     },
     {
+      "story_id": "shikotan-kuril-earthquake-2026-12-18",
+      "first_seen_at": "2026-12-18T17:28:12.693889+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "shikotan-earthquake",
+          "source_story_id": "shikotan-kuril-earthquake-2026-12-18",
+          "url": "articles/2026-12-18-evening/shikotan-earthquake.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "shikotan-earthquake",
+        "source_story_id": "shikotan-kuril-earthquake-2026-12-18",
+        "url": "articles/2026-12-18-evening/shikotan-earthquake.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "cyprus-three-ports-dockworkers-strike-2026-12-18",
+      "first_seen_at": "2026-12-18T17:28:12.693889+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "cyprus-three-ports-strike",
+          "source_story_id": "cyprus-three-ports-dockworkers-strike-2026-12-18",
+          "url": "articles/2026-12-18-evening/cyprus-three-ports-strike.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "cyprus-three-ports-strike",
+        "source_story_id": "cyprus-three-ports-dockworkers-strike-2026-12-18",
+        "url": "articles/2026-12-18-evening/cyprus-three-ports-strike.html"
+      },
+      "section": "cyprus",
+      "priority": 4
+    },
+    {
       "story_id": "google-gemini-titanium-wiz-launch-2026-12-16",
       "first_seen_at": "2026-12-18T05:30:42.862924+00:00",
       "last_substantive_at": null,
@@ -91,16 +171,43 @@
           "article_id": "google-gemini-titanium-launch",
           "source_story_id": "google-gemini-titanium-wiz-launch-2026-12-16",
           "url": "articles/2026-12-18-morning/google-gemini-titanium-launch.html"
+        },
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "google-gemini-titanium-launch",
+          "source_story_id": "google-gemini-titanium-wiz-launch-2026-12-16",
+          "url": "articles/2026-12-18-evening/google-gemini-titanium-launch.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-18-morning",
+        "edition_id": "2026-12-18-evening",
         "article_id": "google-gemini-titanium-launch",
         "source_story_id": "google-gemini-titanium-wiz-launch-2026-12-16",
-        "url": "articles/2026-12-18-morning/google-gemini-titanium-launch.html"
+        "url": "articles/2026-12-18-evening/google-gemini-titanium-launch.html"
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-central-bank-energy-inflation-forecast-2026-12-18",
+      "first_seen_at": "2026-12-18T17:28:12.693889+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "cyprus-inflation-energy-outlook",
+          "source_story_id": "cyprus-central-bank-energy-inflation-forecast-2026-12-18",
+          "url": "articles/2026-12-18-evening/cyprus-inflation-energy-outlook.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "cyprus-inflation-energy-outlook",
+        "source_story_id": "cyprus-central-bank-energy-inflation-forecast-2026-12-18",
+        "url": "articles/2026-12-18-evening/cyprus-inflation-energy-outlook.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "microsoft-amazon-us-ai-safety-accord-2026-12-17",
@@ -124,6 +231,27 @@
       "priority": 5
     },
     {
+      "story_id": "cyprus-critical-infrastructure-cyber-warning-assessment-2026-12-18",
+      "first_seen_at": "2026-12-18T17:28:12.693889+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "cyprus-infrastructure-cyber-warning-assessment",
+          "source_story_id": "cyprus-critical-infrastructure-cyber-warning-assessment-2026-12-18",
+          "url": "articles/2026-12-18-evening/cyprus-infrastructure-cyber-warning-assessment.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "cyprus-infrastructure-cyber-warning-assessment",
+        "source_story_id": "cyprus-critical-infrastructure-cyber-warning-assessment-2026-12-18",
+        "url": "articles/2026-12-18-evening/cyprus-infrastructure-cyber-warning-assessment.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
       "story_id": "cyprus-electricity-load-shedding-2026-12-17",
       "first_seen_at": "2026-12-18T05:30:42.862924+00:00",
       "last_substantive_at": null,
@@ -133,13 +261,19 @@
           "article_id": "cyprus-electricity-load-shedding",
           "source_story_id": "cyprus-electricity-load-shedding-2026-12-17",
           "url": "articles/2026-12-18-morning/cyprus-electricity-load-shedding.html"
+        },
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "cyprus-electricity-load-shedding",
+          "source_story_id": "cyprus-electricity-load-shedding-2026-12-17",
+          "url": "articles/2026-12-18-evening/cyprus-electricity-load-shedding.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-18-morning",
+        "edition_id": "2026-12-18-evening",
         "article_id": "cyprus-electricity-load-shedding",
         "source_story_id": "cyprus-electricity-load-shedding-2026-12-17",
-        "url": "articles/2026-12-18-morning/cyprus-electricity-load-shedding.html"
+        "url": "articles/2026-12-18-evening/cyprus-electricity-load-shedding.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,15 +288,42 @@
           "article_id": "limassol-paphos-housing-maintenance",
           "source_story_id": "cyprus-limassol-paphos-government-housing-maintenance-contract-2026-12-17",
           "url": "articles/2026-12-18-morning/limassol-paphos-housing-maintenance.html"
+        },
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "limassol-paphos-housing-maintenance",
+          "source_story_id": "cyprus-limassol-paphos-government-housing-maintenance-contract-2026-12-17",
+          "url": "articles/2026-12-18-evening/limassol-paphos-housing-maintenance.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-18-morning",
+        "edition_id": "2026-12-18-evening",
         "article_id": "limassol-paphos-housing-maintenance",
         "source_story_id": "cyprus-limassol-paphos-government-housing-maintenance-contract-2026-12-17",
-        "url": "articles/2026-12-18-morning/limassol-paphos-housing-maintenance.html"
+        "url": "articles/2026-12-18-evening/limassol-paphos-housing-maintenance.html"
       },
       "section": "cyprus",
+      "priority": 7
+    },
+    {
+      "story_id": "hull-city-ifr-governance-investigation-2026-12-18",
+      "first_seen_at": "2026-12-18T17:28:12.693889+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "hull-ifr-investigation",
+          "source_story_id": "hull-city-ifr-governance-investigation-2026-12-18",
+          "url": "articles/2026-12-18-evening/hull-ifr-investigation.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "hull-ifr-investigation",
+        "source_story_id": "hull-city-ifr-governance-investigation-2026-12-18",
+        "url": "articles/2026-12-18-evening/hull-ifr-investigation.html"
+      },
+      "section": "sports",
       "priority": 7
     },
     {
@@ -184,6 +345,27 @@
         "url": "articles/2026-12-18-morning/limassol-trafficking-witness-statements.html"
       },
       "section": "cyprus",
+      "priority": 8
+    },
+    {
+      "story_id": "padel-2026-prize-distribution-coello-tapia-2026-12-18",
+      "first_seen_at": "2026-12-18T17:28:12.693889+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-18-evening",
+          "article_id": "padel-2026-prizes",
+          "source_story_id": "padel-2026-prize-distribution-coello-tapia-2026-12-18",
+          "url": "articles/2026-12-18-evening/padel-2026-prizes.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "padel-2026-prizes",
+        "source_story_id": "padel-2026-prize-distribution-coello-tapia-2026-12-18",
+        "url": "articles/2026-12-18-evening/padel-2026-prizes.html"
+      },
+      "section": "sports",
       "priority": 8
     },
     {
@@ -474,6 +656,174 @@
         "source_story_id": "cyprus-limassol-paphos-government-housing-maintenance-contract-2026-12-17",
         "url": "articles/2026-12-18-morning/limassol-paphos-housing-maintenance.html"
       }
+    },
+    {
+      "id": "22fce39c8f0b9e2acaab066400418307899a2be919ff14dac2183f879f00bd80",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "nepal-undof-investigation-call",
+        "source_story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+        "url": "articles/2026-12-18-evening/nepal-undof-investigation-call.html"
+      }
+    },
+    {
+      "id": "303572213365569ead46fd786f9e10881fc420ed984f3ebed253b269b39099b9",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-critical-infrastructure-cyber-warning-assessment-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "cyprus-infrastructure-cyber-warning-assessment",
+        "source_story_id": "cyprus-critical-infrastructure-cyber-warning-assessment-2026-12-18",
+        "url": "articles/2026-12-18-evening/cyprus-infrastructure-cyber-warning-assessment.html"
+      }
+    },
+    {
+      "id": "327114a5970e871577720848bee3ef4ca9f1344a7a5788b776cdd1beb5d897de",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-electricity-load-shedding-2026-12-17",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "cyprus-electricity-load-shedding",
+        "source_story_id": "cyprus-electricity-load-shedding-2026-12-17",
+        "url": "articles/2026-12-18-evening/cyprus-electricity-load-shedding.html"
+      }
+    },
+    {
+      "id": "32c364043c76fdb1183cc93c118a7bcd45cbe0ed7b51db772889c03164b73afb",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-central-bank-energy-inflation-forecast-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "cyprus-inflation-energy-outlook",
+        "source_story_id": "cyprus-central-bank-energy-inflation-forecast-2026-12-18",
+        "url": "articles/2026-12-18-evening/cyprus-inflation-energy-outlook.html"
+      }
+    },
+    {
+      "id": "4bfdc3c4eb018a392334068bf6ae74285ba154e3d338e08c42616c9f6422a36c",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "lampedusa-migrant-boat-shipwreck-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "lampedusa-shipwreck",
+        "source_story_id": "lampedusa-migrant-boat-shipwreck-2026-12-18",
+        "url": "articles/2026-12-18-evening/lampedusa-shipwreck.html"
+      }
+    },
+    {
+      "id": "74d6d37a7cf805c2a2fcb5db055d1a4eaa3a88365a266b389c74399af480b7ca",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-three-ports-dockworkers-strike-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "cyprus-three-ports-strike",
+        "source_story_id": "cyprus-three-ports-dockworkers-strike-2026-12-18",
+        "url": "articles/2026-12-18-evening/cyprus-three-ports-strike.html"
+      }
+    },
+    {
+      "id": "8192151f2cc9703a847ed7e92cb21d6c34ab20771cf8f7880284da4f232c6142",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "google-gemini-titanium-wiz-launch-2026-12-16",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "google-gemini-titanium-launch",
+        "source_story_id": "google-gemini-titanium-wiz-launch-2026-12-16",
+        "url": "articles/2026-12-18-evening/google-gemini-titanium-launch.html"
+      }
+    },
+    {
+      "id": "9046b62140a32f13fd26ab43c2cf8b9bf62fe6ad8f28ade8dd3a2fba4d3ed1ba",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "shikotan-kuril-earthquake-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "shikotan-earthquake",
+        "source_story_id": "shikotan-kuril-earthquake-2026-12-18",
+        "url": "articles/2026-12-18-evening/shikotan-earthquake.html"
+      }
+    },
+    {
+      "id": "9d14980babbf74bdecf0b92fe0d3c5d07a53c892557ec37f354a5404f36f41ec",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "padel-2026-prize-distribution-coello-tapia-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "padel-2026-prizes",
+        "source_story_id": "padel-2026-prize-distribution-coello-tapia-2026-12-18",
+        "url": "articles/2026-12-18-evening/padel-2026-prizes.html"
+      }
+    },
+    {
+      "id": "9d456661c4cf6d0aab1018fa91d9de49c449225853a79af938d14844b7d0e674",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-limassol-paphos-government-housing-maintenance-contract-2026-12-17",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "limassol-paphos-housing-maintenance",
+        "source_story_id": "cyprus-limassol-paphos-government-housing-maintenance-contract-2026-12-17",
+        "url": "articles/2026-12-18-evening/limassol-paphos-housing-maintenance.html"
+      }
+    },
+    {
+      "id": "bcf5a36269feb3ef4afb216739ef3c7b56c909ece32b17a31b4b148169f6e437",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "amnesty-us-personnel-gulf-hotels-report-2026-12-17",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "amnesty-gulf-hotel-report",
+        "source_story_id": "amnesty-us-personnel-gulf-hotels-report-2026-12-17",
+        "url": "articles/2026-12-18-evening/amnesty-gulf-hotel-report.html"
+      }
+    },
+    {
+      "id": "f119b64ad05256a33fb5fb8ac096c1d5cbced86d2e2f58d00ae7c0be56bf78f7",
+      "kind": "provenance",
+      "at": "2026-12-18T17:28:12.693889+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "hull-city-ifr-governance-investigation-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-18-evening",
+        "article_id": "hull-ifr-investigation",
+        "source_story_id": "hull-city-ifr-governance-investigation-2026-12-18",
+        "url": "articles/2026-12-18-evening/hull-ifr-investigation.html"
+      }
     }
   ],
   "opportunities": [
@@ -682,16 +1032,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Το Συμβούλιο Ασφαλείας παρέτεινε κατά έξι μήνες την αποστολή στη Συρία, μετά τον θάνατο τεσσάρων κυανόκρανων. Η παράταση διατηρεί την αποστολή σε λειτουργία· τα πορίσματα της έρευνας θα δείξουν τι μπορεί να αλλάξει στην προστασία της. Στην Κύπρο, οι δύο χθεσινές διακοπές ρεύματος αποκαταστάθηκαν. Για νοικοκυριά και επιχειρήσεις, το επόμενο ουσιαστικό στοιχείο είναι αν ο Διαχειριστής θα επιβεβαιώσει ότι το δίκτυο μπορεί να καλύψει τη ζήτηση χωρίς νέες αποκοπές.",
+        "text": "Στη Λαμπεντούζα, τουλάχιστον 14 άνθρωποι έχασαν τη ζωή τους σε ναυάγιο. Οι διασώστες συνέχιζαν τις έρευνες και ο αριθμός των επιβαινόντων προέρχεται από μαρτυρίες επιζώντων. Στην Κύπρο, λιμενεργάτες και σημειωτές απεργούν για 24 ώρες σε Λεμεσό, Λάρνακα και Βασιλικό. Για τις επιχειρήσεις που περιμένουν φορτία, το κρίσιμο είναι πότε θα επανέλθει η εξυπηρέτηση και αν θα ανακοινωθεί σχέδιο για τυχόν εκκρεμότητες.",
         "story_ids": [
-          "syria-undof-nepal-peacekeepers-strike-2026-12-16",
-          "cyprus-electricity-load-shedding-2026-12-17"
+          "lampedusa-migrant-boat-shipwreck-2026-12-18",
+          "cyprus-three-ports-dockworkers-strike-2026-12-18"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-18T05:33:22.589517+00:00",
-  "updated_at": "2026-12-18T05:33:22.589517+00:00",
-  "input_sha256": "a6f3e64a410e0f3c522030848e2c147cccb0f80ba2694263781f68f6a1608089"
+  "updated_at": "2026-12-18T17:31:42.366598+00:00",
+  "input_sha256": "90b55fe10b00abf7d8ed459dcfa25ddfec76dee6c67ab8d80c434e15b5627ec5"
 }
