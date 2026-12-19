@@ -10,18 +10,53 @@ import re
 from zoneinfo import ZoneInfo
 
 POLICY = 'news-insights-v1'
+DISCOVERY_POLICY = 'phase2-v1'
 TECH = {'AMZN', 'GOOGL', 'NVDA', 'MSFT', 'AAPL', 'META', 'MU', 'TSM'}
 MACRO = (r'\b(?:inflation|interest rates?|central bank|federal reserve|fed|ecb|bond yields?|'
          r'payrolls|gdp|tariffs?|oil prices?|earnings|guidance|revenue|profits?|cash flow|'
          r'capital expenditure|capex|stock market|shares?|stocks?)\b|'
          r'πληθωρισ|επιτοκι|ομολογ|δασμ|εσοδ|κερδ|μετοχ|χρηματιστηρ')
+_SHARES_PAT = (r'\b(?:share\s+price|shares?\s+of|'
+               r'shares?\s+(?:rise|rose|fell|fall|drop|jump|surge|plunge|slide|rally|tumble|gain|sink|climb|slip|rebound)\s+'
+               r'(?:by\s+|to\s+|after\s+|amid\s+|on\s+|as\s+|over\s+|\d+(?:[.,]\d+)?%?(?:\b|(?=%)))|'
+               r'shares?\s+(?:up|down|higher|lower)\s+\d+(?:[.,]\d+)?%?(?:\b|(?=%)))')
+PHASE2_MACRO = (r'\b(?:inflation|interest rates?|central bank|federal reserve|fed|ecb|boe|boj|bank of england|bank of japan|'
+                r'bond yields?|treasury yields?|payrolls|unemployment|gdp|tariffs?|oil prices?|crude|brent|'
+                r'strait of hormuz|monetary policy|credit ratings?|sovereign debt|state budget|'
+                r'earnings|guidance|revenue|profits?|cash flow|capital expenditure|capex|stock market|stocks?|'
+                r'dividends?|buybacks?|capital raise|ipo|mergers?|acquisitions?|antitrust|'
+                r'bankruptcy|insolvency|default|layoffs?|restructuring|euribor|mortgages?|lending)\b|'
+                + _SHARES_PAT + '|'
+                r'πληθωρισ|επιτοκι|ομολογ|δασμ|εσοδ|κερδ|μετοχ|χρηματιστηρ|κεντρικ\w*\s+τραπεζ|εκτ|αεπ|προυπολογ|αξιολογησ|εξαγορ|συγχωνευσ|χρεοκοπ|δανει')
+COMPANY_CATALYST = (r'\b(?:earnings|quarterly results?|q[1-4]\b|fy\d{2,4}|10-[qk]\b|sec\s+filing|guidance|outlook|forecast|revenue|sales|'
+                    r'profits?|loss(?:es)?|margins?|cash flow|capital expenditure|capex|stocks?|investor\w*|'
+                    r'stock\s+market|market\s+(?:cap|share|value|reaction)|'
+                    r'dividends?|buybacks?|ipo|valuation|capital raise|mergers?|acquisitions?|buyout|takeover|'
+                    r'antitrust|ftc|sec\b|doj\b|cysec|regulat\w*|fine[ds]?|penalty|settlement|'
+                    r'bankruptcy|insolvency|default|layoffs?|restructuring|chip exports?|tariffs?|sanctions?|'
+                    r'investment|buildout|soars?|plunges?|surges?|rall(?:y|ies)|slides?|jumps?)\b|'
+                    + _SHARES_PAT + '|'
+                    r'(?:\$|€)\d+(?:\.\d+)?\s*(?:billion|million|bn|m)\b|'
+                    r'κερδ|εσοδ|μετοχ|καθοδηγ|προβλεψ|εξαγορ|συγχωνευσ|προστιμ|διακανονισμ|χρεοκοπ|επενδυσ')
+CRYPTO_CATALYST = (r'\b(?:hack\w*|stolen|breach\w*|exploit\w*|sec\b|regulat\w*|insolv\w*|bankrupt\w*|'
+                   r'freeze|lawsuit|fine[ds]?|settlement|trading|etf|liquidation)\b|'
+                   r'χακαρ|κλοπη|παραβιασ|εποπτ|χρεοκοπ|προστιμ')
 
 
-def candidate(title, lane, markets):
+def candidate(title, lane, markets, *, policy='legacy'):
     text = markets.normalized(title)
-    return bool(lane == 'finance' or re.search(MACRO, text) or
-                any(re.search(pattern, text) for pattern in markets.COMPANIES.values()) or
-                re.search(r'\b(?:binance|coinbase|crypto exchange|defi)\b', text))
+    if policy == 'legacy':
+        return bool(lane == 'finance' or re.search(MACRO, text) or
+                    any(re.search(pattern, text) for pattern in markets.COMPANIES.values()) or
+                    re.search(r'\b(?:binance|coinbase|crypto exchange|defi)\b', text))
+    has_company = any(re.search(pattern, text) for pattern in markets.COMPANIES.values())
+    has_crypto = bool(re.search(r'\b(?:binance|coinbase|crypto exchange|defi)\b', text))
+    price_move = re.search(
+        r'\b(?:bitcoin|btc|ether|ethereum|eth)\b\s+(?:(?:drops?|falls?|fell|rises?|gains?|plunges?|surges?|down|up)\s+|[+−-])\d+(?:[.,]\d+)?%', text)
+    investigation = re.search(r'\b(?:υπδι|υπουργειο δικαιοσυνησ)\b', text) and re.search(r'ερευν|διωξ|κατηγορι', text)
+    return bool(price_move or (has_company and investigation) or lane == 'finance' or re.search(PHASE2_MACRO, text) or
+                (has_company and re.search(COMPANY_CATALYST, text)) or
+                (has_crypto and re.search(CRYPTO_CATALYST, text)))
 
 
 def completed_series(item, row, at):

@@ -83,6 +83,9 @@ jobs:
         if: steps.window.outputs.slot != ''
         id: prepare
         env:
+          # Roll back both policies together by setting ORACLE_EDITORIAL_MODE to legacy.
+          ORACLE_DISCOVERY_POLICY: ${{ vars.ORACLE_EDITORIAL_MODE == 'legacy' && 'legacy' || 'phase2-v1' }}
+          ORACLE_RANKING_POLICY: ${{ vars.ORACLE_EDITORIAL_MODE == 'legacy' && 'legacy' || 'phase3-v1' }}
           EVENT: ${{ github.event_name }}
           SLOT: ${{ inputs.slot }}
           ORACLE_SUBMISSION_READY: ${{ steps.credential.outcome == 'success' }}

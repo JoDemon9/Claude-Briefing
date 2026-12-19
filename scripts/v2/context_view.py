@@ -25,7 +25,8 @@ def synthesis(pack,max_bytes=48000):
     enriched=pack.get('briefing_policy')=='depth-markets-v1'
     financial=pack.get('financial_policy')=='news-insights-v1'
     preflight=pack.get('authoring_preflight')=='scope-and-length-v1'
-    evidence_first=modern and pack.get('projection_policy')=='evidence-first-v1'
+    phase3=pack.get('ranking_policy')=='phase3-v1'
+    evidence_first=modern and (pack.get('projection_policy')=='evidence-first-v1' or phase3)
     routine_sources={}
     def source_ref(source):
         key=(source['url'],source.get('retrieved_at'))
@@ -99,6 +100,11 @@ def synthesis(pack,max_bytes=48000):
             'After articles write 0–3 distinct @Insight instruments=AMZN,^IXIC evidence=e1,e2 stats=m1 reported="Sourced development" meaning="Conditional transmission and what might contradict it" watch="Next measurable test" | Short Greek headline. Use instruments=none or stats=none when appropriate. 30–100 words total per insight. If fewer than two add @FinanceReason followed by a specific evidence or novelty reason (20+ characters). Avoid repeating morning analysis.',
             'Use market signals for context. Prefer verified catalysts for ranked moves, comparable sessions, sector breadth and consequences for Europe or Cyprus. Separate reported cause from inference. Price changes alone prove no cause. Python supplies quotes and up to five moves. No extra tables or research loops.'
         ]
+    if phase3:
+        lines[-1:-1]=[
+            'Phase 4 editorial check (within the single pass): ranking hints are deterministic triage only, never verdicts or story identity; keep independent 0–10 evaluation. Compare the strongest omitted readable candidate against the weakest selected one before finalising; use allowed searches only for qualifying gaps. Never treat a headline as evidence.',
+            'Reward concrete changes, affected readers, verified numbers/qualifications and the next observable test. Avoid duplicate World and Finance treatments without distinct insight. Loan illustrations require stated assumptions; actions require eligibility and dates; local stories require genuine Cyprus relevance. Honour favourite sports, verified results and meaningful match preparation over gossip; avoid filler. Evening focuses on material changes since morning.'
+        ]
     for story in pack.get('baseline_stories',[]):
         view={k:v for k,v in story.items() if k!='identity' or v!=story.get('story_id')}
         view['finding']=short(story.get('finding',''),100 if financial else 160 if modern else 240)
@@ -118,7 +124,10 @@ def synthesis(pack,max_bytes=48000):
             quote=quotes.get(symbol)
             if quote and quote.get('value') is not None:
                 fields=('instrument','value','change_pct','quoted_at','status','session')
-                signals.append(' | '.join(str(quote.get(key)) for key in fields))
+                row=' | '.join(str(quote.get(key)) for key in fields)
+                if phase3 and quote.get('observation_date'):
+                    row+=f" | observation_date={quote['observation_date']}"
+                signals.append(row)
         lines.extend(signals)
         titles=' '.join(c['title'] for c in pack['candidates'] if c.get('finance_candidate'))
         related={key for key,pattern in markets.COMPANIES.items() if re.search(pattern,markets.normalized(titles))}
@@ -127,6 +136,11 @@ def synthesis(pack,max_bytes=48000):
         lines.append('Comparable completed sessions (not live/extended-hours returns; excess_pp is percentage points, not a cause): '+encoded([
             {k:s[k] for k in ('id','instrument','benchmark','start','end','basis','return_pct','benchmark_return_pct','excess_pp')}
             for s in comparisons]))
+        ecb_ann=pack.get('data',{}).get('ecb_announcements',[]) if phase3 else []
+        if ecb_ann:
+            ecb_compact=[{k:a.get(k) for k in ('announcement_date','effective_date','observation_date','status','announced_rates') if a.get(k) is not None}
+                         | {'title':short(a.get('title',''),80)} for a in ecb_ann[:3]]
+            lines.append('ECB announcements (distinct from ecb-deposit observation_date/quoted_at): '+encoded(ecb_compact))
         for index,insight in enumerate(pack.get('baseline_financial',[]),1):
             lines.append('Historical financial insight '+str(index)+': '+encoded({k:insight[k] for k in ('headline','reported','meaning','watch','as_of')}))
     routine_start=len(lines)
@@ -170,20 +184,69 @@ def synthesis(pack,max_bytes=48000):
     # Reserve news breadth AND one article per sports lane before alternatives.
     # News-first greedy packing can otherwise discard every sports excerpt.
     usable=lambda c:[e for e in c['evidence'] if e.get('access')=='article_excerpt' and e.get('source') and e.get('excerpt')]
+    def _rank_key(c):
+        r=c.get('ranking') or {}
+        dims=r.get('dimensions') or {}
+        ev0=(usable(c) or c.get('evidence') or [{}])[0]
+        pub=ev0.get('published_at') or (ev0.get('source') or {}).get('published_at') or ''
+        url=(ev0.get('source') or {}).get('url') or ev0.get('url') or ''
+        return (
+            r.get('post_fetch_score',0),
+            1 if r.get('exceptional') else 0,
+            dims.get('scale',0),
+            dims.get('local_personal',0),
+            dims.get('novelty',0),
+            pub,
+            url,
+        )
     queues=[[c for c in pack['candidates'] if c['section']==s and usable(c)] for s in ('cyprus','world')]
-    if enriched:
-        queues=[sorted(queue,key=lambda c:(not c.get('priority_required',False),not c.get('finance_candidate',False))) for queue in queues]
-    if v3:
-        queues[0].sort(key=lambda c:not c.get('local_topics'))
-        queues[1].sort(key=lambda c:-c.get('impact_hint',0))
-        queues.reverse()
+    if phase3:
+        queues=[sorted(queue,key=_rank_key,reverse=True) for queue in queues]
+        if v3:
+            queues.reverse()
+    else:
+        if enriched:
+            queues=[sorted(queue,key=lambda c:(not c.get('priority_required',False),not c.get('finance_candidate',False))) for queue in queues]
+        if v3:
+            queues[0].sort(key=lambda c:not c.get('local_topics'))
+            queues[1].sort(key=lambda c:-c.get('impact_hint',0))
+            queues.reverse()
     ordered=[]
     while any(queues):
         for queue in queues:
             if queue:ordered.append(queue.pop(0))
-    ordered.extend(c for c in pack['candidates'] if c['section']=='sports' and usable(c))
+    sports_ordered=[c for c in pack['candidates'] if c['section']=='sports' and usable(c)]
+    if phase3:
+        sports_ordered.sort(key=_rank_key,reverse=True)
+    ordered.extend(sports_ordered)
     protected=[]
-    if modern:
+    if phase3:
+        # Protect priority_required, up to 3 finance candidates, exceptional world/cyprus,
+        # top 5 per news desk, and 1 best readable candidate per core favourite.
+        core_favs=('omonoia','manutd','realmadrid','formula1')
+        for c in sorted([c for c in ordered if c.get('priority_required')],key=_rank_key,reverse=True):
+            if c not in protected:protected.append(c)
+        if financial:
+            fin_ranked=sorted([c for c in ordered if c.get('finance_candidate')],key=_rank_key,reverse=True)[:3]
+            protected.extend(c for c in fin_ranked if c not in protected)
+        exc_world=sorted([c for c in ordered if c['section']=='world' and ((c.get('ranking') or {}).get('exceptional') or c.get('impact_hint',0)>=8)],key=_rank_key,reverse=True)
+        protected.extend(c for c in exc_world if c not in protected)
+        exc_cy=sorted([c for c in ordered if c['section']=='cyprus' and (c.get('ranking') or {}).get('exceptional')],key=_rank_key,reverse=True)
+        protected.extend(c for c in exc_cy if c not in protected)
+        for desk in ('cyprus','world'):
+            desk_top=sorted([c for c in ordered if c['section']==desk],key=_rank_key,reverse=True)[:5]
+            protected.extend(c for c in desk_top if c not in protected)
+        lanes=set()
+        for lane in core_favs:
+            lane_cands=[c for c in sports_ordered if (c.get('sports_lane') or usable(c)[0].get('sports_lane'))==lane]
+            if lane_cands:
+                best=max(lane_cands,key=lambda c:(((c.get('ranking') or {}).get('dimensions') or {}).get('sports_confirmation',0)>=0,_rank_key(c)))
+                if best not in protected:
+                    protected.append(best);lanes.add(lane)
+        rest_news=sorted([c for c in ordered if c not in protected and c['section']!='sports'],key=_rank_key,reverse=True)
+        rest_sports=[c for c in ordered if c not in protected and c['section']=='sports']
+        ordered=protected+rest_news+rest_sports
+    elif modern:
         if financial:protected.extend([c for c in ordered if c.get('finance_candidate')][:3])
         if v3:
             urgent=[c for c in ordered if c['section']=='world' and c.get('impact_hint',0)>=8][:10]
@@ -198,6 +261,13 @@ def synthesis(pack,max_bytes=48000):
             if c['section']=='sports' and lane not in lanes:
                 protected.append(c);lanes.add(lane)
         ordered=protected+[c for c in ordered if c not in protected]
+    missing_favs=[]
+    if phase3:
+        present_favs={
+            (c.get('sports_lane') or usable(c)[0].get('sports_lane'))
+            for c in ordered if c['section']=='sports' and usable(c)
+        }
+        missing_favs=[lane for lane in ('omonoia','manutd','realmadrid','formula1') if lane not in present_favs]
     def evidence_line(e,limit):
         if financial:
             return encoded(dict(id=e['id'],access=e['access'],source={k:e['source'].get(k) for k in
@@ -210,12 +280,26 @@ def synthesis(pack,max_bytes=48000):
         seen=set();blocks=[]
         for c in ordered:
             limit=secondary_limit if c['section'] in seen else lead_limit
-            if financial and c.get('finance_candidate'):limit=max(limit,1200)
+            if financial and c.get('finance_candidate'):
+                if phase3:
+                    limit=max(limit,1200) if secondary_limit>=1000 else (max(limit,900) if secondary_limit>=600 else limit)
+                else:
+                    limit=max(limit,1200)
             seen.add(c['section'])
             metadata={k:v for k,v in c.items() if k!='evidence'}
             if financial:metadata={k:v for k,v in metadata.items() if k in ('id','section','title','sports_lane','finance_candidate','priority_required','baseline_matches','known_story_matches') and v is not None}
             if v3:
                 metadata.update({k:c[k] for k in ('impact_hint','local_topics') if c.get(k)})
+            if phase3 and isinstance(c.get('ranking'),dict):
+                r=c['ranking']
+                hint={'post':r.get('post_fetch_score'),'pre':r.get('pre_fetch_score'),'delta':r.get('evidence_delta'),'topic':r.get('topic_key')}
+                if r.get('exceptional'):hint['exc']=True
+                if r.get('distinct_reporting_groups') is not None:hint['groups']=r['distinct_reporting_groups']
+                metadata['rank']=hint
+            # Guarantee 'id' and 'section' lead phase3 candidate headers for review_candidates() and audit parsing.
+            if phase3 and 'id' in metadata:
+                first_keys=[k for k in ('id','section') if k in metadata]
+                metadata={**{k:metadata[k] for k in first_keys},**{k:v for k,v in metadata.items() if k not in first_keys}}
             blocks.append([encoded(metadata),evidence_line(usable(c)[0],limit)])
         return blocks
     # Keep an explicit inventory even when a genuinely oversized pack needs omissions.
@@ -225,6 +309,8 @@ def synthesis(pack,max_bytes=48000):
     lines.append('Candidate inventory: '+encoded(inventory))
     lines.append('Collection pipeline: '+encoded({k:{name:v[name] for name in ('discovered','fetched','readable')}
                  for k,v in pack.get('metrics',{}).get('pipeline',{}).items()}))
+    if missing_favs:
+        lines.append('Missing readable favourites: '+', '.join(missing_favs)+' (leave card unavailable; never claim no news).')
     if financial:lines.append('Article source URLs/full metadata stay in the sealed pack and resolve through @Evidence aliases. Publication/reporting-chain metadata below supports review; excerpts are selected passages in source order, […] marks omissions. Never invent URLs or treat publisher variety as independence.')
     # Reserve the actual diagnostic inventory, not a fixed footer guess.
     diagnostics={c['id']:{'id':c['id'],'section':c['section'],'reason':'input_byte_cap'} for c in ordered}
@@ -232,21 +318,24 @@ def synthesis(pack,max_bytes=48000):
     def fits(extra):return len(('\n'.join(lines+extra)+'\n').encode('utf-8'))<=max_bytes-footer_reserve
     sizes=((2400,1600),(1800,1200),(1400,1000),(1000,700))
     if modern:sizes+=((800,600),)
-    if v3:sizes+=((660,440),(540,320))
-    def choose_blocks(required):
-        for lead_limit,secondary_limit in sizes:
+    if v3 or phase3:sizes+=((660,440),(540,320))
+    base_sizes=sizes
+    if phase3:sizes+=((440,260),)
+    def choose_blocks(required,pool=None):
+        for lead_limit,secondary_limit in (pool if pool is not None else sizes):
             blocks=primary_blocks(lead_limit,secondary_limit)
             if fits([line for candidate,block in zip(ordered,blocks) if candidate['id'] in required for line in block]):
                 return blocks,secondary_limit
         return None
 
     all_ids={c['id'] for c in ordered}
-    plan=choose_blocks(all_ids)
-    if plan is None and modern:
+    plan=choose_blocks(all_ids,base_sizes if phase3 else sizes)
+    if plan is None and modern and not phase3:
         protected_ids={c['id'] for c in protected}
         if not evidence_first:
             plan=choose_blocks(protected_ids)
-    if plan is None and modern:
+    if plan is None and (modern or phase3):
+        protected_ids={c['id'] for c in protected}
         # Routine tables are rendered from the sealed pack; spend their model
         # space on evidence before dropping a readable story from either desk.
         status={key:card.get('just_played') for key,card in pack['data']['sports']['coverage'].items()}
@@ -254,6 +343,11 @@ def synthesis(pack,max_bytes=48000):
                  'Detailed market, weather and sports tables remain in the sealed pack and public output; omitted here to preserve article evidence.',
                  'Weather: '+pack['weather_status'],
                  'Sports just_played: '+encoded(status)]
+        if phase3 and financial:
+            ecb_obs=quotes.get('ecb-deposit')
+            if ecb_obs and ecb_obs.get('value') is not None:
+                obs_dt=ecb_obs.get('observation_date') or ecb_obs.get('quoted_at')
+                routine.append(f"ecb-deposit observation: {ecb_obs.get('value')} | observation_date={obs_dt} | quoted_at={ecb_obs.get('quoted_at')} | {ecb_obs.get('status')}")
         if enriched and not financial:
             routine.append('Market alerts (provider observations, no inferred cause): '+encoded([
                 {k:a[k] for k in ('instrument','change_pct','quoted_at','status','session','priority')} for a in alerts[:3]]))

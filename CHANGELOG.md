@@ -1,5 +1,93 @@
 # Changelog
 
+## 2026-12-19
+
+- Phase 6 preparation records both active policies in sealed packs. Distinguish
+  memorials, court reports and animal fatalities from active casualty events.
+  The private workflow example selects both policies together. Roll back future
+  collection with ORACLE_EDITORIAL_MODE=legacy in the private repository.
+  Existing packs retain their original policies.
+
+- Phase 5 review closed for controlled release preparation. Public discovery ran
+  432 tests with 3 skips. All reported errors and failures passed targeted reruns
+  with project dependencies and restored prompt overwrite wording. Prompt parity
+  and diff checks passed. No deployment.
+
+## 2026-12-18
+- Revised the opt-in editorial policies after replay. Recognize favourite clubs
+  in mixed fixtures, prioritize distinct non-rumour sports lanes, distinguish
+  military strikes from product launches and political metaphors, and account
+  for credit, regulation and crypto price changes. Separate simulated digest
+  visibility from published matches in audit_news_packs.py. Shortened the
+  canonical task instructions and regenerated both prompt pairs under 5,500
+  characters. Phase tests (26), efficiency tests (20), prompt parity and
+  local Git publication test passed. Defaults remain legacy.
+
+- Align final briefing selection and digest projection behind
+  `ranking_policy='phase3-v1'` in `scripts/v2/context_view.py` (preserving
+  exact legacy key ordering/SHA-256 on legacy packs): sort and protect
+  candidates via `post_fetch_score`/`exceptional` and deterministic tie-breaks
+  (protecting all exceptional World/Cyprus events, `priority_required`, top 5
+  per desk, up to 3 `finance_candidate` and 1 best readable candidate per core
+  favourite before optional sports), add compact `rank` hints without leaking
+  `ranking_report`, compact routine tables before shrinking excerpts below
+  `(540, 320)`, surface `data.ecb_announcements` once with distinct
+  announcement/effective/observation dates alongside `ecb-deposit`, scale
+  finance excerpts gracefully under byte pressure, flag missing favourites,
+  and add Phase 4 single-review cues.
+- Propagate `ranking_policy` (stripping inherited `phase3-v1` on legacy replay)
+  and record digest projection metrics (including exact header-line
+  `digest_ecb_announcements_present` check) in `scripts/v2/audit_news_packs.py`.
+- Align `BRIEFING_SPEC.md` and `CHATGPT_TASK_INSTRUCTIONS.md` and regenerate
+  `prompts/*.md` and `templates/v2/task-prompts/*.txt` via
+  `scripts/v2/task_prompts.py` (preserving `prompt_version: v2.1-no-poll`, copy
+  safety without `<`/`|`, and all existing budgets).
+- Add synthetic Phase 4 tests in `tests/test_phase4_editorial.py` covering
+  morning/evening Greek `Draft202012Validator` compile, byte pressure,
+  fail-closed overflow, ECB dates, legacy key-order invariance, tie-breaking,
+  spoof protection, quiet-day `@Coverage`/`@Exclude`, carries, aliases,
+  missing favourites and prompt budgets.
+- Add explainable pre-fetch ranking, topic/publisher diversification and
+  post-fetch excerpt reassessment in `scripts/v2/editorial_ranking.py`, gated
+  behind a reversible `ranking_policy` switch (`legacy` default, `phase3-v1`
+  requiring `discovery_policy='phase2-v1'`) in `scripts/v2/news_digest.py`,
+  `scripts/v2/prepare_run.py` and `scripts/v2/audit_news_packs.py`.
+- Unify the 24-request collection budget across both `news_led` and
+  non-`news_led` paths, protecting Cyprus emergencies, major global crises and
+  major technology disruptions while deferring sports transfer gossip,
+  checking independent `reporting_group` corroboration after wire collapse,
+  and recording private `ranking_report` / enriched `discovery_inventory`
+  without modifying `digest.md` or merging published `story_id` identities.
+- Add synthetic Phase 3 tests in `tests/test_phase3_ranking.py` covering
+  ports vs minor traffic, grid risk vs restored service, material diplomacy vs
+  routine follow-up, confirmed club news vs gossip, counterexamples, ties,
+  missing metadata, topic concentration, wire collapse and 24-read exhaustion.
+- Separate company mentions from financial catalysts under a reversible
+  `discovery_policy` switch (`legacy` default, `phase2-v1` opt-in/replay) in
+  `scripts/v2/financial_insights.py`, `scripts/v2/market_briefing.py`,
+  `scripts/v2/news_digest.py`, `scripts/v2/prepare_run.py` and
+  `scripts/v2/audit_news_packs.py`.
+- Extract official ECB policy announcements separately from current rate
+  observations in `scripts/v2/prefetch.py` (keeping `announcement_date`,
+  `effective_date` and `observation_date` distinct, with `lastNObservations=5`
+  fallback and private-pack storage only).
+- Refine Cyprus `LOCAL_TOPICS` (eliminating false positives on `τραπέζι` and
+  traffic-pole accidents, adding ports/shipping/strikes), detect wire
+  syndication pre- and post-fetch before confirmation independence checks,
+  tighten favourite club identity matching and add feed fallbacks in
+  `scripts/v2/news_digest.py`, `scripts/v2/sports_news.py` and
+  `templates/v2/prefetch-feeds.json`.
+- Add synthetic Phase 2 fixture and differential replay tests in
+  `tests/test_phase2_discovery.py`.
+- Extend `scripts/v2/audit_news_packs.py` for deterministic read-only offline
+  baseline replay across pack, digest, synthesis Markdown, published edition
+  and portal data, handling incomplete records without inferring missing data.
+- Capture bounded private `discovery_inventory` metadata in
+  `scripts/v2/news_digest.py` and `scripts/v2/prepare_run.py` for future runs
+  without changing `digest.md` or live selection/publication policy.
+- Add synthetic unit tests in `tests/test_baseline_replay.py` covering
+  identical repeated runs, incomplete records and bounded discovery capture.
+
 ## 2026-12-17
 
 - PR #66 cutover audit against 3dd96218. The sealed December 17 evening

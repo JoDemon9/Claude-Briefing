@@ -20,19 +20,35 @@ COMPANIES = {
 }
 SECURITY = (r'\b(?:hack\w*|ransomware|cyberattack\w*|malware|phishing|cyber attack\w*|data breach\w*|security breach\w*)\b'
             r'|κυβερνοεπιθεσ|χακαρ|παραβιασ\w*\s+(?:δεδομεν|συστηματ|ασφαλει|λογαριασμ)|κλοπη\w*\s+(?:δεδομεν|κρυπτο|ψηφιακ)')
+INCIDENT_EVIDENCE = (r'\b(?:breach\w*|ransomware|cyberattack\w*|cyber[- ]attack\w*|malware|phishing|hacked|hackers?|'
+                     r'exploit\w*|stolen|outage\w*)\b|κυβερνοεπιθεσ|χακαρ|'
+                     r'παραβιασ\w*\s+(?:δεδομεν|συστηματ|ασφαλει|λογαριασμ)|κλοπη\w*\s+(?:δεδομεν|κρυπτο|ψηφιακ)')
+ROUTINE_TECH_LAUNCH = r'\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|introduc(?:es|ed)|adds?|joins?|pact|feature|wallpaper|ai model|chatbot)\b'
 BUSINESS = r'\b(?:earnings|guidance|revenue|profit\w*|shares?|stocks?|antitrust|chips?|semiconductors?|outage\w*|cloud|artificial intelligence)\b|κερδ|μετοχ|εσοδ|τεχνητη νοημοσυνη'
+BUSINESS_CATALYST = (r'\b(?:earnings|quarterly results?|q[1-4]\b|guidance|outlook|revenue|profit\w*|loss(?:es)?|shares?|stocks?|'
+                     r'antitrust|ftc|sec\b|doj\b|fine[ds]?|settlement|capital raise|mergers?|acquisitions?|buyback|dividend|'
+                     r'chip exports?|semiconductor\w*|outage\w*|capex|capital expenditure)\b|κερδ|μετοχ|εσοδ|εξαγορ|προστιμ|καθοδηγ')
 
 
 def normalized(value):
     return ''.join(c for c in unicodedata.normalize('NFD', value.casefold()) if not unicodedata.combining(c))
 
 
-def topic(title, lane=None):
+def topic(title, lane=None, *, policy='legacy'):
     text = normalized(title)
     digital_incident=(re.search(r'\b(?:breach\w*|exploit\w*|stolen|theft)\b',text) and
                       re.search(r'\b(?:wallet\w*|exchange\w*|protocol\w*|blockchain|software|vulnerabilit\w*|defi|binance|crypto\w*|account\w*)\b',text))
-    if re.search(SECURITY, text) or digital_incident: return 'security'
-    if re.search(BUSINESS, text) or any(re.search(p, text) for p in COMPANIES.values()): return 'markets-tech'
+    if policy == 'legacy':
+        if re.search(SECURITY, text) or digital_incident: return 'security'
+        if re.search(BUSINESS, text) or any(re.search(p, text) for p in COMPANIES.values()): return 'markets-tech'
+        return lane if lane in ('finance', 'technology', 'security') else None
+    if digital_incident or (re.search(SECURITY, text) and (re.search(INCIDENT_EVIDENCE, text) or not re.search(ROUTINE_TECH_LAUNCH, text))):
+        return 'security'
+    if re.search(BUSINESS_CATALYST, text) and (any(re.search(p, text) for p in COMPANIES.values()) or
+                                               re.search(r'\b(?:earnings|guidance|revenue|profit\w*|shares?|stocks?|antitrust|semiconductor\w*|chip exports?)\b', text)):
+        return 'markets-tech'
+    if re.search(ROUTINE_TECH_LAUNCH, text) and not re.search(INCIDENT_EVIDENCE, text):
+        return 'technology'
     return lane if lane in ('finance', 'technology', 'security') else None
 
 
@@ -70,11 +86,17 @@ def alerts(quotes, at, *, rank_all=False):
     return sorted(result, key=lambda a:(not a['priority'], -a['score'], a['instrument']))
 
 
-def discovery_score(title, lane=None, market_alerts=()):
+def discovery_score(title, lane=None, market_alerts=(), *, policy='legacy'):
     text = normalized(title)
-    category = topic(title, lane)
-    score = 6 if category == 'security' else 3 if category else 0
-    if any(a['instrument'] in COMPANIES and re.search(COMPANIES[a['instrument']], text) for a in market_alerts):
+    category = topic(title, lane, policy=policy)
+    if policy == 'legacy':
+        score = 6 if category == 'security' else 3 if category else 0
+        if any(a['instrument'] in COMPANIES and re.search(COMPANIES[a['instrument']], text) for a in market_alerts):
+            score += 5
+        return score
+    score = 6 if category == 'security' else 3 if category in ('markets-tech', 'finance') else 1 if category == 'technology' else 0
+    if category in ('security', 'markets-tech', 'finance') and any(
+            a['instrument'] in COMPANIES and re.search(COMPANIES[a['instrument']], text) for a in market_alerts):
         score += 5
     return score
 

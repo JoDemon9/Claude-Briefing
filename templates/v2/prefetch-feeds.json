@@ -135,6 +135,18 @@
     "url": "https://www.theguardian.com/football/realmadrid/rss",
     "hosts": [
       "www.theguardian.com"
+    ],
+    "fallback_feeds": [
+      {
+        "publisher": "BBC",
+        "url": "https://feeds.bbci.co.uk/sport/football/european/rss.xml",
+        "title_filter": "real madrid|ρεαλ\\s+μαδρι",
+        "hosts": [
+          "feeds.bbci.co.uk",
+          "www.bbc.com",
+          "www.bbc.co.uk"
+        ]
+      }
     ]
   },
   {

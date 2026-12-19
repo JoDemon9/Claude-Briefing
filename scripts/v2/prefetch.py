@@ -1,6 +1,7 @@
 """Full instrument inventory and Limassol weather, without model inference."""
 import csv
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import importlib.util
 import io
 import json
@@ -8,6 +9,7 @@ import math
 from pathlib import Path
 import re
 from urllib.parse import quote
+from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
@@ -21,12 +23,17 @@ HTTP=module('prefetch_http')
 US=module('us_session')
 ALIASES={'eurusd':'EURUSD=X','brent':'BZ=F'}
 ECB={'ecb-deposit':'DFR','ecb-mro':'MRR_FR','ecb-mlf':'MLFR'}
+ECB_RSS='https://www.ecb.europa.eu/rss/press.html'
 EURIBOR={'euribor-3m':('2','3'), 'euribor-6m':('3','6'), 'euribor-12m':('4','12')}
 CSE='https://www.cse.com.cy/en-GB/regulated-market/market-indices/'
 CSE_FALLBACK='https://www.stockwatch.com.cy/en/stockexchange/cse'
 WEATHER='https://api.open-meteo.com/v1/forecast?latitude=34.68&longitude=33.04&current=temperature_2m,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=UTC&timeformat=unixtime&forecast_days=2'
 WEATHER_FALLBACK='https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=34.68&lon=33.04'
-HOSTS={'query1.finance.yahoo.com','data-api.ecb.europa.eu','www.euribor-rates.eu','www.cse.com.cy','www.stockwatch.com.cy','api.open-meteo.com','api.met.no'}
+HOSTS={'query1.finance.yahoo.com','data-api.ecb.europa.eu','www.ecb.europa.eu','www.euribor-rates.eu','www.cse.com.cy','www.stockwatch.com.cy','api.open-meteo.com','api.met.no'}
+
+
+def ecb_fallback_endpoint(instrument):
+    return 'https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.'+ECB[instrument]+'.LEV?lastNObservations=5&format=csvdata'
 
 
 def endpoint(instrument):
@@ -95,7 +102,11 @@ def parse_quote(item,row,at,diagnostics=None):
             return unavailable('transport: '+row.get('reason','unavailable'))
         if instrument in ECB:
             rows=list(csv.DictReader(io.StringIO(row['text'])))
-            point=rows[-1]; value=float(point['OBS_VALUE']); stamp=point['TIME_PERIOD']
+            retrieved_dt=datetime.fromisoformat(row['retrieved_at'].replace('Z','+00:00'))
+            limit_date=min(at,retrieved_dt).date().isoformat()
+            eligible=[r for r in rows if r.get('TIME_PERIOD') and r['TIME_PERIOD']<=limit_date]
+            point=max(eligible,key=lambda r:r['TIME_PERIOD']) if (len(rows)>1 and eligible) else (rows[0] if len(rows)>1 else rows[-1])
+            value=float(point['OBS_VALUE']); stamp=point['TIME_PERIOD']
             publisher='ECB Data Portal'; status='reference'
         elif instrument == 'cse' and row['url']==CSE_FALLBACK:
             text=BeautifulSoup(row['text'],'html.parser').get_text(' ',strip=True)
@@ -225,10 +236,113 @@ def weather(row,at):
     return result
 
 
-def collect(root,client,at):
+_EN_MONTHS={name:idx for idx,name in enumerate(
+    ('january','february','march','april','may','june','july','august','september','october','november','december'),1)}
+_EL_MONTHS={'ιανουαριου':1,'φεβρουαριου':2,'μαρτιου':3,'απριλιου':4,'μαιου':5,'μαϊου':5,
+            'ιουνιου':6,'ιουλιου':7,'αυγουστου':8,'σεπτεμβριου':9,'οκτωβριου':10,'νοεμβριου':11,'δεκεμβριου':12}
+
+
+def _extract_effective_date(text):
+    iso=re.search(r'(?:with effect from|effective(?: from)?|takes effect(?: on)?|applicable from)\s+(\d{4}-\d{2}-\d{2})\b',text,re.I)
+    if iso:
+        try:return datetime.strptime(iso[1],'%Y-%m-%d').date().isoformat()
+        except ValueError:return None
+    en=re.search(r'(?:with effect from|effective(?: from)?|takes effect(?: on)?|applicable from)\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\b',text,re.I)
+    if en and en[2].casefold() in _EN_MONTHS:
+        try:return datetime(int(en[3]),_EN_MONTHS[en[2].casefold()],int(en[1])).date().isoformat()
+        except ValueError:return None
+    el=re.search(r'(?:από(?:\s+τις)?|με\s+ισχύ(?:\s+από(?:\s+τις)?)?)\s+(\d{1,2})\s+([Α-Ωα-ωάέήίόύώΐΰ]+)\s+(\d{4})\b',text,re.I)
+    if el and el[2].casefold() in _EL_MONTHS:
+        try:return datetime(int(el[3]),_EL_MONTHS[el[2].casefold()],int(el[1])).date().isoformat()
+        except ValueError:return None
+    return None
+
+
+def _extract_announced_rates(text):
+    rates={}
+    facilities=(
+        ('ecb-deposit',r'deposit facility'),
+        ('ecb-mro',r'main refinancing operations?'),
+        ('ecb-mlf',r'marginal lending facility'),
+    )
+    for sentence in re.split(r'(?<!\d)\.|(?<=\d)\.(?!\d)|[;\n]+',text or ''):
+        found_facs=[]
+        for key,pat in facilities:
+            for m in re.finditer(pat,sentence,re.I):
+                found_facs.append((m.start(),m.end(),key))
+        found_facs.sort()
+        if not found_facs:
+            continue
+        pcts=[(m.start(),float(m[1].replace(',','.'))) for m in re.finditer(r'(\d+(?:[.,]\d+)?)\s*%',sentence)]
+        if not pcts:
+            continue
+        # Parallel list: "...deposit facility, main refinancing operations and marginal lending facility... 2.00%, 2.15% and 2.40%".
+        if len(found_facs)>1 and len(pcts)>=len(found_facs) and pcts[0][0]>found_facs[-1][1]:
+            for (_,_,key),(_,val) in zip(found_facs,pcts):
+                rates.setdefault(key,val)
+            continue
+        for idx,(start,end,key) in enumerate(found_facs):
+            next_start=found_facs[idx+1][0] if idx+1<len(found_facs) else len(sentence)
+            val=next((v for p,v in pcts if end<=p<next_start),None)
+            if val is not None:
+                rates.setdefault(key,val)
+    return rates
+
+
+def parse_ecb_announcements(row,at):
+    """Extract official ECB rate announcements without altering today's observed rate."""
+    if row.get('status')!='available' or not row.get('text'):
+        return []
+    try:
+        retrieved=datetime.fromisoformat(row['retrieved_at'].replace('Z','+00:00'))
+        if not retrieved.tzinfo or retrieved>at:
+            return []
+        doc=ET.fromstring(row['text'].lstrip())
+    except (ValueError,KeyError,TypeError,ET.ParseError):
+        return []
+    at_brussels=at.astimezone(ZoneInfo('Europe/Brussels')).date().isoformat()
+    announcements=[]
+    for item in list(doc.findall('.//item'))+list(doc.findall('.//{http://www.w3.org/2005/Atom}entry')):
+        def field(names):
+            return next((e.text for e in item if e.tag.rsplit('}',1)[-1] in names and e.text),'')
+        title=' '.join(BeautifulSoup(field(('title',)),'html.parser').get_text(' ',strip=True).split())
+        desc=' '.join(BeautifulSoup(field(('description','summary','content')),'html.parser').get_text(' ',strip=True).split())
+        link=(field(('link',)) or next((e.get('href') for e in item if e.tag.endswith('link') and e.get('href')),'')).strip()
+        if not HTTP.safe(link,{'www.ecb.europa.eu'}):
+            continue
+        raw_date=field(('pubDate','published','date','updated'))
+        pub_dt=None
+        try:
+            pub_dt=datetime.fromisoformat(raw_date.replace('Z','+00:00'))
+        except (ValueError,AttributeError):
+            try:pub_dt=parsedate_to_datetime(raw_date)
+            except (ValueError,TypeError,AttributeError):pub_dt=None
+        if not pub_dt or not pub_dt.tzinfo or pub_dt>at or pub_dt>retrieved:
+            continue
+        combined=f'{title}. {desc}'
+        if not re.search(r'\b(?:governing council|monetary policy|key ecb interest rates?|deposit facility|main refinancing|marginal lending)\b|επιτοκι.*εκτ|εκτ.*επιτοκι',combined,re.I):
+            continue
+        announcement_date=pub_dt.astimezone(ZoneInfo('Europe/Brussels')).date().isoformat()
+        effective_date=_extract_effective_date(combined)
+        status=('pending_effective' if effective_date and effective_date>at_brussels
+                else 'effective' if effective_date else 'effective_date_unknown')
+        announcements.append({
+            'title':title[:240],
+            'url':link,
+            'announcement_date':announcement_date,
+            'effective_date':effective_date,
+            'status':status,
+            'announced_rates':_extract_announced_rates(combined),
+            'source':HTTP.source('European Central Bank',link,row['retrieved_at'],pub_dt.astimezone(timezone.utc).isoformat(),kind='primary'),
+        })
+    return announcements
+
+
+def collect(root,client,at,*,discovery_policy='legacy'):
     inventory=json.loads((Path(root)/'templates/v2/market-instruments.json').read_text(encoding='utf-8'))
     urls=[endpoint(q['instrument']) for q in inventory]
-    rows=client.many(urls+[WEATHER])
+    extra=[ECB_RSS] if discovery_policy!='legacy' else []
+    rows=client.many(urls+[WEATHER]+extra)
     diagnostics={}
     quotes=[]
     for item in inventory:
@@ -239,15 +353,22 @@ def collect(root,client,at):
         if q['instrument']=='cse' and q['status']=='unavailable':
             fallback=client.get(CSE_FALLBACK)
             quotes[index]=parse_quote(inventory[index],fallback,max(at,datetime.fromisoformat(fallback.get('retrieved_at',at.isoformat()))),diagnostics)
+        elif discovery_policy!='legacy' and q['instrument'] in ECB and q['status']=='unavailable':
+            fallback=client.get(ecb_fallback_endpoint(q['instrument']))
+            quotes[index]=parse_quote(inventory[index],fallback,max(at,datetime.fromisoformat(fallback.get('retrieved_at',at.isoformat()))),diagnostics)
     forecast=weather(rows[WEATHER],max(at,datetime.fromisoformat(rows[WEATHER].get('retrieved_at',at.isoformat()))))
     if forecast['status']=='unavailable':
         forecast=met_weather(client.get(WEATHER_FALLBACK),at)
     context_at=max([at]+[datetime.fromisoformat(r['retrieved_at']) for r in rows.values() if r.get('retrieved_at')])
     failures={q['instrument']:diagnostics.get(q['instrument'],'invalid_provider_data')
               for q in quotes if q['status']=='unavailable'}
-    return {'markets':quotes,'weather':forecast,'market_failures':failures,
+    result={'markets':quotes,'weather':forecast,'market_failures':failures,
             'market_context':module('financial_insights').context(inventory,rows,context_at,endpoint),
             'availability':{q['instrument']:q['status'] for q in quotes}}
+    if discovery_policy!='legacy':
+        ecb_row=rows.get(ECB_RSS,{})
+        result['ecb_announcements']=parse_ecb_announcements(ecb_row,context_at)
+    return result
 
 
 def met_weather(row,at):
