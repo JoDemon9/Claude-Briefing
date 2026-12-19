@@ -1,0 +1,80 @@
+{
+  "analysis_sources": [
+    "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+  ],
+  "baseline_origin": {
+    "edition_id": "2026-12-19-morning",
+    "fingerprint": "6341f3af8867e8d835f003b68bd98ef05f1843033d08daa3987e3880d961169d"
+  },
+  "category": "Διεθνή",
+  "change_status": "UNCHANGED",
+  "daily": {
+    "events": [],
+    "priority": 1,
+    "section": "world"
+  },
+  "driver_tags": [
+    "energy",
+    "oil",
+    "gulf",
+    "trade"
+  ],
+  "edition_id": "2026-12-19-evening",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Εβδομαδιαία άνοδος άνω του 5% στο πετρέλαιο μετά τις επιθέσεις σε δεξαμενόπλοια",
+  "id": "gulf-tanker-attacks-oil",
+  "image": {
+    "alt": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+    "attribution": "CNBC",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+    "original_url": "https://image.cnbcfm.com/api/v1/image/108574147-1797583513829-gettyimages-2309401011-AFP_E2KP3HB.jpeg?v=1797583562&w=1200&h=675",
+    "retrieved_at": "2026-12-19T04:22:05.691732+00:00",
+    "source_review": {
+      "checked_at": "2026-12-19T04:22:05.691732+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "e0585893a0e0f8f0",
+      "rights_basis": "publisher-attribution",
+      "sha256": "dd3c6a6729ede3b7eaa8a381cb56b660a68ceff28ef785d7b3ff91fefce0945e"
+    },
+    "source_url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+    "url": "assets/editorial/source/dd3c6a6729ede3b7eaa8a381cb56b660a68ceff28ef785d7b3ff91fefce0945e.webp"
+  },
+  "mechanics_and_incentives": "Οι τιμές μπορούν να ενσωματώσουν τον κίνδυνο καθυστερήσεων πριν μειωθούν πράγματι οι παραδόσεις.",
+  "published_at": "2026-12-19T05:36:36.009338+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "scenarios": {
+    "alternative_case": "Επιβεβαιωμένες καθυστερήσεις ή ακυρώσεις θα έδειχναν πραγματική διαταραχή.",
+    "base_case": "Αν οι παραδόσεις συνεχιστούν κανονικά, η άνοδος μπορεί να αντανακλά κυρίως την αβεβαιότητα.",
+    "watch_next": "Αν θα καταγραφούν καθυστερήσεις ή μείωση στις παραδόσεις."
+  },
+  "second_order_effects": "Οι επιχειρήσεις που αγοράζουν ή μεταφέρουν καύσιμα έχουν λόγο να παρακολουθούν το κόστος. Η άνοδος δεν αρκεί για να ποσοτικοποιηθεί τυχόν απώλεια προσφοράς.",
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Οι τιμές του πετρελαίου κινήθηκαν μεικτά την Παρασκευή, αλλά κατέγραψαν εβδομαδιαία άνοδο άνω του 5%, σύμφωνα με το CNBC. Το δημοσίευμα συνδέει την άνοδο με ανησυχίες για την προσφορά από τον Περσικό Κόλπο μετά από επιθέσεις σε δεξαμενόπλοια."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-18T09:54:53+00:00",
+      "publisher": "CNBC",
+      "reporting_group": "CNBC",
+      "retrieved_at": "2026-12-19T04:21:58.420479+00:00",
+      "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
+  "story_identity": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
+  "summary": "Οι τιμές του πετρελαίου κινήθηκαν μεικτά την Παρασκευή, αλλά κατέγραψαν εβδομαδιαία άνοδο άνω του 5%, σύμφωνα με το CNBC. Το δημοσίευμα συνδέει την άνοδο με ανησυχίες για την προσφορά από τον Περσικό Κόλπο μετά από επιθέσεις σε δεξαμενόπλοια.",
+  "updated_at": "2026-12-19T05:36:36.009338+00:00",
+  "url": "articles/2026-12-19-evening/gulf-tanker-attacks-oil.html"
+}
