@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-19.html",
       "published_at": "2026-12-19T05:36:36.009338+00:00"
+    },
+    {
+      "id": "2026-12-19-evening",
+      "type": "evening",
+      "url": "evening/2026-12-19.html",
+      "published_at": "2026-12-19T19:06:52.335708+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
+  "lead_story_id": "report-d296f123f311f698",
   "stories": [
     {
       "story_id": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
@@ -28,13 +33,40 @@
           "article_id": "gulf-tanker-attacks-oil",
           "source_story_id": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
           "url": "articles/2026-12-19-morning/gulf-tanker-attacks-oil.html"
+        },
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "gulf-tanker-attacks-oil",
+          "source_story_id": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
+          "url": "articles/2026-12-19-evening/gulf-tanker-attacks-oil.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-19-morning",
+        "edition_id": "2026-12-19-evening",
         "article_id": "gulf-tanker-attacks-oil",
         "source_story_id": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
-        "url": "articles/2026-12-19-morning/gulf-tanker-attacks-oil.html"
+        "url": "articles/2026-12-19-evening/gulf-tanker-attacks-oil.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "report-d296f123f311f698",
+      "first_seen_at": "2026-12-19T19:06:52.335708+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "report-d296f123f311f698",
+          "source_story_id": "report-d296f123f311f698",
+          "url": "articles/2026-12-19-evening/report-d296f123f311f698.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-d296f123f311f698",
+        "source_story_id": "report-d296f123f311f698",
+        "url": "articles/2026-12-19-evening/report-d296f123f311f698.html"
       },
       "section": "world",
       "priority": 1
@@ -49,13 +81,40 @@
           "article_id": "paraguay-flood-displacement",
           "source_story_id": "paraguay-el-nino-flood-displacement-2026-12-18",
           "url": "articles/2026-12-19-morning/paraguay-flood-displacement.html"
+        },
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "paraguay-flood-displacement",
+          "source_story_id": "paraguay-el-nino-flood-displacement-2026-12-18",
+          "url": "articles/2026-12-19-evening/paraguay-flood-displacement.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-19-morning",
+        "edition_id": "2026-12-19-evening",
         "article_id": "paraguay-flood-displacement",
         "source_story_id": "paraguay-el-nino-flood-displacement-2026-12-18",
-        "url": "articles/2026-12-19-morning/paraguay-flood-displacement.html"
+        "url": "articles/2026-12-19-evening/paraguay-flood-displacement.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "report-64173852d5ae617c",
+      "first_seen_at": "2026-12-19T19:06:52.335708+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "report-64173852d5ae617c",
+          "source_story_id": "report-64173852d5ae617c",
+          "url": "articles/2026-12-19-evening/report-64173852d5ae617c.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-64173852d5ae617c",
+        "source_story_id": "report-64173852d5ae617c",
+        "url": "articles/2026-12-19-evening/report-64173852d5ae617c.html"
       },
       "section": "world",
       "priority": 2
@@ -80,6 +139,48 @@
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "report-209c8ecfcdc6cc03",
+      "first_seen_at": "2026-12-19T19:06:52.335708+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "report-209c8ecfcdc6cc03",
+          "source_story_id": "report-209c8ecfcdc6cc03",
+          "url": "articles/2026-12-19-evening/report-209c8ecfcdc6cc03.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-209c8ecfcdc6cc03",
+        "source_story_id": "report-209c8ecfcdc6cc03",
+        "url": "articles/2026-12-19-evening/report-209c8ecfcdc6cc03.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "report-b3d230c78686d923",
+      "first_seen_at": "2026-12-19T19:06:52.335708+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "report-b3d230c78686d923",
+          "source_story_id": "report-b3d230c78686d923",
+          "url": "articles/2026-12-19-evening/report-b3d230c78686d923.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-b3d230c78686d923",
+        "source_story_id": "report-b3d230c78686d923",
+        "url": "articles/2026-12-19-evening/report-b3d230c78686d923.html"
+      },
+      "section": "cyprus",
+      "priority": 4
     },
     {
       "story_id": "us-cuba-sanctions-designations-2026-12-18",
@@ -124,6 +225,27 @@
       "priority": 5
     },
     {
+      "story_id": "report-40a11e2a137a9eb7",
+      "first_seen_at": "2026-12-19T19:06:52.335708+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "report-40a11e2a137a9eb7",
+          "source_story_id": "report-40a11e2a137a9eb7",
+          "url": "articles/2026-12-19-evening/report-40a11e2a137a9eb7.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-40a11e2a137a9eb7",
+        "source_story_id": "report-40a11e2a137a9eb7",
+        "url": "articles/2026-12-19-evening/report-40a11e2a137a9eb7.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
       "story_id": "northern-cyprus-rolling-power-cuts-2026-12-18",
       "first_seen_at": "2026-12-19T05:36:36.009338+00:00",
       "last_substantive_at": null,
@@ -133,13 +255,40 @@
           "article_id": "northern-cyprus-rolling-power-cuts",
           "source_story_id": "northern-cyprus-rolling-power-cuts-2026-12-18",
           "url": "articles/2026-12-19-morning/northern-cyprus-rolling-power-cuts.html"
+        },
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "northern-cyprus-rolling-power-cuts",
+          "source_story_id": "northern-cyprus-rolling-power-cuts-2026-12-18",
+          "url": "articles/2026-12-19-evening/northern-cyprus-rolling-power-cuts.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-19-morning",
+        "edition_id": "2026-12-19-evening",
         "article_id": "northern-cyprus-rolling-power-cuts",
         "source_story_id": "northern-cyprus-rolling-power-cuts-2026-12-18",
-        "url": "articles/2026-12-19-morning/northern-cyprus-rolling-power-cuts.html"
+        "url": "articles/2026-12-19-evening/northern-cyprus-rolling-power-cuts.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "report-1e96a8f0abaec60f",
+      "first_seen_at": "2026-12-19T19:06:52.335708+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "report-1e96a8f0abaec60f",
+          "source_story_id": "report-1e96a8f0abaec60f",
+          "url": "articles/2026-12-19-evening/report-1e96a8f0abaec60f.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-1e96a8f0abaec60f",
+        "source_story_id": "report-1e96a8f0abaec60f",
+        "url": "articles/2026-12-19-evening/report-1e96a8f0abaec60f.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,13 +303,19 @@
           "article_id": "vasiliko-cera-court-proceedings",
           "source_story_id": "cyprus-vasiliko-cera-administrative-court-proceedings-2026-12-18",
           "url": "articles/2026-12-19-morning/vasiliko-cera-court-proceedings.html"
+        },
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "vasiliko-cera-court-proceedings",
+          "source_story_id": "cyprus-vasiliko-cera-administrative-court-proceedings-2026-12-18",
+          "url": "articles/2026-12-19-evening/vasiliko-cera-court-proceedings.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-19-morning",
+        "edition_id": "2026-12-19-evening",
         "article_id": "vasiliko-cera-court-proceedings",
         "source_story_id": "cyprus-vasiliko-cera-administrative-court-proceedings-2026-12-18",
-        "url": "articles/2026-12-19-morning/vasiliko-cera-court-proceedings.html"
+        "url": "articles/2026-12-19-evening/vasiliko-cera-court-proceedings.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -238,13 +393,19 @@
           "article_id": "bath-newcastle-rugby-win",
           "source_story_id": "bath-newcastle-prem-rugby-away-victory-2026-12-18",
           "url": "articles/2026-12-19-morning/bath-newcastle-rugby-win.html"
+        },
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "bath-newcastle-rugby-win",
+          "source_story_id": "bath-newcastle-prem-rugby-away-victory-2026-12-18",
+          "url": "articles/2026-12-19-evening/bath-newcastle-rugby-win.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-19-morning",
+        "edition_id": "2026-12-19-evening",
         "article_id": "bath-newcastle-rugby-win",
         "source_story_id": "bath-newcastle-prem-rugby-away-victory-2026-12-18",
-        "url": "articles/2026-12-19-morning/bath-newcastle-rugby-win.html"
+        "url": "articles/2026-12-19-evening/bath-newcastle-rugby-win.html"
       },
       "section": "sports",
       "priority": 11
@@ -259,13 +420,19 @@
           "article_id": "bayern-werder-home-win",
           "source_story_id": "bayern-werder-bundesliga-year-end-home-win-2026-12-18",
           "url": "articles/2026-12-19-morning/bayern-werder-home-win.html"
+        },
+        {
+          "edition_id": "2026-12-19-evening",
+          "article_id": "bayern-werder-home-win",
+          "source_story_id": "bayern-werder-bundesliga-year-end-home-win-2026-12-18",
+          "url": "articles/2026-12-19-evening/bayern-werder-home-win.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-19-morning",
+        "edition_id": "2026-12-19-evening",
         "article_id": "bayern-werder-home-win",
         "source_story_id": "bayern-werder-bundesliga-year-end-home-win-2026-12-18",
-        "url": "articles/2026-12-19-morning/bayern-werder-home-win.html"
+        "url": "articles/2026-12-19-evening/bayern-werder-home-win.html"
       },
       "section": "sports",
       "priority": 12
@@ -438,6 +605,174 @@
         "article_id": "northern-cyprus-rolling-power-cuts",
         "source_story_id": "northern-cyprus-rolling-power-cuts-2026-12-18",
         "url": "articles/2026-12-19-morning/northern-cyprus-rolling-power-cuts.html"
+      }
+    },
+    {
+      "id": "181c5c1524d1d28004375f4e9e3c66eae04a9af4b056716ce54c85eaa231b232",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-209c8ecfcdc6cc03",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-209c8ecfcdc6cc03",
+        "source_story_id": "report-209c8ecfcdc6cc03",
+        "url": "articles/2026-12-19-evening/report-209c8ecfcdc6cc03.html"
+      }
+    },
+    {
+      "id": "3912e9cf3a8e14cb5fd0eb376186ded32597c771d3a11a98b7451fc4695e4570",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-vasiliko-cera-administrative-court-proceedings-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "vasiliko-cera-court-proceedings",
+        "source_story_id": "cyprus-vasiliko-cera-administrative-court-proceedings-2026-12-18",
+        "url": "articles/2026-12-19-evening/vasiliko-cera-court-proceedings.html"
+      }
+    },
+    {
+      "id": "56189846b74188eefe41b3fbdf79f529e75786128ffe505fc9d2267f9c5793a5",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-64173852d5ae617c",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-64173852d5ae617c",
+        "source_story_id": "report-64173852d5ae617c",
+        "url": "articles/2026-12-19-evening/report-64173852d5ae617c.html"
+      }
+    },
+    {
+      "id": "607ada8e7bd0045d4828c43ef67ce13885d5a3c3dcdaeec53f4652fcc29589a6",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "bath-newcastle-prem-rugby-away-victory-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "bath-newcastle-rugby-win",
+        "source_story_id": "bath-newcastle-prem-rugby-away-victory-2026-12-18",
+        "url": "articles/2026-12-19-evening/bath-newcastle-rugby-win.html"
+      }
+    },
+    {
+      "id": "857316324ae4c5892b16475522229bfccdc8d647aab667196581b31b9dde772e",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "northern-cyprus-rolling-power-cuts-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "northern-cyprus-rolling-power-cuts",
+        "source_story_id": "northern-cyprus-rolling-power-cuts-2026-12-18",
+        "url": "articles/2026-12-19-evening/northern-cyprus-rolling-power-cuts.html"
+      }
+    },
+    {
+      "id": "8d81e99c79ae8b48b5b2ca31b7547a491032b5f763c24580ca75fd17d5eb5a5f",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "gulf-tanker-attacks-oil",
+        "source_story_id": "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
+        "url": "articles/2026-12-19-evening/gulf-tanker-attacks-oil.html"
+      }
+    },
+    {
+      "id": "a6519ae0d5bc3bf709d6b9013dfdb9aaf5e83357b94060977380bb0825fbe897",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "bayern-werder-bundesliga-year-end-home-win-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "bayern-werder-home-win",
+        "source_story_id": "bayern-werder-bundesliga-year-end-home-win-2026-12-18",
+        "url": "articles/2026-12-19-evening/bayern-werder-home-win.html"
+      }
+    },
+    {
+      "id": "c7081782571d0a78308a44b33604e7b9090f94c4ad0e15331d7029a869ace5ae",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-b3d230c78686d923",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-b3d230c78686d923",
+        "source_story_id": "report-b3d230c78686d923",
+        "url": "articles/2026-12-19-evening/report-b3d230c78686d923.html"
+      }
+    },
+    {
+      "id": "e8e71a4b26fe4b26b38b29c771ca70571c3b82ad380bc6e0eac6e3f5a5ba6800",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "paraguay-el-nino-flood-displacement-2026-12-18",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "paraguay-flood-displacement",
+        "source_story_id": "paraguay-el-nino-flood-displacement-2026-12-18",
+        "url": "articles/2026-12-19-evening/paraguay-flood-displacement.html"
+      }
+    },
+    {
+      "id": "f241db93bf5ee19c023f48aa7de039d01005bad62dcdb3222c8724a2cc2c00aa",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-d296f123f311f698",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-d296f123f311f698",
+        "source_story_id": "report-d296f123f311f698",
+        "url": "articles/2026-12-19-evening/report-d296f123f311f698.html"
+      }
+    },
+    {
+      "id": "f532449746e9f3e18b4be1f0f2fe230d4c79bb8e89ce912d116d96f0cec77318",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-40a11e2a137a9eb7",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-40a11e2a137a9eb7",
+        "source_story_id": "report-40a11e2a137a9eb7",
+        "url": "articles/2026-12-19-evening/report-40a11e2a137a9eb7.html"
+      }
+    },
+    {
+      "id": "f7fab80fb202467acd0c8855752d7051024a21caae91649f07b4dd3d0399d31d",
+      "kind": "provenance",
+      "at": "2026-12-19T19:06:52.335708+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-1e96a8f0abaec60f",
+      "origin": {
+        "edition_id": "2026-12-19-evening",
+        "article_id": "report-1e96a8f0abaec60f",
+        "source_story_id": "report-1e96a8f0abaec60f",
+        "url": "articles/2026-12-19-evening/report-1e96a8f0abaec60f.html"
       }
     }
   ],
@@ -647,16 +982,21 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Οι επιθέσεις σε δεξαμενόπλοια αναζωπύρωσαν τις ανησυχίες για τον εφοδιασμό από τον Περσικό Κόλπο. Το πετρέλαιο έκλεισε την εβδομάδα με άνοδο άνω του 5%, σύμφωνα με το CNBC, αλλά η κίνηση δεν δείχνει πόση προσφορά χάθηκε. Στην Παραγουάη, οι πλημμύρες έχουν εκτοπίσει πάνω από 30.000 νοικοκυριά. Η επόμενη καταμέτρηση όσων παραμένουν εκτός κατοικίας θα δείξει το μέγεθος των αναγκών στέγασης.",
+        "text": "Αφθώδης πυρετός: Οικονομική στήριξη στους πληγέντες –Η προθεσμία για δηλώσεις",
         "story_ids": [
-          "gulf-tanker-attacks-weekly-oil-gains-2026-12-18",
-          "paraguay-el-nino-flood-displacement-2026-12-18"
+          "report-b3d230c78686d923"
+        ]
+      },
+      {
+        "text": "Ukraine charges man over Kyiv car bomb that killed military commander",
+        "story_ids": [
+          "report-d296f123f311f698"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-19T05:39:34.445978+00:00",
-  "updated_at": "2026-12-19T05:39:34.445978+00:00",
-  "input_sha256": "b01f77943eb3f6fa400a0ca36277eb711dcff80f64894d830a9fb1fce488315b"
+  "updated_at": "2026-12-19T19:09:48.924807+00:00",
+  "input_sha256": "de749abdfece3bb4a3d1505dbff882a3694b8956bcd94a28bb30da620e7663ab"
 }
