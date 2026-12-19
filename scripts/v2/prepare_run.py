@@ -75,6 +75,10 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None,discovery_p
         pack_body['discovery_policy']=policy
     if rpolicy!='legacy':
         pack_body['ranking_policy']=rpolicy
+        if os.environ.get('ORACLE_EXCERPT_POLICY','facts-v1') == 'facts-v1':
+            pack_body['excerpt_policy']='facts-v1'
+        elif os.environ.get('ORACLE_EXCERPT_POLICY') != 'legacy':
+            raise ValueError('Unknown excerpt policy')
         if 'ranking_report' in news:
             pack_body['ranking_report']=news['ranking_report']
     pack=module('research_pack').seal(pack_body)

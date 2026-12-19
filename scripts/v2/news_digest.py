@@ -57,6 +57,51 @@ def sports_lane(title, fallback='other', *, policy='legacy'):
     return fallback
 
 
+def fact_excerpt(value, title, limit):
+    """Rank verbatim passages. A headline is a search hint, never a source."""
+    headline = normalized(title)
+    tokens = words(headline)
+    figures = set(re.findall(r'\d+(?:[.,]\d+)*', headline))
+    units = []
+    for paragraph in re.split(r'\n|\[…\]', value):
+        for raw in re.split(r'(?<=[.!?])(?<!\bMr\.)(?<!\bDr\.)(?<!\bκ\.)(?<!\bεκ\.)(?<!\bNo\.)\s+', paragraph):
+            part = raw.strip()
+            if not part or (units and part == units[-1]):
+                continue
+            text = normalized(part)
+            if re.match(r'^(?:read more:|watch highlights as$|this video can ?not be played|there was an error|available to uk users only|διαβαστε επισησ)', text):
+                continue
+            units.append(part)
+    def score(i):
+        text = normalized(units[i])
+        nums = set(re.findall(r'\d+(?:[.,]\d+)*', text))
+        overlap = len(tokens & words(text))
+        points = min(overlap, 6)*5 + 25*bool(nums & figures) + 6*bool(nums)
+        if re.search(r'€|\$|%|million|billion|εκατομμυρ|δισεκατομμυρ|ευρω|προθεσμ|deadline|eligible|δικαιουχ', text):
+            points += 10
+        if re.search(r'\b(?:denies|denied|unconfirmed|not confirmed|remains unclear|no evidence|δεν επιβεβαι\w*|διαψευδ\w*|υπο την προυποθεση)\b', text):
+            points += 24
+        if re.search(r'\b(?:because|due to|says|said|wants to|target|expected|guidance|στοχοσ|δηλωσε|επειδη|λογω|εκτιμα|αναμενεται)\b', text):
+            points += 9
+        if nums and re.search(r'στοχοσ|προθεσμ|deadline|target|effective from|σε ισχυ', text):
+            points += 18
+        if re.search(r'\b(?:home|away) (?:win|record|total|victory|defeat)|(?:εντοσ|εκτοσ) εδρασ', text):
+            points += 16
+        if len(text) >= 40:
+            points += max(0, 9-i*2)
+        return points, -i
+    chosen = []
+    remaining = limit
+    for i in sorted(range(len(units)), key=score, reverse=True):
+        cost = len(units[i]) + (5 if chosen else 0)
+        if cost <= remaining and (len(units[i]) >= 35 or score(i)[0] >= 10):
+            chosen.append(i)
+            remaining -= cost
+    if not chosen:
+        return excerpt(units[max(range(len(units)), key=score)] if units else value, limit)
+    return '\n[…]\n'.join(units[i] for i in sorted(chosen))
+
+
 def focused_excerpt(value, title, limit):
     """Select intact paragraphs in source order, including decisive facts after the intro."""
     if len(value)<=limit:return value

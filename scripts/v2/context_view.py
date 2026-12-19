@@ -26,6 +26,7 @@ def synthesis(pack,max_bytes=48000):
     financial=pack.get('financial_policy')=='news-insights-v1'
     preflight=pack.get('authoring_preflight')=='scope-and-length-v1'
     phase3=pack.get('ranking_policy')=='phase3-v1'
+    facts=phase3 and pack.get('excerpt_policy')=='facts-v1'
     evidence_first=modern and (pack.get('projection_policy')=='evidence-first-v1' or phase3)
     routine_sources={}
     def source_ref(source):
@@ -105,6 +106,8 @@ def synthesis(pack,max_bytes=48000):
             'Phase 4 editorial check (within the single pass): ranking hints are deterministic triage only, never verdicts or story identity; keep independent 0–10 evaluation. Compare the strongest omitted readable candidate against the weakest selected one before finalising; use allowed searches only for qualifying gaps. Never treat a headline as evidence.',
             'Reward concrete changes, affected readers, verified numbers/qualifications and the next observable test. Avoid duplicate World and Finance treatments without distinct insight. Loan illustrations require stated assumptions; actions require eligibility and dates; local stories require genuine Cyprus relevance. Honour favourite sports, verified results and meaningful match preparation over gossip; avoid filler. Evening focuses on material changes since morning.'
         ]
+    if facts:
+        lines.insert(-1,'Check each headline against its excerpt. Preserve amounts, units, dates, uncertainty and current totals. Never infer home/away from team order. Explain a supported consequence or omit filler. Review favourite evidence before optional sports. Use permitted gap checks for decisive missing facts only.')
     for story in pack.get('baseline_stories',[]):
         view={k:v for k,v in story.items() if k!='identity' or v!=story.get('story_id')}
         view['finding']=short(story.get('finding',''),100 if financial else 160 if modern else 240)
@@ -268,13 +271,14 @@ def synthesis(pack,max_bytes=48000):
             for c in ordered if c['section']=='sports' and usable(c)
         }
         missing_favs=[lane for lane in ('omonoia','manutd','realmadrid','formula1') if lane not in present_favs]
+    passage=news.fact_excerpt if facts else news.focused_excerpt
     def evidence_line(e,limit):
         if financial:
             return encoded(dict(id=e['id'],access=e['access'],source={k:e['source'].get(k) for k in
                 ('publisher','reporting_group','published_at','retrieved_at')},
-                excerpt=news.focused_excerpt(e['excerpt'],e.get('title',''),limit)))
+                excerpt=passage(e['excerpt'],e.get('title',''),limit)))
         return encoded(dict(id=e['id'],access=e['access'],source=e['source'],sports_lane=e.get('sports_lane'),
-                             excerpt=news.focused_excerpt(e['excerpt'],e.get('title',''),limit),
+                             excerpt=passage(e['excerpt'],e.get('title',''),limit),
                              excerpt_scope='selected source passages in original order; […] marks omissions; not the whole article'))
     def primary_blocks(lead_limit,secondary_limit):
         seen=set();blocks=[]
@@ -376,9 +380,11 @@ def synthesis(pack,max_bytes=48000):
     else:
         blocks,secondary_limit=plan
     included=[]
+    positions=[]
     for candidate,block in zip(ordered,blocks):
         if fits(block):
             lines.extend(block);included.append(candidate)
+            positions.append(len(lines)-1)
     # Only now spend spare space on additional publishers for an included story.
     for c in included:
         for e in usable(c)[1:]:
@@ -396,6 +402,26 @@ def synthesis(pack,max_bytes=48000):
             lines.append('Evidence shortfall '+desk+': '+encoded({'target':4,'visible':coverage[desk],
                 'rejections':reasons,'details':'Candidate IDs/reasons above; URL-level collection exclusions remain in sealed metrics.pipeline.'}))
     lines.append(f'Omitted candidate clusters due to input byte cap: {omitted}. Feed-only candidates listed in the inventory are discovery, unavailable for claims; never launch a broad collection loop.')
+    if facts:
+        # Spend only actual remaining bytes, after corroboration and diagnostics.
+        spare=max_bytes-len(('\n'.join(lines)+'\n').encode())
+        for target in (440, 600):
+            for c,pos in zip(included,positions):
+                if spare < 1:
+                    break
+                old=json.loads(lines[pos])['excerpt']
+                if len(old)>=target:
+                    continue
+                extra=evidence_line(usable(c)[0],target)
+                expanded=json.loads(extra)['excerpt']
+                added=' '.join(part for part in expanded.split('\n[…]\n') if part not in old)
+                if not re.search(r'€|\$|%|million|billion|εκατομμυρ|deadline|eligible|στόχος|προθεσμ|'
+                                 r'\b20\d\d\b|away|home win|denied|not confirmed|διαψεύ|δεν επιβεβαι',added,re.I):
+                    continue
+                delta=len(extra.encode())-len(lines[pos].encode())
+                if 0<delta<=spare and all(part in expanded for part in old.split('\n[…]\n')):
+                    lines[pos]=extra
+                    spare-=delta
     text='\n'.join(lines)+'\n'
     if len(text.encode('utf-8'))>max_bytes:
         raise ValueError('Baseline/routine digest exceeds single-read budget')

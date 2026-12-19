@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-20
+
+- Phase 7 adds facts-v1 to new ranked packs in prepare_run.py. news_digest.py
+  and context_view.py select source sentences ahead of bylines and use spare
+  bytes for figures and qualifications. Existing seals retain the old format.
+  editorial_ranking.py recognises local water supply, recalls, support and
+  growth signals. Updated BRIEFING_SPEC.md and added test_phase7_facts.py.
+  61 targeted tests passed. Thirteen offline projections stayed within 48,000
+  bytes without losing visible IDs. Editorial judgment remains necessary.
+
 ## 2026-12-19
 
 - Phase 6 preparation records both active policies in sealed packs. Distinguish
