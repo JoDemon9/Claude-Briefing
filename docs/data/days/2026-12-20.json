@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-20.html",
       "published_at": "2026-12-20T05:34:04.140669+00:00"
+    },
+    {
+      "id": "2026-12-20-evening",
+      "type": "evening",
+      "url": "evening/2026-12-20.html",
+      "published_at": "2026-12-20T17:37:21.612915+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "gaza-flooding-displaced-families-2026-12-19",
+  "lead_story_id": "sudan-nyala-drone-strike-2026-12-20",
   "stories": [
     {
       "story_id": "gaza-flooding-displaced-families-2026-12-19",
@@ -28,13 +33,40 @@
           "article_id": "gaza-flooding-displacement",
           "source_story_id": "gaza-flooding-displaced-families-2026-12-19",
           "url": "articles/2026-12-20-morning/gaza-flooding-displacement.html"
+        },
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "gaza-flooding-displacement",
+          "source_story_id": "gaza-flooding-displaced-families-2026-12-19",
+          "url": "articles/2026-12-20-evening/gaza-flooding-displacement.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-20-morning",
+        "edition_id": "2026-12-20-evening",
         "article_id": "gaza-flooding-displacement",
         "source_story_id": "gaza-flooding-displaced-families-2026-12-19",
-        "url": "articles/2026-12-20-morning/gaza-flooding-displacement.html"
+        "url": "articles/2026-12-20-evening/gaza-flooding-displacement.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "sudan-nyala-drone-strike-2026-12-20",
+      "first_seen_at": "2026-12-20T17:37:21.612915+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "sudan-nyala-drone-strike",
+          "source_story_id": "sudan-nyala-drone-strike-2026-12-20",
+          "url": "articles/2026-12-20-evening/sudan-nyala-drone-strike.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "sudan-nyala-drone-strike",
+        "source_story_id": "sudan-nyala-drone-strike-2026-12-20",
+        "url": "articles/2026-12-20-evening/sudan-nyala-drone-strike.html"
       },
       "section": "world",
       "priority": 1
@@ -61,6 +93,27 @@
       "priority": 2
     },
     {
+      "story_id": "zaporizhzhia-fatal-russian-attacks-toll-2026-12-20",
+      "first_seen_at": "2026-12-20T17:37:21.612915+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "zaporizhzhia-attacks-december-20",
+          "source_story_id": "zaporizhzhia-fatal-russian-attacks-toll-2026-12-20",
+          "url": "articles/2026-12-20-evening/zaporizhzhia-attacks-december-20.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "zaporizhzhia-attacks-december-20",
+        "source_story_id": "zaporizhzhia-fatal-russian-attacks-toll-2026-12-20",
+        "url": "articles/2026-12-20-evening/zaporizhzhia-attacks-december-20.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
       "story_id": "bangladesh-hasina-supporters-fatal-clashes-2026-12-19",
       "first_seen_at": "2026-12-20T05:34:04.140669+00:00",
       "last_substantive_at": null,
@@ -80,6 +133,48 @@
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "yemen-north-sanaa-saudi-strikes-toll-2026-12-20",
+      "first_seen_at": "2026-12-20T17:37:21.612915+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "yemen-sanaa-strikes-deaths",
+          "source_story_id": "yemen-north-sanaa-saudi-strikes-toll-2026-12-20",
+          "url": "articles/2026-12-20-evening/yemen-sanaa-strikes-deaths.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "yemen-sanaa-strikes-deaths",
+        "source_story_id": "yemen-north-sanaa-saudi-strikes-toll-2026-12-20",
+        "url": "articles/2026-12-20-evening/yemen-sanaa-strikes-deaths.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "beirut-hezbollah-rally-fatal-shooting-2026-12-20",
+      "first_seen_at": "2026-12-20T17:37:21.612915+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "beirut-post-rally-shooting",
+          "source_story_id": "beirut-hezbollah-rally-fatal-shooting-2026-12-20",
+          "url": "articles/2026-12-20-evening/beirut-post-rally-shooting.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "beirut-post-rally-shooting",
+        "source_story_id": "beirut-hezbollah-rally-fatal-shooting-2026-12-20",
+        "url": "articles/2026-12-20-evening/beirut-post-rally-shooting.html"
+      },
+      "section": "world",
+      "priority": 4
     },
     {
       "story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
@@ -124,6 +219,27 @@
       "priority": 5
     },
     {
+      "story_id": "us-eastern-mediterranean-gateway-senate-approval-2026-12-20",
+      "first_seen_at": "2026-12-20T17:37:21.612915+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "eastern-mediterranean-gateway-senate",
+          "source_story_id": "us-eastern-mediterranean-gateway-senate-approval-2026-12-20",
+          "url": "articles/2026-12-20-evening/eastern-mediterranean-gateway-senate.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "eastern-mediterranean-gateway-senate",
+        "source_story_id": "us-eastern-mediterranean-gateway-senate-approval-2026-12-20",
+        "url": "articles/2026-12-20-evening/eastern-mediterranean-gateway-senate.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
       "story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
       "first_seen_at": "2026-12-20T05:34:04.140669+00:00",
       "last_substantive_at": null,
@@ -133,13 +249,40 @@
           "article_id": "crossings-missing-persons-concerns",
           "source_story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
           "url": "articles/2026-12-20-morning/crossings-missing-persons-concerns.html"
+        },
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "crossings-missing-persons-concerns",
+          "source_story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+          "url": "articles/2026-12-20-evening/crossings-missing-persons-concerns.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-20-morning",
+        "edition_id": "2026-12-20-evening",
         "article_id": "crossings-missing-persons-concerns",
         "source_story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
-        "url": "articles/2026-12-20-morning/crossings-missing-persons-concerns.html"
+        "url": "articles/2026-12-20-evening/crossings-missing-persons-concerns.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "cyprus-wage-growth-november-inflation-2026-12-20",
+      "first_seen_at": "2026-12-20T17:37:21.612915+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "cyprus-wages-inflation-windows",
+          "source_story_id": "cyprus-wage-growth-november-inflation-2026-12-20",
+          "url": "articles/2026-12-20-evening/cyprus-wages-inflation-windows.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "cyprus-wages-inflation-windows",
+        "source_story_id": "cyprus-wage-growth-november-inflation-2026-12-20",
+        "url": "articles/2026-12-20-evening/cyprus-wages-inflation-windows.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,13 +297,19 @@
           "article_id": "cyprus-property-intermediaries-claims",
           "source_story_id": "cyprus-property-intermediaries-and-ownership-claims-2026-12-20",
           "url": "articles/2026-12-20-morning/cyprus-property-intermediaries-claims.html"
+        },
+        {
+          "edition_id": "2026-12-20-evening",
+          "article_id": "cyprus-property-intermediaries-claims",
+          "source_story_id": "cyprus-property-intermediaries-and-ownership-claims-2026-12-20",
+          "url": "articles/2026-12-20-evening/cyprus-property-intermediaries-claims.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-20-morning",
+        "edition_id": "2026-12-20-evening",
         "article_id": "cyprus-property-intermediaries-claims",
         "source_story_id": "cyprus-property-intermediaries-and-ownership-claims-2026-12-20",
-        "url": "articles/2026-12-20-morning/cyprus-property-intermediaries-claims.html"
+        "url": "articles/2026-12-20-evening/cyprus-property-intermediaries-claims.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -298,6 +447,132 @@
         "article_id": "alambra-limassol-lane-reopened",
         "source_story_id": "cyprus-alambra-limassol-lane-reopening-2026-12-19",
         "url": "articles/2026-12-20-morning/alambra-limassol-lane-reopened.html"
+      }
+    },
+    {
+      "id": "147e58e11c75ed49f50ac94b42ff473a481016145b8e0f3f5044ae18aec5d5b1",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-wage-growth-november-inflation-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "cyprus-wages-inflation-windows",
+        "source_story_id": "cyprus-wage-growth-november-inflation-2026-12-20",
+        "url": "articles/2026-12-20-evening/cyprus-wages-inflation-windows.html"
+      }
+    },
+    {
+      "id": "22aef4f9c989338c695944c44e32ba648df54f61a6b462544e91b717a5607420",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "crossings-missing-persons-concerns",
+        "source_story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+        "url": "articles/2026-12-20-evening/crossings-missing-persons-concerns.html"
+      }
+    },
+    {
+      "id": "2f22907d8dfd058397dc92a61bc75476c6053e144fcf29dd1f7d4ce16916c09f",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "yemen-north-sanaa-saudi-strikes-toll-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "yemen-sanaa-strikes-deaths",
+        "source_story_id": "yemen-north-sanaa-saudi-strikes-toll-2026-12-20",
+        "url": "articles/2026-12-20-evening/yemen-sanaa-strikes-deaths.html"
+      }
+    },
+    {
+      "id": "8130118f58e94c1fefa027dcea4aa640eb158c9a39e6d7c7921f35e9d7998742",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-property-intermediaries-and-ownership-claims-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "cyprus-property-intermediaries-claims",
+        "source_story_id": "cyprus-property-intermediaries-and-ownership-claims-2026-12-20",
+        "url": "articles/2026-12-20-evening/cyprus-property-intermediaries-claims.html"
+      }
+    },
+    {
+      "id": "83ca2757a5d1843a16261fde60d89215aca2093749974d3a8a9177e3a7f70352",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "beirut-hezbollah-rally-fatal-shooting-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "beirut-post-rally-shooting",
+        "source_story_id": "beirut-hezbollah-rally-fatal-shooting-2026-12-20",
+        "url": "articles/2026-12-20-evening/beirut-post-rally-shooting.html"
+      }
+    },
+    {
+      "id": "8b8420450b2ee2e78d890de37252c9c20a0ec93a9b1a5e073bba206983e3aae6",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-flooding-displaced-families-2026-12-19",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "gaza-flooding-displacement",
+        "source_story_id": "gaza-flooding-displaced-families-2026-12-19",
+        "url": "articles/2026-12-20-evening/gaza-flooding-displacement.html"
+      }
+    },
+    {
+      "id": "c86f039d6e99f363de5355de100017dfbf11917a0381a5326f7f3884978b7695",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "sudan-nyala-drone-strike-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "sudan-nyala-drone-strike",
+        "source_story_id": "sudan-nyala-drone-strike-2026-12-20",
+        "url": "articles/2026-12-20-evening/sudan-nyala-drone-strike.html"
+      }
+    },
+    {
+      "id": "dcb423a43ef3c2728410791c49fecb5d20a4cf5c663d0f6e7922b15dadfb3b7a",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "zaporizhzhia-fatal-russian-attacks-toll-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "zaporizhzhia-attacks-december-20",
+        "source_story_id": "zaporizhzhia-fatal-russian-attacks-toll-2026-12-20",
+        "url": "articles/2026-12-20-evening/zaporizhzhia-attacks-december-20.html"
+      }
+    },
+    {
+      "id": "e6a2e190415588e4407fdf2ea8462f37202e389ec4e10b075420cae2b2de79f6",
+      "kind": "provenance",
+      "at": "2026-12-20T17:37:21.612915+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-eastern-mediterranean-gateway-senate-approval-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-20-evening",
+        "article_id": "eastern-mediterranean-gateway-senate",
+        "source_story_id": "us-eastern-mediterranean-gateway-senate-approval-2026-12-20",
+        "url": "articles/2026-12-20-evening/eastern-mediterranean-gateway-senate.html"
       }
     }
   ],
@@ -507,16 +782,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Στη Γάζα, οι πλημμύρες επιβαρύνουν ανθρώπους που ζουν ήδη σε σκηνές. Το κρίσιμο είναι πόσα νοικοκυριά θα αποκτήσουν στεγνό κατάλυμα και ασφαλές νερό. Στο Περού, ο επίσημος απολογισμός της κατολίσθησης έφτασε τους 21 νεκρούς, ενώ 11 άνθρωποι παραμένουν αγνοούμενοι. Η εξέλιξη των ερευνών θα δείξει αν αλλάζει ο απολογισμός.",
+        "text": "Οργάνωση δικαιωμάτων αναφέρει 13 νεκρούς αμάχους από πλήγμα στη Νιάλα του Σουδάν. Ζητούμενο παραμένει η ανεξάρτητη επιβεβαίωση του απολογισμού και των συνθηκών. Για την Κύπρο, ο Φιλελεύθερος μεταδίδει ότι η αμερικανική Γερουσία ενέκρινε το νομοσχέδιο για την Ανατολική Μεσόγειο. Η ψήφος είναι νομοθετικό βήμα· το τελικό κείμενο θα δείξει αν προκύπτουν συγκεκριμένες δεσμεύσεις για τη Λευκωσία.",
         "story_ids": [
-          "gaza-flooding-displaced-families-2026-12-19",
-          "peru-el-nino-landslide-fatalities-2026-12-19"
+          "sudan-nyala-drone-strike-2026-12-20",
+          "us-eastern-mediterranean-gateway-senate-approval-2026-12-20"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-20T10:37:24.369604+00:00",
-  "updated_at": "2026-12-20T10:37:24.369604+00:00",
-  "input_sha256": "b26272369dae055480064ed0eea4acb7c70c9f24f9307d62f5bd5f78b2c37981"
+  "updated_at": "2026-12-20T17:40:43.242603+00:00",
+  "input_sha256": "1a49f4cd0eac8c1bca17309b9d5ea73c5ba89858b5e771c4372eedd46b39cdcb"
 }

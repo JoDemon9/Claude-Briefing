@@ -1,0 +1,79 @@
+{
+  "analysis_sources": [
+    "https://www.france24.com/en/displaced-families-face-flooding-and-risk-of-disease-in-gaza"
+  ],
+  "baseline_origin": {
+    "edition_id": "2026-12-20-morning",
+    "fingerprint": "e48f2d57b3f2301c86e8acf5e2ee355bde2e532f8508ff4cbcfbab28048f6ffd"
+  },
+  "category": "Διεθνή",
+  "change_status": "UNCHANGED",
+  "daily": {
+    "events": [],
+    "priority": 1,
+    "section": "world"
+  },
+  "driver_tags": [
+    "gaza",
+    "floods",
+    "displacement"
+  ],
+  "edition_id": "2026-12-20-evening",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Οι πλημμύρες επιβαρύνουν οικογένειες που ζουν σε σκηνές στη Γάζα",
+  "id": "gaza-flooding-displacement",
+  "image": {
+    "alt": "War in Gaza: Displaced families face flooding and risk of disease",
+    "attribution": "France 24",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · War in Gaza: Displaced families face flooding and risk of disease · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.france24.com/en/displaced-families-face-flooding-and-risk-of-disease-in-gaza",
+    "original_url": "https://s.france24.com/media/display/115b9ece-fbb4-11f1-a01e-dda51d11c6f2/w:1280/p:16x9/capture-a543ce83.jpg",
+    "retrieved_at": "2026-12-20T04:22:15.082761+00:00",
+    "source_review": {
+      "checked_at": "2026-12-20T04:22:15.082761+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "393363e30b0b0d07",
+      "rights_basis": "publisher-attribution",
+      "sha256": "d163985c638191f034a5e43e341fdd27574f8c918493437cc2ca742adb3f21ea"
+    },
+    "source_url": "https://www.france24.com/en/displaced-families-face-flooding-and-risk-of-disease-in-gaza",
+    "url": "assets/editorial/source/d163985c638191f034a5e43e341fdd27574f8c918493437cc2ca742adb3f21ea.webp"
+  },
+  "mechanics_and_incentives": "Όταν πλημμυρίζει ένας χώρος με σκηνές, η βροχή μπορεί να καταστρέψει καταλύματα και να δυσχεράνει την πρόσβαση σε καθαρό νερό.",
+  "published_at": "2026-12-20T05:34:04.140669+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "scenarios": {
+    "alternative_case": "Η μεταφορά οικογενειών σε στεγνούς χώρους και η αποκατάσταση του νερού θα μείωναν την έκθεση.",
+    "base_case": "Όσο παραμένουν εκτεθειμένα τα καταλύματα, ο κίνδυνος συνεχίζεται.",
+    "watch_next": "Αριθμός καταλυμάτων που πλημμύρισαν και οικογενειών που μεταφέρθηκαν."
+  },
+  "second_order_effects": "Για τις εκτοπισμένες οικογένειες, προέχει το στεγνό κατάλυμα. Το ένα εκατομμύριο αφορά όσους ζουν σε σκηνές· δεν είναι καταμέτρηση όσων πλημμύρισαν ή αρρώστησαν.",
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Ισχυρές βροχές προκαλούν πλημμύρες στη Λωρίδα της Γάζας εδώ και εβδομάδες, σύμφωνα με το France 24. Πάνω από ένα εκατομμύριο Παλαιστίνιοι ζουν σε σκηνές, με περιορισμένη προστασία από τις καιρικές συνθήκες και αυξημένη έκθεση σε κινδύνους για την υγεία."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-19T14:03:30+00:00",
+      "publisher": "France 24",
+      "reporting_group": "France 24",
+      "retrieved_at": "2026-12-20T04:22:11.629398+00:00",
+      "url": "https://www.france24.com/en/displaced-families-face-flooding-and-risk-of-disease-in-gaza",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "gaza-flooding-displaced-families-2026-12-19",
+  "story_identity": "gaza-flooding-displaced-families-2026-12-19",
+  "summary": "Ισχυρές βροχές προκαλούν πλημμύρες στη Λωρίδα της Γάζας εδώ και εβδομάδες, σύμφωνα με το France 24. Πάνω από ένα εκατομμύριο Παλαιστίνιοι ζουν σε σκηνές, με περιορισμένη προστασία από τις καιρικές συνθήκες και αυξημένη έκθεση σε κινδύνους για την υγεία.",
+  "updated_at": "2026-12-20T05:34:04.140669+00:00",
+  "url": "articles/2026-12-20-evening/gaza-flooding-displacement.html"
+}
