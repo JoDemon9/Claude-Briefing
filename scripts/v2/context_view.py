@@ -53,7 +53,7 @@ def synthesis(pack,max_bytes=48000):
         'For each desk lead/major mover: @AnalysisSources e1,e2; @Mechanism causal chain; @Effects who is affected/how; @Scenarios base="conditional path" alternative="what would change it" (tail optional); @Watch observable test. Explain uncertainty instead of inventing a scenario.',
         '@Evidence and @Insight/@SportBrief evidence= accept only eligible sealed aliases. Declare a genuinely read external source once inside its ### article, never in the header or @Evidence. Use its alias only in that article. Example: @Source s1 | publisher="..." url=https://... published=null retrieved=<actual ISO> group="..." kind=reporting access=read claims=true. Unknown publication is null.' if preflight else
         'A new web source uses @Source s1 | publisher="..." url=https://... published=null retrieved=<actual ISO> group="..." kind=reporting access=read claims=true. Unknown publication is null.',
-        'known_story_matches are historical exact-source or explicitly reviewed hints, not new evidence or automatic merges. Reuse the established story_id and identity when the event is the same, even outside the latest baseline. A selected event absent from the fingerprinted baseline uses NEW while retaining its identity and original event dates; shared roundup URLs can describe distinct events and require editorial review.',
+        'known_story_matches are historical exact-source or explicitly reviewed hints, not new evidence or automatic merges. Reuse the established story_id and identity when the event is the same, even outside the latest baseline. A selected event absent from the fingerprinted baseline uses NEW while retaining its identity and original event dates; reporting_story_ids lists stories already using that evidence URL. For a different event in a roundup, use separate supporting evidence or defer it for explicit distinct_stories review. Never reuse an unrelated ID or cite one URL for two new IDs.',
         'After articles: @CarryOver id=story-id selects a useful unchanged SAME-DAY baseline record; @Omit id=story-id reason="specific reason of at least 20 characters" retires it from this snapshot. Account for every later-slot baseline story by update, carry or omission. Never carry yesterday unchanged or relabel identical reporting as NEW/UPDATED. Morning selects afresh.',
         'If either news desk has fewer than four selected stories, add @Coverage section=cyprus|world reason="specific evidence/selection limitation, at least 20 characters". An explained small edition is valid; do not invent shortage research. A sixth/seventh world story needs @WorldException reason="specific editorial reason". No routine tables, typed blocks, full readers or photo research.',
         'Coverage contract: aim for 4–5 supported Cyprus and 4–5 international stories in the complete edition. Morning: at most 10 authored stories including any sports story. Later: at most 6 materially new/updated stories, plus exact carries to retain useful coverage in BOTH desks. Keep the same 6500/4000 output-token ceilings, 5/3 searches, 2/1 URL opens, one synthesis pass and one review. Give each news desk a substantive analytical lead; secondary reports remain two clear factual sentences. Do not pad weak evidence or rewrite unchanged articles.',
@@ -273,11 +273,12 @@ def synthesis(pack,max_bytes=48000):
         missing_favs=[lane for lane in ('omonoia','manutd','realmadrid','formula1') if lane not in present_favs]
     passage=news.fact_excerpt if facts else news.focused_excerpt
     def evidence_line(e,limit):
+        hints={'reporting_story_ids':e['reporting_story_ids']} if e.get('reporting_story_ids') else {}
         if financial:
-            return encoded(dict(id=e['id'],access=e['access'],source={k:e['source'].get(k) for k in
+            return encoded(dict(id=e['id'],access=e['access'],**hints,source={k:e['source'].get(k) for k in
                 ('publisher','reporting_group','published_at','retrieved_at')},
                 excerpt=passage(e['excerpt'],e.get('title',''),limit)))
-        return encoded(dict(id=e['id'],access=e['access'],source=e['source'],sports_lane=e.get('sports_lane'),
+        return encoded(dict(id=e['id'],access=e['access'],**hints,source=e['source'],sports_lane=e.get('sports_lane'),
                              excerpt=passage(e['excerpt'],e.get('title',''),limit),
                              excerpt_scope='selected source passages in original order; […] marks omissions; not the whole article'))
     def primary_blocks(lead_limit,secondary_limit):

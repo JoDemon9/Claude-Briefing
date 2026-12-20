@@ -217,6 +217,21 @@ def story_registry(bundles, aliases, reviews=None, enforce_reviews=True):
             'issues':issues, 'matching_policy':'Candidates require editorial review; never auto-merge.'}
 
 
+def archive_registry(root, *, enforce_reviews=True):
+    """Check the same published inputs before submission and during archive audits."""
+    bundles=[]
+    for path in sorted((root/'content/editions').glob('*.json')):
+        edition=json.loads(path.read_text(encoding='utf-8'))
+        if edition['status']=='published':
+            paths=[root/'content'/relative for relative in edition['articles']]
+            if any(not p.resolve().is_relative_to((root/'content/articles').resolve()) for p in paths):
+                raise ValueError('Unsafe article input path')
+            bundles.append((edition,[json.loads(p.read_text(encoding='utf-8')) for p in paths]))
+    read=lambda name:json.loads((root/'content'/name).read_text(encoding='utf-8')) if (root/'content'/name).exists() else {}
+    return story_registry(bundles,read('day-story-aliases.json'),read('story-identity-reviews.json'),
+                          enforce_reviews=enforce_reviews)
+
+
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
@@ -226,16 +241,7 @@ if __name__=='__main__':
     parser.add_argument('--at',help='Explicit timezone-aware audit time; omitted means current UTC')
     args=parser.parse_args()
     if args.audit_identities:
-        bundles=[]
-        for path in sorted((args.root/'content/editions').glob('*.json')):
-            edition=json.loads(path.read_text())
-            if edition['status']=='published':
-                paths=[args.root/'content'/relative for relative in edition['articles']]
-                if any(not p.resolve().is_relative_to((args.root/'content/articles').resolve()) for p in paths):
-                    raise ValueError('Unsafe article input path')
-                bundles.append((edition,[json.loads(p.read_text()) for p in paths]))
-        read=lambda name:json.loads((args.root/'content'/name).read_text()) if (args.root/'content'/name).exists() else {}
-        print(json.dumps(story_registry(bundles,read('day-story-aliases.json'),read('story-identity-reviews.json'),enforce_reviews=False),ensure_ascii=False,indent=2))
+        print(json.dumps(archive_registry(args.root,enforce_reviews=False),ensure_ascii=False,indent=2))
     elif args.audit_freshness:
         from datetime import timezone
         now=args.at or datetime.now(timezone.utc).isoformat()

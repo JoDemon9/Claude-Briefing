@@ -35,6 +35,8 @@ def main():
     value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value)
     if not value.compile_slot(args.root,args.private_root,edition,path):
         return
+    # Keep editorial conflicts out of public main and outside generation retries.
+    value.module('backend').archive_registry(args.root)
     if args.github_output:
         with args.github_output.open('a',encoding='utf-8') as stream:
             stream.write('edition_id='+edition+'\n')

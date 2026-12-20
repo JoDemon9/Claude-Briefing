@@ -2,6 +2,14 @@
 
 ## 2026-12-20
 
+- Reviewed the shared regional report for the Paraguay floods and Peru
+  landslide as distinct events. The archive had one unresolved collision
+  and now passes across 1,108 stories. Preserve both IDs and all evidence.
+- Mark prior reporting IDs on each matching digest source and direct authors
+  to use separate evidence or defer unrelated events. Run the existing
+  registry check before public submission, outside generation retries.
+  Added regressions for source attribution and exact review enforcement.
+
 - Phase 7 adds facts-v1 to new ranked packs in prepare_run.py. news_digest.py
   and context_view.py select source sentences ahead of bylines and use spare
   bytes for figures and qualifications. Existing seals retain the old format.
