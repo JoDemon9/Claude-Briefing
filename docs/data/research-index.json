@@ -1361,6 +1361,14 @@
       "published_at": "2026-12-19T05:36:36.009338+00:00",
       "url": "morning/2026-12-19.html",
       "fingerprint": "6341f3af8867e8d835f003b68bd98ef05f1843033d08daa3987e3880d961169d"
+    },
+    {
+      "id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "type": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "url": "morning/2026-12-20.html",
+      "fingerprint": "e48f2d57b3f2301c86e8acf5e2ee355bde2e532f8508ff4cbcfbab28048f6ffd"
     }
   ],
   "stories": [
@@ -54496,6 +54504,222 @@
       ],
       "freshness": [],
       "image_asset": "assets/editorial/source/97b6898311283025c3df0eba90cf0c172be7524b16c6d9e2f1b31621526449fc.webp"
+    },
+    {
+      "story_id": "gaza-flooding-displaced-families-2026-12-19",
+      "identity": "gaza-flooding-displaced-families-2026-12-19",
+      "edition_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-20T05:34:04.140669+00:00",
+      "headline": "Οι πλημμύρες επιβαρύνουν οικογένειες που ζουν σε σκηνές στη Γάζα",
+      "finding": "Ισχυρές βροχές προκαλούν πλημμύρες στη Λωρίδα της Γάζας εδώ και εβδομάδες, σύμφωνα με το France 24. Πάνω από ένα εκατομμύριο Παλαιστίνιοι ζουν σε σκηνές, με περιορισμένη προστασία από τις καιρικές συνθήκες και αυξημένη έκθεση σε κινδύνους για την υγεία.",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2026-12-20-morning/gaza-flooding-displacement.json",
+      "reader_url": "articles/2026-12-20-morning/gaza-flooding-displacement.html",
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/displaced-families-face-flooding-and-risk-of-disease-in-gaza",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-19T14:03:30+00:00",
+          "retrieved_at": "2026-12-20T04:22:11.629398+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/d163985c638191f034a5e43e341fdd27574f8c918493437cc2ca742adb3f21ea.webp"
+    },
+    {
+      "story_id": "peru-el-nino-landslide-fatalities-2026-12-19",
+      "identity": "peru-el-nino-landslide-fatalities-2026-12-19",
+      "edition_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-20T05:34:04.140669+00:00",
+      "headline": "Στους 21 οι νεκροί από κατολίσθηση στο Περού",
+      "finding": "Η κατολίσθηση στο Περού άφησε 21 νεκρούς, μεταξύ τους παιδιά και εφήβους, σύμφωνα με τα επίσημα στοιχεία που επικαλείται ο Guardian. Περίπου δέκα άνθρωποι τραυματίστηκαν και 11 παρέμεναν αγνοούμενοι.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2026-12-20-morning/peru-landslide-toll.json",
+      "reader_url": "articles/2026-12-20-morning/peru-landslide-toll.html",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/environment/2026/dec/18/landslide-kills-20-in-peru-as-el-nino-continues-to-devastate-latin-america",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2026-12-19T06:49:56+00:00",
+          "retrieved_at": "2026-12-20T04:22:11.957452+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/d9b2ea27aa0f107642731509b5d0f579f9e599ad34cbfd705e8b2ddd1b1c330e.webp"
+    },
+    {
+      "story_id": "bangladesh-hasina-supporters-fatal-clashes-2026-12-19",
+      "identity": "bangladesh-hasina-supporters-fatal-clashes-2026-12-19",
+      "edition_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-20T05:34:04.140669+00:00",
+      "headline": "Τουλάχιστον επτά νεκροί σε συγκρούσεις στο Μπανγκλαντές",
+      "finding": "Τουλάχιστον επτά άνθρωποι σκοτώθηκαν σε συγκρούσεις των δυνάμεων ασφαλείας με υποστηρικτές της πρώην πρωθυπουργού Σεΐχ Χασίνα το Σάββατο. Το Reuters, όπως μεταδίδει το Al Jazeera, επικαλείται τοπικά μέσα για τον απολογισμό και αναφέρει ότι πολλοί από τους τραυματίες φέρονται να είχαν τραύματα από σφαίρες.",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2026-12-20-morning/bangladesh-protest-clashes.json",
+      "reader_url": "articles/2026-12-20-morning/bangladesh-protest-clashes.html",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/19/seven-killed-as-hasinas-supporters-clash-with-bangladeshi-security-forces?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "Reuters",
+          "published_at": "2026-12-19T23:46:30+00:00",
+          "retrieved_at": "2026-12-20T04:22:11.579655+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/291529f765054f68edb98a547dceca7f7af522f81b6872e598969c70ad4ef878.webp"
+    },
+    {
+      "story_id": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+      "identity": "syria-undof-nepal-peacekeepers-strike-2026-12-16",
+      "edition_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-20T05:34:04.140669+00:00",
+      "headline": "Νεπάλ και Συρία ζητούν έρευνα του ΟΗΕ για τους τέσσερις κυανόκρανους",
+      "finding": "Οι υπουργοί Εξωτερικών του Νεπάλ και της Συρίας ζήτησαν το Σάββατο έρευνα υπό τον ΟΗΕ για το ισραηλινό πλήγμα που σκότωσε τέσσερις Νεπαλέζους κυανόκρανους την Τετάρτη, σύμφωνα με το France 24.",
+      "section": "world",
+      "priority": 4,
+      "article_path": "articles/2026-12-20-morning/syria-nepal-joint-call.json",
+      "reader_url": "articles/2026-12-20-morning/syria-nepal-joint-call.html",
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/middle-east/20261219-nepal-syria-demand-independent-un-probe-of-israeli-strike-that-killed-four-peacekeepers",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-19T18:57:38+00:00",
+          "retrieved_at": "2026-12-19T19:05:35.630956+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/3fd2af1c267e3af973bdfcae53566be488d2e9f5af7ad0f473a418495887a908.webp"
+    },
+    {
+      "story_id": "jordan-church-attack-death-sentence-enforcement-report-2026-12-20",
+      "identity": "jordan-church-attack-death-sentence-enforcement-report-2026-12-20",
+      "edition_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-20T05:34:04.140669+00:00",
+      "headline": "Ιορδανικά κρατικά μέσα αναφέρουν ότι θα εκτελεστούν τρεις καταδικασθέντες",
+      "finding": "Κρατικά μέσα της Ιορδανίας αναφέρουν ότι θα εκτελεστούν τρεις άνδρες που καταδικάστηκαν σε θάνατο για τη φονική επίθεση σε εκκλησία τον Οκτώβριο, σύμφωνα με το Al Jazeera. Οι αρχές είχαν αναφέρει ότι συνελήφθησαν τρεις ημέρες μετά την επίθεση.",
+      "section": "world",
+      "priority": 5,
+      "article_path": "articles/2026-12-20-morning/jordan-church-attack-sentences.json",
+      "reader_url": "articles/2026-12-20-morning/jordan-church-attack-sentences.html",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/20/jordan-to-execute-three-men-for-deadly-church-attack-state-media-say?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "Al Jazeera",
+          "published_at": "2026-12-20T00:54:42+00:00",
+          "retrieved_at": "2026-12-20T04:22:11.574687+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/ee17060fe18930a80d07dca0b853fa179b6933c9837447d2b1fcfa3c04b149d6.webp"
+    },
+    {
+      "story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+      "identity": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+      "edition_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-20T05:34:04.140669+00:00",
+      "headline": "Ανησυχίες για τους αγνοουμένους στον σχεδιασμό νέων σημείων διέλευσης",
+      "finding": "Ο Φιλελεύθερος μεταφέρει ανησυχίες για τα έργα στα νέα σημεία διέλευσης και εκτίμηση ότι είναι δύσκολο να ανοίξουν και τα τέσσερα μέσα στο 2027. Για τον Τάσο Μάρκου, το ρεπορτάζ αναφέρεται σε μαρτυρία προσώπου που υποστηρίζει ότι ήταν παρόν στην ταφή του το 1974.",
+      "section": "cyprus",
+      "priority": 6,
+      "article_path": "articles/2026-12-20-morning/crossings-missing-persons-concerns.json",
+      "reader_url": "articles/2026-12-20-morning/crossings-missing-persons-concerns.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/kipros/koinonia/article/1811028/nea-odofragmata-fovi-gia-erga-pano-apo-tafous-agnooumenon-kravgi-agonias-apo-ton-gio-tou-tasou-markou-pies-i-anisichies-tou-dimarchou-athienou-ke-tou-kinotarchi-mias-milias-gia-ta-nea-simia-diele",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-20T04:00:00+00:00",
+          "retrieved_at": "2026-12-20T04:22:12.064648+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/3cd270cc8e1f5a799f947df7663e26f12bc8fe7d1db0fa3f610e922555a6e696.webp"
+    },
+    {
+      "story_id": "cyprus-property-intermediaries-and-ownership-claims-2026-12-20",
+      "identity": "cyprus-property-intermediaries-and-ownership-claims-2026-12-20",
+      "edition_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-20T05:34:04.140669+00:00",
+      "headline": "Ρεπορτάζ για μεσάζοντες και διεκδικήσεις ακινήτων στην Κύπρο",
+      "finding": "Ο Φιλελεύθερος αναφέρει ότι μεσάζοντες προσεγγίζουν εκπροσώπους κατεχόμενων κοινοτήτων για πωλήσεις ακινήτων. Χωριστά, αναφέρει ότι δικηγόροι εκπροσωπούν Τουρκοκυπρίους που διεκδικούν περιουσίες στις ελεγχόμενες από την Κυπριακή Δημοκρατία περιοχές. Το απόσπασμα δεν ποσοτικοποιεί τις υποθέσεις.",
+      "section": "cyprus",
+      "priority": 7,
+      "article_path": "articles/2026-12-20-morning/cyprus-property-intermediaries-claims.json",
+      "reader_url": "articles/2026-12-20-morning/cyprus-property-intermediaries-claims.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/kipros/koinonia/article/1810490/ke-ellinokiprii-sto-xepoulima-katechomenon-periousion-alli-mesolavoun-gia-na-poulithoun-ke-alli-diekdikoun-ek-merous-tourkokiprion-akinita-stis-eleftheres-perioches",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-20T04:00:00+00:00",
+          "retrieved_at": "2026-12-20T04:22:12.075584+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/2026-10-11-evening/cyprus-6.webp"
+    },
+    {
+      "story_id": "cyprus-alambra-limassol-lane-reopening-2026-12-19",
+      "identity": "cyprus-alambra-limassol-lane-reopening-2026-12-19",
+      "edition_id": "2026-12-20-morning",
+      "date": "2026-12-20",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-20T05:34:04.140669+00:00",
+      "headline": "Άνοιξε ξανά η αριστερή λωρίδα προς Λεμεσό στο ύψος της Αλάμπρας",
+      "finding": "Η αριστερή λωρίδα προς Λεμεσό στον αυτοκινητόδρομο Λευκωσίας–Λεμεσού άνοιξε ξανά μετά την κατάσβεση φωτιάς σε αυτοκίνητο και την απομάκρυνση του οχήματος. Το SigmaLive τοποθετεί το περιστατικό στο ύψος της Αλάμπρας.",
+      "section": "cyprus",
+      "priority": 8,
+      "article_path": "articles/2026-12-20-morning/alambra-limassol-lane-reopened.json",
+      "reader_url": "articles/2026-12-20-morning/alambra-limassol-lane-reopened.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/local/1342518/dothike-stin-kikloforia-i-aristeri-lorida-ston-autokdromo-lefkosias-lemesou",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2026-12-19T18:19:07+00:00",
+          "retrieved_at": "2026-12-20T04:22:11.975339+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/26d740f37d18a4a58b25c374570ede9d2c7a282264ba7e786d93693bdcd14da8.webp"
     }
   ],
   "scope": "Published context with original times; never a claim of fresh verification."
