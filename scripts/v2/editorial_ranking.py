@@ -105,6 +105,8 @@ _SCALE_6 = (
 )
 
 _SCALE_4 = (
+    r'μοναδ\w*\s+αφαλατωσ|desalination plants?|προοπτικ\w* αναπτυξησ|economic growth forecast|'
+    r'αποσυρ\w*.{0,35}επικινδυν|product safety recall|'
     r'\b(?:military|navy|army)\b.{0,65}\b(?:strike|attack)s?\b|'
     r'σενγκεν|schengen|παραβαση νομοθεσιασ απο (?:την? )?(?:αηκ|αρχη ηλεκτρισμου)|'
     r'\b(?:tighten\w*|ease\w*)\b.{0,40}\b(?:credit|loan|lending)\b|'
@@ -141,6 +143,8 @@ _CYPRUS_EMERGENCY = (
 )
 
 _CYPRUS_WALLET = (
+    r'αφαλατωσ|desalination|στηριξ\w*.{0,24}(?:€|εκατομμυρ)|'
+    r'αποσυρ\w*.{0,35}επικινδυν|product safety recall|'
     r'\b(?:grants?|tax(?:es|ation)?|vat\b|mortgages?|interest\s+rates?|euribor|cysec|'
     r'bank(?:ing)?\s+(?:rules?|compensation|supervision)|housing|building\s+permits?|'
     r'rents?|rentals?|fuel\s+prices?|electricity\s+tariff|state\s+budget|safe\b|lng\b|'
