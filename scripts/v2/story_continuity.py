@@ -15,7 +15,7 @@ def instant(value):
     return datetime.fromisoformat(value.replace('Z','+00:00'))
 
 
-def match(candidates,history,aliases,reviewed,at,edition_id):
+def match(candidates,history,aliases,reviewed,at,edition_id, *, mark_sources=False):
     """Expose all exact matches; shared roundups still require editorial judgment."""
     moment=instant(at) if isinstance(at,str) else at
     url=module('backend').normalized_url
@@ -46,6 +46,11 @@ def match(candidates,history,aliases,reviewed,at,edition_id):
     for candidate in result:
         matches={}
         for evidence in candidate['evidence']:
+            source_url=(evidence.get('source') or {}).get('url')
+            if mark_sources and source_url:
+                ids=by_url.get(url(source_url))
+                if ids:
+                    evidence['reporting_story_ids']=sorted(ids)
             addresses={evidence.get('url'),(evidence.get('source') or {}).get('url')}-{None}
             for address in sorted(addresses):
                 key=url(address)
@@ -62,4 +67,4 @@ def annotate(root,candidates,at,edition_id):
         p=root/'content'/name
         return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
     return match(candidates,module('research').index(root)['stories'],read('day-story-aliases.json'),
-                 read('story-source-identities.json'),at,edition_id)
+                 read('story-source-identities.json'),at,edition_id,mark_sources=True)

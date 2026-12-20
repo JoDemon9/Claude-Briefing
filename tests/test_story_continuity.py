@@ -63,15 +63,49 @@ class StoryContinuityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'shared_reporting_url: first, second; https://example.com/event'):
             backend.story_registry([(edition,docs)],{})
 
+    def test_roundup_marks_only_the_actual_reporting_source(self):
+        c=candidate()
+        c['evidence'].extend(candidate('https://example.com/other')['evidence'])
+        rows=continuity.match([c],[record('first'),record('second')],{},{},AT,'new',mark_sources=True)
+        a,b=rows[0]['evidence']
+        self.assertEqual(a['reporting_story_ids'],['first','second'])
+        self.assertNotIn('reporting_story_ids',b)
+        self.assertNotIn('reporting_story_ids',c['evidence'][0])
+
+    def test_archive_preflight_honours_only_reviewed_roundup(self):
+        import tempfile
+        backend=load('backend')
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work)
+            content=root/'content'
+            (content/'editions').mkdir(parents=True)
+            (content/'articles').mkdir()
+            for sid in ('one','two'):
+                article=dict(id=sid,story_id=sid,url=sid,headline=sid,
+                             sources=[dict(url=URL,access='read',used_for_claims=True)])
+                path='articles/'+sid+'.json'
+                (content/path).write_text(json.dumps(article))
+                edition=dict(id=sid,date='2026-12-19',status='published',articles=[path])
+                (content/'editions'/(sid+'.json')).write_text(json.dumps(edition))
+            with self.assertRaisesRegex(ValueError,'shared_reporting_url'):
+                backend.archive_registry(root)
+            issue,=backend.archive_registry(root,enforce_reviews=False)['issues']
+            review=dict(decision='distinct_stories',reason='Two separate disasters in different countries.')
+            (content/'story-identity-reviews.json').write_text(json.dumps({issue['id']:review}))
+            self.assertEqual(backend.archive_registry(root)['issues'][0]['status'],'reviewed')
+
     def test_new_financial_digest_preserves_identity_hints_and_byte_budget(self):
         from test_financial_insights import current,view
         pack,_,_=current()
         hints=[dict(story_id='original-event',identity='original-event',headline='Original event',
                     published_at='2026-10-20T08:00:00Z',match='exact_reporting_url')]
         pack['candidates'][0]['known_story_matches']=hints
+        pack['candidates'][0]['evidence'][0]['reporting_story_ids']=['original-event']
         before=copy.deepcopy(pack)
         digest=view.synthesis(pack)
         headers=[json.loads(l) for l in digest.splitlines() if l.startswith('{"id":') and '"section":' in l]
+        self.assertIn('"reporting_story_ids":["original-event"]',digest)
+        self.assertIn('separate supporting evidence',digest)
         self.assertEqual(headers[0]['known_story_matches'],hints)
         self.assertIn('not new evidence or automatic merges',digest)
         self.assertLessEqual(len(digest.encode()),48000)
