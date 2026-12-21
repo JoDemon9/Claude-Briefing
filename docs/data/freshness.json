@@ -3829,6 +3829,27 @@
       "coverage": "structured"
     },
     {
+      "edition_id": "2026-12-21-evening",
+      "as_of": "2026-12-21T17:33:18.591919+00:00",
+      "records": [
+        {
+          "owner": "2026-12-21-evening",
+          "checked_at": "2026-12-21T16:22:01.222009+00:00",
+          "id": "weather-limassol",
+          "kind": "weather",
+          "label": "Μοντέλο καιρού · Λεμεσός",
+          "recheck_at": "2026-12-21T18:15:00+00:00",
+          "sources": [
+            "https://api.open-meteo.com/v1/forecast?latitude=34.68&longitude=33.04&current=temperature_2m,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=UTC&timeformat=unixtime&forecast_days=2"
+          ],
+          "valid_from": "2026-12-21T16:15:00+00:00",
+          "valid_until": "2026-12-21T18:15:00+00:00",
+          "state": "current"
+        }
+      ],
+      "coverage": "structured"
+    },
+    {
       "edition_id": "2026-12-21-morning",
       "as_of": "2026-12-21T05:27:57.424596+00:00",
       "records": [

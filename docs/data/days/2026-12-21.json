@@ -10,14 +10,40 @@
       "type": "morning",
       "url": "morning/2026-12-21.html",
       "published_at": "2026-12-21T05:27:57.424596+00:00"
+    },
+    {
+      "id": "2026-12-21-evening",
+      "type": "evening",
+      "url": "evening/2026-12-21.html",
+      "published_at": "2026-12-21T17:33:18.591919+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "us-senate-ai-chip-export-controls-2026-12-20",
+  "lead_story_id": "gaza-un-aid-warehouse-shelter-strike-2026-12-21",
   "stories": [
+    {
+      "story_id": "gaza-un-aid-warehouse-shelter-strike-2026-12-21",
+      "first_seen_at": "2026-12-21T17:33:18.591919+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "gaza-un-warehouse-strike",
+          "source_story_id": "gaza-un-aid-warehouse-shelter-strike-2026-12-21",
+          "url": "articles/2026-12-21-evening/gaza-un-warehouse-strike.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "gaza-un-warehouse-strike",
+        "source_story_id": "gaza-un-aid-warehouse-shelter-strike-2026-12-21",
+        "url": "articles/2026-12-21-evening/gaza-un-warehouse-strike.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "us-senate-ai-chip-export-controls-2026-12-20",
       "first_seen_at": "2026-12-21T05:27:57.424596+00:00",
@@ -28,16 +54,43 @@
           "article_id": "us-senate-chip-export-controls",
           "source_story_id": "us-senate-ai-chip-export-controls-2026-12-20",
           "url": "articles/2026-12-21-morning/us-senate-chip-export-controls.html"
+        },
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "us-senate-chip-export-controls",
+          "source_story_id": "us-senate-ai-chip-export-controls-2026-12-20",
+          "url": "articles/2026-12-21-evening/us-senate-chip-export-controls.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-21-morning",
+        "edition_id": "2026-12-21-evening",
         "article_id": "us-senate-chip-export-controls",
         "source_story_id": "us-senate-ai-chip-export-controls-2026-12-20",
-        "url": "articles/2026-12-21-morning/us-senate-chip-export-controls.html"
+        "url": "articles/2026-12-21-evening/us-senate-chip-export-controls.html"
       },
       "section": "world",
       "priority": 1
+    },
+    {
+      "story_id": "sharjah-lorry-bus-crash-fatalities-2026-12-21",
+      "first_seen_at": "2026-12-21T17:33:18.591919+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "sharjah-bus-crash",
+          "source_story_id": "sharjah-lorry-bus-crash-fatalities-2026-12-21",
+          "url": "articles/2026-12-21-evening/sharjah-bus-crash.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "sharjah-bus-crash",
+        "source_story_id": "sharjah-lorry-bus-crash-fatalities-2026-12-21",
+        "url": "articles/2026-12-21-evening/sharjah-bus-crash.html"
+      },
+      "section": "world",
+      "priority": 2
     },
     {
       "story_id": "sudan-nyala-displacement-camp-strikes-un-report-2026-12-20",
@@ -49,13 +102,19 @@
           "article_id": "nyala-displacement-camp-casualties",
           "source_story_id": "sudan-nyala-displacement-camp-strikes-un-report-2026-12-20",
           "url": "articles/2026-12-21-morning/nyala-displacement-camp-casualties.html"
+        },
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "nyala-displacement-camp-casualties",
+          "source_story_id": "sudan-nyala-displacement-camp-strikes-un-report-2026-12-20",
+          "url": "articles/2026-12-21-evening/nyala-displacement-camp-casualties.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-21-morning",
+        "edition_id": "2026-12-21-evening",
         "article_id": "nyala-displacement-camp-casualties",
         "source_story_id": "sudan-nyala-displacement-camp-strikes-un-report-2026-12-20",
-        "url": "articles/2026-12-21-morning/nyala-displacement-camp-casualties.html"
+        "url": "articles/2026-12-21-evening/nyala-displacement-camp-casualties.html"
       },
       "section": "world",
       "priority": 2
@@ -82,6 +141,48 @@
       "priority": 3
     },
     {
+      "story_id": "serbia-munitions-plant-explosion-european-investigators-2026-12-21",
+      "first_seen_at": "2026-12-21T17:33:18.591919+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "serbia-european-explosion-investigators",
+          "source_story_id": "serbia-munitions-plant-explosion-european-investigators-2026-12-21",
+          "url": "articles/2026-12-21-evening/serbia-european-explosion-investigators.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "serbia-european-explosion-investigators",
+        "source_story_id": "serbia-munitions-plant-explosion-european-investigators-2026-12-21",
+        "url": "articles/2026-12-21-evening/serbia-european-explosion-investigators.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "cyprus-build-to-rent-housing-supply-estimate-2026-12-21",
+      "first_seen_at": "2026-12-21T17:33:18.591919+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "cyprus-affordable-housing-estimate",
+          "source_story_id": "cyprus-build-to-rent-housing-supply-estimate-2026-12-21",
+          "url": "articles/2026-12-21-evening/cyprus-affordable-housing-estimate.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "cyprus-affordable-housing-estimate",
+        "source_story_id": "cyprus-build-to-rent-housing-supply-estimate-2026-12-21",
+        "url": "articles/2026-12-21-evening/cyprus-affordable-housing-estimate.html"
+      },
+      "section": "cyprus",
+      "priority": 4
+    },
+    {
       "story_id": "libya-government-web-hosting-cyber-incident-2026-12-19",
       "first_seen_at": "2026-12-21T05:27:57.424596+00:00",
       "last_substantive_at": null,
@@ -101,6 +202,27 @@
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-unficyp-buffer-zone-restraint-appeal-2026-12-21",
+      "first_seen_at": "2026-12-21T17:33:18.591919+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "unficyp-buffer-zone-appeal",
+          "source_story_id": "cyprus-unficyp-buffer-zone-restraint-appeal-2026-12-21",
+          "url": "articles/2026-12-21-evening/unficyp-buffer-zone-appeal.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "unficyp-buffer-zone-appeal",
+        "source_story_id": "cyprus-unficyp-buffer-zone-restraint-appeal-2026-12-21",
+        "url": "articles/2026-12-21-evening/unficyp-buffer-zone-appeal.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "jordan-church-attack-death-sentence-enforcement-report-2026-12-20",
@@ -133,13 +255,40 @@
           "article_id": "cyprus-crossings-planning-start",
           "source_story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
           "url": "articles/2026-12-21-morning/cyprus-crossings-planning-start.html"
+        },
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "cyprus-crossings-planning-start",
+          "source_story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+          "url": "articles/2026-12-21-evening/cyprus-crossings-planning-start.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-21-morning",
+        "edition_id": "2026-12-21-evening",
         "article_id": "cyprus-crossings-planning-start",
         "source_story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
-        "url": "articles/2026-12-21-morning/cyprus-crossings-planning-start.html"
+        "url": "articles/2026-12-21-evening/cyprus-crossings-planning-start.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "limassol-quanloop-cysec-investment-firm-licence-2026-12-14",
+      "first_seen_at": "2026-12-21T17:33:18.591919+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "quanloop-cysec-licence",
+          "source_story_id": "limassol-quanloop-cysec-investment-firm-licence-2026-12-14",
+          "url": "articles/2026-12-21-evening/quanloop-cysec-licence.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "quanloop-cysec-licence",
+        "source_story_id": "limassol-quanloop-cysec-investment-firm-licence-2026-12-14",
+        "url": "articles/2026-12-21-evening/quanloop-cysec-licence.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,15 +303,42 @@
           "article_id": "cyprus-construction-materials-index",
           "source_story_id": "cyprus-construction-materials-index-rise-2026-12-21",
           "url": "articles/2026-12-21-morning/cyprus-construction-materials-index.html"
+        },
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "cyprus-construction-materials-index",
+          "source_story_id": "cyprus-construction-materials-index-rise-2026-12-21",
+          "url": "articles/2026-12-21-evening/cyprus-construction-materials-index.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-21-morning",
+        "edition_id": "2026-12-21-evening",
         "article_id": "cyprus-construction-materials-index",
         "source_story_id": "cyprus-construction-materials-index-rise-2026-12-21",
-        "url": "articles/2026-12-21-morning/cyprus-construction-materials-index.html"
+        "url": "articles/2026-12-21-evening/cyprus-construction-materials-index.html"
       },
       "section": "cyprus",
+      "priority": 7
+    },
+    {
+      "story_id": "new-zealand-australia-adelaide-cricket-test-win-2026-12-21",
+      "first_seen_at": "2026-12-21T17:33:18.591919+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-21-evening",
+          "article_id": "new-zealand-adelaide-test-win",
+          "source_story_id": "new-zealand-australia-adelaide-cricket-test-win-2026-12-21",
+          "url": "articles/2026-12-21-evening/new-zealand-adelaide-test-win.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "new-zealand-adelaide-test-win",
+        "source_story_id": "new-zealand-australia-adelaide-cricket-test-win-2026-12-21",
+        "url": "articles/2026-12-21-evening/new-zealand-adelaide-test-win.html"
+      },
+      "section": "sports",
       "priority": 7
     },
     {
@@ -298,6 +474,160 @@
         "article_id": "cyprus-construction-materials-index",
         "source_story_id": "cyprus-construction-materials-index-rise-2026-12-21",
         "url": "articles/2026-12-21-morning/cyprus-construction-materials-index.html"
+      }
+    },
+    {
+      "id": "1a0ad400e5d71d3a7ca7a80dcf2b40428117765caa7f5974f9675527f24cf131",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-un-aid-warehouse-shelter-strike-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "gaza-un-warehouse-strike",
+        "source_story_id": "gaza-un-aid-warehouse-shelter-strike-2026-12-21",
+        "url": "articles/2026-12-21-evening/gaza-un-warehouse-strike.html"
+      }
+    },
+    {
+      "id": "32b19c1110f99d71175fa21b8473b8ee0efe8d55521b3cd4d1a39cd4c67ed4c7",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-senate-ai-chip-export-controls-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "us-senate-chip-export-controls",
+        "source_story_id": "us-senate-ai-chip-export-controls-2026-12-20",
+        "url": "articles/2026-12-21-evening/us-senate-chip-export-controls.html"
+      }
+    },
+    {
+      "id": "3b3afbee3d45961ff4f2fb5ec25407296ded2639531b88cee0a28fe72cace3cc",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "cyprus-crossings-planning-start",
+        "source_story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+        "url": "articles/2026-12-21-evening/cyprus-crossings-planning-start.html"
+      }
+    },
+    {
+      "id": "4c53d5647b26752e1d74f33a7dded18d0698816f3ad346abf1e1963ce39e83a5",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-build-to-rent-housing-supply-estimate-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "cyprus-affordable-housing-estimate",
+        "source_story_id": "cyprus-build-to-rent-housing-supply-estimate-2026-12-21",
+        "url": "articles/2026-12-21-evening/cyprus-affordable-housing-estimate.html"
+      }
+    },
+    {
+      "id": "5359e09e3a28954ffe1a11bbedca1c5191e095f83bfccaff5bbc16557b8477d5",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-construction-materials-index-rise-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "cyprus-construction-materials-index",
+        "source_story_id": "cyprus-construction-materials-index-rise-2026-12-21",
+        "url": "articles/2026-12-21-evening/cyprus-construction-materials-index.html"
+      }
+    },
+    {
+      "id": "75050715f6247453e70919ddd56eb4f39a3ecfcfe12a3d5711541409443a0b0b",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "limassol-quanloop-cysec-investment-firm-licence-2026-12-14",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "quanloop-cysec-licence",
+        "source_story_id": "limassol-quanloop-cysec-investment-firm-licence-2026-12-14",
+        "url": "articles/2026-12-21-evening/quanloop-cysec-licence.html"
+      }
+    },
+    {
+      "id": "99793caa211c9d57f3ddbad241c9438c3bc3353c92e221ffa42476221c3706c3",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "new-zealand-australia-adelaide-cricket-test-win-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "new-zealand-adelaide-test-win",
+        "source_story_id": "new-zealand-australia-adelaide-cricket-test-win-2026-12-21",
+        "url": "articles/2026-12-21-evening/new-zealand-adelaide-test-win.html"
+      }
+    },
+    {
+      "id": "b46bf9b1174c7dc7e9c1c236a6dfa0ee7722206493aeb2077c5bac0606db8108",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-unficyp-buffer-zone-restraint-appeal-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "unficyp-buffer-zone-appeal",
+        "source_story_id": "cyprus-unficyp-buffer-zone-restraint-appeal-2026-12-21",
+        "url": "articles/2026-12-21-evening/unficyp-buffer-zone-appeal.html"
+      }
+    },
+    {
+      "id": "ba381ec201473ddf29d676997cf9aedaf91bad84234c640ba2c32ffc0a049d10",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "sharjah-lorry-bus-crash-fatalities-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "sharjah-bus-crash",
+        "source_story_id": "sharjah-lorry-bus-crash-fatalities-2026-12-21",
+        "url": "articles/2026-12-21-evening/sharjah-bus-crash.html"
+      }
+    },
+    {
+      "id": "c156d29a9a71a561c30aa2e55e71af96f6dcae7607658081030a71bf2ef60c03",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "serbia-munitions-plant-explosion-european-investigators-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "serbia-european-explosion-investigators",
+        "source_story_id": "serbia-munitions-plant-explosion-european-investigators-2026-12-21",
+        "url": "articles/2026-12-21-evening/serbia-european-explosion-investigators.html"
+      }
+    },
+    {
+      "id": "df31858caf1bc429c45ef5ecc5efcee556b6109af9e4b6d0b364fa77ea47bae4",
+      "kind": "provenance",
+      "at": "2026-12-21T17:33:18.591919+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "sudan-nyala-displacement-camp-strikes-un-report-2026-12-20",
+      "origin": {
+        "edition_id": "2026-12-21-evening",
+        "article_id": "nyala-displacement-camp-casualties",
+        "source_story_id": "sudan-nyala-displacement-camp-strikes-un-report-2026-12-20",
+        "url": "articles/2026-12-21-evening/nyala-displacement-camp-casualties.html"
       }
     }
   ],
@@ -507,16 +837,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η αμερικανική Γερουσία ενέκρινε νομοθεσία για αυστηρότερους ελέγχους εξαγωγών προηγμένων τσιπ. Για τους προμηθευτές, το κρίσιμο είναι ποια προϊόντα και αγοραστές θα καλύπτουν οι τελικοί κανόνες. Στην Κύπρο, έγιναν οι πρώτες συσκέψεις υπηρεσιών για τέσσερα νέα σημεία διέλευσης και άρχισε ο σχεδιασμός. Το επόμενο μετρήσιμο βήμα είναι να δημοσιοποιηθούν οι διαδρομές και το χρονοδιάγραμμα εργασιών.",
+        "text": "Στην πόλη της Γάζας, πλήγμα σε αποθήκη του ΟΗΕ που λειτουργούσε ως καταφύγιο σκότωσε τουλάχιστον τρεις ανθρώπους. Κρίσιμο είναι αν θα βρεθεί ασφαλές κατάλυμα για όσους στεγάζονταν εκεί. Στην Κύπρο, ο Φιλελεύθερος μεταφέρει εκτίμηση για πάνω από 4.000 κατοικίες από πολεοδομικά κίνητρα και το Build to Rent. Για τους ενοικιαστές, το μετρήσιμο αποτέλεσμα θα είναι πόσες από αυτές θα ολοκληρωθούν και θα διατεθούν πράγματι σε προσιτή τιμή.",
         "story_ids": [
-          "us-senate-ai-chip-export-controls-2026-12-20",
-          "cyprus-crossings-missing-persons-concerns-2026-12-20"
+          "gaza-un-aid-warehouse-shelter-strike-2026-12-21",
+          "cyprus-build-to-rent-housing-supply-estimate-2026-12-21"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-21T05:30:38.076280+00:00",
-  "updated_at": "2026-12-21T05:30:38.076280+00:00",
-  "input_sha256": "198714f8612a3116dab15a167e399969f8b9a288a500625b3f3c30d563563e39"
+  "updated_at": "2026-12-21T17:36:27.275313+00:00",
+  "input_sha256": "1413231bab316f8233f0fd476ae666d572077155f797689eff6acc6117bc1a2b"
 }
