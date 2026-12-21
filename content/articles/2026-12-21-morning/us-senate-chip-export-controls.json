@@ -1,0 +1,88 @@
+{
+  "analysis_sources": [
+    "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+    "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss"
+  ],
+  "category": "Πρώτο θέμα",
+  "change_status": "NEW",
+  "daily": {
+    "events": [],
+    "priority": 1,
+    "section": "world"
+  },
+  "delta_update": "Η πρωτοβουλία πέρασε από τη Γερουσία· τα αποσπάσματα δεν τεκμηριώνουν έναρξη ισχύος.",
+  "driver_tags": [
+    "us",
+    "china",
+    "semiconductors",
+    "trade"
+  ],
+  "edition_id": "2026-12-21-morning",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Η Γερουσία των ΗΠΑ ενέκρινε αυστηρότερους ελέγχους εξαγωγών τσιπ",
+  "id": "us-senate-chip-export-controls",
+  "image": {
+    "alt": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+    "attribution": "CNBC",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · Senate approves AI chip export control bills amid Nvidia scandal, sends to House · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+    "original_url": "https://image.cnbcfm.com/api/v1/image/108573833-17975416462026-12-17t210639z_249033300_rc2w9paovus2_rtrmadp_0_usa-trump-epstein.jpeg?v=1797541697&w=1200&h=675",
+    "retrieved_at": "2026-12-21T04:22:54.568507+00:00",
+    "source_review": {
+      "checked_at": "2026-12-21T04:22:54.568507+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "1c0c86260686c7e7",
+      "rights_basis": "publisher-attribution",
+      "sha256": "181a75aa29afd93b99f6c6144ac416860aad20e1665ef264991c29d2ee454951"
+    },
+    "source_url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+    "url": "assets/editorial/source/181a75aa29afd93b99f6c6144ac416860aad20e1665ef264991c29d2ee454951.webp"
+  },
+  "mechanics_and_incentives": "Οι έλεγχοι μπορούν να περιορίσουν πωλήσεις εφόσον οι τελικοί κανόνες καλύπτουν τα συγκεκριμένα προϊόντα και τους αγοραστές τους.",
+  "published_at": "2026-12-21T05:27:57.424596+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "scenarios": {
+    "alternative_case": "Σαφείς κατηγορίες προϊόντων και ημερομηνίες θα επιτρέψουν εκτίμηση της έκθεσης.",
+    "base_case": "Η επίπτωση παραμένει αβέβαιη μέχρι να διευκρινιστούν το πεδίο και η εφαρμογή.",
+    "watch_next": "Το τελικό κείμενο, οι καλυπτόμενες κατηγορίες τσιπ και η ημερομηνία εφαρμογής."
+  },
+  "second_order_effects": "Για κατασκευαστές και διανομείς, η ψηφοφορία αυξάνει την ανάγκη να παρακολουθούν το νομοθετικό κείμενο. Από μόνη της δεν αλλάζει τις άδειες ή τους όρους μιας συγκεκριμένης παραγγελίας.",
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η αμερικανική Γερουσία ενέκρινε ομόφωνα νομοθεσία για τον περιορισμό των εξαγωγών προηγμένων αμερικανικών τσιπ τεχνητής νοημοσύνης, σύμφωνα με το CNBC. Το Reuters, μέσω του Al Jazeera, επιβεβαιώνει την έγκριση στη Γερουσία και αναφέρει ότι η πρόσβαση της Κίνας σε προηγμένα τσιπ βρίσκεται στο επίκεντρο."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-20T17:39:54+00:00",
+      "publisher": "CNBC",
+      "reporting_group": "CNBC",
+      "retrieved_at": "2026-12-21T04:22:49.504078+00:00",
+      "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+      "used_for_claims": true
+    },
+    {
+      "access": "read",
+      "kind": "wire",
+      "published_at": "2026-12-21T01:46:28+00:00",
+      "publisher": "Al Jazeera",
+      "reporting_group": "Reuters",
+      "retrieved_at": "2026-12-21T04:22:49.396358+00:00",
+      "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "us-senate-ai-chip-export-controls-2026-12-20",
+  "story_identity": "us-senate-ai-chip-export-controls-2026-12-20",
+  "summary": "Η αμερικανική Γερουσία ενέκρινε ομόφωνα νομοθεσία για τον περιορισμό των εξαγωγών προηγμένων αμερικανικών τσιπ τεχνητής νοημοσύνης, σύμφωνα με το CNBC. Το Reuters, μέσω του Al Jazeera, επιβεβαιώνει την έγκριση στη Γερουσία και αναφέρει ότι η πρόσβαση της Κίνας σε προηγμένα τσιπ βρίσκεται στο επίκεντρο.",
+  "updated_at": "2026-12-21T05:27:57.424596+00:00",
+  "url": "articles/2026-12-21-morning/us-senate-chip-export-controls.html"
+}
