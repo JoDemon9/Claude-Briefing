@@ -1377,6 +1377,14 @@
       "published_at": "2026-12-20T05:34:04.140669+00:00",
       "url": "morning/2026-12-20.html",
       "fingerprint": "e48f2d57b3f2301c86e8acf5e2ee355bde2e532f8508ff4cbcfbab28048f6ffd"
+    },
+    {
+      "id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "type": "morning",
+      "published_at": "2026-12-21T05:27:57.424596+00:00",
+      "url": "morning/2026-12-21.html",
+      "fingerprint": "500e182f9de454e0300c4b0f714e5aaf8bf98f4212b9e9a46108dec30cd6da1a"
     }
   ],
   "stories": [
@@ -54987,6 +54995,238 @@
       ],
       "freshness": [],
       "image_asset": "assets/editorial/source/26d740f37d18a4a58b25c374570ede9d2c7a282264ba7e786d93693bdcd14da8.webp"
+    },
+    {
+      "story_id": "us-senate-ai-chip-export-controls-2026-12-20",
+      "identity": "us-senate-ai-chip-export-controls-2026-12-20",
+      "edition_id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "slot": "morning",
+      "published_at": "2026-12-21T05:27:57.424596+00:00",
+      "available_at": "2026-12-21T05:27:57.424596+00:00",
+      "headline": "Η Γερουσία των ΗΠΑ ενέκρινε αυστηρότερους ελέγχους εξαγωγών τσιπ",
+      "finding": "Η αμερικανική Γερουσία ενέκρινε ομόφωνα νομοθεσία για τον περιορισμό των εξαγωγών προηγμένων αμερικανικών τσιπ τεχνητής νοημοσύνης, σύμφωνα με το CNBC. Το Reuters, μέσω του Al Jazeera, επιβεβαιώνει την έγκριση στη Γερουσία και αναφέρει ότι η πρόσβαση της Κίνας σε προηγμένα τσιπ βρίσκεται στο επίκεντρο.",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2026-12-21-morning/us-senate-chip-export-controls.json",
+      "reader_url": "articles/2026-12-21-morning/us-senate-chip-export-controls.html",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+          "publisher": "CNBC",
+          "reporting_group": "CNBC",
+          "published_at": "2026-12-20T17:39:54+00:00",
+          "retrieved_at": "2026-12-21T04:22:49.504078+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "Reuters",
+          "published_at": "2026-12-21T01:46:28+00:00",
+          "retrieved_at": "2026-12-21T04:22:49.396358+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/181a75aa29afd93b99f6c6144ac416860aad20e1665ef264991c29d2ee454951.webp"
+    },
+    {
+      "story_id": "sudan-nyala-displacement-camp-strikes-un-report-2026-12-20",
+      "identity": "sudan-nyala-displacement-camp-strikes-un-report-2026-12-20",
+      "edition_id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "slot": "morning",
+      "published_at": "2026-12-21T05:27:57.424596+00:00",
+      "available_at": "2026-12-21T05:27:57.424596+00:00",
+      "headline": "Ο ΟΗΕ αναφέρει δεκάδες νεκρούς σε καταυλισμό εκτοπισμένων κοντά στη Νιάλα",
+      "finding": "Ο ΟΗΕ ανέφερε την Κυριακή ότι πλήγματα με μη επανδρωμένα αεροσκάφη σε καταυλισμό εκτοπισμένων κοντά στη Νιάλα του Σουδάν φέρεται να σκότωσαν δεκάδες ανθρώπους, μεταξύ τους παιδιά, σύμφωνα με το France 24. Δεν δίνεται ακριβής απολογισμός στο απόσπασμα.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2026-12-21-morning/nyala-displacement-camp-casualties.json",
+      "reader_url": "articles/2026-12-21-morning/nyala-displacement-camp-casualties.html",
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/africa/20261220-drone-strikes-kill-dozens-in-sudan-displacement-camp-un-says",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-20T17:53:47+00:00",
+          "retrieved_at": "2026-12-21T04:22:49.862282+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/f15613747ccd96d436b8b0ac5daeb6e66d6beef4de69f5fd720604a94c07dcd9.webp"
+    },
+    {
+      "story_id": "beirut-hezbollah-rally-fatal-shooting-2026-12-20",
+      "identity": "beirut-hezbollah-rally-fatal-shooting-2026-12-20",
+      "edition_id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "slot": "morning",
+      "published_at": "2026-12-20T17:37:21.612915+00:00",
+      "available_at": "2026-12-21T05:27:57.424596+00:00",
+      "headline": "Ο στρατός του Λιβάνου αναφέρει έναν νεκρό μετά τη συγκέντρωση στη Βηρυτό",
+      "finding": "Ο στρατός του Λιβάνου ανέφερε έναν νεκρό από πυροβολισμούς εναντίον διαδηλωτών μετά τη συγκέντρωση της Χεζμπολάχ στη Βηρυτό, σύμφωνα με τον Guardian. Η εφημερίδα εκτιμά περίπου 200.000 συγκεντρωμένους και αναφέρει ότι ο επικεφαλής της οργάνωσης απέρριψε τις κυβερνητικές αποφάσεις.",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2026-12-21-morning/beirut-rally-army-toll.json",
+      "reader_url": "articles/2026-12-21-morning/beirut-rally-army-toll.html",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/21/beirut-anti-government-protest-hezbollah-lebanon",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2026-12-21T02:00:16+00:00",
+          "retrieved_at": "2026-12-21T04:22:50.574508+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/e1b1887530171951b176521b3ec1ccd5001a0dd761cf650c9aae69fd1c01cdf5.webp"
+    },
+    {
+      "story_id": "libya-government-web-hosting-cyber-incident-2026-12-19",
+      "identity": "libya-government-web-hosting-cyber-incident-2026-12-19",
+      "edition_id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "slot": "morning",
+      "published_at": "2026-12-21T05:27:57.424596+00:00",
+      "available_at": "2026-12-21T05:27:57.424596+00:00",
+      "headline": "Κυβερνοεπίθεση περιόρισε την πρόσβαση σε κυβερνητικούς ιστοτόπους στη Λιβύη",
+      "finding": "Λιβυκοί φορείς ανέφεραν ότι στις 19 Δεκεμβρίου εντόπισαν κυβερνοεπίθεση σε διακομιστές φιλοξενίας, με αποτέλεσμα να περιοριστεί η πρόσβαση σε κυβερνητικούς ιστοτόπους. Η κοινή ανακοίνωση, την οποία μεταδίδει το ΑΠΕ-ΜΠΕ μέσω του SigmaLive, δεν διευκρινίζει στο απόσπασμα αν εκτέθηκαν δεδομένα.",
+      "section": "world",
+      "priority": 4,
+      "article_path": "articles/2026-12-21-morning/libya-government-hosting-incident.json",
+      "reader_url": "articles/2026-12-21-morning/libya-government-hosting-incident.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/international/1342591/livyi-kivernoepithesi-diakoptei-en-merei-prosvasi-se-kivernitikous-istotopoys",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΑΠΕ-ΜΠΕ",
+          "published_at": "2026-12-20T21:13:36+00:00",
+          "retrieved_at": "2026-12-21T04:22:50.169506+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/dc2d80c6e2facdf4286956b588561e7bf2cc8d1fb46202d46211b68f4e4039aa.webp"
+    },
+    {
+      "story_id": "jordan-church-attack-death-sentence-enforcement-report-2026-12-20",
+      "identity": "jordan-church-attack-death-sentence-enforcement-report-2026-12-20",
+      "edition_id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "slot": "morning",
+      "published_at": "2026-12-21T05:27:57.424596+00:00",
+      "available_at": "2026-12-21T05:27:57.424596+00:00",
+      "headline": "Η Ιορδανία εκτέλεσε τρεις καταδικασθέντες για φονική επίθεση σε εκκλησία",
+      "finding": "Οι αρχές της Ιορδανίας εκτέλεσαν τρεις άνδρες που είχαν καταδικαστεί για τη φονική επίθεση σε εκκλησία, σύμφωνα με το BBC. Η εξέλιξη ακολούθησε τις προηγούμενες αναφορές ότι επρόκειτο να εκτελεστούν οι ποινές.",
+      "section": "world",
+      "priority": 5,
+      "article_path": "articles/2026-12-21-morning/jordan-church-attack-executions.json",
+      "reader_url": "articles/2026-12-21-morning/jordan-church-attack-executions.html",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cw144zz42exeo?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "reporting_group": "BBC",
+          "published_at": "2026-12-20T11:32:25+00:00",
+          "retrieved_at": "2026-12-21T04:22:49.365275+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/b2db0e4cea22fb01c0ab13611b22e92acca45ea03b4fcba2312039e51000f517.webp"
+    },
+    {
+      "story_id": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+      "identity": "cyprus-crossings-missing-persons-concerns-2026-12-20",
+      "edition_id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "slot": "morning",
+      "published_at": "2026-12-20T05:34:04.140669+00:00",
+      "available_at": "2026-12-21T05:27:57.424596+00:00",
+      "headline": "Άρχισε ο σχεδιασμός για τέσσερα νέα σημεία διέλευσης",
+      "finding": "Ολοκληρώθηκαν οι πρώτες συσκέψεις των εμπλεκόμενων υπηρεσιών για τα τέσσερα σημεία διέλευσης που συμφώνησαν ο Νίκος Χριστοδουλίδης και ο Τουφάν Έρχιουρμαν. Σύμφωνα με το ΚΥΠΕ μέσω του SigmaLive, το Τμήμα Δημοσίων Έργων άρχισε τον σχεδιασμό.",
+      "section": "cyprus",
+      "priority": 6,
+      "article_path": "articles/2026-12-21-morning/cyprus-crossings-planning-start.json",
+      "reader_url": "articles/2026-12-21-morning/cyprus-crossings-planning-start.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/kypriako/1342580/oloklirwthikan-oi-prwtes-siskepseis-ghia-ta-4-nea-odofraghmata",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΚΥΠΕ",
+          "published_at": "2026-12-20T16:45:05+00:00",
+          "retrieved_at": "2026-12-21T04:22:50.453065+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/f889f32348cbb232b2bf043de60244d3fb15cefc7d2451d7f9735922615ff795.webp"
+    },
+    {
+      "story_id": "cyprus-construction-materials-index-rise-2026-12-21",
+      "identity": "cyprus-construction-materials-index-rise-2026-12-21",
+      "edition_id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "slot": "morning",
+      "published_at": "2026-12-21T05:27:57.424596+00:00",
+      "available_at": "2026-12-21T05:27:57.424596+00:00",
+      "headline": "Ετήσια άνοδος 4,86% στον δείκτη τιμών κατασκευαστικών υλικών",
+      "finding": "Ο δείκτης τιμών κατασκευαστικών υλικών αυξήθηκε κατά 4,86% σε ετήσια βάση, στις 124,39 μονάδες με έτος βάσης το 2021, σύμφωνα με τον Φιλελεύθερο. Τα ηλεκτρολογικά είδη αυξήθηκαν κατά 9,67% και ο σίδηρος και ο χάλυβας κατά 7,64%.",
+      "section": "cyprus",
+      "priority": 7,
+      "article_path": "articles/2026-12-21-morning/cyprus-construction-materials-index.json",
+      "reader_url": "articles/2026-12-21-morning/cyprus-construction-materials-index.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/kipros/koinonia/article/1811224/pos-i-ikodomi-stin-kipro-akrivine-schedon-60-se-18-chronia-sta-ipsi-sidiros-chalivas-ke-ilektrologika-idi",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-21T04:09:00+00:00",
+          "retrieved_at": "2026-12-21T04:22:50.355930+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/f6803b8ef9d2bfbf3186e50d630e8c1d1b3ee622be7442e9a6e353abe071a777.webp"
+    },
+    {
+      "story_id": "cyprus-ypsonas-restaurant-arson-arrest-2026-12-20",
+      "identity": "cyprus-ypsonas-restaurant-arson-arrest-2026-12-20",
+      "edition_id": "2026-12-21-morning",
+      "date": "2026-12-21",
+      "slot": "morning",
+      "published_at": "2026-12-21T05:27:57.424596+00:00",
+      "available_at": "2026-12-21T05:27:57.424596+00:00",
+      "headline": "Συνελήφθη 46χρονος για τον εμπρησμό εστιατορίου στον Ύψωνα",
+      "finding": "Η Αστυνομία συνέλαβε 46χρονο σε σχέση με πυρκαγιά που προκάλεσε εκτεταμένες ζημιές σε εστιατόριο στον Ύψωνα της Λεμεσού τα ξημερώματα της Κυριακής, σύμφωνα με το SigmaLive. Η Cyprus Mail είχε μεταδώσει νωρίτερα ότι εκδόθηκε ένταλμα σύλληψης.",
+      "section": "cyprus",
+      "priority": 8,
+      "article_path": "articles/2026-12-21-morning/ypsonas-restaurant-arson-arrest.json",
+      "reader_url": "articles/2026-12-21-morning/ypsonas-restaurant-arson-arrest.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/local/1342582/lemesos-sinelifthi-46khronos-ghia-ton-emprismo-estiatorioy",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2026-12-20T18:21:35+00:00",
+          "retrieved_at": "2026-12-21T04:22:50.471879+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://cyprus-mail.com/2026/12/20/suspect-wanted-over-ypsonas-restaurant-arson",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-20T13:59:30+00:00",
+          "retrieved_at": "2026-12-21T04:22:50.248970+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/a887f8cac32eed9b6054f0f3bbf98385895f1552e4d7693903fd730385384159.webp"
     }
   ],
   "scope": "Published context with original times; never a claim of fresh verification."
