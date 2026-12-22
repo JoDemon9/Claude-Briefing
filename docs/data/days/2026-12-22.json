@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "timezone": "Europe/Athens",
+  "status": "published",
+  "url": "daily/2026-12-22.html",
+  "editions": [
+    {
+      "id": "2026-12-22-morning",
+      "type": "morning",
+      "url": "morning/2026-12-22.html",
+      "published_at": "2026-12-22T05:34:32.983150+00:00"
+    }
+  ],
+  "missing_slots": [
+    "midday",
+    "evening"
+  ],
+  "lead_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+  "stories": [
+    {
+      "story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "iraq-dhi-qar-strike-investigation",
+          "source_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+          "url": "articles/2026-12-22-morning/iraq-dhi-qar-strike-investigation.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "iraq-dhi-qar-strike-investigation",
+        "source_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+        "url": "articles/2026-12-22-morning/iraq-dhi-qar-strike-investigation.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "sudan-gold-mine-collapse",
+          "source_story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+          "url": "articles/2026-12-22-morning/sudan-gold-mine-collapse.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "sudan-gold-mine-collapse",
+        "source_story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+        "url": "articles/2026-12-22-morning/sudan-gold-mine-collapse.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "gaza-israeli-strikes-aggregate-toll",
+          "source_story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+          "url": "articles/2026-12-22-morning/gaza-israeli-strikes-aggregate-toll.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "gaza-israeli-strikes-aggregate-toll",
+        "source_story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+        "url": "articles/2026-12-22-morning/gaza-israeli-strikes-aggregate-toll.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "nigeria-zamfara-weekend-fatal-clashes-2026-12-21",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "nigeria-zamfara-fatal-clashes",
+          "source_story_id": "nigeria-zamfara-weekend-fatal-clashes-2026-12-21",
+          "url": "articles/2026-12-22-morning/nigeria-zamfara-fatal-clashes.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "nigeria-zamfara-fatal-clashes",
+        "source_story_id": "nigeria-zamfara-weekend-fatal-clashes-2026-12-21",
+        "url": "articles/2026-12-22-morning/nigeria-zamfara-fatal-clashes.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "us-anthracite-import-tariff-decision-2026-12-21",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "us-anthracite-import-tariff",
+          "source_story_id": "us-anthracite-import-tariff-decision-2026-12-21",
+          "url": "articles/2026-12-22-morning/us-anthracite-import-tariff.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "us-anthracite-import-tariff",
+        "source_story_id": "us-anthracite-import-tariff-decision-2026-12-21",
+        "url": "articles/2026-12-22-morning/us-anthracite-import-tariff.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
+      "story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "gsi-cyprus-payment-pending",
+          "source_story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+          "url": "articles/2026-12-22-morning/gsi-cyprus-payment-pending.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "gsi-cyprus-payment-pending",
+        "source_story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+        "url": "articles/2026-12-22-morning/gsi-cyprus-payment-pending.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "larnaca-spyros-salt-lake-pollution",
+          "source_story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+          "url": "articles/2026-12-22-morning/larnaca-spyros-salt-lake-pollution.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "larnaca-spyros-salt-lake-pollution",
+        "source_story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+        "url": "articles/2026-12-22-morning/larnaca-spyros-salt-lake-pollution.html"
+      },
+      "section": "cyprus",
+      "priority": 7
+    },
+    {
+      "story_id": "cyprus-natural-gas-egypt-export-projection-2026-12-22",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "cyprus-natural-gas-export-projection",
+          "source_story_id": "cyprus-natural-gas-egypt-export-projection-2026-12-22",
+          "url": "articles/2026-12-22-morning/cyprus-natural-gas-export-projection.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "cyprus-natural-gas-export-projection",
+        "source_story_id": "cyprus-natural-gas-egypt-export-projection-2026-12-22",
+        "url": "articles/2026-12-22-morning/cyprus-natural-gas-export-projection.html"
+      },
+      "section": "cyprus",
+      "priority": 8
+    },
+    {
+      "story_id": "cyprus-videogate-investigator-term-deadline-2026-12-22",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "videogate-investigator-term",
+          "source_story_id": "cyprus-videogate-investigator-term-deadline-2026-12-22",
+          "url": "articles/2026-12-22-morning/videogate-investigator-term.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "videogate-investigator-term",
+        "source_story_id": "cyprus-videogate-investigator-term-deadline-2026-12-22",
+        "url": "articles/2026-12-22-morning/videogate-investigator-term.html"
+      },
+      "section": "cyprus",
+      "priority": 9
+    },
+    {
+      "story_id": "northern-cyprus-employment-survey-2025-2026-12-21",
+      "first_seen_at": "2026-12-22T05:34:32.983150+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-morning",
+          "article_id": "northern-cyprus-employment-2025",
+          "source_story_id": "northern-cyprus-employment-survey-2025-2026-12-21",
+          "url": "articles/2026-12-22-morning/northern-cyprus-employment-2025.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "northern-cyprus-employment-2025",
+        "source_story_id": "northern-cyprus-employment-survey-2025-2026-12-21",
+        "url": "articles/2026-12-22-morning/northern-cyprus-employment-2025.html"
+      },
+      "section": "cyprus",
+      "priority": 10
+    }
+  ],
+  "updates": [
+    {
+      "id": "0e41b15bd392ed39c86a58b01e98d1b2f3487dd097a79d01c6376eb5b4deebdf",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "gaza-israeli-strikes-aggregate-toll",
+        "source_story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+        "url": "articles/2026-12-22-morning/gaza-israeli-strikes-aggregate-toll.html"
+      }
+    },
+    {
+      "id": "3d24779e0db8afbea15b97df25f37409b3c18a82a68c77bc1adc46b88caa938b",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "larnaca-spyros-salt-lake-pollution",
+        "source_story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+        "url": "articles/2026-12-22-morning/larnaca-spyros-salt-lake-pollution.html"
+      }
+    },
+    {
+      "id": "4e9bb05eca5ed6c5ce60e020dfe21c479b20ffc48c7d7de99a2d8fc5a522e15e",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "sudan-gold-mine-collapse",
+        "source_story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+        "url": "articles/2026-12-22-morning/sudan-gold-mine-collapse.html"
+      }
+    },
+    {
+      "id": "8c88b30c1c69f6f9a70d2e558eb50c57a822d7deab057582dffb47289b267253",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-videogate-investigator-term-deadline-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "videogate-investigator-term",
+        "source_story_id": "cyprus-videogate-investigator-term-deadline-2026-12-22",
+        "url": "articles/2026-12-22-morning/videogate-investigator-term.html"
+      }
+    },
+    {
+      "id": "8d63316ef8a556360676659afbe05617db523ce2a9b0e598f6953398a1e1d0c7",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "nigeria-zamfara-weekend-fatal-clashes-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "nigeria-zamfara-fatal-clashes",
+        "source_story_id": "nigeria-zamfara-weekend-fatal-clashes-2026-12-21",
+        "url": "articles/2026-12-22-morning/nigeria-zamfara-fatal-clashes.html"
+      }
+    },
+    {
+      "id": "8e1b1e14ac990af29069f0923fe5b61369004cba055ab123281e21eb9650fe48",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-anthracite-import-tariff-decision-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "us-anthracite-import-tariff",
+        "source_story_id": "us-anthracite-import-tariff-decision-2026-12-21",
+        "url": "articles/2026-12-22-morning/us-anthracite-import-tariff.html"
+      }
+    },
+    {
+      "id": "b3fcaf89351dbda555a2f5d09215e669d70ce9a4a57dd360811cf6233181d75a",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "gsi-cyprus-payment-pending",
+        "source_story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+        "url": "articles/2026-12-22-morning/gsi-cyprus-payment-pending.html"
+      }
+    },
+    {
+      "id": "d2ec8cd386cdd9abb2e88780cbdc1efa0715bc2c861432dfc548f0c7f25088b8",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-natural-gas-egypt-export-projection-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "cyprus-natural-gas-export-projection",
+        "source_story_id": "cyprus-natural-gas-egypt-export-projection-2026-12-22",
+        "url": "articles/2026-12-22-morning/cyprus-natural-gas-export-projection.html"
+      }
+    },
+    {
+      "id": "de97fa7d03a8484a865adc8adaeaefb5c20aca189a52ec3fa4e4729879d8fd2d",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "northern-cyprus-employment-survey-2025-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "northern-cyprus-employment-2025",
+        "source_story_id": "northern-cyprus-employment-survey-2025-2026-12-21",
+        "url": "articles/2026-12-22-morning/northern-cyprus-employment-2025.html"
+      }
+    },
+    {
+      "id": "e6fbcf0c953bc4356741b26a19d18f686e572ae8e76424c06f92dcfbeffb45a3",
+      "kind": "provenance",
+      "at": "2026-12-22T05:34:32.983150+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-morning",
+        "article_id": "iraq-dhi-qar-strike-investigation",
+        "source_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+        "url": "articles/2026-12-22-morning/iraq-dhi-qar-strike-investigation.html"
+      }
+    }
+  ],
+  "opportunities": [
+    {
+      "action": "Δες την επίσημη ανακοίνωση ως ιστορικό πλαίσιο. Αναμένουμε επαληθευμένη νέα προκήρυξη πριν εμφανίσουμε ενεργή αίτηση.",
+      "application_kind": "instructions",
+      "application_url": "https://www.businessincyprus.gov.cy/news/strengthening-new-entrepreneurship-grant-scheme-2nd-announcement-2024/",
+      "change_note": "Πρωινός επανέλεγχος της επίσημης σελίδας: παραμένει η ληγμένη δεύτερη πρόσκληση του 2024 και δεν παρουσιάζεται ως νέα ή ανοικτή αίτηση.",
+      "deadline": "2024-07-31T23:59:00+03:00",
+      "deadline_note": "Ιστορική προθεσμία της 2ης πρόσκλησης, όχι ημερομηνία νέας αίτησης. Νέα ενεργή πρόσκληση δεν επιβεβαιώθηκε στον παρόντα έλεγχο.",
+      "deadline_type": "fixed",
+      "eligibility": "Η προκήρυξη του 2024 όριζε νέους 18–29, άνδρες 30–50 και γυναίκες 30–55. Νέα πρόσκληση μπορεί να αλλάξει τους όρους· δεν έχει κριθεί προσωπική επιλεξιμότητα.",
+      "id": "cy-new-entrepreneurship-2024-call2",
+      "jurisdiction": "Κυπριακή Δημοκρατία / ΕΕ",
+      "kind": "grant",
+      "opens_at": null,
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "Κυπριακή Δημοκρατία · Business in Cyprus",
+          "reporting_group": "Κυπριακή Δημοκρατία · Business in Cyprus",
+          "retrieved_at": "2026-10-23T04:30:48.639313+00:00",
+          "url": "https://www.businessincyprus.gov.cy/news/strengthening-new-entrepreneurship-grant-scheme-2nd-announcement-2024/",
+          "used_for_claims": true
+        },
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "ΥΕΕΒ · Πρόσκληση 14/6/2024",
+          "reporting_group": "ΥΕΕΒ · Πρόσκληση 14/6/2024",
+          "retrieved_at": "2026-10-15T16:39:24.850175+00:00",
+          "url": "https://www.industry.gov.cy/assets/modules/wnp/articles/202404/77/docs/anakoinosiypovolis.pdf",
+          "used_for_claims": true
+        }
+      ],
+      "status": "closed",
+      "summary": "Ιστορική πρόσκληση του 2024 που έχει λήξει. Παραμένει μόνο στην παρακολούθηση για τυχόν νέα επίσημη προκήρυξη, όχι στις ενεργές αιτήσεις.",
+      "support": "Παλιοί όροι: 70% επιλέξιμης δαπάνης για 18–29, 60% για τις άλλες ομάδες, με μέγιστο επιλέξιμο προϋπολογισμό €120.000.",
+      "title": "Νέα Επιχειρηματική Δραστηριότητα · παλιά 2η προκήρυξη",
+      "verified_at": "2026-10-23T07:36:00+03:00"
+    },
+    {
+      "action": "Η προθεσμία του καταχωρισμένου γύρου έχει παρέλθει· απαιτείται επανέλεγχος της επίσημης σελίδας πριν από οποιαδήποτε ενέργεια.",
+      "application_kind": "form",
+      "application_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2026-ACCELERATOR-01",
+      "change_note": "Απαιτείται επανέλεγχος της επίσημης σελίδας· η προηγούμενη καταχωρισμένη προθεσμία έχει παρέλθει.",
+      "deadline": "2026-11-04T18:00:00+02:00",
+      "deadline_note": "Η καταχωρισμένη προθεσμία έχει παρέλθει· απαιτείται επιβεβαίωση νέου γύρου από την επίσημη πηγή.",
+      "deadline_type": "fixed",
+      "eligibility": "Μία startup/ΜμΕ στην ΕΕ ή συνδεδεμένη χώρα, με καινοτομία TRL 6–8. Για πλήρη πρόταση προηγείται θετική αξιολόγηση (GO) της σύντομης πρότασης ή επιλέξιμη ειδική διαδρομή.",
+      "id": "eu-eic-accelerator-2026",
+      "jurisdiction": "ΕΕ · περιλαμβάνει την Κύπρο",
+      "kind": "grant",
+      "opens_at": null,
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "European Innovation Council",
+          "reporting_group": "European Innovation Council",
+          "retrieved_at": "2026-10-24T13:43:13+03:00",
+          "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+          "used_for_claims": true
+        }
+      ],
+      "status": "needs_verification",
+      "summary": "Στήριξη νεοφυών και μικρομεσαίων επιχειρήσεων με ανατρεπτική καινοτομία σε στάδιο ανάπτυξης και κλιμάκωσης. Δεν είναι γενική επιδότηση ίδρυσης επιχείρησης.",
+      "support": "Επιχορήγηση κάτω από €2,5 εκατ.· χωριστά επενδυτικό σκέλος €1–10 εκατ., που δεν αποτελεί επιχορήγηση.",
+      "title": "EIC Accelerator",
+      "verified_at": "2026-10-24T13:43:13+03:00"
+    },
+    {
+      "action": "Μην υποβάλεις νέα αίτηση. Παρακολούθησε μόνο επίσημη επαναπροκήρυξη ή ανακοίνωση για επιλαχόντες.",
+      "application_kind": "none",
+      "application_url": null,
+      "change_note": "Το ΥΕΕΒ ανακοίνωσε ολοκλήρωση υποβολής προτάσεων λόγω υπερκάλυψης προϋπολογισμού. Η προηγούμενη ένδειξη ανοικτής πρόσκλησης διορθώθηκε.",
+      "deadline": null,
+      "deadline_note": "Η υποβολή ολοκληρώθηκε στις 21/10 λόγω υπερκάλυψης του διαθέσιμου προϋπολογισμού.",
+      "deadline_type": "unknown",
+      "eligibility": "Φυσικά πρόσωπα με κατοικίες με άδεια οικοδομής πριν το 2008.",
+      "id": "cy-home-energy-2026",
+      "jurisdiction": "Κυπριακή Δημοκρατία / ΥΕΕΒ",
+      "kind": "grant",
+      "opens_at": "2026-10-20T09:00:00+03:00",
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": "2026-10-21",
+          "publisher": "ΥΕΕΒ",
+          "reporting_group": "ΥΕΕΒ",
+          "retrieved_at": "2026-10-23T10:33:45.530855+00:00",
+          "url": "https://www.industry.gov.cy",
+          "used_for_claims": true
+        }
+      ],
+      "status": "closed",
+      "summary": "Επιδότηση ενεργειακής αναβάθμισης υφιστάμενων κατοικιών. Η προκήρυξη αφορά φωτοβολταϊκά, θερμομόνωση και αντλίες θερμότητας.",
+      "support": "Έως €32.000 για ενεργειακή αναβάθμιση κατηγορίας Α.",
+      "title": "Σχέδιο Χορηγιών «Εξοικονομώ – Αναβαθμίζω στις Κατοικίες 2026»",
+      "verified_at": "2026-10-23T13:33:46+03:00"
+    },
+    {
+      "action": "Έλεγξε τα όρια και τη διαδικασία προηγούμενης κοινοποίησης στο κράτος εγκατάστασης. Ο σύνδεσμος δίνει οδηγίες, όχι κυπριακό έντυπο.",
+      "application_kind": "instructions",
+      "application_url": "https://sme-vat-rules.ec.europa.eu/sme-scheme/cross-border-sme-scheme_en",
+      "change_note": "Επανελέγχθηκαν στις 24/10 η επίσημη ευρωπαϊκή σελίδα και η διαδικασία διασυνοριακής απαλλαγής. Το καθεστώς παραμένει προαιρετικό και ανοικτό, με ενωσιακό όριο €100.000 και προηγούμενη κοινοποίηση.",
+      "deadline": null,
+      "deadline_note": "Δεν πρόκειται για γύρο χορηγιών. Η απαλλαγή ξεκινά μετά την έγκριση/επιβεβαίωση EX· ισχύουν ξεχωριστές υποχρεώσεις τριμηνιαίας αναφοράς.",
+      "deadline_type": "rolling",
+      "eligibility": "Επιχείρηση εγκατεστημένη στην ΕΕ: ενωσιακός τζίρος έως €100.000 στο τρέχον και προηγούμενο έτος, καθώς και το εθνικό/κλαδικό όριο κάθε χώρας απαλλαγής.",
+      "id": "eu-cross-border-sme-vat",
+      "jurisdiction": "ΕΕ / Κύπρος · διασυνοριακές πωλήσεις",
+      "kind": "legal_right",
+      "opens_at": null,
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "European Commission · DG TAXUD",
+          "reporting_group": "European Commission · DG TAXUD",
+          "retrieved_at": "2026-10-24T07:33:51+03:00",
+          "url": "https://sme-vat-rules.ec.europa.eu/sme-scheme/cross-border-sme-scheme_en",
+          "used_for_claims": true
+        },
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "European Commission · SME VAT",
+          "reporting_group": "European Commission · SME VAT",
+          "retrieved_at": "2026-10-24T07:33:47+03:00",
+          "url": "https://sme-vat-rules.ec.europa.eu/index_en",
+          "used_for_claims": true
+        },
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "Κυπριακή Δημοκρατία · Business in Cyprus",
+          "reporting_group": "Κυπριακή Δημοκρατία · Business in Cyprus",
+          "retrieved_at": "2026-10-24T07:33:52+03:00",
+          "url": "https://www.businessincyprus.gov.cy/news/new-vat-rules-for-small-enterprises/",
+          "used_for_claims": true
+        }
+      ],
+      "status": "open",
+      "summary": "Το ευρωπαϊκό καθεστώς μικρών επιχειρήσεων επιτρέπει απαλλαγή ΦΠΑ σε επιλέξιμες διασυνοριακές πωλήσεις. Απαιτεί προηγούμενη κοινοποίηση· δεν εφαρμόζεται αυτόματα.",
+      "support": "Πιθανή απλούστευση υποχρεώσεων ΦΠΑ, με απώλεια δικαιώματος έκπτωσης ΦΠΑ για τις απαλλασσόμενες πράξεις. Αξιολόγησε το καθαρό όφελος πριν επιλέξεις.",
+      "title": "Προαιρετική απαλλαγή ΦΠΑ για μικρές επιχειρήσεις",
+      "verified_at": "2026-10-24T07:44:30+03:00"
+    },
+    {
+      "action": "Ετοίμασε επιχειρηματικό σχέδιο και επίλεξε ενδιάμεσο οργανισμό στην ηλεκτρονική αίτηση.",
+      "application_kind": "form",
+      "application_url": "https://webgate.ec.europa.eu/erasmus-entrepreneurs/",
+      "change_note": "Επανελέγχθηκαν η επίσημη δυνατότητα αίτησης, τα κριτήρια και η FAQ προθεσμίας στις 24/10. Η εγγραφή παραμένει ανοικτή χωρίς καταληκτική ημερομηνία· δεν υπονοείται προσωπική επιλεξιμότητα.",
+      "deadline": null,
+      "deadline_note": "Η επίσημη FAQ αναφέρει ότι δεν υπάρχει καταληκτική ημερομηνία εγγραφής. Η επιλογή και η συμφωνία ανταλλαγής ακολουθούν την αίτηση.",
+      "deadline_type": "rolling",
+      "eligibility": "Άνω των 18, χωρίς ανώτατο ηλικιακό όριο. Βιώσιμο επιχειρηματικό σχέδιο και πρόθεση ίδρυσης ή συνολική επιχειρηματική εμπειρία κάτω από τρία χρόνια· μόνιμη κατοικία σε συμμετέχουσα χώρα.",
+      "id": "eu-erasmus-new-entrepreneurs",
+      "jurisdiction": "ΕΕ · κάτοικοι συμμετεχουσών χωρών",
+      "kind": "benefit",
+      "opens_at": null,
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "Erasmus for Young Entrepreneurs",
+          "reporting_group": "Erasmus for Young Entrepreneurs",
+          "retrieved_at": "2026-10-24T07:43:00+03:00",
+          "url": "https://www.erasmus-entrepreneurs.eu/",
+          "used_for_claims": true
+        },
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "Erasmus for Young Entrepreneurs · FAQ",
+          "reporting_group": "Erasmus for Young Entrepreneurs",
+          "retrieved_at": "2026-10-24T07:43:00+03:00",
+          "url": "https://www.erasmus-entrepreneurs.eu/page.php?cid=6&faqcat=15&faqid=131&pid=019",
+          "used_for_claims": true
+        }
+      ],
+      "status": "open",
+      "summary": "Ανταλλαγή με έμπειρο επιχειρηματία στο εξωτερικό, με οικονομική συνεισφορά σε ταξίδι και διαβίωση. Το «Young» αφορά τη νέα επιχειρηματική εμπειρία.",
+      "support": "Οικονομική συνεισφορά για την ανταλλαγή, με ενδεχόμενη ανάγκη συμπληρωματικών ίδιων πόρων. Το ακριβές ποσό απαιτεί συμφωνία με τον φορέα· δεν είναι γενικό κεφάλαιο ίδρυσης startup.",
+      "title": "Erasmus for Young Entrepreneurs",
+      "verified_at": "2026-10-24T07:43:00+03:00"
+    }
+  ],
+  "overview": {
+    "kind": "reviewed",
+    "points": [
+      {
+        "text": "Η Βαγδάτη διέταξε έρευνα για το πλήγμα που σκότωσε τέσσερις ανθρώπους στο νότιο Ιράκ. Η Τεχεράνη ζήτησε εξηγήσεις, αλλά δεν έχει τεκμηριωθεί ποιος ευθύνεται. Στην Κύπρο, πηγές κοντά στην κυβέρνηση λένε ότι η πληρωμή των 25 εκατ. ευρώ για την ηλεκτρική διασύνδεση αναμένεται εντός ημερών. Το επόμενο ουσιαστικό βήμα είναι η επιβεβαίωση ότι το ποσό πιστώθηκε στον διαχειριστή του έργου.",
+        "story_ids": [
+          "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+          "cyprus-gsi-2025-payment-pending-2026-12-22"
+        ]
+      }
+    ]
+  },
+  "follow_ups": [],
+  "created_at": "2026-12-22T05:36:59.310186+00:00",
+  "updated_at": "2026-12-22T05:36:59.310186+00:00",
+  "input_sha256": "4315fc90e2676929a488f41e927cb493118fd75072222f7b520df67a24c7d850"
+}
