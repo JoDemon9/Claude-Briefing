@@ -10,11 +10,16 @@
       "type": "morning",
       "url": "morning/2026-12-22.html",
       "published_at": "2026-12-22T05:34:32.983150+00:00"
+    },
+    {
+      "id": "2026-12-22-evening",
+      "type": "evening",
+      "url": "evening/2026-12-22.html",
+      "published_at": "2026-12-22T17:30:16.958420+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
   "lead_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
   "stories": [
@@ -28,16 +33,43 @@
           "article_id": "iraq-dhi-qar-strike-investigation",
           "source_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
           "url": "articles/2026-12-22-morning/iraq-dhi-qar-strike-investigation.html"
+        },
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "iraq-drone-strike-iran-response",
+          "source_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+          "url": "articles/2026-12-22-evening/iraq-drone-strike-iran-response.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-22-morning",
-        "article_id": "iraq-dhi-qar-strike-investigation",
+        "edition_id": "2026-12-22-evening",
+        "article_id": "iraq-drone-strike-iran-response",
         "source_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
-        "url": "articles/2026-12-22-morning/iraq-dhi-qar-strike-investigation.html"
+        "url": "articles/2026-12-22-evening/iraq-drone-strike-iran-response.html"
       },
       "section": "world",
       "priority": 1
+    },
+    {
+      "story_id": "gaza-israeli-strikes-2026-12-22",
+      "first_seen_at": "2026-12-22T17:30:16.958420+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "gaza-tuesday-strikes",
+          "source_story_id": "gaza-israeli-strikes-2026-12-22",
+          "url": "articles/2026-12-22-evening/gaza-tuesday-strikes.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "gaza-tuesday-strikes",
+        "source_story_id": "gaza-israeli-strikes-2026-12-22",
+        "url": "articles/2026-12-22-evening/gaza-tuesday-strikes.html"
+      },
+      "section": "world",
+      "priority": 2
     },
     {
       "story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
@@ -49,13 +81,19 @@
           "article_id": "sudan-gold-mine-collapse",
           "source_story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
           "url": "articles/2026-12-22-morning/sudan-gold-mine-collapse.html"
+        },
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "sudan-gold-mine-collapse",
+          "source_story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+          "url": "articles/2026-12-22-evening/sudan-gold-mine-collapse.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-22-morning",
+        "edition_id": "2026-12-22-evening",
         "article_id": "sudan-gold-mine-collapse",
         "source_story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
-        "url": "articles/2026-12-22-morning/sudan-gold-mine-collapse.html"
+        "url": "articles/2026-12-22-evening/sudan-gold-mine-collapse.html"
       },
       "section": "world",
       "priority": 2
@@ -70,16 +108,64 @@
           "article_id": "gaza-israeli-strikes-aggregate-toll",
           "source_story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
           "url": "articles/2026-12-22-morning/gaza-israeli-strikes-aggregate-toll.html"
+        },
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "gaza-israeli-strikes-aggregate-toll",
+          "source_story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+          "url": "articles/2026-12-22-evening/gaza-israeli-strikes-aggregate-toll.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-22-morning",
+        "edition_id": "2026-12-22-evening",
         "article_id": "gaza-israeli-strikes-aggregate-toll",
         "source_story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
-        "url": "articles/2026-12-22-morning/gaza-israeli-strikes-aggregate-toll.html"
+        "url": "articles/2026-12-22-evening/gaza-israeli-strikes-aggregate-toll.html"
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "lampedusa-child-recovered-2026-12-22",
+      "first_seen_at": "2026-12-22T17:30:16.958420+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "lampedusa-child-recovered",
+          "source_story_id": "lampedusa-child-recovered-2026-12-22",
+          "url": "articles/2026-12-22-evening/lampedusa-child-recovered.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "lampedusa-child-recovered",
+        "source_story_id": "lampedusa-child-recovered-2026-12-22",
+        "url": "articles/2026-12-22-evening/lampedusa-child-recovered.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "cyprus-vat-register-tax-for-all-2027-01-02",
+      "first_seen_at": "2026-12-22T17:30:16.958420+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "vat-register-tax-for-all",
+          "source_story_id": "cyprus-vat-register-tax-for-all-2027-01-02",
+          "url": "articles/2026-12-22-evening/vat-register-tax-for-all.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "vat-register-tax-for-all",
+        "source_story_id": "cyprus-vat-register-tax-for-all-2027-01-02",
+        "url": "articles/2026-12-22-evening/vat-register-tax-for-all.html"
+      },
+      "section": "cyprus",
+      "priority": 4
     },
     {
       "story_id": "nigeria-zamfara-weekend-fatal-clashes-2026-12-21",
@@ -101,6 +187,27 @@
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-cbc-growth-forecast-revision-2026-12-22",
+      "first_seen_at": "2026-12-22T17:30:16.958420+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "cbc-growth-forecast",
+          "source_story_id": "cyprus-cbc-growth-forecast-revision-2026-12-22",
+          "url": "articles/2026-12-22-evening/cbc-growth-forecast.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "cbc-growth-forecast",
+        "source_story_id": "cyprus-cbc-growth-forecast-revision-2026-12-22",
+        "url": "articles/2026-12-22-evening/cbc-growth-forecast.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "us-anthracite-import-tariff-decision-2026-12-21",
@@ -133,13 +240,40 @@
           "article_id": "gsi-cyprus-payment-pending",
           "source_story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
           "url": "articles/2026-12-22-morning/gsi-cyprus-payment-pending.html"
+        },
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "gsi-cyprus-payment-pending",
+          "source_story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+          "url": "articles/2026-12-22-evening/gsi-cyprus-payment-pending.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-22-morning",
+        "edition_id": "2026-12-22-evening",
         "article_id": "gsi-cyprus-payment-pending",
         "source_story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
-        "url": "articles/2026-12-22-morning/gsi-cyprus-payment-pending.html"
+        "url": "articles/2026-12-22-evening/gsi-cyprus-payment-pending.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "cyprus-vehicle-records-digitisation-contract-2026-12-21",
+      "first_seen_at": "2026-12-22T17:30:16.958420+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "vehicle-records-digitisation",
+          "source_story_id": "cyprus-vehicle-records-digitisation-contract-2026-12-21",
+          "url": "articles/2026-12-22-evening/vehicle-records-digitisation.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "vehicle-records-digitisation",
+        "source_story_id": "cyprus-vehicle-records-digitisation-contract-2026-12-21",
+        "url": "articles/2026-12-22-evening/vehicle-records-digitisation.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,13 +288,19 @@
           "article_id": "larnaca-spyros-salt-lake-pollution",
           "source_story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
           "url": "articles/2026-12-22-morning/larnaca-spyros-salt-lake-pollution.html"
+        },
+        {
+          "edition_id": "2026-12-22-evening",
+          "article_id": "larnaca-spyros-salt-lake-pollution",
+          "source_story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+          "url": "articles/2026-12-22-evening/larnaca-spyros-salt-lake-pollution.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-22-morning",
+        "edition_id": "2026-12-22-evening",
         "article_id": "larnaca-spyros-salt-lake-pollution",
         "source_story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
-        "url": "articles/2026-12-22-morning/larnaca-spyros-salt-lake-pollution.html"
+        "url": "articles/2026-12-22-evening/larnaca-spyros-salt-lake-pollution.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -368,6 +508,146 @@
         "article_id": "iraq-dhi-qar-strike-investigation",
         "source_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
         "url": "articles/2026-12-22-morning/iraq-dhi-qar-strike-investigation.html"
+      }
+    },
+    {
+      "id": "11b38001e77706389402c4ad9752101ab0aeb593985cbeb82f04b05b376cc384",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-vat-register-tax-for-all-2027-01-02",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "vat-register-tax-for-all",
+        "source_story_id": "cyprus-vat-register-tax-for-all-2027-01-02",
+        "url": "articles/2026-12-22-evening/vat-register-tax-for-all.html"
+      }
+    },
+    {
+      "id": "33dcfc569551211dbd9eae898725c3edd426fa0f1153e1304a7564103645eb38",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "lampedusa-child-recovered-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "lampedusa-child-recovered",
+        "source_story_id": "lampedusa-child-recovered-2026-12-22",
+        "url": "articles/2026-12-22-evening/lampedusa-child-recovered.html"
+      }
+    },
+    {
+      "id": "5836d393b13928d10d9a6b28a6c90ad480664af1a7ee2951630d4a51c8c9889d",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-vehicle-records-digitisation-contract-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "vehicle-records-digitisation",
+        "source_story_id": "cyprus-vehicle-records-digitisation-contract-2026-12-21",
+        "url": "articles/2026-12-22-evening/vehicle-records-digitisation.html"
+      }
+    },
+    {
+      "id": "76fc8543986ec0178caa2ef9eee2eeca6d824f8f6a7ef5410843091b84b8b9cf",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-cbc-growth-forecast-revision-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "cbc-growth-forecast",
+        "source_story_id": "cyprus-cbc-growth-forecast-revision-2026-12-22",
+        "url": "articles/2026-12-22-evening/cbc-growth-forecast.html"
+      }
+    },
+    {
+      "id": "8c41805ac6f8c60fb3e26525f8a3bff2703fd2b596f20e8b551d653a9e4bc950",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "gaza-israeli-strikes-aggregate-toll",
+        "source_story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+        "url": "articles/2026-12-22-evening/gaza-israeli-strikes-aggregate-toll.html"
+      }
+    },
+    {
+      "id": "9beaf88215d54818eb376287fc56d1992c08be11cf4211b796ff37df96d83b6f",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "larnaca-spyros-salt-lake-pollution",
+        "source_story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+        "url": "articles/2026-12-22-evening/larnaca-spyros-salt-lake-pollution.html"
+      }
+    },
+    {
+      "id": "b5b47d33356ae445eaea61c9b15e56dd70169a5a727d87ab093e6c3420714bdb",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-israeli-strikes-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "gaza-tuesday-strikes",
+        "source_story_id": "gaza-israeli-strikes-2026-12-22",
+        "url": "articles/2026-12-22-evening/gaza-tuesday-strikes.html"
+      }
+    },
+    {
+      "id": "c9905b30243625b513e1d2b8e891cd6ad06b4a2796eaa376b029c5eef3e6870d",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "sudan-gold-mine-collapse",
+        "source_story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+        "url": "articles/2026-12-22-evening/sudan-gold-mine-collapse.html"
+      }
+    },
+    {
+      "id": "d596cafb6c0dddddfbec5155df58452bc7a2e8eb41d58a93d7daf78aa58338fe",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "iraq-drone-strike-iran-response",
+        "source_story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+        "url": "articles/2026-12-22-evening/iraq-drone-strike-iran-response.html"
+      }
+    },
+    {
+      "id": "f82b51f80a8c6fa80e375ce80f5484e8c4d6bd9c70aa40b25b051ca38ac815ee",
+      "kind": "provenance",
+      "at": "2026-12-22T17:30:16.958420+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-22-evening",
+        "article_id": "gsi-cyprus-payment-pending",
+        "source_story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+        "url": "articles/2026-12-22-evening/gsi-cyprus-payment-pending.html"
       }
     }
   ],
@@ -577,16 +857,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η Βαγδάτη διέταξε έρευνα για το πλήγμα που σκότωσε τέσσερις ανθρώπους στο νότιο Ιράκ. Η Τεχεράνη ζήτησε εξηγήσεις, αλλά δεν έχει τεκμηριωθεί ποιος ευθύνεται. Στην Κύπρο, πηγές κοντά στην κυβέρνηση λένε ότι η πληρωμή των 25 εκατ. ευρώ για την ηλεκτρική διασύνδεση αναμένεται εντός ημερών. Το επόμενο ουσιαστικό βήμα είναι η επιβεβαίωση ότι το ποσό πιστώθηκε στον διαχειριστή του έργου.",
+        "text": "Η Τεχεράνη αποδίδει στις ΗΠΑ το πλήγμα στο Ιράκ· η ευθύνη δεν έχει επιβεβαιωθεί ανεξάρτητα. Στην Κύπρο, από τις 2 Ιανουαρίου αλλάζει ο τρόπος υποβολής αιτημάτων για το Μητρώο ΦΠΑ.",
         "story_ids": [
           "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
-          "cyprus-gsi-2025-payment-pending-2026-12-22"
+          "cyprus-vat-register-tax-for-all-2027-01-02"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-22T05:36:59.310186+00:00",
-  "updated_at": "2026-12-22T05:36:59.310186+00:00",
-  "input_sha256": "4315fc90e2676929a488f41e927cb493118fd75072222f7b520df67a24c7d850"
+  "updated_at": "2026-12-23T05:39:24.580706+00:00",
+  "input_sha256": "1ce8f2e7ba053c7a626d55a0750c11e52b3986dad037f20c2f929f8a2aa887aa"
 }

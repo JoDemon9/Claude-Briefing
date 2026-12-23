@@ -1295,6 +1295,14 @@
     "source_sha256": "500e182f9de454e0300c4b0f714e5aaf8bf98f4212b9e9a46108dec30cd6da1a",
     "reporting_sha256": "39797029b618563a498a8a8ed4c0b606f01579facd990e3eba2a82fa6876e483"
   },
+  "2026-12-22-evening": {
+    "contract": {
+      "content_schema_sha256": "15430c8a7411bc56ac5cfc9452e0f03a4f95bce5f0704a23fd1ebfc14f3b3c77",
+      "producer_protocol": "oracle-briefing/3"
+    },
+    "source_sha256": "ff94ab2846ce4c8ef9b991a884514e035af1e5441259ba04e94a4ece0548deea",
+    "reporting_sha256": "535bf746f3781e7e3161614249fbaad89237137bf633e9bfa29ddb9ec204444f"
+  },
   "2026-12-22-morning": {
     "contract": {
       "content_schema_sha256": "15430c8a7411bc56ac5cfc9452e0f03a4f95bce5f0704a23fd1ebfc14f3b3c77",
@@ -1302,5 +1310,13 @@
     },
     "source_sha256": "09dbc07016496686f5c641337a8cd70498422ed6891de5db9397133f3fd40345",
     "reporting_sha256": "185b8f187ac3c7a41f3e46f30ba4965a1e49097305233107d21da922d1f07b64"
+  },
+  "2026-12-23-morning": {
+    "contract": {
+      "content_schema_sha256": "15430c8a7411bc56ac5cfc9452e0f03a4f95bce5f0704a23fd1ebfc14f3b3c77",
+      "producer_protocol": "oracle-briefing/3"
+    },
+    "source_sha256": "0b25b8194801bd0c60e8513cbce09b2ce791fb3732714bf64fec0d65fcda5ca2",
+    "reporting_sha256": "3c17192d603f3fa9ad5ed2f34b55dce68020514eb1eb428b15c4e446d7246281"
   }
 }

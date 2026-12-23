@@ -1395,12 +1395,28 @@
       "fingerprint": "500e182f9de454e0300c4b0f714e5aaf8bf98f4212b9e9a46108dec30cd6da1a"
     },
     {
+      "id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "type": "evening",
+      "published_at": "2026-12-22T17:30:16.958420+00:00",
+      "url": "evening/2026-12-22.html",
+      "fingerprint": "ff94ab2846ce4c8ef9b991a884514e035af1e5441259ba04e94a4ece0548deea"
+    },
+    {
       "id": "2026-12-22-morning",
       "date": "2026-12-22",
       "type": "morning",
       "published_at": "2026-12-22T05:34:32.983150+00:00",
       "url": "morning/2026-12-22.html",
       "fingerprint": "09dbc07016496686f5c641337a8cd70498422ed6891de5db9397133f3fd40345"
+    },
+    {
+      "id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "type": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "url": "morning/2026-12-23.html",
+      "fingerprint": "0b25b8194801bd0c60e8513cbce09b2ce791fb3732714bf64fec0d65fcda5ca2"
     }
   ],
   "stories": [
@@ -55552,6 +55568,284 @@
     {
       "story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
       "identity": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T05:34:32.983150+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Η Τεχεράνη κατηγορεί τις ΗΠΑ για το πλήγμα με τέσσερις νεκρούς στο Ιράκ",
+      "finding": "Το ιρανικό υπουργείο Εξωτερικών απέδωσε στις ΗΠΑ το πλήγμα της Δευτέρας σε όχημα στον αυτοκινητόδρομο Βασόρας–Βαγδάτης και ανέφερε ότι σκοτώθηκαν τρεις Ιρανοί και ένας Ιρακινός.  Τρεις ιρακινές πηγές δήλωσαν στο Γαλλικό Πρακτορείο ότι οι τρεις Ιρανοί ανήκαν στους Φρουρούς της Επανάστασης.",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2026-12-22-evening/iraq-drone-strike-iran-response.json",
+      "reader_url": "articles/2026-12-22-evening/iraq-drone-strike-iran-response.html",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2026-12-22T13:27:25+00:00",
+          "retrieved_at": "2026-12-22T16:22:13.858456+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://www.sigmalive.com/news/international/1342855/irak-froyri-tis-epanastasis-oi-3-irani-nekri-apo-to-plighma-drone",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΑΠΕ-ΜΠΕ",
+          "published_at": "2026-12-22T12:19:08+00:00",
+          "retrieved_at": "2026-12-22T16:22:13.753837+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/3554b5f8a852d0eb69cfbecdde16abfed6a1b99e86f074fb2f6c2293cf37d6e4.webp"
+    },
+    {
+      "story_id": "gaza-israeli-strikes-2026-12-22",
+      "identity": "gaza-israeli-strikes-2026-12-22",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T17:30:16.958420+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Το Al Jazeera αναφέρει πέντε νεκρούς από ισραηλινά πλήγματα στη Γάζα την Τρίτη",
+      "finding": "Το Al Jazeera ανέφερε ότι πέντε άνθρωποι σκοτώθηκαν από ισραηλινά πλήγματα από τα ξημερώματα της Τρίτης. Τουλάχιστον τρεις Παλαιστίνιοι, ανάμεσά τους μία γυναίκα, σκοτώθηκαν όταν πύραυλος από μη επανδρωμένο αεροσκάφος έπληξε αυτοκίνητο στην πόλη της Γάζας.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2026-12-22-evening/gaza-tuesday-strikes.json",
+      "reader_url": "articles/2026-12-22-evening/gaza-tuesday-strikes.html",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "Al Jazeera",
+          "published_at": "2026-12-22T13:36:01+00:00",
+          "retrieved_at": "2026-12-22T16:22:12.947800+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/15c306c1c372b96607396fad9959878614f33a2d04838ce551a43941dd43b8b2.webp"
+    },
+    {
+      "story_id": "lampedusa-child-recovered-2026-12-22",
+      "identity": "lampedusa-child-recovered-2026-12-22",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T17:30:16.958420+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Η ιταλική ακτοφυλακή ανέσυρε σορό παιδιού ανοιχτά της Λαμπεντούζας",
+      "finding": "Η ιταλική ακτοφυλακή ανέσυρε την Τρίτη στα ανοιχτά της Λαμπεντούζας τη σορό παιδιού περίπου τριών ετών, σύμφωνα με το Sigmalive. Τριάντα δύο διασωθέντες ανέφεραν ότι άλλοι δύο άνθρωποι αγνοούνται.",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2026-12-22-evening/lampedusa-child-recovered.json",
+      "reader_url": "articles/2026-12-22-evening/lampedusa-child-recovered.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/international/1342902/lampentouza-anasyrthike-soros-mikrou-paidiou-stoys-20-oi-nekri",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2026-12-22T14:43:04+00:00",
+          "retrieved_at": "2026-12-22T16:22:13.670215+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/ceca927f9f0a43bd8617fa635e1bd894337f2163e8145e7ea6537bbb481a93c0.webp"
+    },
+    {
+      "story_id": "cyprus-vat-register-tax-for-all-2027-01-02",
+      "identity": "cyprus-vat-register-tax-for-all-2027-01-02",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T17:30:16.958420+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Από τις 2 Ιανουαρίου τα αιτήματα για το Μητρώο ΦΠΑ υποβάλλονται μόνο μέσω Tax For All",
+      "finding": "Από τις 2 Ιανουαρίου 2027, όλα τα αιτήματα που αφορούν το Μητρώο ΦΠΑ θα υποβάλλονται ηλεκτρονικά μέσω του Tax For All. Το Τμήμα Φορολογίας διευκρινίζει ότι αιτήματα που υποβάλλονται με άλλον τρόπο δεν θα γίνονται δεκτά.",
+      "section": "cyprus",
+      "priority": 4,
+      "article_path": "articles/2026-12-22-evening/vat-register-tax-for-all.json",
+      "reader_url": "articles/2026-12-22-evening/vat-register-tax-for-all.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/oikonomia/kypros/article/1811767/mono-meso-tax-for-all-ta-etimata-gia-to-mitroo-fpa-apo-tis-2-ianouariou-pii-exerounte-apo-to-cy-login",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-22T10:14:51+00:00",
+          "retrieved_at": "2026-12-22T16:22:13.708549+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/f15a5b3d338240bc3d7591f31996f4fdea2f0c5e1c8ab852957284d6342543ce.webp"
+    },
+    {
+      "story_id": "cyprus-cbc-growth-forecast-revision-2026-12-22",
+      "identity": "cyprus-cbc-growth-forecast-revision-2026-12-22",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T17:30:16.958420+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Η Κεντρική Τράπεζα της Κύπρου ανεβάζει την πρόβλεψη ανάπτυξης στο 3,2%",
+      "finding": "Η Κεντρική Τράπεζα της Κύπρου προβλέπει ετήσια αύξηση του ΑΕΠ κατά 3,2% για το 2027 και το 2028, έναντι 3,1% τον Σεπτέμβριο. Για την περίοδο 2027–2029 βλέπει ελαφρώς μεγαλύτερη πιθανότητα η ανάπτυξη να είναι χαμηλότερη και ο πληθωρισμός υψηλότερος από το βασικό της σενάριο.",
+      "section": "cyprus",
+      "priority": 5,
+      "article_path": "articles/2026-12-22-evening/cbc-growth-forecast.json",
+      "reader_url": "articles/2026-12-22-evening/cbc-growth-forecast.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/oikonomia/kypros/article/1811753/i-kentriki-trapeza-anevazi-tis-provlepsis-gia-to-2027-anaptixi-32-plithorismos-28-ke-anergia-se-istoriko-chamilo",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-22T10:05:30+00:00",
+          "retrieved_at": "2026-12-22T16:22:13.522220+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/a618d887f9925d679fd03029a8fe77f93d7638d711ac29fbfcbf46fa8dde932d.webp"
+    },
+    {
+      "story_id": "cyprus-vehicle-records-digitisation-contract-2026-12-21",
+      "identity": "cyprus-vehicle-records-digitisation-contract-2026-12-21",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T17:30:16.958420+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Σύμβαση €1 εκατ. για την ψηφιοποίηση αρχείων οχημάτων στην Κύπρο",
+      "finding": "Η σύμβαση που υπογράφηκε τη Δευτέρα προβλέπει την ψηφιοποίηση περίπου 45 εκατ. σελίδων από τα αρχεία οχημάτων. Το έργο χρηματοδοτείται από τον κρατικό προϋπολογισμό και αποσκοπεί στη μείωση του χρόνου αναμονής για πολίτες και επιχειρήσεις.",
+      "section": "cyprus",
+      "priority": 6,
+      "article_path": "articles/2026-12-22-evening/vehicle-records-digitisation.json",
+      "reader_url": "articles/2026-12-22-evening/vehicle-records-digitisation.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/22/road-transport-department-to-digitise-45-million-pages-of-vehicle-records",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-22T10:09:14+00:00",
+          "retrieved_at": "2026-12-22T16:22:13.429314+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/2026-10-11-evening/cyprus-1.webp"
+    },
+    {
+      "story_id": "sudan-southeast-gold-mine-collapse-2026-12-21",
+      "identity": "sudan-southeast-gold-mine-collapse-2026-12-21",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T05:34:32.983150+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Εργαζόμενοι αναφέρουν 43 νεκρούς από κατάρρευση στοάς στο Σουδάν",
+      "finding": "Δύο εργαζόμενοι δήλωσαν στο AFP ότι 43 άνθρωποι σκοτώθηκαν από κατάρρευση στοάς σε χρυσωρυχείο του νοτιοανατολικού Σουδάν. Ο ένας ανέφερε επίσης 47 τραυματίες, σύμφωνα με το ΑΠΕ-ΜΠΕ μέσω του SigmaLive.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2026-12-22-evening/sudan-gold-mine-collapse.json",
+      "reader_url": "articles/2026-12-22-evening/sudan-gold-mine-collapse.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/international/1342774/soydan-toylakhiston-43-nekri-apo-tin-katarrefsi-stoas-se-khrisorikhio",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΑΠΕ-ΜΠΕ",
+          "published_at": "2026-12-21T20:10:06+00:00",
+          "retrieved_at": "2026-12-22T04:22:20.163963+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/c83e0e021f6557f6cce9e4c1f7aee0e3619d1686c84220f09a8d0beff69a145e.webp"
+    },
+    {
+      "story_id": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+      "identity": "gaza-israeli-strikes-seven-deaths-report-2026-12-21",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T05:34:32.983150+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Διασώστες και υγειονομικοί αναφέρουν τουλάχιστον επτά νεκρούς στη Γάζα",
+      "finding": "Τουλάχιστον επτά Παλαιστίνιοι σκοτώθηκαν σε ισραηλινά πλήγματα στη Γάζα, είπαν διασώστες και υγειονομικοί αξιωματούχοι στο BBC. Το απόσπασμα δεν κατανέμει τον απολογισμό ανά πλήγμα ούτε διευκρινίζει αν περιλαμβάνει θύματα από την αποθήκη του ΟΗΕ.",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2026-12-22-evening/gaza-israeli-strikes-aggregate-toll.json",
+      "reader_url": "articles/2026-12-22-evening/gaza-israeli-strikes-aggregate-toll.html",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "reporting_group": "BBC",
+          "published_at": "2026-12-21T22:44:35+00:00",
+          "retrieved_at": "2026-12-22T04:22:19.751564+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/c3474cd6c7523e977d1f50efbe47ea555e434baff04176b0be986c65aa572059.webp"
+    },
+    {
+      "story_id": "cyprus-gsi-2025-payment-pending-2026-12-22",
+      "identity": "cyprus-gsi-2025-payment-pending-2026-12-22",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T05:34:32.983150+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Πηγές της Cyprus Mail αναμένουν εντός ημερών την πληρωμή για τη διασύνδεση",
+      "finding": "Πηγές κοντά στην κυπριακή κυβέρνηση είπαν στην Cyprus Mail ότι αναμένεται εντός ημερών η εκταμίευση 25 εκατ. ευρώ για την ηλεκτρική διασύνδεση Great Sea Interconnector. Άλλη πηγή ανέφερε ότι το ποσό αφορά το οικονομικό έτος 2025 και ότι δεν είχε ακόμη πιστωθεί στον διαχειριστή.",
+      "section": "cyprus",
+      "priority": 6,
+      "article_path": "articles/2026-12-22-evening/gsi-cyprus-payment-pending.json",
+      "reader_url": "articles/2026-12-22-evening/gsi-cyprus-payment-pending.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/21/matter-of-days-before-govt-releases-e25-million-for-gsi",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-21T17:38:13+00:00",
+          "retrieved_at": "2026-12-22T04:22:20.447190+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/c6e6b93e719bbc1591f73ac771afbc0210d43154074c18c87b94d69ad9eab76c.webp"
+    },
+    {
+      "story_id": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+      "identity": "larnaca-spyros-salt-lake-pollution-analysis-2026-12-22",
+      "edition_id": "2026-12-22-evening",
+      "date": "2026-12-22",
+      "slot": "evening",
+      "published_at": "2026-12-22T05:34:32.983150+00:00",
+      "available_at": "2026-12-22T17:30:16.958420+00:00",
+      "headline": "Αναλύσεις επιβεβαίωσαν ρύπανση στην αλυκή Σπύρος της Λάρνακας",
+      "finding": "Εξειδικευμένες αναλύσεις επιβεβαίωσαν ρύπανση στην αλυκή Σπύρος, γνωστή και ως Κόκκινος, όπου είχαν παρατηρηθεί φαινόμενα ευτροφισμού από τον Οκτώβριο, σύμφωνα με τον Φιλελεύθερο. Το απόσπασμα αναφέρει σχεδιασμό βραχυπρόθεσμων και μακροπρόθεσμων μέτρων, χωρίς να τα εξειδικεύει.",
+      "section": "cyprus",
+      "priority": 7,
+      "article_path": "articles/2026-12-22-evening/larnaca-spyros-salt-lake-pollution.json",
+      "reader_url": "articles/2026-12-22-evening/larnaca-spyros-salt-lake-pollution.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/kipros/koinonia/article/1811586/larnaka-epiveveothike-ke-epistimonika-i-ripansi-stin-aliki-spiros",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-22T04:00:00+00:00",
+          "retrieved_at": "2026-12-22T04:22:20.260427+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/36de7bc1ff7bf1b45321aa547bd4075c830418a8953f4fa979768a63584a62e6.webp"
+    },
+    {
+      "story_id": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
+      "identity": "iraq-dhi-qar-fatal-drone-strike-investigation-2026-12-21",
       "edition_id": "2026-12-22-morning",
       "date": "2026-12-22",
       "slot": "morning",
@@ -55818,6 +56112,222 @@
       ],
       "freshness": [],
       "image_asset": "assets/editorial/source/7bebc0dd344cd8e0996288b189441633072cc7f46383d14edf2d12e050b957c0.webp"
+    },
+    {
+      "story_id": "report-7470adb28426686e",
+      "identity": "report-7470adb28426686e",
+      "edition_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T05:36:26.909874+00:00",
+      "headline": "Iran says attack that killed Iranians in Iraq will not go unanswered",
+      "finding": "«Oil prices jumped nearly 3% on Tuesday after Yemen’s Iran-aligned Houthis said they had attacked Saudi energy facilities, while Iran’s Revolutionary Guards said four tankers were on fire after being hit by explosives in the Strait of Hormuz.»",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2026-12-23-morning/report-7470adb28426686e.json",
+      "reader_url": "articles/2026-12-23-morning/report-7470adb28426686e.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/22/iran-says-attack-that-killed-iranians-in-iraq-will-not-go-unanswered",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-22T19:15:40+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.510177+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/70cf946be70be2effb80ad80249025d8a8884c8a7066b94f0d5ec4d994aee83a.webp"
+    },
+    {
+      "story_id": "report-dfd84b20bf95e9d3",
+      "identity": "report-dfd84b20bf95e9d3",
+      "edition_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T05:36:26.909874+00:00",
+      "headline": "Houthis and Yemen government trade blame after strike kills 17",
+      "finding": "«At least 17 people, including children, have been killed and 30 others wounded in a strike in Yemen's capital, Sanaa, according to the Houthi-run health ministry.»",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2026-12-23-morning/report-dfd84b20bf95e9d3.json",
+      "reader_url": "articles/2026-12-23-morning/report-dfd84b20bf95e9d3.html",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "reporting_group": "BBC",
+          "published_at": "2026-12-22T17:11:51+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.278328+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/8ceaf989d3a320d0943ba7af7da78c71d406f7da1ae6559019d4a56313329ffa.webp"
+    },
+    {
+      "story_id": "report-202e576d90237c2e",
+      "identity": "report-202e576d90237c2e",
+      "edition_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T05:36:26.909874+00:00",
+      "headline": "Βραζιλία: Αστυνομικοί αφαίρεσαν τις κάμερες από στολές σε πολύνεκρη επιχείρηση",
+      "finding": "«Τέσσερις αστυνομικοί επίλεκτης μονάδας κάλυψαν ή αφαίρεσαν σκόπιμα τις κάμερες στις στολές τους κατά τη διάρκεια μιας πολύνεκρης επιχείρησης στο Ρίο ντε Τζανέιρο πέρυσι, εμποδίζοντας την καταγραφή κρίσιμων στιγμών από την έφοδο που στοίχισε τη ζωή σε 122 ανθρώπους, όπως ανέφεραν σήμερα βραζιλιάνοι εισαγγελείς σε ανακοίνωσή τους.»",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2026-12-23-morning/report-202e576d90237c2e.json",
+      "reader_url": "articles/2026-12-23-morning/report-202e576d90237c2e.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/international/1342939/brazilia-astinomiki-afairesan-tis-kameres-apo-stoles-se-polynekri-epikhirisi",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2026-12-22T22:25:15+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.820098+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/5bfac5e8eef8f4bf716327a48d146a4b5dc41357be3d79da684ceb698f3104b5.webp"
+    },
+    {
+      "story_id": "report-c511a092aed534bd",
+      "identity": "report-c511a092aed534bd",
+      "edition_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T05:36:26.909874+00:00",
+      "headline": "At least six killed in Zaporizhzhia by Russian attacks as Kyiv also hit",
+      "finding": "«A day earlier, Zelenskyy warned that the number of attacks on Zaporizhzhia had increased “severalfold”. Russian attacks on two city buses earlier this month killed 25 people in a single day.»",
+      "section": "world",
+      "priority": 4,
+      "article_path": "articles/2026-12-23-morning/report-c511a092aed534bd.json",
+      "reader_url": "articles/2026-12-23-morning/report-c511a092aed534bd.html",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2026-12-22T21:33:45+00:00",
+          "retrieved_at": "2026-12-23T04:22:20.167902+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/711ab0b48ddbf7c4630a9e820e1442b4e85bc9df7581970507b9df9f27ed6796.webp"
+    },
+    {
+      "story_id": "report-b5061e4abb5650a3",
+      "identity": "report-b5061e4abb5650a3",
+      "edition_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T05:36:26.909874+00:00",
+      "headline": "Σένγκεν: Φόβοι για «κύμα» αυξήσεων στα ακίνητα - «Μπορεί να έχουμε μία φούσκα»",
+      "finding": "««Μπορεί να έχουμε μία αύξηση στις τιμές των ακινήτων, αλλά πολλοί συμπατριώτες μας θα αντιμετωπίσουν πρόβλημα στη στέγαση και εδώ θα δούμε αν χρειαστεί να περιοριστεί η βραχυπρόθεσμη ενοικίαση σε κάποιες περιοχές, όπως έχουν κάνει άλλες χώρες».»",
+      "section": "cyprus",
+      "priority": 5,
+      "article_path": "articles/2026-12-23-morning/report-b5061e4abb5650a3.json",
+      "reader_url": "articles/2026-12-23-morning/report-b5061e4abb5650a3.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/oikonomia/1342910/senghken-fovoi-ghia-kyma-auksiseon-sta-akinita-mpori-na-ekhoyme-mia-fouska",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2026-12-22T20:09:17+00:00",
+          "retrieved_at": "2026-12-23T04:22:20.526205+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/501f6f2a86d3ef8b48d321633f7ce0c0bfd77f21ddbafc8b6999aca398276f1a.webp"
+    },
+    {
+      "story_id": "report-5b7cd08e97c1585a",
+      "identity": "report-5b7cd08e97c1585a",
+      "edition_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T05:36:26.909874+00:00",
+      "headline": "Δουλειά έχουμε, βγάζουμε όμως τον μήνα; Η μεγάλη έγνοια χιλιάδων Κυπρίων δεν είναι πλέον η ανεργία αλλά ένας μισθός επαρκής απέναντι στην ακρίβεια",
+      "finding": "«Συγκεκριμένα, ενώ οκτώ στους δέκα Κύπριους συγκαταλέγουν την ακρίβεια στα τρία μεγαλύτερα προβλήματα της χώρας και περίπου ένας στους τρεις το στεγαστικό, μόλις ένας στους δέκα θεωρεί μεγάλο πρόβλημα την ανεργία.»",
+      "section": "cyprus",
+      "priority": 6,
+      "article_path": "articles/2026-12-23-morning/report-5b7cd08e97c1585a.json",
+      "reader_url": "articles/2026-12-23-morning/report-5b7cd08e97c1585a.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/oikonomia/kypros/article/1811983/doulia-echoume-vgazoume-omos-ton-mina-i-megali-egnia-chiliadon-kiprion-den-ine-pleon-i-anergia-alla-enas-misthos-eparkis-apenanti-stin-akrivia",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-23T04:03:00+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.815803+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/d2412b3b1ad6303d7845cd5c689746d6976cbeaad832df3e90784531bad09197.webp"
+    },
+    {
+      "story_id": "report-7985d95995c2bb06",
+      "identity": "report-7985d95995c2bb06",
+      "edition_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T05:36:26.909874+00:00",
+      "headline": "Tax collection by state increases on last year",
+      "finding": "«From January through to November, actual total state revenue clocked in at €9 billion – an increase of €530 million on the same period of the previous year.»",
+      "section": "cyprus",
+      "priority": 7,
+      "article_path": "articles/2026-12-23-morning/report-7985d95995c2bb06.json",
+      "reader_url": "articles/2026-12-23-morning/report-7985d95995c2bb06.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/22/tax-collection-by-state-increases-on-last-year",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-22T17:38:45+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.571208+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/be5b0655824fcbe8840d49735ba8ddafda546a58bea5e3cd6c3f5def3768a289.webp"
+    },
+    {
+      "story_id": "report-3e18b3314209ffe0",
+      "identity": "report-3e18b3314209ffe0",
+      "edition_id": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T05:36:26.909874+00:00",
+      "headline": "Προς επαναξιολόγηση η νέα εναέρια γραμμή υψηλής τάσης Ύψωνα – Τριμίκληνης: Συνάντηση ΑΗΚ, Τμήματος Περιβάλλοντος και Υπηρεσίας Θήρας",
+      "finding": "«Περίπου τα δύο τρίτα της νέας εναέριας γραμμής μεταφοράς υψηλής τάσης κατασκευάστηκαν μεταξύ 2008-2010 και εκκρεμεί το υπόλοιπο ένα τρίτο, το οποίο αφορά 12 πυλώνες, καθώς οι εργασίες είχαν διακοπεί τότε λόγω κακόβουλων ενεργειών.»",
+      "section": "cyprus",
+      "priority": 8,
+      "article_path": "articles/2026-12-23-morning/report-3e18b3314209ffe0.json",
+      "reader_url": "articles/2026-12-23-morning/report-3e18b3314209ffe0.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/kipros/koinonia/article/1811952/pros-epanaxiologisi-i-nea-enaeria-grammi-ipsilis-tasis-ipsona-trimiklinis-sinantisi-aik-tmimatos-perivallontos-ke-ipiresias-thiras",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-23T04:01:00+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.772065+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/131842efcf291d2331122f7cc60498ad97449b6b357b37a22a9ee91cb5d38984.webp"
     }
   ],
   "scope": "Published context with original times; never a claim of fresh verification."
