@@ -20,6 +20,11 @@ fixture=load('minimal_fixture',ROOT/'tests/test_structured_content.py')
 
 
 class DailyChecksTests(unittest.TestCase):
+    def test_summary_matches_browser_whitespace_after_citation_removal(self):
+        self.assertEqual(smoke.public_summary(' Ένα.  Δύο. [e1] Τρία.\nΤέσσερα. '),
+                         'Ένα. Δύο. Τρία. Τέσσερα.')
+        self.assertEqual(smoke.public_summary('10\u00a0km'), '10\u00a0km')
+
     def setUp(self):
         self.helper=fixture.StructuredContentTests();self.helper.setUp()
 

@@ -21,7 +21,9 @@ ALIAS_PATTERN=r'\[\s*[es]\d+(?:\s*[,;]\s*[es]\d+)*\s*\]'
 
 def public_summary(value):
     """Expected display text; immutable legacy sources can retain authoring refs."""
-    return re.sub(ALIAS_PATTERN,'',value).strip()
+    # innerText collapses ordinary HTML whitespace, including gaps left by
+    # removed citations. Preserve non-breaking spaces and all visible text.
+    return re.sub(r'[ \t\r\n]+',' ',re.sub(ALIAS_PATTERN,'',value)).strip(' ')
 
 
 class Quiet(SimpleHTTPRequestHandler):
