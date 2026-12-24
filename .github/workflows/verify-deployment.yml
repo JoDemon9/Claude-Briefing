@@ -24,17 +24,18 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || 'main' }}
           fetch-depth: 2
-      - name: Identify incoming edition before publication
+      - name: Identify builds without a new public release
         id: submission
         if: github.event_name == 'workflow_run'
         run: |
-          # A submission can add source photos before the publisher builds
-          # readers and records their receipt. Verify the resulting release.
+          # Pages also runs for code-only merges. The previous receipt covers
+          # the previous source tree, so only audit a deployment of public files.
+          docs=$(git diff --name-only HEAD^ HEAD -- docs/)
           editions=$(git diff --name-only HEAD^ HEAD -- content/editions/)
           deployed=$(git diff --name-only HEAD^ HEAD -- docs/ ':(exclude)docs/assets/editorial/source/**')
-          if [ -n "$editions" ] && [ -z "$deployed" ]; then
+          if [ -z "$docs" ] || { [ -n "$editions" ] && [ -z "$deployed" ]; }; then
             echo 'pending=true' >> "$GITHUB_OUTPUT"
-            echo 'Incoming edition awaiting validation. No release verified.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'No new release to verify. Public readers are unchanged.' >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/setup-python@v5
         if: steps.submission.outputs.pending != 'true'
