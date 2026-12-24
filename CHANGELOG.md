@@ -2,6 +2,11 @@
 
 ## 2026-12-24
 
+- Pages also built a maintenance merge before the publisher recorded its
+  source hashes. Skip the automatic audit when no docs changed. Keep manual
+  audits and public-file checks, and run maintenance checks on verification
+  workflow changes so the release receipt includes the updated workflow.
+
 - Fix preview failures when a citation between sentences leaves two spaces.
   Remove redundant spaces at that boundary in new submissions and compare
   archived summaries using browser whitespace rules. Keep nonbreaking spaces,
