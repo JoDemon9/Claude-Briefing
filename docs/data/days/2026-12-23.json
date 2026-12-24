@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-23.html",
       "published_at": "2026-12-23T05:36:26.909874+00:00"
+    },
+    {
+      "id": "2026-12-23-evening",
+      "type": "evening",
+      "url": "evening/2026-12-23.html",
+      "published_at": "2026-12-23T17:37:20.403440+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "report-7470adb28426686e",
+  "lead_story_id": "report-c511a092aed534bd",
   "stories": [
     {
       "story_id": "report-7470adb28426686e",
@@ -40,6 +45,54 @@
       "priority": 1
     },
     {
+      "story_id": "report-c511a092aed534bd",
+      "first_seen_at": "2026-12-23T05:36:26.909874+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-23-morning",
+          "article_id": "report-c511a092aed534bd",
+          "source_story_id": "report-c511a092aed534bd",
+          "url": "articles/2026-12-23-morning/report-c511a092aed534bd.html"
+        },
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "ukraine-strikes-ahead-of-ceasefire",
+          "source_story_id": "report-c511a092aed534bd",
+          "url": "articles/2026-12-23-evening/ukraine-strikes-ahead-of-ceasefire.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "ukraine-strikes-ahead-of-ceasefire",
+        "source_story_id": "report-c511a092aed534bd",
+        "url": "articles/2026-12-23-evening/ukraine-strikes-ahead-of-ceasefire.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "gaza-israeli-strikes-2026-12-23",
+      "first_seen_at": "2026-12-23T17:37:20.403440+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "gaza-wednesday-strikes",
+          "source_story_id": "gaza-israeli-strikes-2026-12-23",
+          "url": "articles/2026-12-23-evening/gaza-wednesday-strikes.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "gaza-wednesday-strikes",
+        "source_story_id": "gaza-israeli-strikes-2026-12-23",
+        "url": "articles/2026-12-23-evening/gaza-wednesday-strikes.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
       "story_id": "report-dfd84b20bf95e9d3",
       "first_seen_at": "2026-12-23T05:36:26.909874+00:00",
       "last_substantive_at": null,
@@ -49,16 +102,43 @@
           "article_id": "report-dfd84b20bf95e9d3",
           "source_story_id": "report-dfd84b20bf95e9d3",
           "url": "articles/2026-12-23-morning/report-dfd84b20bf95e9d3.html"
+        },
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "report-dfd84b20bf95e9d3",
+          "source_story_id": "report-dfd84b20bf95e9d3",
+          "url": "articles/2026-12-23-evening/report-dfd84b20bf95e9d3.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-23-morning",
+        "edition_id": "2026-12-23-evening",
         "article_id": "report-dfd84b20bf95e9d3",
         "source_story_id": "report-dfd84b20bf95e9d3",
-        "url": "articles/2026-12-23-morning/report-dfd84b20bf95e9d3.html"
+        "url": "articles/2026-12-23-evening/report-dfd84b20bf95e9d3.html"
       },
       "section": "world",
       "priority": 2
+    },
+    {
+      "story_id": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+      "first_seen_at": "2026-12-23T17:37:20.403440+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "afghanistan-pakistan-airstrike",
+          "source_story_id": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+          "url": "articles/2026-12-23-evening/afghanistan-pakistan-airstrike.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "afghanistan-pakistan-airstrike",
+        "source_story_id": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+        "url": "articles/2026-12-23-evening/afghanistan-pakistan-airstrike.html"
+      },
+      "section": "world",
+      "priority": 3
     },
     {
       "story_id": "report-202e576d90237c2e",
@@ -82,25 +162,46 @@
       "priority": 3
     },
     {
-      "story_id": "report-c511a092aed534bd",
-      "first_seen_at": "2026-12-23T05:36:26.909874+00:00",
+      "story_id": "nepal-un-peacekeepers-bodies-return-from-syria-2026-12-23",
+      "first_seen_at": "2026-12-23T17:37:20.403440+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-23-morning",
-          "article_id": "report-c511a092aed534bd",
-          "source_story_id": "report-c511a092aed534bd",
-          "url": "articles/2026-12-23-morning/report-c511a092aed534bd.html"
+          "edition_id": "2026-12-23-evening",
+          "article_id": "nepal-un-peacekeepers-return",
+          "source_story_id": "nepal-un-peacekeepers-bodies-return-from-syria-2026-12-23",
+          "url": "articles/2026-12-23-evening/nepal-un-peacekeepers-return.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-23-morning",
-        "article_id": "report-c511a092aed534bd",
-        "source_story_id": "report-c511a092aed534bd",
-        "url": "articles/2026-12-23-morning/report-c511a092aed534bd.html"
+        "edition_id": "2026-12-23-evening",
+        "article_id": "nepal-un-peacekeepers-return",
+        "source_story_id": "nepal-un-peacekeepers-bodies-return-from-syria-2026-12-23",
+        "url": "articles/2026-12-23-evening/nepal-un-peacekeepers-return.html"
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-foot-mouth-export-loss-grants-2026-12-23",
+      "first_seen_at": "2026-12-23T17:37:20.403440+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "export-loss-grants",
+          "source_story_id": "cyprus-foot-mouth-export-loss-grants-2026-12-23",
+          "url": "articles/2026-12-23-evening/export-loss-grants.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "export-loss-grants",
+        "source_story_id": "cyprus-foot-mouth-export-loss-grants-2026-12-23",
+        "url": "articles/2026-12-23-evening/export-loss-grants.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "report-b5061e4abb5650a3",
@@ -112,16 +213,43 @@
           "article_id": "report-b5061e4abb5650a3",
           "source_story_id": "report-b5061e4abb5650a3",
           "url": "articles/2026-12-23-morning/report-b5061e4abb5650a3.html"
+        },
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "report-b5061e4abb5650a3",
+          "source_story_id": "report-b5061e4abb5650a3",
+          "url": "articles/2026-12-23-evening/report-b5061e4abb5650a3.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-23-morning",
+        "edition_id": "2026-12-23-evening",
         "article_id": "report-b5061e4abb5650a3",
         "source_story_id": "report-b5061e4abb5650a3",
-        "url": "articles/2026-12-23-morning/report-b5061e4abb5650a3.html"
+        "url": "articles/2026-12-23-evening/report-b5061e4abb5650a3.html"
       },
       "section": "cyprus",
       "priority": 5
+    },
+    {
+      "story_id": "cyprus-parliament-asset-declaration-data-measures-2026-12-23",
+      "first_seen_at": "2026-12-23T17:37:20.403440+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "parliament-asset-declaration-data",
+          "source_story_id": "cyprus-parliament-asset-declaration-data-measures-2026-12-23",
+          "url": "articles/2026-12-23-evening/parliament-asset-declaration-data.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "parliament-asset-declaration-data",
+        "source_story_id": "cyprus-parliament-asset-declaration-data-measures-2026-12-23",
+        "url": "articles/2026-12-23-evening/parliament-asset-declaration-data.html"
+      },
+      "section": "cyprus",
+      "priority": 6
     },
     {
       "story_id": "report-5b7cd08e97c1585a",
@@ -133,13 +261,19 @@
           "article_id": "report-5b7cd08e97c1585a",
           "source_story_id": "report-5b7cd08e97c1585a",
           "url": "articles/2026-12-23-morning/report-5b7cd08e97c1585a.html"
+        },
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "report-5b7cd08e97c1585a",
+          "source_story_id": "report-5b7cd08e97c1585a",
+          "url": "articles/2026-12-23-evening/report-5b7cd08e97c1585a.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-23-morning",
+        "edition_id": "2026-12-23-evening",
         "article_id": "report-5b7cd08e97c1585a",
         "source_story_id": "report-5b7cd08e97c1585a",
-        "url": "articles/2026-12-23-morning/report-5b7cd08e97c1585a.html"
+        "url": "articles/2026-12-23-evening/report-5b7cd08e97c1585a.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,13 +288,19 @@
           "article_id": "report-7985d95995c2bb06",
           "source_story_id": "report-7985d95995c2bb06",
           "url": "articles/2026-12-23-morning/report-7985d95995c2bb06.html"
+        },
+        {
+          "edition_id": "2026-12-23-evening",
+          "article_id": "report-7985d95995c2bb06",
+          "source_story_id": "report-7985d95995c2bb06",
+          "url": "articles/2026-12-23-evening/report-7985d95995c2bb06.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-23-morning",
+        "edition_id": "2026-12-23-evening",
         "article_id": "report-7985d95995c2bb06",
         "source_story_id": "report-7985d95995c2bb06",
-        "url": "articles/2026-12-23-morning/report-7985d95995c2bb06.html"
+        "url": "articles/2026-12-23-evening/report-7985d95995c2bb06.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -298,6 +438,146 @@
         "article_id": "report-dfd84b20bf95e9d3",
         "source_story_id": "report-dfd84b20bf95e9d3",
         "url": "articles/2026-12-23-morning/report-dfd84b20bf95e9d3.html"
+      }
+    },
+    {
+      "id": "106eece6a85c7c1de6f61150dbd28bce56e5d8391cf097cd53467dae3c248a0f",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-foot-mouth-export-loss-grants-2026-12-23",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "export-loss-grants",
+        "source_story_id": "cyprus-foot-mouth-export-loss-grants-2026-12-23",
+        "url": "articles/2026-12-23-evening/export-loss-grants.html"
+      }
+    },
+    {
+      "id": "44d3e091d5046b32025973ac342524de20c9fd01db7a74019dc492299c6dcd73",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-israeli-strikes-2026-12-23",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "gaza-wednesday-strikes",
+        "source_story_id": "gaza-israeli-strikes-2026-12-23",
+        "url": "articles/2026-12-23-evening/gaza-wednesday-strikes.html"
+      }
+    },
+    {
+      "id": "47e71bb0f2059bec410c26d8eae3b4b6db420ce90074e7fb243610693ebf4964",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-dfd84b20bf95e9d3",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "report-dfd84b20bf95e9d3",
+        "source_story_id": "report-dfd84b20bf95e9d3",
+        "url": "articles/2026-12-23-evening/report-dfd84b20bf95e9d3.html"
+      }
+    },
+    {
+      "id": "508371658d145fe4b086134f4eb4791b5054f262428aa96f4f43448f395ef41a",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-parliament-asset-declaration-data-measures-2026-12-23",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "parliament-asset-declaration-data",
+        "source_story_id": "cyprus-parliament-asset-declaration-data-measures-2026-12-23",
+        "url": "articles/2026-12-23-evening/parliament-asset-declaration-data.html"
+      }
+    },
+    {
+      "id": "6d6bc2e042e793c2f7843b8fe9e2e8dc072290da495708f151971a44c6bc9bc9",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-c511a092aed534bd",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "ukraine-strikes-ahead-of-ceasefire",
+        "source_story_id": "report-c511a092aed534bd",
+        "url": "articles/2026-12-23-evening/ukraine-strikes-ahead-of-ceasefire.html"
+      }
+    },
+    {
+      "id": "c4f363a59d95201609ea48f1d01350851f35da525181d3423fbb9a84cf632440",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-7985d95995c2bb06",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "report-7985d95995c2bb06",
+        "source_story_id": "report-7985d95995c2bb06",
+        "url": "articles/2026-12-23-evening/report-7985d95995c2bb06.html"
+      }
+    },
+    {
+      "id": "cc5e3636cb0ed00ce11a0606e5f9500bc164d4a151962fc961a32fcdb65662b9",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-5b7cd08e97c1585a",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "report-5b7cd08e97c1585a",
+        "source_story_id": "report-5b7cd08e97c1585a",
+        "url": "articles/2026-12-23-evening/report-5b7cd08e97c1585a.html"
+      }
+    },
+    {
+      "id": "cf2237baed12f4f959531e324c15741f837d5feae783e5432617d7f2bbf09d8e",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-b5061e4abb5650a3",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "report-b5061e4abb5650a3",
+        "source_story_id": "report-b5061e4abb5650a3",
+        "url": "articles/2026-12-23-evening/report-b5061e4abb5650a3.html"
+      }
+    },
+    {
+      "id": "e34a231e02087c151dbb501f03b245c48ddc76bbc4fed33444db5c2b8c9dba12",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "afghanistan-pakistan-airstrike",
+        "source_story_id": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+        "url": "articles/2026-12-23-evening/afghanistan-pakistan-airstrike.html"
+      }
+    },
+    {
+      "id": "e917284ffb23220919b03e21eb6088e08a98654f2f252b322a794ac927772980",
+      "kind": "provenance",
+      "at": "2026-12-23T17:37:20.403440+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nepal-un-peacekeepers-bodies-return-from-syria-2026-12-23",
+      "origin": {
+        "edition_id": "2026-12-23-evening",
+        "article_id": "nepal-un-peacekeepers-return",
+        "source_story_id": "nepal-un-peacekeepers-bodies-return-from-syria-2026-12-23",
+        "url": "articles/2026-12-23-evening/nepal-un-peacekeepers-return.html"
       }
     }
   ],
@@ -507,21 +787,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Σένγκεν: Φόβοι για «κύμα» αυξήσεων στα ακίνητα - «Μπορεί να έχουμε μία φούσκα»",
+        "text": "Οι ουκρανικές αρχές αναφέρουν νεότερα φονικά πλήγματα πριν από την προγραμματισμένη εορταστική κατάπαυση πυρός. Στην Κύπρο ανακοινώθηκε σχέδιο €1 εκατ. για απώλειες καθαρού κέρδους από την αναστολή εξαγωγών.",
         "story_ids": [
-          "report-b5061e4abb5650a3"
-        ]
-      },
-      {
-        "text": "Iran says attack that killed Iranians in Iraq will not go unanswered",
-        "story_ids": [
-          "report-7470adb28426686e"
+          "report-c511a092aed534bd",
+          "cyprus-foot-mouth-export-loss-grants-2026-12-23"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-23T05:39:24.921055+00:00",
-  "updated_at": "2026-12-23T05:39:24.921055+00:00",
-  "input_sha256": "ba55b458d4a575dc8877dbf62915503cdd767cb4ae6f3ab1506fde17afe6b787"
+  "updated_at": "2026-12-24T09:23:03.440066+00:00",
+  "input_sha256": "d623d3b5512d6bf612eaf388a02d005cc5379102e8e907880854c6f59a146b4b"
 }

@@ -3913,6 +3913,27 @@
       "coverage": "structured"
     },
     {
+      "edition_id": "2026-12-23-evening",
+      "as_of": "2026-12-23T17:37:20.403440+00:00",
+      "records": [
+        {
+          "owner": "2026-12-23-evening",
+          "checked_at": "2026-12-23T16:55:47.795307+00:00",
+          "id": "weather-limassol",
+          "kind": "weather",
+          "label": "Μοντέλο καιρού · Λεμεσός",
+          "recheck_at": "2026-12-23T18:45:00+00:00",
+          "sources": [
+            "https://api.open-meteo.com/v1/forecast?latitude=34.68&longitude=33.04&current=temperature_2m,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=UTC&timeformat=unixtime&forecast_days=2"
+          ],
+          "valid_from": "2026-12-23T16:45:00+00:00",
+          "valid_until": "2026-12-23T18:45:00+00:00",
+          "state": "current"
+        }
+      ],
+      "coverage": "structured"
+    },
+    {
       "edition_id": "2026-12-23-morning",
       "as_of": "2026-12-23T05:36:26.909874+00:00",
       "records": [
@@ -3928,6 +3949,27 @@
           ],
           "valid_from": "2026-12-23T04:15:00+00:00",
           "valid_until": "2026-12-23T06:15:00+00:00",
+          "state": "current"
+        }
+      ],
+      "coverage": "structured"
+    },
+    {
+      "edition_id": "2026-12-24-morning",
+      "as_of": "2026-12-24T05:36:15.660317+00:00",
+      "records": [
+        {
+          "owner": "2026-12-24-morning",
+          "checked_at": "2026-12-24T04:21:46.995297+00:00",
+          "id": "weather-limassol",
+          "kind": "weather",
+          "label": "Μοντέλο καιρού · Λεμεσός",
+          "recheck_at": "2026-12-24T06:15:00+00:00",
+          "sources": [
+            "https://api.open-meteo.com/v1/forecast?latitude=34.68&longitude=33.04&current=temperature_2m,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=UTC&timeformat=unixtime&forecast_days=2"
+          ],
+          "valid_from": "2026-12-24T04:15:00+00:00",
+          "valid_until": "2026-12-24T06:15:00+00:00",
           "state": "current"
         }
       ],

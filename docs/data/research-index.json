@@ -1411,12 +1411,28 @@
       "fingerprint": "09dbc07016496686f5c641337a8cd70498422ed6891de5db9397133f3fd40345"
     },
     {
+      "id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "type": "evening",
+      "published_at": "2026-12-23T17:37:20.403440+00:00",
+      "url": "evening/2026-12-23.html",
+      "fingerprint": "1749c694be95797f55d6b5bb945aedc45787cad7072491dcfbae8e65ff037a70"
+    },
+    {
       "id": "2026-12-23-morning",
       "date": "2026-12-23",
       "type": "morning",
       "published_at": "2026-12-23T05:36:26.909874+00:00",
       "url": "morning/2026-12-23.html",
       "fingerprint": "0b25b8194801bd0c60e8513cbce09b2ce791fb3732714bf64fec0d65fcda5ca2"
+    },
+    {
+      "id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "type": "morning",
+      "published_at": "2026-12-24T05:36:15.660317+00:00",
+      "url": "morning/2026-12-24.html",
+      "fingerprint": "b328ea385d68a5c453391f62a332febf94b57f13430ded9ab81bd84dd9fee23a"
     }
   ],
   "stories": [
@@ -56114,6 +56130,292 @@
       "image_asset": "assets/editorial/source/7bebc0dd344cd8e0996288b189441633072cc7f46383d14edf2d12e050b957c0.webp"
     },
     {
+      "story_id": "report-c511a092aed534bd",
+      "identity": "report-c511a092aed534bd",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Νεότερα φονικά πλήγματα στην Ουκρανία πριν από την προγραμματισμένη κατάπαυση πυρός",
+      "finding": "Τουλάχιστον 14 άνθρωποι σκοτώθηκαν και περίπου 24 τραυματίστηκαν σε ρωσικές επιθέσεις στο Κίεβο, στη Ζαπορίζια και στο Ντνίπρο, σύμφωνα με ουκρανικές αρχές που επικαλείται το BBC.  Ο Βολοντίμιρ Ζελένσκι ανέφερε 76 πυραύλους και 240 μη επανδρωμένα αεροσκάφη στις νυχτερινές επιθέσεις. Η πρώτη από τρεις παύσεις των 48 ωρών είχε προγραμματιστεί για τις 21:00 GMT της Τετάρτης.",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2026-12-23-evening/ukraine-strikes-ahead-of-ceasefire.json",
+      "reader_url": "articles/2026-12-23-evening/ukraine-strikes-ahead-of-ceasefire.html",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "reporting_group": "BBC",
+          "published_at": "2026-12-23T13:37:26+00:00",
+          "retrieved_at": "2026-12-23T16:56:29.455555+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://cyprus-mail.com/2026/12/23/russia-pounds-ukraine-ahead-of-holiday-truce-hits-kyiv-and-zaporizhzhia",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-23T16:30:00+00:00",
+          "retrieved_at": "2026-12-23T16:56:30.458635+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/6489a0935f065259dfa144ce3a95187a21930323576cc7391eb0289b4ea6ea19.webp"
+    },
+    {
+      "story_id": "gaza-israeli-strikes-2026-12-23",
+      "identity": "gaza-israeli-strikes-2026-12-23",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T17:37:20.403440+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Τουλάχιστον πέντε νεκροί από ισραηλινά πλήγματα στη Γάζα την Τετάρτη",
+      "finding": "Το υπουργείο Υγείας της Γάζας ανέφερε πέντε νεκρούς από ισραηλινά πλήγματα την Τετάρτη.  Το Al Jazeera μετέδωσε ότι τραυματίστηκαν επίσης αρκετοί άνθρωποι και ότι ο πρωθυπουργός Γκάντι Άιζενκοτ δήλωσε πως οι επιθέσεις θα συνεχιστούν παρά τη συμφωνία κατάπαυσης πυρός.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2026-12-23-evening/gaza-wednesday-strikes.json",
+      "reader_url": "articles/2026-12-23-evening/gaza-wednesday-strikes.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/23/israeli-strikes-kill-five-people-in-gaza",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-23T15:17:21+00:00",
+          "retrieved_at": "2026-12-23T16:56:29.970764+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "Al Jazeera",
+          "published_at": "2026-12-23T10:39:05+00:00",
+          "retrieved_at": "2026-12-23T16:56:31.771014+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/ab6131be55dc7abdac353716d0a81d4a9ff4819d84fa8ec4a0c54af185bf0b04.webp"
+    },
+    {
+      "story_id": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+      "identity": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T17:37:20.403440+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Αντικρουόμενες αναφορές για τα θύματα πακιστανικού πλήγματος στο Αφγανιστάν",
+      "finding": "Η κυβέρνηση των Ταλιμπάν ανέφερε τουλάχιστον 12 νεκρούς από πακιστανικό αεροπορικό πλήγμα σε τρεις κατοικίες στο Αφγανιστάν. Το Ισλαμαμπάντ υποστήριξε ότι στόχευσε κρησφύγετα και ότι σκοτώθηκαν 19 μαχητές.",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2026-12-23-evening/afghanistan-pakistan-airstrike.json",
+      "reader_url": "articles/2026-12-23-evening/afghanistan-pakistan-airstrike.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/23/pakistani-airstrike-in-afghanistan-kills-12-taliban-government-says",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-23T08:35:05+00:00",
+          "retrieved_at": "2026-12-23T16:56:30.460444+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/d745aac1714f49fe74a584c958a7e4ed6fea90e1787a1e01d8b4d9d6a3c87460.webp"
+    },
+    {
+      "story_id": "nepal-un-peacekeepers-bodies-return-from-syria-2026-12-23",
+      "identity": "nepal-un-peacekeepers-bodies-return-from-syria-2026-12-23",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T17:37:20.403440+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Στο Νεπάλ οι σοροί τεσσάρων κυανόκρανων που σκοτώθηκαν στη Συρία",
+      "finding": "Το Νεπάλ παρέλαβε τις σορούς τεσσάρων στρατιωτών που σκοτώθηκαν την προηγούμενη εβδομάδα σε ισραηλινό πλήγμα σε θέση του ΟΗΕ στη νότια Συρία. Το υπουργείο Εξωτερικών του Νεπάλ αναμένει τα πορίσματα κατά την επικείμενη επίσκεψη του υφυπουργού Εξωτερικών του Ισραήλ.",
+      "section": "world",
+      "priority": 4,
+      "article_path": "articles/2026-12-23-evening/nepal-un-peacekeepers-return.json",
+      "reader_url": "articles/2026-12-23-evening/nepal-un-peacekeepers-return.html",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/23/nepal-receives-bodies-of-un-peacekeepers-killed-by-israel-in-syria?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "Reuters",
+          "published_at": "2026-12-23T12:58:12+00:00",
+          "retrieved_at": "2026-12-23T16:56:29.255400+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/946dc32be2f82a1e66d07918f198f225e000aa2a529cf83664147ca710fcaea7.webp"
+    },
+    {
+      "story_id": "cyprus-foot-mouth-export-loss-grants-2026-12-23",
+      "identity": "cyprus-foot-mouth-export-loss-grants-2026-12-23",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T17:37:20.403440+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Σχέδιο €1 εκατ. για απώλειες από την αναστολή εξαγωγών",
+      "finding": "Ο υπουργός Ενέργειας, Εμπορίου και Βιομηχανίας ανακοίνωσε μετά το Υπουργικό Συμβούλιο σχέδιο χορηγιών συνολικού ύψους €1 εκατ. Στόχος είναι να αντισταθμιστεί η απώλεια καθαρού κέρδους λόγω αναστολής των εξαγωγών προς άλλα κράτη μέλη της ΕΕ και τρίτες χώρες.",
+      "section": "cyprus",
+      "priority": 5,
+      "article_path": "articles/2026-12-23-evening/export-loss-grants.json",
+      "reader_url": "articles/2026-12-23-evening/export-loss-grants.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/oikonomia/kypros/article/1812441/afthodis-piretos-chorigies-e1-ekat-se-exagogikes-epichirisis-pii-ine-i-dikeouchi-ke-pies-apolies-kaliptonte",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-23T13:38:36+00:00",
+          "retrieved_at": "2026-12-23T16:56:30.733902+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/63219fd56d12f97ae3472427c8c5f78164624367f025d5440e503f8b12bedfc6.webp"
+    },
+    {
+      "story_id": "cyprus-parliament-asset-declaration-data-measures-2026-12-23",
+      "identity": "cyprus-parliament-asset-declaration-data-measures-2026-12-23",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T17:37:20.403440+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Η Επίτροπος ζητεί από τη Βουλή ενημέρωση εντός δύο μηνών για τα αρχεία του Πόθεν Έσχες",
+      "finding": "Η Επίτροπος ζήτησε από τη Βουλή να αναφέρει εντός δύο μηνών τα μέτρα που έχει λάβει ή σχεδιάζει να εφαρμόσει. Στα επίμαχα αρχεία καταγράφηκαν 3.895 μοναδικές λήψεις, σύμφωνα με το ΚΥΠΕ.",
+      "section": "cyprus",
+      "priority": 6,
+      "article_path": "articles/2026-12-23-evening/parliament-asset-declaration-data.json",
+      "reader_url": "articles/2026-12-23-evening/parliament-asset-declaration-data.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/politics/1343051/pothen-eskhes-zitoun-nea-metra-apo-ti-boyli-meta-ti-diarroi-dedomenon",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΚΥΠΕ",
+          "published_at": "2026-12-23T14:57:34+00:00",
+          "retrieved_at": "2026-12-23T16:56:30.834945+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/ffce5f6fbc1943e00c1001651788a75fdff2e1bf254d0944418c2208a1d1be34.webp"
+    },
+    {
+      "story_id": "report-dfd84b20bf95e9d3",
+      "identity": "report-dfd84b20bf95e9d3",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Houthis and Yemen government trade blame after strike kills 17",
+      "finding": "«At least 17 people, including children, have been killed and 30 others wounded in a strike in Yemen's capital, Sanaa, according to the Houthi-run health ministry.»",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2026-12-23-evening/report-dfd84b20bf95e9d3.json",
+      "reader_url": "articles/2026-12-23-evening/report-dfd84b20bf95e9d3.html",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "reporting_group": "BBC",
+          "published_at": "2026-12-22T17:11:51+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.278328+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/8ceaf989d3a320d0943ba7af7da78c71d406f7da1ae6559019d4a56313329ffa.webp"
+    },
+    {
+      "story_id": "report-b5061e4abb5650a3",
+      "identity": "report-b5061e4abb5650a3",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Σένγκεν: Φόβοι για «κύμα» αυξήσεων στα ακίνητα - «Μπορεί να έχουμε μία φούσκα»",
+      "finding": "««Μπορεί να έχουμε μία αύξηση στις τιμές των ακινήτων, αλλά πολλοί συμπατριώτες μας θα αντιμετωπίσουν πρόβλημα στη στέγαση και εδώ θα δούμε αν χρειαστεί να περιοριστεί η βραχυπρόθεσμη ενοικίαση σε κάποιες περιοχές, όπως έχουν κάνει άλλες χώρες».»",
+      "section": "cyprus",
+      "priority": 5,
+      "article_path": "articles/2026-12-23-evening/report-b5061e4abb5650a3.json",
+      "reader_url": "articles/2026-12-23-evening/report-b5061e4abb5650a3.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/oikonomia/1342910/senghken-fovoi-ghia-kyma-auksiseon-sta-akinita-mpori-na-ekhoyme-mia-fouska",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2026-12-22T20:09:17+00:00",
+          "retrieved_at": "2026-12-23T04:22:20.526205+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/501f6f2a86d3ef8b48d321633f7ce0c0bfd77f21ddbafc8b6999aca398276f1a.webp"
+    },
+    {
+      "story_id": "report-5b7cd08e97c1585a",
+      "identity": "report-5b7cd08e97c1585a",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Δουλειά έχουμε, βγάζουμε όμως τον μήνα; Η μεγάλη έγνοια χιλιάδων Κυπρίων δεν είναι πλέον η ανεργία αλλά ένας μισθός επαρκής απέναντι στην ακρίβεια",
+      "finding": "«Συγκεκριμένα, ενώ οκτώ στους δέκα Κύπριους συγκαταλέγουν την ακρίβεια στα τρία μεγαλύτερα προβλήματα της χώρας και περίπου ένας στους τρεις το στεγαστικό, μόλις ένας στους δέκα θεωρεί μεγάλο πρόβλημα την ανεργία.»",
+      "section": "cyprus",
+      "priority": 6,
+      "article_path": "articles/2026-12-23-evening/report-5b7cd08e97c1585a.json",
+      "reader_url": "articles/2026-12-23-evening/report-5b7cd08e97c1585a.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/oikonomia/kypros/article/1811983/doulia-echoume-vgazoume-omos-ton-mina-i-megali-egnia-chiliadon-kiprion-den-ine-pleon-i-anergia-alla-enas-misthos-eparkis-apenanti-stin-akrivia",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-23T04:03:00+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.815803+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/d2412b3b1ad6303d7845cd5c689746d6976cbeaad832df3e90784531bad09197.webp"
+    },
+    {
+      "story_id": "report-7985d95995c2bb06",
+      "identity": "report-7985d95995c2bb06",
+      "edition_id": "2026-12-23-evening",
+      "date": "2026-12-23",
+      "slot": "evening",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-23T17:37:20.403440+00:00",
+      "headline": "Tax collection by state increases on last year",
+      "finding": "«From January through to November, actual total state revenue clocked in at €9 billion – an increase of €530 million on the same period of the previous year.»",
+      "section": "cyprus",
+      "priority": 7,
+      "article_path": "articles/2026-12-23-evening/report-7985d95995c2bb06.json",
+      "reader_url": "articles/2026-12-23-evening/report-7985d95995c2bb06.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/22/tax-collection-by-state-increases-on-last-year",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-22T17:38:45+00:00",
+          "retrieved_at": "2026-12-23T04:22:19.571208+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/be5b0655824fcbe8840d49735ba8ddafda546a58bea5e3cd6c3f5def3768a289.webp"
+    },
+    {
       "story_id": "report-7470adb28426686e",
       "identity": "report-7470adb28426686e",
       "edition_id": "2026-12-23-morning",
@@ -56328,6 +56630,273 @@
       ],
       "freshness": [],
       "image_asset": "assets/editorial/source/131842efcf291d2331122f7cc60498ad97449b6b357b37a22a9ee91cb5d38984.webp"
+    },
+    {
+      "story_id": "report-c511a092aed534bd",
+      "identity": "report-c511a092aed534bd",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-23T05:36:26.909874+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Τέθηκε σε ισχύ η εορταστική κατάπαυση πυρός στην Ουκρανία",
+      "finding": "Η 48ωρη κατάπαυση πυρός μεταξύ Ρωσίας και Ουκρανίας τέθηκε σε ισχύ αργά την Τετάρτη, μετέδωσε το France 24.  Τα ρωσικά πλήγματα που προηγήθηκαν έπληξαν, μεταξύ άλλων, τουλάχιστον τέσσερις συνοικίες του Κιέβου. Το Al Jazeera, σε ρεπορτάζ του Reuters, ανέφερε τουλάχιστον 20 νεκρούς σε όλη τη χώρα, ενώ ο Guardian είχε μεταδώσει τουλάχιστον 19 σε προγενέστερο δημοσίευμα.",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2026-12-24-morning/ukraine-christmas-truce-starts.json",
+      "reader_url": "articles/2026-12-24-morning/ukraine-christmas-truce-starts.html",
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/europe/20261223-fragile-christmas-truce-begins-in-ukraine-after-deadly-russian-strikes",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-23T23:38:15+00:00",
+          "retrieved_at": "2026-12-24T04:22:26.324699+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "Reuters",
+          "published_at": "2026-12-23T20:42:49+00:00",
+          "retrieved_at": "2026-12-24T04:22:25.963821+00:00",
+          "kind": "wire"
+        },
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2026-12-23T17:21:09+00:00",
+          "retrieved_at": "2026-12-24T04:22:27.192172+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/75f9cd92cf225b9ec9a411819d40cb00d11f0f11c9d2c22df63174a56d4bd7b4.webp"
+    },
+    {
+      "story_id": "peru-andes-landslide-deaths-2026-12-22",
+      "identity": "peru-andes-landslide-deaths-2026-12-22",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-24T05:36:15.660317+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Στους 54 οι νεκροί από την κατολίσθηση στο νοτιοανατολικό Περού",
+      "finding": "Οι τοπικές αρχές ανέφεραν τουλάχιστον 54 νεκρούς και 60 αγνοουμένους μετά την κατολίσθηση που έθαψε οχήματα σε δρόμο των Άνδεων. Ο επικεφαλής του περιφερειακού κέντρου έκτακτης ανάγκης στο Πούνο έδωσε τον νεότερο απολογισμό.  Το France 24 ανέφερε επίσης ζημιές σε σπίτια έπειτα από ισχυρές βροχές.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2026-12-24-morning/peru-andes-landslide-toll.json",
+      "reader_url": "articles/2026-12-24-morning/peru-andes-landslide-toll.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/international/1343083/toylakhiston-54-nekri-kai-60-aghnooumenoi-apo-katolisthisi-laspis-sto-perou",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΑΠΕ-ΜΠΕ",
+          "published_at": "2026-12-23T22:11:15+00:00",
+          "retrieved_at": "2026-12-24T04:22:26.744812+00:00",
+          "kind": "wire"
+        },
+        {
+          "url": "https://www.france24.com/en/americas/20261224-dozens-killed-by-el-ni%C3%B1o-fueled-heavy-rain-in-peru",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-24T03:31:05+00:00",
+          "retrieved_at": "2026-12-24T04:22:26.154123+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/5a29e77bda6c30a465df3f0411acbc5c8ff96d3d3bc293364d1bc04c9e12f574.webp"
+    },
+    {
+      "story_id": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+      "identity": "afghanistan-pakistan-airstrike-disputed-toll-2026-12-23",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-23T17:37:20.403440+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Στην επαρχία Πακτίκα εντοπίζονται τα πακιστανικά πλήγματα στο Αφγανιστάν",
+      "finding": "Το France 24 τοποθετεί τα πλήγματα της Τετάρτης στην Πακτίκα του ανατολικού Αφγανιστάν και αναφέρει ότι και οι δύο πλευρές έκαναν λόγο για νεκρούς. Η κυβέρνηση των Ταλιμπάν αρνείται την κατηγορία του Ισλαμαμπάντ ότι στηρίζει μαχητές που επιτίθενται στο Πακιστάν.",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2026-12-24-morning/afghanistan-paktika-airstrike.json",
+      "reader_url": "articles/2026-12-24-morning/afghanistan-paktika-airstrike.html",
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/asia-pacific/20261224-pakistani-airstrikes-kill-several-in-afghanistan-as-cross-border-fighting-escalates",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-24T04:19:44+00:00",
+          "retrieved_at": "2026-12-24T04:22:26.053165+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/23e632b4ca55c2a9508f8ccc0adda625f5f3c2dab1782546eb19fd8e2e671b87.webp"
+    },
+    {
+      "story_id": "us-caribbean-boat-strike-two-deaths-2026-12-22",
+      "identity": "us-caribbean-boat-strike-two-deaths-2026-12-22",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-24T05:36:15.660317+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Ο αμερικανικός στρατός ανακοίνωσε δύο νεκρούς από πλήγμα σε σκάφος στην Καραϊβική",
+      "finding": "Ο αμερικανικός στρατός ανακοίνωσε ότι σκότωσε δύο ανθρώπους σε πλήγμα σε μικρό σκάφος την Τρίτη. Ο Guardian υπολογίζει τους νεκρούς από τέτοια πλήγματα σε τουλάχιστον 259 από τον Σεπτέμβριο του 2025, όταν άρχισε η εκστρατεία κατά φερόμενων διακινητών ναρκωτικών.",
+      "section": "world",
+      "priority": 4,
+      "article_path": "articles/2026-12-24-morning/caribbean-us-boat-strike.json",
+      "reader_url": "articles/2026-12-24-morning/caribbean-us-boat-strike.html",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/us-news/2026/dec/23/us-military-caribbean-drug-boat-strike-pentagon",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2026-12-23T13:35:13+00:00",
+          "retrieved_at": "2026-12-24T04:22:26.952551+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/f9bfd2355a4e8d53436851d48c2269112ef1c8e14d0cbda330a2ab97e6c74de1.webp"
+    },
+    {
+      "story_id": "serbia-explosives-factory-blast-russia-involvement-allegations-2026-12",
+      "identity": "serbia-explosives-factory-blast-russia-involvement-allegations-2026-12",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-24T05:36:15.660317+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Η Μόσχα αρνείται ανάμειξη στην πολύνεκρη έκρηξη σε εργοστάσιο στη Σερβία",
+      "finding": "Τουλάχιστον 20 άνθρωποι σκοτώθηκαν σε έκρηξη σε εργοστάσιο εκρηκτικών στη Σερβία νωρίτερα τον Δεκέμβριο. Το France 24 αναφέρει καταγγελίες περί ρωσικής ανάμειξης, τις οποίες αρνείται η Μόσχα. Το ρεπορτάζ δεν τεκμηριώνει ποιος ευθύνεται για την έκρηξη.",
+      "section": "world",
+      "priority": 5,
+      "article_path": "articles/2026-12-24-morning/serbia-factory-blast-allegations.json",
+      "reader_url": "articles/2026-12-24-morning/serbia-factory-blast-allegations.html",
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/europe/20261223-deadly-factory-blast-in-serbia-puts-spotlight-on-complex-relations-with-russia",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-23T14:13:34+00:00",
+          "retrieved_at": "2026-12-23T16:22:41.160683+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/d56bd016ed274a062bcf45d60af7ebb55a0f32a5b86bcd71f6f67694ab37b9d9.webp"
+    },
+    {
+      "story_id": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
+      "identity": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-24T05:36:15.660317+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Έχουν ολοκληρωθεί μόλις τρία από τα 31 αποχετευτικά έργα σε οικισμούς",
+      "finding": "Μόλις τρία από τα έργα αποχέτευσης που προβλέπονται σε 31 οικισμούς έχουν ολοκληρωθεί, σύμφωνα με τον Φιλελεύθερο. Σε 12 οικισμούς οι εργασίες δεν έχουν αρχίσει και τα έργα βρίσκονται στο στάδιο των μελετών. Η εκτιμώμενη ολοκλήρωσή τους τοποθετείται μετά τις 31 Δεκεμβρίου 2030.",
+      "section": "cyprus",
+      "priority": 6,
+      "article_path": "articles/2026-12-24-morning/sewerage-projects-delays.json",
+      "reader_url": "articles/2026-12-24-morning/sewerage-projects-delays.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/kipros/koinonia/article/1812501/trechoun-na-prolavoun-tsouchtero-prostimo-gia-ta-apocheteftika-oloklirothikan-3-apo-ta-31-erga-gia-ta-opia-desmefthike-i-kipros",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-24T04:08:00+00:00",
+          "retrieved_at": "2026-12-24T04:22:26.672810+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/bce9e43bac23b9ecc17ca9548e3f26dec44e694e6679190c1d2e6e16676e376c.webp"
+    },
+    {
+      "story_id": "cyprus-hotel-bookings-december-advance-2027-outlook-2026-12-24",
+      "identity": "cyprus-hotel-bookings-december-advance-2027-outlook-2026-12-24",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-24T05:36:15.660317+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Περίπου 20% χαμηλότερες οι κρατήσεις Δεκεμβρίου στα κυπριακά ξενοδοχεία",
+      "finding": "Οι ξενοδοχειακές κρατήσεις τον φετινό Δεκέμβριο στην Κύπρο είναι περίπου 20% χαμηλότερες από τα επίπεδα προηγούμενων ετών, σύμφωνα με την Cyprus Mail. Εκπρόσωποι του κλάδου εκφράζουν ανησυχία και για τον αργό ρυθμό των προκρατήσεων του 2027.",
+      "section": "cyprus",
+      "priority": 7,
+      "article_path": "articles/2026-12-24-morning/cyprus-hotel-bookings.json",
+      "reader_url": "articles/2026-12-24-morning/cyprus-hotel-bookings.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/24/tourism-industry-faces-uncertain-outlook-for-2027",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-24T02:24:00+00:00",
+          "retrieved_at": "2026-12-24T04:22:25.914615+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/fb9c29c2e6667be68fe6c3f2e42cedb205bb65dbed0fa8c13a1ea8a21699aea7.webp"
+    },
+    {
+      "story_id": "cyprus-kv-mediterranean-property-case-erhurman-response-2026-12-23",
+      "identity": "cyprus-kv-mediterranean-property-case-erhurman-response-2026-12-23",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-24T05:36:15.660317+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Ο Έρχιουρμαν τοποθετήθηκε για την περιουσιακή υπόθεση K.V. Mediterranean",
+      "finding": "Ο Τουρκοκύπριος ηγέτης Τουφάν Έρχιουρμαν χαρακτήρισε σημαντική την κατάληξη της υπόθεσης K.V. Mediterranean για την αποτελεσματικότητα της «επιτροπής ακίνητης περιουσίας». Πρόκειται για δική του αξιολόγηση της υπόθεσης, σύμφωνα με το ΚΥΠΕ.",
+      "section": "cyprus",
+      "priority": 8,
+      "article_path": "articles/2026-12-24-morning/erhuurman-property-case.json",
+      "reader_url": "articles/2026-12-24-morning/erhuurman-property-case.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/kypriako/1343061/erkhioyrman-simantiki-i-simfonia-tis-kv-mediterranean-ghia-tin-epitropi",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΚΥΠΕ",
+          "published_at": "2026-12-23T18:36:35+00:00",
+          "retrieved_at": "2026-12-24T04:22:26.971393+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/50833b1bb4d8fa9927597f42bd995c5d96482ed1902d50302e0e06e740b9f333.webp"
+    },
+    {
+      "story_id": "cyprus-annita-demetriou-housing-energy-criticism-2026-12-24",
+      "identity": "cyprus-annita-demetriou-housing-energy-criticism-2026-12-24",
+      "edition_id": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "slot": "morning",
+      "published_at": "2026-12-24T05:36:15.660317+00:00",
+      "available_at": "2026-12-24T05:36:15.660317+00:00",
+      "headline": "Η Αννίτα Δημητρίου επικρίνει τις κυβερνητικές επιλογές για στέγη και ενέργεια",
+      "finding": "Η Αννίτα Δημητρίου υποστήριξε ότι καθυστερούν οι λύσεις στο στεγαστικό και ότι η ενεργειακή πολιτική δεν μειώνει ουσιαστικά το κόστος ηλεκτρισμού. Επέκρινε επίσης τη γραφειοκρατία που, όπως είπε, δυσκολεύει την επιχειρηματικότητα.",
+      "section": "cyprus",
+      "priority": 9,
+      "article_path": "articles/2026-12-24-morning/demetriou-housing-energy-criticism.json",
+      "reader_url": "articles/2026-12-24-morning/demetriou-housing-energy-criticism.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/politiki/article/1812587/foul-epithesi-i-annita-katigories-kata-tis-kivernisis-gia-stegastiko-energia-grafiokratia-ke-ekpedefsi",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2026-12-24T04:05:00+00:00",
+          "retrieved_at": "2026-12-24T04:22:26.760166+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/5276d38697d3b44a7fc7839531f53392b6fb68ec8d29650a4e9493f26d9ae6e4.webp"
     }
   ],
   "scope": "Published context with original times; never a claim of fresh verification."
