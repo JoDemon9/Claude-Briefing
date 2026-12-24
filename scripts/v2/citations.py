@@ -3,6 +3,7 @@ import re
 
 GROUP=re.compile(r'\[\s*([a-z][a-z0-9-]*(?:\s*[,;]\s*[a-z][a-z0-9-]*)*)\s*\]')
 PUBLIC=re.compile(r'\[\s*[es]\d+(?:\s*[,;]\s*[es]\d+)*\s*\]')
+INLINE_GROUP=re.compile(GROUP.pattern+r'( *)')
 
 
 def resolve(value, sources):
@@ -12,8 +13,10 @@ def resolve(value, sources):
     def replace(match):
         aliases=re.split(r'\s*[,;]\s*',match[1])
         if not set(aliases)<=set(sources):raise ValueError('Unresolved source reference: '+match[0])
-        return ''
-    result=GROUP.sub(replace,value)
+        return '' if match.start() and value[match.start()-1]==' ' else match[2]
+    # Consume only redundant spaces at the removed marker, leaving unrelated
+    # formatting (including paragraph breaks and non-breaking spaces) alone.
+    result=INLINE_GROUP.sub(replace,value)
     if re.search(r'\[\s*[es]\d+\b',result):raise ValueError('Malformed source reference')
     return result.strip()
 

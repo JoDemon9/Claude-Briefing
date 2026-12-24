@@ -23,16 +23,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          fetch-depth: 2
+      - name: Identify incoming edition before publication
+        id: submission
+        if: github.event_name == 'workflow_run'
+        run: |
+          # A submission can add source photos before the publisher builds
+          # readers and records their receipt. Verify the resulting release.
+          editions=$(git diff --name-only HEAD^ HEAD -- content/editions/)
+          deployed=$(git diff --name-only HEAD^ HEAD -- docs/ ':(exclude)docs/assets/editorial/source/**')
+          if [ -n "$editions" ] && [ -z "$deployed" ]; then
+            echo 'pending=true' >> "$GITHUB_OUTPUT"
+            echo 'Incoming edition awaiting validation. No release verified.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.submission.outputs.pending != 'true'
         with:
           python-version: '3.12'
       - uses: actions/cache@v4
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.submission.outputs.pending != 'true'
         with:
           path: .work/publication-check.json
           key: verified-public-pages-${{ github.event.workflow_run.head_sha || github.sha }}-${{ github.run_id }}
           restore-keys: verified-public-pages-
       - name: Verify changed files and essential current pages/assets
+        if: steps.submission.outputs.pending != 'true'
         env:
           FULL_ARCHIVE: ${{ inputs.full_archive && 'true' || 'false' }}
         run: |
@@ -42,7 +57,7 @@ jobs:
             python scripts/v2/release.py --verify-live
           fi
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && steps.submission.outputs.pending != 'true'
         with:
           name: verified-publication-receipt
           path: .work/publication-check.json

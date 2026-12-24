@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-24
+
+- Fix preview failures when a citation between sentences leaves two spaces.
+  Remove redundant spaces at that boundary in new submissions and compare
+  archived summaries using browser whitespace rules. Keep nonbreaking spaces,
+  visible prose and source validation intact.
+- Recognize pending edition submissions before automatic Pages verification.
+  Source photos can arrive ahead of the release receipt. Keep the publisher,
+  receipt checks on releases and manual audits intact.
+- Added citation and preview regressions. Confirmed the workflow distinguishes
+  four submissions from two releases and passed 18 news regressions locally.
+
 ## 2026-12-20
 
 - Reviewed the shared regional report for the Paraguay floods and Peru

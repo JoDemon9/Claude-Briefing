@@ -230,6 +230,8 @@ class GroupedCitations(unittest.TestCase):
 
     def test_nested_prose_and_historical_render_output_do_not_leak(self):
         citations=load('citations')
+        self.assertEqual(citations.resolve('One. [s1] Two.[s1] Three.  Four.',{'s1':{}}),
+                         'One. Two. Three.  Four.')
         self.assertEqual(citations.resolve({'paragraphs':['A fact.[s1,s2]']},{'s1':{},'s2':{}}),{'paragraphs':['A fact.']})
         build=load('build')
         self.assertEqual(build.esc('A fact.[e10,e11]'),'A fact.')
