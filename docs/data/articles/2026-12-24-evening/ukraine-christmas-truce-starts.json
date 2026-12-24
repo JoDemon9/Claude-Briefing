@@ -1,0 +1,101 @@
+{
+  "analysis_sources": [
+    "https://www.france24.com/en/europe/20261223-fragile-christmas-truce-begins-in-ukraine-after-deadly-russian-strikes",
+    "https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire?traffic_source=rss",
+    "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit"
+  ],
+  "baseline_origin": {
+    "edition_id": "2026-12-24-morning",
+    "fingerprint": "b328ea385d68a5c453391f62a332febf94b57f13430ded9ab81bd84dd9fee23a"
+  },
+  "category": "Διεθνή",
+  "change_status": "UNCHANGED",
+  "daily": {
+    "events": [],
+    "priority": 1,
+    "section": "world"
+  },
+  "driver_tags": [
+    "ukraine",
+    "russia",
+    "ceasefire"
+  ],
+  "edition_id": "2026-12-24-evening",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Τέθηκε σε ισχύ η εορταστική κατάπαυση πυρός στην Ουκρανία",
+  "id": "ukraine-christmas-truce-starts",
+  "image": {
+    "alt": "Fragile Christmas truce begins in Ukraine after deadly Russian strikes",
+    "attribution": "France 24",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · Fragile Christmas truce begins in Ukraine after deadly Russian strikes · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.france24.com/en/europe/20261223-fragile-christmas-truce-begins-in-ukraine-after-deadly-russian-strikes",
+    "original_url": "https://s.france24.com/media/display/c3becd58-fed8-11f1-8135-93f4f5b28d02/w:1280/p:16x9/2026-12-23T123929Z-792971432-RC2ODPA325ZO-RTRMADP-3-UKRAINE-CRISIS-ATTACK-KYIV.jpg",
+    "retrieved_at": "2026-12-24T04:22:30.699017+00:00",
+    "source_review": {
+      "checked_at": "2026-12-24T04:22:30.699017+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "57991a8e07176625",
+      "rights_basis": "publisher-attribution",
+      "sha256": "75f9cd92cf225b9ec9a411819d40cb00d11f0f11c9d2c22df63174a56d4bd7b4"
+    },
+    "source_url": "https://www.france24.com/en/europe/20261223-fragile-christmas-truce-begins-in-ukraine-after-deadly-russian-strikes",
+    "url": "assets/editorial/source/75f9cd92cf225b9ec9a411819d40cb00d11f0f11c9d2c22df63174a56d4bd7b4.webp"
+  },
+  "mechanics_and_incentives": "Η έναρξη θέτει το χρονικό όριο για να διακριθούν τα πλήγματα που προηγήθηκαν από τυχόν περιστατικά εντός της παύσης.",
+  "published_at": "2026-12-23T05:36:26.909874+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "scenarios": {
+    "alternative_case": "Αν υπάρξουν νέες αναφορές, χρειάζεται επιβεβαίωση ώρας και τόπου πριν χαρακτηριστούν παραβιάσεις.",
+    "base_case": "Αν τηρηθεί η παύση, οι καταγραφές πληγμάτων θα μειωθούν στις 48 ώρες εφαρμογής της.",
+    "watch_next": "Ανεξάρτητα επιβεβαιωμένες αναφορές για περιστατικά μετά την έναρξη και τυχόν ανακοινώσεις πριν από τη λήξη των 48 ωρών."
+  },
+  "second_order_effects": "Για τους κατοίκους των περιοχών που επλήγησαν, μια 48ωρη παύση μπορεί να μειώσει προσωρινά τον κίνδυνο. Δεν εγγυάται παύση πέρα από το συμφωνημένο διάστημα.",
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η 48ωρη κατάπαυση πυρός μεταξύ Ρωσίας και Ουκρανίας τέθηκε σε ισχύ αργά την Τετάρτη, μετέδωσε το France 24.  Τα ρωσικά πλήγματα που προηγήθηκαν έπληξαν, μεταξύ άλλων, τουλάχιστον τέσσερις συνοικίες του Κιέβου. Το Al Jazeera, σε ρεπορτάζ του Reuters, ανέφερε τουλάχιστον 20 νεκρούς σε όλη τη χώρα, ενώ ο Guardian είχε μεταδώσει τουλάχιστον 19 σε προγενέστερο δημοσίευμα."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-23T23:38:15+00:00",
+      "publisher": "France 24",
+      "reporting_group": "France 24",
+      "retrieved_at": "2026-12-24T04:22:26.324699+00:00",
+      "url": "https://www.france24.com/en/europe/20261223-fragile-christmas-truce-begins-in-ukraine-after-deadly-russian-strikes",
+      "used_for_claims": true
+    },
+    {
+      "access": "read",
+      "kind": "wire",
+      "published_at": "2026-12-23T20:42:49+00:00",
+      "publisher": "Al Jazeera",
+      "reporting_group": "Reuters",
+      "retrieved_at": "2026-12-24T04:22:25.963821+00:00",
+      "url": "https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire?traffic_source=rss",
+      "used_for_claims": true
+    },
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-23T17:21:09+00:00",
+      "publisher": "The Guardian",
+      "reporting_group": "The Guardian",
+      "retrieved_at": "2026-12-24T04:22:27.192172+00:00",
+      "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "report-c511a092aed534bd",
+  "story_identity": "report-c511a092aed534bd",
+  "summary": "Η 48ωρη κατάπαυση πυρός μεταξύ Ρωσίας και Ουκρανίας τέθηκε σε ισχύ αργά την Τετάρτη, μετέδωσε το France 24.  Τα ρωσικά πλήγματα που προηγήθηκαν έπληξαν, μεταξύ άλλων, τουλάχιστον τέσσερις συνοικίες του Κιέβου. Το Al Jazeera, σε ρεπορτάζ του Reuters, ανέφερε τουλάχιστον 20 νεκρούς σε όλη τη χώρα, ενώ ο Guardian είχε μεταδώσει τουλάχιστον 19 σε προγενέστερο δημοσίευμα.",
+  "updated_at": "2026-12-24T05:36:15.660317+00:00",
+  "url": "articles/2026-12-24-evening/ukraine-christmas-truce-starts.html"
+}

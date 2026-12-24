@@ -1,0 +1,97 @@
+{
+  "analysis_sources": [
+    "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
+    "https://www.france24.com/en/asia-pacific/20261224-suicide-bomber-kills-at-least-27-in-northwest-pakistan",
+    "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan?traffic_source=rss"
+  ],
+  "category": "Πρώτο θέμα",
+  "change_status": "NEW",
+  "daily": {
+    "events": [],
+    "priority": 1,
+    "section": "world"
+  },
+  "delta_update": "Οι περιφερειακές αρχές ανέφεραν 27 νεκρούς μετά από χαμηλότερο αρχικό απολογισμό.",
+  "driver_tags": [
+    "pakistan",
+    "security"
+  ],
+  "edition_id": "2026-12-24-evening",
+  "evidence_note": "Βάση: προανακτημένα αποσπάσματα πηγών· όχι ισχυρισμός ανάγνωσης ολόκληρου άρθρου.",
+  "headline": "Περιφερειακές αρχές: τουλάχιστον 27 νεκροί από βομβιστική επίθεση σε κηδεία στο Πακιστάν",
+  "id": "pakistan-bara-funeral-bombing",
+  "image": {
+    "alt": "Police officers and locals gather at the site after a suspected suicide bombing in Khyber Pakhtunkhwa province in Pakistan.",
+    "attribution": "BBC News",
+    "caption": "Φωτογραφία από το άρθρο της πηγής · Police officers and locals gather at the site after a suspected suicide bombing in Khyber Pakhtunkhwa province in Pakistan. · Προσαρμογή μεγέθους και μετατροπή σε WebP.",
+    "license": "Publisher editorial attribution",
+    "license_url": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
+    "original_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/772b/live/26495bd0-ffa3-11f1-857b-116d6e26972c.jpg",
+    "retrieved_at": "2026-12-24T16:22:47.290154+00:00",
+    "source_review": {
+      "checked_at": "2026-12-24T16:22:47.290154+00:00",
+      "method": "publisher-metadata-v1",
+      "perceptual_hash": "7db063ea6a5bd3dc",
+      "rights_basis": "publisher-attribution",
+      "sha256": "e5d5274fb2ff87846743b08d48d529ccfcd7354bc5403e64314c985b0728104a"
+    },
+    "source_url": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
+    "url": "assets/editorial/source/e5d5274fb2ff87846743b08d48d529ccfcd7354bc5403e64314c985b0728104a.webp"
+  },
+  "mechanics_and_incentives": "Οι πηγές συμφωνούν ότι χτυπήθηκε κηδεία και ότι υπήρξαν πολλά θύματα. Οι διαφορετικοί απολογισμοί δεν αθροίζονται και το δημοσιευμένο υλικό δεν τεκμηριώνει την ταυτότητα του δράστη.",
+  "published_at": "2026-12-24T17:30:32.504887+00:00",
+  "reader_mode": "source",
+  "related_story_ids": [],
+  "scenarios": {
+    "alternative_case": "Μια νεότερη κοινή ενημέρωση από τις αρμόδιες αρχές μπορεί να συμφιλιώσει τους αριθμούς.",
+    "base_case": "Ο απολογισμός παραμένει προσωρινός όσο κυκλοφορούν διαφορετικές καταγραφές.",
+    "watch_next": "Ο επόμενος επίσημος απολογισμός και τυχόν τεκμηριωμένα ευρήματα της έρευνας."
+  },
+  "second_order_effects": "Για τις οικογένειες, προέχει η ταυτοποίηση των θυμάτων και η επιβεβαίωση της κατάστασης των τραυματιών.",
+  "sections": [
+    {
+      "heading": "Δημοσιευμένα γεγονότα",
+      "kind": "reported",
+      "paragraphs": [
+        "Η επίθεση έγινε την Πέμπτη σε κηδεία στην περιοχή Μπάρα του βορειοδυτικού Πακιστάν. Εκπρόσωπος της περιφερειακής κυβέρνησης ανακοίνωσε 27 νεκρούς, σύμφωνα με το Al Jazeera, απολογισμό που μετέδωσε και το France 24. Το BBC έδωσε χωριστά τουλάχιστον 19 νεκρούς και πάνω από 50 τραυματίες, επικαλούμενο αξιωματούχους. Οι Πακιστανοί Ταλιμπάν αρνήθηκαν την ευθύνη, σύμφωνα με το Al Jazeera."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-24T15:31:12+00:00",
+      "publisher": "BBC",
+      "reporting_group": "BBC",
+      "retrieved_at": "2026-12-24T17:15:05.589863+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
+      "used_for_claims": true
+    },
+    {
+      "access": "read",
+      "kind": "reporting",
+      "published_at": "2026-12-24T10:07:41+00:00",
+      "publisher": "France 24",
+      "reporting_group": "France 24",
+      "retrieved_at": "2026-12-24T16:22:45.692327+00:00",
+      "url": "https://www.france24.com/en/asia-pacific/20261224-suicide-bomber-kills-at-least-27-in-northwest-pakistan",
+      "used_for_claims": true
+    },
+    {
+      "access": "read",
+      "kind": "wire",
+      "published_at": "2026-12-24T07:41:07+00:00",
+      "publisher": "Al Jazeera",
+      "reporting_group": "AFP",
+      "retrieved_at": "2026-12-24T17:15:05.475618+00:00",
+      "url": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan?traffic_source=rss",
+      "used_for_claims": true
+    }
+  ],
+  "story_id": "pakistan-bara-funeral-bombing-2026-12-24",
+  "story_identity": "pakistan-bara-funeral-bombing-2026-12-24",
+  "summary": "Η επίθεση έγινε την Πέμπτη σε κηδεία στην περιοχή Μπάρα του βορειοδυτικού Πακιστάν. Εκπρόσωπος της περιφερειακής κυβέρνησης ανακοίνωσε 27 νεκρούς, σύμφωνα με το Al Jazeera, απολογισμό που μετέδωσε και το France 24. Το BBC έδωσε χωριστά τουλάχιστον 19 νεκρούς και πάνω από 50 τραυματίες, επικαλούμενο αξιωματούχους. Οι Πακιστανοί Ταλιμπάν αρνήθηκαν την ευθύνη, σύμφωνα με το Al Jazeera.",
+  "updated_at": "2026-12-24T17:30:32.504887+00:00",
+  "url": "articles/2026-12-24-evening/pakistan-bara-funeral-bombing.html"
+}

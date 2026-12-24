@@ -10,14 +10,40 @@
       "type": "morning",
       "url": "morning/2026-12-24.html",
       "published_at": "2026-12-24T05:36:15.660317+00:00"
+    },
+    {
+      "id": "2026-12-24-evening",
+      "type": "evening",
+      "url": "evening/2026-12-24.html",
+      "published_at": "2026-12-24T17:30:32.504887+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "report-c511a092aed534bd",
+  "lead_story_id": "pakistan-bara-funeral-bombing-2026-12-24",
   "stories": [
+    {
+      "story_id": "pakistan-bara-funeral-bombing-2026-12-24",
+      "first_seen_at": "2026-12-24T17:30:32.504887+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "pakistan-bara-funeral-bombing",
+          "source_story_id": "pakistan-bara-funeral-bombing-2026-12-24",
+          "url": "articles/2026-12-24-evening/pakistan-bara-funeral-bombing.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "pakistan-bara-funeral-bombing",
+        "source_story_id": "pakistan-bara-funeral-bombing-2026-12-24",
+        "url": "articles/2026-12-24-evening/pakistan-bara-funeral-bombing.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "report-c511a092aed534bd",
       "first_seen_at": "2026-12-24T05:36:15.660317+00:00",
@@ -28,16 +54,43 @@
           "article_id": "ukraine-christmas-truce-starts",
           "source_story_id": "report-c511a092aed534bd",
           "url": "articles/2026-12-24-morning/ukraine-christmas-truce-starts.html"
+        },
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "ukraine-christmas-truce-starts",
+          "source_story_id": "report-c511a092aed534bd",
+          "url": "articles/2026-12-24-evening/ukraine-christmas-truce-starts.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-24-morning",
+        "edition_id": "2026-12-24-evening",
         "article_id": "ukraine-christmas-truce-starts",
         "source_story_id": "report-c511a092aed534bd",
-        "url": "articles/2026-12-24-morning/ukraine-christmas-truce-starts.html"
+        "url": "articles/2026-12-24-evening/ukraine-christmas-truce-starts.html"
       },
       "section": "world",
       "priority": 1
+    },
+    {
+      "story_id": "netherlands-meta-smart-glasses-sales-halt-2026-12-24",
+      "first_seen_at": "2026-12-24T17:30:32.504887+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "meta-smart-glasses-netherlands",
+          "source_story_id": "netherlands-meta-smart-glasses-sales-halt-2026-12-24",
+          "url": "articles/2026-12-24-evening/meta-smart-glasses-netherlands.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "meta-smart-glasses-netherlands",
+        "source_story_id": "netherlands-meta-smart-glasses-sales-halt-2026-12-24",
+        "url": "articles/2026-12-24-evening/meta-smart-glasses-netherlands.html"
+      },
+      "section": "world",
+      "priority": 2
     },
     {
       "story_id": "peru-andes-landslide-deaths-2026-12-22",
@@ -82,6 +135,48 @@
       "priority": 3
     },
     {
+      "story_id": "singapore-nhg-synapxe-suspected-cyberattack-2026-12-24",
+      "first_seen_at": "2026-12-24T17:30:32.504887+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "singapore-nhg-suspected-cyberattack",
+          "source_story_id": "singapore-nhg-synapxe-suspected-cyberattack-2026-12-24",
+          "url": "articles/2026-12-24-evening/singapore-nhg-suspected-cyberattack.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "singapore-nhg-suspected-cyberattack",
+        "source_story_id": "singapore-nhg-synapxe-suspected-cyberattack-2026-12-24",
+        "url": "articles/2026-12-24-evening/singapore-nhg-suspected-cyberattack.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "sudan-darfur-drone-strike-2026-12-24",
+      "first_seen_at": "2026-12-24T17:30:32.504887+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "sudan-darfur-deadly-strike",
+          "source_story_id": "sudan-darfur-drone-strike-2026-12-24",
+          "url": "articles/2026-12-24-evening/sudan-darfur-deadly-strike.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "sudan-darfur-deadly-strike",
+        "source_story_id": "sudan-darfur-drone-strike-2026-12-24",
+        "url": "articles/2026-12-24-evening/sudan-darfur-deadly-strike.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
       "story_id": "us-caribbean-boat-strike-two-deaths-2026-12-22",
       "first_seen_at": "2026-12-24T05:36:15.660317+00:00",
       "last_substantive_at": null,
@@ -101,6 +196,27 @@
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
+      "first_seen_at": "2026-12-24T17:30:32.504887+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "akrotiri-alert-ended",
+          "source_story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
+          "url": "articles/2026-12-24-evening/akrotiri-alert-ended.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "akrotiri-alert-ended",
+        "source_story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
+        "url": "articles/2026-12-24-evening/akrotiri-alert-ended.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "serbia-explosives-factory-blast-russia-involvement-allegations-2026-12",
@@ -124,6 +240,27 @@
       "priority": 5
     },
     {
+      "story_id": "cyprus-avlona-farmer-un-patrol-2026-12-23",
+      "first_seen_at": "2026-12-24T17:30:32.504887+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "avlona-buffer-zone-patrol",
+          "source_story_id": "cyprus-avlona-farmer-un-patrol-2026-12-23",
+          "url": "articles/2026-12-24-evening/avlona-buffer-zone-patrol.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "avlona-buffer-zone-patrol",
+        "source_story_id": "cyprus-avlona-farmer-un-patrol-2026-12-23",
+        "url": "articles/2026-12-24-evening/avlona-buffer-zone-patrol.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
       "story_id": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
       "first_seen_at": "2026-12-24T05:36:15.660317+00:00",
       "last_substantive_at": null,
@@ -133,13 +270,19 @@
           "article_id": "sewerage-projects-delays",
           "source_story_id": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
           "url": "articles/2026-12-24-morning/sewerage-projects-delays.html"
+        },
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "sewerage-projects-delays",
+          "source_story_id": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
+          "url": "articles/2026-12-24-evening/sewerage-projects-delays.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-24-morning",
+        "edition_id": "2026-12-24-evening",
         "article_id": "sewerage-projects-delays",
         "source_story_id": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
-        "url": "articles/2026-12-24-morning/sewerage-projects-delays.html"
+        "url": "articles/2026-12-24-evening/sewerage-projects-delays.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,15 +297,42 @@
           "article_id": "cyprus-hotel-bookings",
           "source_story_id": "cyprus-hotel-bookings-december-advance-2027-outlook-2026-12-24",
           "url": "articles/2026-12-24-morning/cyprus-hotel-bookings.html"
+        },
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "cyprus-hotel-bookings",
+          "source_story_id": "cyprus-hotel-bookings-december-advance-2027-outlook-2026-12-24",
+          "url": "articles/2026-12-24-evening/cyprus-hotel-bookings.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-24-morning",
+        "edition_id": "2026-12-24-evening",
         "article_id": "cyprus-hotel-bookings",
         "source_story_id": "cyprus-hotel-bookings-december-advance-2027-outlook-2026-12-24",
-        "url": "articles/2026-12-24-morning/cyprus-hotel-bookings.html"
+        "url": "articles/2026-12-24-evening/cyprus-hotel-bookings.html"
       },
       "section": "cyprus",
+      "priority": 7
+    },
+    {
+      "story_id": "padel-fip-ranking-tournaments-2027-rules",
+      "first_seen_at": "2026-12-24T17:30:32.504887+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "padel-fip-ranking-2027",
+          "source_story_id": "padel-fip-ranking-tournaments-2027-rules",
+          "url": "articles/2026-12-24-evening/padel-fip-ranking-2027.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "padel-fip-ranking-2027",
+        "source_story_id": "padel-fip-ranking-tournaments-2027-rules",
+        "url": "articles/2026-12-24-evening/padel-fip-ranking-2027.html"
+      },
+      "section": "sports",
       "priority": 7
     },
     {
@@ -175,15 +345,42 @@
           "article_id": "erhuurman-property-case",
           "source_story_id": "cyprus-kv-mediterranean-property-case-erhurman-response-2026-12-23",
           "url": "articles/2026-12-24-morning/erhuurman-property-case.html"
+        },
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "erhuurman-property-case",
+          "source_story_id": "cyprus-kv-mediterranean-property-case-erhurman-response-2026-12-23",
+          "url": "articles/2026-12-24-evening/erhuurman-property-case.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-24-morning",
+        "edition_id": "2026-12-24-evening",
         "article_id": "erhuurman-property-case",
         "source_story_id": "cyprus-kv-mediterranean-property-case-erhurman-response-2026-12-23",
-        "url": "articles/2026-12-24-morning/erhuurman-property-case.html"
+        "url": "articles/2026-12-24-evening/erhuurman-property-case.html"
       },
       "section": "cyprus",
+      "priority": 8
+    },
+    {
+      "story_id": "football-al-nassr-saudi-super-cup-win-2026-12-23",
+      "first_seen_at": "2026-12-24T17:30:32.504887+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-24-evening",
+          "article_id": "al-nassr-saudi-super-cup",
+          "source_story_id": "football-al-nassr-saudi-super-cup-win-2026-12-23",
+          "url": "articles/2026-12-24-evening/al-nassr-saudi-super-cup.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "al-nassr-saudi-super-cup",
+        "source_story_id": "football-al-nassr-saudi-super-cup-win-2026-12-23",
+        "url": "articles/2026-12-24-evening/al-nassr-saudi-super-cup.html"
+      },
+      "section": "sports",
       "priority": 8
     },
     {
@@ -333,6 +530,174 @@
         "article_id": "sewerage-projects-delays",
         "source_story_id": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
         "url": "articles/2026-12-24-morning/sewerage-projects-delays.html"
+      }
+    },
+    {
+      "id": "005cfe39645473f4560e8df040205a29d61c63d8a6016058fff392187b969988",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "sudan-darfur-drone-strike-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "sudan-darfur-deadly-strike",
+        "source_story_id": "sudan-darfur-drone-strike-2026-12-24",
+        "url": "articles/2026-12-24-evening/sudan-darfur-deadly-strike.html"
+      }
+    },
+    {
+      "id": "05287f00fa6a0d7b8a1e3c64efa1ee7875bf5ff13eb38cd627d98141356bbe0a",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-avlona-farmer-un-patrol-2026-12-23",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "avlona-buffer-zone-patrol",
+        "source_story_id": "cyprus-avlona-farmer-un-patrol-2026-12-23",
+        "url": "articles/2026-12-24-evening/avlona-buffer-zone-patrol.html"
+      }
+    },
+    {
+      "id": "053d1fdcac5fb6d58d1edd125458ddb56d764fff34f97e83426d418e2531e228",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-c511a092aed534bd",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "ukraine-christmas-truce-starts",
+        "source_story_id": "report-c511a092aed534bd",
+        "url": "articles/2026-12-24-evening/ukraine-christmas-truce-starts.html"
+      }
+    },
+    {
+      "id": "291c38da8d95a6e3b8f1c92c3d42e81985bfc28b4d68e4367dbc855d34d90383",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-hotel-bookings-december-advance-2027-outlook-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "cyprus-hotel-bookings",
+        "source_story_id": "cyprus-hotel-bookings-december-advance-2027-outlook-2026-12-24",
+        "url": "articles/2026-12-24-evening/cyprus-hotel-bookings.html"
+      }
+    },
+    {
+      "id": "2ceab3088c6d2940a1e7b2b30119711c0d720cfd3e7a28ff4833588412293da7",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "padel-fip-ranking-tournaments-2027-rules",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "padel-fip-ranking-2027",
+        "source_story_id": "padel-fip-ranking-tournaments-2027-rules",
+        "url": "articles/2026-12-24-evening/padel-fip-ranking-2027.html"
+      }
+    },
+    {
+      "id": "52905a4a8410fe3d06b6364366c9cee95e10fe77e853b4f09449616a53893303",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "sewerage-projects-delays",
+        "source_story_id": "cyprus-sewerage-projects-compliance-delays-2026-12-24",
+        "url": "articles/2026-12-24-evening/sewerage-projects-delays.html"
+      }
+    },
+    {
+      "id": "5c2d69cd0e4f0d9c9ea2b610fa81a5bec2148c547575b787c5b480002041095b",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "netherlands-meta-smart-glasses-sales-halt-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "meta-smart-glasses-netherlands",
+        "source_story_id": "netherlands-meta-smart-glasses-sales-halt-2026-12-24",
+        "url": "articles/2026-12-24-evening/meta-smart-glasses-netherlands.html"
+      }
+    },
+    {
+      "id": "6edee2448a30099f422be493f04eb3cbd73cd9525b28a13346da3871dbada1ff",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "singapore-nhg-synapxe-suspected-cyberattack-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "singapore-nhg-suspected-cyberattack",
+        "source_story_id": "singapore-nhg-synapxe-suspected-cyberattack-2026-12-24",
+        "url": "articles/2026-12-24-evening/singapore-nhg-suspected-cyberattack.html"
+      }
+    },
+    {
+      "id": "8ec9a7b77f4ff822b7990e9a204dbb667b52e5e4151bbfeb2b22bdb891fdc2f3",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "football-al-nassr-saudi-super-cup-win-2026-12-23",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "al-nassr-saudi-super-cup",
+        "source_story_id": "football-al-nassr-saudi-super-cup-win-2026-12-23",
+        "url": "articles/2026-12-24-evening/al-nassr-saudi-super-cup.html"
+      }
+    },
+    {
+      "id": "a425fe87e120ea1ac433c60fffdd4d2b7629a149cc9bb3bb6605fb7261c30823",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "pakistan-bara-funeral-bombing-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "pakistan-bara-funeral-bombing",
+        "source_story_id": "pakistan-bara-funeral-bombing-2026-12-24",
+        "url": "articles/2026-12-24-evening/pakistan-bara-funeral-bombing.html"
+      }
+    },
+    {
+      "id": "d3c8f534bbf2773e9793c16f8b712487f7f2adcd20d6c3847b08fad55f8b9350",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "akrotiri-alert-ended",
+        "source_story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
+        "url": "articles/2026-12-24-evening/akrotiri-alert-ended.html"
+      }
+    },
+    {
+      "id": "d6c2c065d6df2573d4486179805f22121612040925fdc207df86f19024c7a0f0",
+      "kind": "provenance",
+      "at": "2026-12-24T17:30:32.504887+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-kv-mediterranean-property-case-erhurman-response-2026-12-23",
+      "origin": {
+        "edition_id": "2026-12-24-evening",
+        "article_id": "erhuurman-property-case",
+        "source_story_id": "cyprus-kv-mediterranean-property-case-erhurman-response-2026-12-23",
+        "url": "articles/2026-12-24-evening/erhuurman-property-case.html"
       }
     }
   ],
@@ -542,16 +907,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Η εορταστική κατάπαυση πυρός στην Ουκρανία τέθηκε σε ισχύ έπειτα από φονικά πλήγματα. Στην Κύπρο, μόλις τρία αποχετευτικά έργα έχουν ολοκληρωθεί από τα 31 που προβλέπονται, σύμφωνα με τον Φιλελεύθερο.",
+        "text": "Βομβιστική επίθεση σε κηδεία στο Πακιστάν προκάλεσε δεκάδες θύματα· οι δημοσιευμένοι απολογισμοί διαφέρουν. Στο Ακρωτήρι έληξε ο συναγερμός που είχε σημάνει μετά τον εντοπισμό αγνώστου αντικειμένου.",
         "story_ids": [
-          "report-c511a092aed534bd",
-          "cyprus-sewerage-projects-compliance-delays-2026-12-24"
+          "pakistan-bara-funeral-bombing-2026-12-24",
+          "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-24T09:23:03.910504+00:00",
-  "updated_at": "2026-12-24T09:23:03.910504+00:00",
-  "input_sha256": "a237dc53d0a53d389ac00e39678db263173940d754cdebfbbf5ab9fec6eaf8b2"
+  "updated_at": "2026-12-24T17:33:49.088900+00:00",
+  "input_sha256": "3f1f74af9bf10da8ad76818dba08193cf4227f3e4f89781fc086d1d3844132a6"
 }
