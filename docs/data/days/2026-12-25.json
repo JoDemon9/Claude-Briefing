@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "timezone": "Europe/Athens",
+  "status": "published",
+  "url": "daily/2026-12-25.html",
+  "editions": [
+    {
+      "id": "2026-12-25-morning",
+      "type": "morning",
+      "url": "morning/2026-12-25.html",
+      "published_at": "2026-12-25T05:28:50.043603+00:00"
+    }
+  ],
+  "missing_slots": [
+    "midday",
+    "evening"
+  ],
+  "lead_story_id": "drc-kinshasa-floods-2026-12-25",
+  "stories": [
+    {
+      "story_id": "drc-kinshasa-floods-2026-12-25",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "kinshasa-floods",
+          "source_story_id": "drc-kinshasa-floods-2026-12-25",
+          "url": "articles/2026-12-25-morning/kinshasa-floods.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "kinshasa-floods",
+        "source_story_id": "drc-kinshasa-floods-2026-12-25",
+        "url": "articles/2026-12-25-morning/kinshasa-floods.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "peru-andes-landslide-deaths-2026-12-22",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "peru-landslide-toll-64",
+          "source_story_id": "peru-andes-landslide-deaths-2026-12-22",
+          "url": "articles/2026-12-25-morning/peru-landslide-toll-64.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "peru-landslide-toll-64",
+        "source_story_id": "peru-andes-landslide-deaths-2026-12-22",
+        "url": "articles/2026-12-25-morning/peru-landslide-toll-64.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "iraq-jurf-al-sakhar-two-vehicles-drone-strike-2026-12-24",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "iraq-jurf-al-sakhar-strike",
+          "source_story_id": "iraq-jurf-al-sakhar-two-vehicles-drone-strike-2026-12-24",
+          "url": "articles/2026-12-25-morning/iraq-jurf-al-sakhar-strike.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "iraq-jurf-al-sakhar-strike",
+        "source_story_id": "iraq-jurf-al-sakhar-two-vehicles-drone-strike-2026-12-24",
+        "url": "articles/2026-12-25-morning/iraq-jurf-al-sakhar-strike.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "turkey-van-earthquakes-emergency-shelters-2026-12-24",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "turkey-van-earthquakes-shelter",
+          "source_story_id": "turkey-van-earthquakes-emergency-shelters-2026-12-24",
+          "url": "articles/2026-12-25-morning/turkey-van-earthquakes-shelter.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "turkey-van-earthquakes-shelter",
+        "source_story_id": "turkey-van-earthquakes-emergency-shelters-2026-12-24",
+        "url": "articles/2026-12-25-morning/turkey-van-earthquakes-shelter.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "bethlehem-christmas-celebrations-2026-12-24",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "bethlehem-christmas-celebrations",
+          "source_story_id": "bethlehem-christmas-celebrations-2026-12-24",
+          "url": "articles/2026-12-25-morning/bethlehem-christmas-celebrations.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "bethlehem-christmas-celebrations",
+        "source_story_id": "bethlehem-christmas-celebrations-2026-12-24",
+        "url": "articles/2026-12-25-morning/bethlehem-christmas-celebrations.html"
+      },
+      "section": "world",
+      "priority": 5
+    },
+    {
+      "story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "larnaka-2030-board-chair",
+          "source_story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
+          "url": "articles/2026-12-25-morning/larnaka-2030-board-chair.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "larnaka-2030-board-chair",
+        "source_story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
+        "url": "articles/2026-12-25-morning/larnaka-2030-board-chair.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "christmas-eve-last-minute-shopping",
+          "source_story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
+          "url": "articles/2026-12-25-morning/christmas-eve-last-minute-shopping.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "christmas-eve-last-minute-shopping",
+        "source_story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
+        "url": "articles/2026-12-25-morning/christmas-eve-last-minute-shopping.html"
+      },
+      "section": "cyprus",
+      "priority": 7
+    },
+    {
+      "story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "draper-australia-comeback",
+          "source_story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
+          "url": "articles/2026-12-25-morning/draper-australia-comeback.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "draper-australia-comeback",
+        "source_story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
+        "url": "articles/2026-12-25-morning/draper-australia-comeback.html"
+      },
+      "section": "sports",
+      "priority": 8
+    },
+    {
+      "story_id": "premier-padel-di-nenno-return-stat-2026",
+      "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-morning",
+          "article_id": "premier-padel-di-nenno-return",
+          "source_story_id": "premier-padel-di-nenno-return-stat-2026",
+          "url": "articles/2026-12-25-morning/premier-padel-di-nenno-return.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "premier-padel-di-nenno-return",
+        "source_story_id": "premier-padel-di-nenno-return-stat-2026",
+        "url": "articles/2026-12-25-morning/premier-padel-di-nenno-return.html"
+      },
+      "section": "sports",
+      "priority": 9
+    }
+  ],
+  "updates": [
+    {
+      "id": "2171e782a7cd68335036228642acdd5b55b51a5ed450a4ecb0e8834841ea1e0d",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "peru-andes-landslide-deaths-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "peru-landslide-toll-64",
+        "source_story_id": "peru-andes-landslide-deaths-2026-12-22",
+        "url": "articles/2026-12-25-morning/peru-landslide-toll-64.html"
+      }
+    },
+    {
+      "id": "42cc55982d307c9d762cceb3b864e2dcc725405bf13a81fc1ae5caf8c5f34d15",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "iraq-jurf-al-sakhar-two-vehicles-drone-strike-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "iraq-jurf-al-sakhar-strike",
+        "source_story_id": "iraq-jurf-al-sakhar-two-vehicles-drone-strike-2026-12-24",
+        "url": "articles/2026-12-25-morning/iraq-jurf-al-sakhar-strike.html"
+      }
+    },
+    {
+      "id": "5730de79f155a4d2d73db2afc8c37d7f1abcccb6e1078280fc43485274473f75",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "draper-australia-comeback",
+        "source_story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
+        "url": "articles/2026-12-25-morning/draper-australia-comeback.html"
+      }
+    },
+    {
+      "id": "5bc8b3795e29a1968c43912ebd2a364876939d353db86caf8384c3ae77fa04e0",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "drc-kinshasa-floods-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "kinshasa-floods",
+        "source_story_id": "drc-kinshasa-floods-2026-12-25",
+        "url": "articles/2026-12-25-morning/kinshasa-floods.html"
+      }
+    },
+    {
+      "id": "71dfc64f32f844b7497114ca72d24443261c728753b348f9b9544d0a756eea58",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "turkey-van-earthquakes-emergency-shelters-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "turkey-van-earthquakes-shelter",
+        "source_story_id": "turkey-van-earthquakes-emergency-shelters-2026-12-24",
+        "url": "articles/2026-12-25-morning/turkey-van-earthquakes-shelter.html"
+      }
+    },
+    {
+      "id": "9a142b32752df935448b2e56fd82bbeb78cefc2ebd088663d78b43ebd3cfa746",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "larnaka-2030-board-chair",
+        "source_story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
+        "url": "articles/2026-12-25-morning/larnaka-2030-board-chair.html"
+      }
+    },
+    {
+      "id": "a36ea4b04330390b0309fbea698dada9881eca82f980458285cb2d4a26702a93",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "bethlehem-christmas-celebrations-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "bethlehem-christmas-celebrations",
+        "source_story_id": "bethlehem-christmas-celebrations-2026-12-24",
+        "url": "articles/2026-12-25-morning/bethlehem-christmas-celebrations.html"
+      }
+    },
+    {
+      "id": "c4ca795358e8ca25d77e35fab3cbf68b54ac7cd53d4389f228ca23ff76ac9387",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "christmas-eve-last-minute-shopping",
+        "source_story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
+        "url": "articles/2026-12-25-morning/christmas-eve-last-minute-shopping.html"
+      }
+    },
+    {
+      "id": "d80a7f2c1192c7ec0c7a10bbf1deb831a95aae7f9edcc6b5d0945dbb677d9a43",
+      "kind": "provenance",
+      "at": "2026-12-25T05:28:50.043603+00:00",
+      "summary": "Συμμετοχή της morning έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-di-nenno-return-stat-2026",
+      "origin": {
+        "edition_id": "2026-12-25-morning",
+        "article_id": "premier-padel-di-nenno-return",
+        "source_story_id": "premier-padel-di-nenno-return-stat-2026",
+        "url": "articles/2026-12-25-morning/premier-padel-di-nenno-return.html"
+      }
+    }
+  ],
+  "opportunities": [
+    {
+      "action": "Δες την επίσημη ανακοίνωση ως ιστορικό πλαίσιο. Αναμένουμε επαληθευμένη νέα προκήρυξη πριν εμφανίσουμε ενεργή αίτηση.",
+      "application_kind": "instructions",
+      "application_url": "https://www.businessincyprus.gov.cy/news/strengthening-new-entrepreneurship-grant-scheme-2nd-announcement-2024/",
+      "change_note": "Πρωινός επανέλεγχος της επίσημης σελίδας: παραμένει η ληγμένη δεύτερη πρόσκληση του 2024 και δεν παρουσιάζεται ως νέα ή ανοικτή αίτηση.",
+      "deadline": "2024-07-31T23:59:00+03:00",
+      "deadline_note": "Ιστορική προθεσμία της 2ης πρόσκλησης, όχι ημερομηνία νέας αίτησης. Νέα ενεργή πρόσκληση δεν επιβεβαιώθηκε στον παρόντα έλεγχο.",
+      "deadline_type": "fixed",
+      "eligibility": "Η προκήρυξη του 2024 όριζε νέους 18–29, άνδρες 30–50 και γυναίκες 30–55. Νέα πρόσκληση μπορεί να αλλάξει τους όρους· δεν έχει κριθεί προσωπική επιλεξιμότητα.",
+      "id": "cy-new-entrepreneurship-2024-call2",
+      "jurisdiction": "Κυπριακή Δημοκρατία / ΕΕ",
+      "kind": "grant",
+      "opens_at": null,
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "Κυπριακή Δημοκρατία · Business in Cyprus",
+          "reporting_group": "Κυπριακή Δημοκρατία · Business in Cyprus",
+          "retrieved_at": "2026-10-23T04:30:48.639313+00:00",
+          "url": "https://www.businessincyprus.gov.cy/news/strengthening-new-entrepreneurship-grant-scheme-2nd-announcement-2024/",
+          "used_for_claims": true
+        },
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "ΥΕΕΒ · Πρόσκληση 14/6/2024",
+          "reporting_group": "ΥΕΕΒ · Πρόσκληση 14/6/2024",
+          "retrieved_at": "2026-10-15T16:39:24.850175+00:00",
+          "url": "https://www.industry.gov.cy/assets/modules/wnp/articles/202404/77/docs/anakoinosiypovolis.pdf",
+          "used_for_claims": true
+        }
+      ],
+      "status": "closed",
+      "summary": "Ιστορική πρόσκληση του 2024 που έχει λήξει. Παραμένει μόνο στην παρακολούθηση για τυχόν νέα επίσημη προκήρυξη, όχι στις ενεργές αιτήσεις.",
+      "support": "Παλιοί όροι: 70% επιλέξιμης δαπάνης για 18–29, 60% για τις άλλες ομάδες, με μέγιστο επιλέξιμο προϋπολογισμό €120.000.",
+      "title": "Νέα Επιχειρηματική Δραστηριότητα · παλιά 2η προκήρυξη",
+      "verified_at": "2026-10-23T07:36:00+03:00"
+    },
+    {
+      "action": "Η προθεσμία του καταχωρισμένου γύρου έχει παρέλθει· απαιτείται επανέλεγχος της επίσημης σελίδας πριν από οποιαδήποτε ενέργεια.",
+      "application_kind": "form",
+      "application_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2026-ACCELERATOR-01",
+      "change_note": "Απαιτείται επανέλεγχος της επίσημης σελίδας· η προηγούμενη καταχωρισμένη προθεσμία έχει παρέλθει.",
+      "deadline": "2026-11-04T18:00:00+02:00",
+      "deadline_note": "Η καταχωρισμένη προθεσμία έχει παρέλθει· απαιτείται επιβεβαίωση νέου γύρου από την επίσημη πηγή.",
+      "deadline_type": "fixed",
+      "eligibility": "Μία startup/ΜμΕ στην ΕΕ ή συνδεδεμένη χώρα, με καινοτομία TRL 6–8. Για πλήρη πρόταση προηγείται θετική αξιολόγηση (GO) της σύντομης πρότασης ή επιλέξιμη ειδική διαδρομή.",
+      "id": "eu-eic-accelerator-2026",
+      "jurisdiction": "ΕΕ · περιλαμβάνει την Κύπρο",
+      "kind": "grant",
+      "opens_at": null,
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "European Innovation Council",
+          "reporting_group": "European Innovation Council",
+          "retrieved_at": "2026-10-24T13:43:13+03:00",
+          "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+          "used_for_claims": true
+        }
+      ],
+      "status": "needs_verification",
+      "summary": "Στήριξη νεοφυών και μικρομεσαίων επιχειρήσεων με ανατρεπτική καινοτομία σε στάδιο ανάπτυξης και κλιμάκωσης. Δεν είναι γενική επιδότηση ίδρυσης επιχείρησης.",
+      "support": "Επιχορήγηση κάτω από €2,5 εκατ.· χωριστά επενδυτικό σκέλος €1–10 εκατ., που δεν αποτελεί επιχορήγηση.",
+      "title": "EIC Accelerator",
+      "verified_at": "2026-10-24T13:43:13+03:00"
+    },
+    {
+      "action": "Μην υποβάλεις νέα αίτηση. Παρακολούθησε μόνο επίσημη επαναπροκήρυξη ή ανακοίνωση για επιλαχόντες.",
+      "application_kind": "none",
+      "application_url": null,
+      "change_note": "Το ΥΕΕΒ ανακοίνωσε ολοκλήρωση υποβολής προτάσεων λόγω υπερκάλυψης προϋπολογισμού. Η προηγούμενη ένδειξη ανοικτής πρόσκλησης διορθώθηκε.",
+      "deadline": null,
+      "deadline_note": "Η υποβολή ολοκληρώθηκε στις 21/10 λόγω υπερκάλυψης του διαθέσιμου προϋπολογισμού.",
+      "deadline_type": "unknown",
+      "eligibility": "Φυσικά πρόσωπα με κατοικίες με άδεια οικοδομής πριν το 2008.",
+      "id": "cy-home-energy-2026",
+      "jurisdiction": "Κυπριακή Δημοκρατία / ΥΕΕΒ",
+      "kind": "grant",
+      "opens_at": "2026-10-20T09:00:00+03:00",
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": "2026-10-21",
+          "publisher": "ΥΕΕΒ",
+          "reporting_group": "ΥΕΕΒ",
+          "retrieved_at": "2026-10-23T10:33:45.530855+00:00",
+          "url": "https://www.industry.gov.cy",
+          "used_for_claims": true
+        }
+      ],
+      "status": "closed",
+      "summary": "Επιδότηση ενεργειακής αναβάθμισης υφιστάμενων κατοικιών. Η προκήρυξη αφορά φωτοβολταϊκά, θερμομόνωση και αντλίες θερμότητας.",
+      "support": "Έως €32.000 για ενεργειακή αναβάθμιση κατηγορίας Α.",
+      "title": "Σχέδιο Χορηγιών «Εξοικονομώ – Αναβαθμίζω στις Κατοικίες 2026»",
+      "verified_at": "2026-10-23T13:33:46+03:00"
+    },
+    {
+      "action": "Έλεγξε τα όρια και τη διαδικασία προηγούμενης κοινοποίησης στο κράτος εγκατάστασης. Ο σύνδεσμος δίνει οδηγίες, όχι κυπριακό έντυπο.",
+      "application_kind": "instructions",
+      "application_url": "https://sme-vat-rules.ec.europa.eu/sme-scheme/cross-border-sme-scheme_en",
+      "change_note": "Επανελέγχθηκαν στις 24/10 η επίσημη ευρωπαϊκή σελίδα και η διαδικασία διασυνοριακής απαλλαγής. Το καθεστώς παραμένει προαιρετικό και ανοικτό, με ενωσιακό όριο €100.000 και προηγούμενη κοινοποίηση.",
+      "deadline": null,
+      "deadline_note": "Δεν πρόκειται για γύρο χορηγιών. Η απαλλαγή ξεκινά μετά την έγκριση/επιβεβαίωση EX· ισχύουν ξεχωριστές υποχρεώσεις τριμηνιαίας αναφοράς.",
+      "deadline_type": "rolling",
+      "eligibility": "Επιχείρηση εγκατεστημένη στην ΕΕ: ενωσιακός τζίρος έως €100.000 στο τρέχον και προηγούμενο έτος, καθώς και το εθνικό/κλαδικό όριο κάθε χώρας απαλλαγής.",
+      "id": "eu-cross-border-sme-vat",
+      "jurisdiction": "ΕΕ / Κύπρος · διασυνοριακές πωλήσεις",
+      "kind": "legal_right",
+      "opens_at": null,
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "European Commission · DG TAXUD",
+          "reporting_group": "European Commission · DG TAXUD",
+          "retrieved_at": "2026-10-24T07:33:51+03:00",
+          "url": "https://sme-vat-rules.ec.europa.eu/sme-scheme/cross-border-sme-scheme_en",
+          "used_for_claims": true
+        },
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "European Commission · SME VAT",
+          "reporting_group": "European Commission · SME VAT",
+          "retrieved_at": "2026-10-24T07:33:47+03:00",
+          "url": "https://sme-vat-rules.ec.europa.eu/index_en",
+          "used_for_claims": true
+        },
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "Κυπριακή Δημοκρατία · Business in Cyprus",
+          "reporting_group": "Κυπριακή Δημοκρατία · Business in Cyprus",
+          "retrieved_at": "2026-10-24T07:33:52+03:00",
+          "url": "https://www.businessincyprus.gov.cy/news/new-vat-rules-for-small-enterprises/",
+          "used_for_claims": true
+        }
+      ],
+      "status": "open",
+      "summary": "Το ευρωπαϊκό καθεστώς μικρών επιχειρήσεων επιτρέπει απαλλαγή ΦΠΑ σε επιλέξιμες διασυνοριακές πωλήσεις. Απαιτεί προηγούμενη κοινοποίηση· δεν εφαρμόζεται αυτόματα.",
+      "support": "Πιθανή απλούστευση υποχρεώσεων ΦΠΑ, με απώλεια δικαιώματος έκπτωσης ΦΠΑ για τις απαλλασσόμενες πράξεις. Αξιολόγησε το καθαρό όφελος πριν επιλέξεις.",
+      "title": "Προαιρετική απαλλαγή ΦΠΑ για μικρές επιχειρήσεις",
+      "verified_at": "2026-10-24T07:44:30+03:00"
+    },
+    {
+      "action": "Ετοίμασε επιχειρηματικό σχέδιο και επίλεξε ενδιάμεσο οργανισμό στην ηλεκτρονική αίτηση.",
+      "application_kind": "form",
+      "application_url": "https://webgate.ec.europa.eu/erasmus-entrepreneurs/",
+      "change_note": "Επανελέγχθηκαν η επίσημη δυνατότητα αίτησης, τα κριτήρια και η FAQ προθεσμίας στις 24/10. Η εγγραφή παραμένει ανοικτή χωρίς καταληκτική ημερομηνία· δεν υπονοείται προσωπική επιλεξιμότητα.",
+      "deadline": null,
+      "deadline_note": "Η επίσημη FAQ αναφέρει ότι δεν υπάρχει καταληκτική ημερομηνία εγγραφής. Η επιλογή και η συμφωνία ανταλλαγής ακολουθούν την αίτηση.",
+      "deadline_type": "rolling",
+      "eligibility": "Άνω των 18, χωρίς ανώτατο ηλικιακό όριο. Βιώσιμο επιχειρηματικό σχέδιο και πρόθεση ίδρυσης ή συνολική επιχειρηματική εμπειρία κάτω από τρία χρόνια· μόνιμη κατοικία σε συμμετέχουσα χώρα.",
+      "id": "eu-erasmus-new-entrepreneurs",
+      "jurisdiction": "ΕΕ · κάτοικοι συμμετεχουσών χωρών",
+      "kind": "benefit",
+      "opens_at": null,
+      "review_due": true,
+      "sources": [
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "Erasmus for Young Entrepreneurs",
+          "reporting_group": "Erasmus for Young Entrepreneurs",
+          "retrieved_at": "2026-10-24T07:43:00+03:00",
+          "url": "https://www.erasmus-entrepreneurs.eu/",
+          "used_for_claims": true
+        },
+        {
+          "access": "read",
+          "kind": "primary",
+          "published_at": null,
+          "publisher": "Erasmus for Young Entrepreneurs · FAQ",
+          "reporting_group": "Erasmus for Young Entrepreneurs",
+          "retrieved_at": "2026-10-24T07:43:00+03:00",
+          "url": "https://www.erasmus-entrepreneurs.eu/page.php?cid=6&faqcat=15&faqid=131&pid=019",
+          "used_for_claims": true
+        }
+      ],
+      "status": "open",
+      "summary": "Ανταλλαγή με έμπειρο επιχειρηματία στο εξωτερικό, με οικονομική συνεισφορά σε ταξίδι και διαβίωση. Το «Young» αφορά τη νέα επιχειρηματική εμπειρία.",
+      "support": "Οικονομική συνεισφορά για την ανταλλαγή, με ενδεχόμενη ανάγκη συμπληρωματικών ίδιων πόρων. Το ακριβές ποσό απαιτεί συμφωνία με τον φορέα· δεν είναι γενικό κεφάλαιο ίδρυσης startup.",
+      "title": "Erasmus for Young Entrepreneurs",
+      "verified_at": "2026-10-24T07:43:00+03:00"
+    }
+  ],
+  "overview": {
+    "kind": "reviewed",
+    "points": [
+      {
+        "text": "Τουλάχιστον 115 νεκροί από τις πλημμύρες στην Κινσάσα, σύμφωνα με τις τοπικές αρχές. Στην Κύπρο, ο Ντίνος Λευκαρίτης αναλαμβάνει την προεδρία του Διοικητικού Συμβουλίου του «Λάρνακα 2030», σύμφωνα με τον Φιλελεύθερο.",
+        "story_ids": [
+          "drc-kinshasa-floods-2026-12-25",
+          "cyprus-larnaka-2030-board-chair-lefkaritis"
+        ]
+      }
+    ]
+  },
+  "follow_ups": [],
+  "created_at": "2026-12-25T05:32:09.791517+00:00",
+  "updated_at": "2026-12-25T05:32:09.791517+00:00",
+  "input_sha256": "c5277a31cb47c6da5f1b65c1d0c36c32b6c7226b9222c8d2be75f4a0b5ae2353"
+}
