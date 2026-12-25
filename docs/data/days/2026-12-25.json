@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-25.html",
       "published_at": "2026-12-25T05:28:50.043603+00:00"
+    },
+    {
+      "id": "2026-12-25-evening",
+      "type": "evening",
+      "url": "evening/2026-12-25.html",
+      "published_at": "2026-12-25T17:35:36.053863+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "drc-kinshasa-floods-2026-12-25",
+  "lead_story_id": "report-c511a092aed534bd",
   "stories": [
     {
       "story_id": "drc-kinshasa-floods-2026-12-25",
@@ -28,16 +33,64 @@
           "article_id": "kinshasa-floods",
           "source_story_id": "drc-kinshasa-floods-2026-12-25",
           "url": "articles/2026-12-25-morning/kinshasa-floods.html"
+        },
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "kinshasa-floods",
+          "source_story_id": "drc-kinshasa-floods-2026-12-25",
+          "url": "articles/2026-12-25-evening/kinshasa-floods.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-25-morning",
+        "edition_id": "2026-12-25-evening",
         "article_id": "kinshasa-floods",
         "source_story_id": "drc-kinshasa-floods-2026-12-25",
-        "url": "articles/2026-12-25-morning/kinshasa-floods.html"
+        "url": "articles/2026-12-25-evening/kinshasa-floods.html"
       },
       "section": "world",
       "priority": 1
+    },
+    {
+      "story_id": "report-c511a092aed534bd",
+      "first_seen_at": "2026-12-25T17:35:36.053863+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "ukraine-christmas-truce-violation-claims",
+          "source_story_id": "report-c511a092aed534bd",
+          "url": "articles/2026-12-25-evening/ukraine-christmas-truce-violation-claims.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "ukraine-christmas-truce-violation-claims",
+        "source_story_id": "report-c511a092aed534bd",
+        "url": "articles/2026-12-25-evening/ukraine-christmas-truce-violation-claims.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "finland-airspace-missile-allegation-nato-response-2026-12-25",
+      "first_seen_at": "2026-12-25T17:35:36.053863+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "finland-airspace-nato-response",
+          "source_story_id": "finland-airspace-missile-allegation-nato-response-2026-12-25",
+          "url": "articles/2026-12-25-evening/finland-airspace-nato-response.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "finland-airspace-nato-response",
+        "source_story_id": "finland-airspace-missile-allegation-nato-response-2026-12-25",
+        "url": "articles/2026-12-25-evening/finland-airspace-nato-response.html"
+      },
+      "section": "world",
+      "priority": 2
     },
     {
       "story_id": "peru-andes-landslide-deaths-2026-12-22",
@@ -82,6 +135,48 @@
       "priority": 3
     },
     {
+      "story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
+      "first_seen_at": "2026-12-25T17:35:36.053863+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "us-ai-chip-bill-signing-intent",
+          "source_story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
+          "url": "articles/2026-12-25-evening/us-ai-chip-bill-signing-intent.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "us-ai-chip-bill-signing-intent",
+        "source_story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
+        "url": "articles/2026-12-25-evening/us-ai-chip-bill-signing-intent.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "israel-tamir-nimrodi-gaza-airstrike-inquiry-2026-12-25",
+      "first_seen_at": "2026-12-25T17:35:36.053863+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "israeli-military-captive-soldier-inquiry",
+          "source_story_id": "israel-tamir-nimrodi-gaza-airstrike-inquiry-2026-12-25",
+          "url": "articles/2026-12-25-evening/israeli-military-captive-soldier-inquiry.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "israeli-military-captive-soldier-inquiry",
+        "source_story_id": "israel-tamir-nimrodi-gaza-airstrike-inquiry-2026-12-25",
+        "url": "articles/2026-12-25-evening/israeli-military-captive-soldier-inquiry.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
       "story_id": "turkey-van-earthquakes-emergency-shelters-2026-12-24",
       "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
       "last_substantive_at": null,
@@ -124,6 +219,48 @@
       "priority": 5
     },
     {
+      "story_id": "cyprus-akaki-fatal-house-fire-2026-12-25",
+      "first_seen_at": "2026-12-25T17:35:36.053863+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "akaki-fatal-house-fire",
+          "source_story_id": "cyprus-akaki-fatal-house-fire-2026-12-25",
+          "url": "articles/2026-12-25-evening/akaki-fatal-house-fire.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "akaki-fatal-house-fire",
+        "source_story_id": "cyprus-akaki-fatal-house-fire-2026-12-25",
+        "url": "articles/2026-12-25-evening/akaki-fatal-house-fire.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
+      "story_id": "cyprus-electricity-capacity-2030-2032-scenario-2026-12-25",
+      "first_seen_at": "2026-12-25T17:35:36.053863+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "electricity-capacity-2030-scenario",
+          "source_story_id": "cyprus-electricity-capacity-2030-2032-scenario-2026-12-25",
+          "url": "articles/2026-12-25-evening/electricity-capacity-2030-scenario.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "electricity-capacity-2030-scenario",
+        "source_story_id": "cyprus-electricity-capacity-2030-2032-scenario-2026-12-25",
+        "url": "articles/2026-12-25-evening/electricity-capacity-2030-scenario.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
       "story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
       "first_seen_at": "2026-12-25T05:28:50.043603+00:00",
       "last_substantive_at": null,
@@ -133,13 +270,19 @@
           "article_id": "larnaka-2030-board-chair",
           "source_story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
           "url": "articles/2026-12-25-morning/larnaka-2030-board-chair.html"
+        },
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "larnaka-2030-board-chair",
+          "source_story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
+          "url": "articles/2026-12-25-evening/larnaka-2030-board-chair.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-25-morning",
+        "edition_id": "2026-12-25-evening",
         "article_id": "larnaka-2030-board-chair",
         "source_story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
-        "url": "articles/2026-12-25-morning/larnaka-2030-board-chair.html"
+        "url": "articles/2026-12-25-evening/larnaka-2030-board-chair.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,13 +297,19 @@
           "article_id": "christmas-eve-last-minute-shopping",
           "source_story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
           "url": "articles/2026-12-25-morning/christmas-eve-last-minute-shopping.html"
+        },
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "christmas-eve-last-minute-shopping",
+          "source_story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
+          "url": "articles/2026-12-25-evening/christmas-eve-last-minute-shopping.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-25-morning",
+        "edition_id": "2026-12-25-evening",
         "article_id": "christmas-eve-last-minute-shopping",
         "source_story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
-        "url": "articles/2026-12-25-morning/christmas-eve-last-minute-shopping.html"
+        "url": "articles/2026-12-25-evening/christmas-eve-last-minute-shopping.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -175,13 +324,19 @@
           "article_id": "draper-australia-comeback",
           "source_story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
           "url": "articles/2026-12-25-morning/draper-australia-comeback.html"
+        },
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "draper-australia-comeback",
+          "source_story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
+          "url": "articles/2026-12-25-evening/draper-australia-comeback.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-25-morning",
+        "edition_id": "2026-12-25-evening",
         "article_id": "draper-australia-comeback",
         "source_story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
-        "url": "articles/2026-12-25-morning/draper-australia-comeback.html"
+        "url": "articles/2026-12-25-evening/draper-australia-comeback.html"
       },
       "section": "sports",
       "priority": 8
@@ -196,13 +351,19 @@
           "article_id": "premier-padel-di-nenno-return",
           "source_story_id": "premier-padel-di-nenno-return-stat-2026",
           "url": "articles/2026-12-25-morning/premier-padel-di-nenno-return.html"
+        },
+        {
+          "edition_id": "2026-12-25-evening",
+          "article_id": "premier-padel-di-nenno-return",
+          "source_story_id": "premier-padel-di-nenno-return-stat-2026",
+          "url": "articles/2026-12-25-evening/premier-padel-di-nenno-return.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-25-morning",
+        "edition_id": "2026-12-25-evening",
         "article_id": "premier-padel-di-nenno-return",
         "source_story_id": "premier-padel-di-nenno-return-stat-2026",
-        "url": "articles/2026-12-25-morning/premier-padel-di-nenno-return.html"
+        "url": "articles/2026-12-25-evening/premier-padel-di-nenno-return.html"
       },
       "section": "sports",
       "priority": 9
@@ -333,6 +494,160 @@
         "article_id": "premier-padel-di-nenno-return",
         "source_story_id": "premier-padel-di-nenno-return-stat-2026",
         "url": "articles/2026-12-25-morning/premier-padel-di-nenno-return.html"
+      }
+    },
+    {
+      "id": "0579f06aedb6069a5e1ef90dbc6bda2eeda389a8e09b04a8d6793076a018b0f5",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "premier-padel-di-nenno-return-stat-2026",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "premier-padel-di-nenno-return",
+        "source_story_id": "premier-padel-di-nenno-return-stat-2026",
+        "url": "articles/2026-12-25-evening/premier-padel-di-nenno-return.html"
+      }
+    },
+    {
+      "id": "25a08cd19c650fdf96f6b932f3ed116694b0ba2cd17ec3e200c826f29ed53e6f",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "israel-tamir-nimrodi-gaza-airstrike-inquiry-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "israeli-military-captive-soldier-inquiry",
+        "source_story_id": "israel-tamir-nimrodi-gaza-airstrike-inquiry-2026-12-25",
+        "url": "articles/2026-12-25-evening/israeli-military-captive-soldier-inquiry.html"
+      }
+    },
+    {
+      "id": "30b8c017f5138055d49e1bfb3e7e38c9379aec683fd0dab38f563bd1b665628d",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "finland-airspace-missile-allegation-nato-response-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "finland-airspace-nato-response",
+        "source_story_id": "finland-airspace-missile-allegation-nato-response-2026-12-25",
+        "url": "articles/2026-12-25-evening/finland-airspace-nato-response.html"
+      }
+    },
+    {
+      "id": "55c2e5dbdeca40b996cd87400c660b640f8789fc2289f44fc54542b355bd4161",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-c511a092aed534bd",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "ukraine-christmas-truce-violation-claims",
+        "source_story_id": "report-c511a092aed534bd",
+        "url": "articles/2026-12-25-evening/ukraine-christmas-truce-violation-claims.html"
+      }
+    },
+    {
+      "id": "56a72e456def26f6ca9f0f02ad71c3e29fa21567150a7f6b9a1e8c5b4eb5dc01",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "christmas-eve-last-minute-shopping",
+        "source_story_id": "cyprus-christmas-eve-last-minute-shopping-2026-12-24",
+        "url": "articles/2026-12-25-evening/christmas-eve-last-minute-shopping.html"
+      }
+    },
+    {
+      "id": "a712ab3d4310d1cf6fc5c4be2e139338900e82c974403938fc96269c8432beed",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-electricity-capacity-2030-2032-scenario-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "electricity-capacity-2030-scenario",
+        "source_story_id": "cyprus-electricity-capacity-2030-2032-scenario-2026-12-25",
+        "url": "articles/2026-12-25-evening/electricity-capacity-2030-scenario.html"
+      }
+    },
+    {
+      "id": "b9127ab2e8358031f733e3a83026afe10bd17d1026e3d8c178013e3c5869e32b",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "drc-kinshasa-floods-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "kinshasa-floods",
+        "source_story_id": "drc-kinshasa-floods-2026-12-25",
+        "url": "articles/2026-12-25-evening/kinshasa-floods.html"
+      }
+    },
+    {
+      "id": "bc6b3a29b154072f0dec7c9cc4dc378a33a9dcd6c3c8f3c7ae329e4f6f9ec332",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-akaki-fatal-house-fire-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "akaki-fatal-house-fire",
+        "source_story_id": "cyprus-akaki-fatal-house-fire-2026-12-25",
+        "url": "articles/2026-12-25-evening/akaki-fatal-house-fire.html"
+      }
+    },
+    {
+      "id": "d0badd2836b352d4d4bfc6ed74d88dda2c96796da1e0332665874dadb25e0872",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "draper-australia-comeback",
+        "source_story_id": "tennis-jack-draper-australia-comeback-withdrawn-2026-12-24",
+        "url": "articles/2026-12-25-evening/draper-australia-comeback.html"
+      }
+    },
+    {
+      "id": "eee2fa3c187082815e28bb3ce6f20a9126728518bd8a2df4bbad6e325d2230e8",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "us-ai-chip-bill-signing-intent",
+        "source_story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
+        "url": "articles/2026-12-25-evening/us-ai-chip-bill-signing-intent.html"
+      }
+    },
+    {
+      "id": "feb7df6870bbff49f20ad1eeee34489265e71851c47869c98ff85957eec19d46",
+      "kind": "provenance",
+      "at": "2026-12-25T17:35:36.053863+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
+      "origin": {
+        "edition_id": "2026-12-25-evening",
+        "article_id": "larnaka-2030-board-chair",
+        "source_story_id": "cyprus-larnaka-2030-board-chair-lefkaritis",
+        "url": "articles/2026-12-25-evening/larnaka-2030-board-chair.html"
       }
     }
   ],
@@ -542,16 +857,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Τουλάχιστον 115 νεκροί από τις πλημμύρες στην Κινσάσα, σύμφωνα με τις τοπικές αρχές. Στην Κύπρο, ο Ντίνος Λευκαρίτης αναλαμβάνει την προεδρία του Διοικητικού Συμβουλίου του «Λάρνακα 2030», σύμφωνα με τον Φιλελεύθερο.",
+        "text": "Νέα θύματα από ρωσικές επιθέσεις στην Ουκρανία, ενώ Μόσχα και Κίεβο αλληλοκατηγορούνται για παραβιάσεις της εκεχειρίας. Στην Κύπρο, μια 76χρονη πέθανε μετά από πυρκαγιά σε κατοικία στο Ακάκι.",
         "story_ids": [
-          "drc-kinshasa-floods-2026-12-25",
-          "cyprus-larnaka-2030-board-chair-lefkaritis"
+          "report-c511a092aed534bd",
+          "cyprus-akaki-fatal-house-fire-2026-12-25"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-25T05:32:09.791517+00:00",
-  "updated_at": "2026-12-25T05:32:09.791517+00:00",
-  "input_sha256": "c5277a31cb47c6da5f1b65c1d0c36c32b6c7226b9222c8d2be75f4a0b5ae2353"
+  "updated_at": "2026-12-25T17:38:01.497358+00:00",
+  "input_sha256": "c0d3aa12717e2cbf2c7bab44118d04472f4c75e6d5f67450231c4979091a7a37"
 }
