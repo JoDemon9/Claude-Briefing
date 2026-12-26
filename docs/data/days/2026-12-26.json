@@ -10,13 +10,18 @@
       "type": "morning",
       "url": "morning/2026-12-26.html",
       "published_at": "2026-12-26T05:33:05.602834+00:00"
+    },
+    {
+      "id": "2026-12-26-evening",
+      "type": "evening",
+      "url": "evening/2026-12-26.html",
+      "published_at": "2026-12-26T17:35:48.733414+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "peru-andes-landslide-deaths-2026-12-22",
+  "lead_story_id": "report-c511a092aed534bd",
   "stories": [
     {
       "story_id": "peru-andes-landslide-deaths-2026-12-22",
@@ -28,16 +33,70 @@
           "article_id": "peru-landslide-toll-73",
           "source_story_id": "peru-andes-landslide-deaths-2026-12-22",
           "url": "articles/2026-12-26-morning/peru-landslide-toll-73.html"
+        },
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "peru-landslide-toll-73",
+          "source_story_id": "peru-andes-landslide-deaths-2026-12-22",
+          "url": "articles/2026-12-26-evening/peru-landslide-toll-73.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-26-morning",
+        "edition_id": "2026-12-26-evening",
         "article_id": "peru-landslide-toll-73",
         "source_story_id": "peru-andes-landslide-deaths-2026-12-22",
-        "url": "articles/2026-12-26-morning/peru-landslide-toll-73.html"
+        "url": "articles/2026-12-26-evening/peru-landslide-toll-73.html"
       },
       "section": "world",
       "priority": 1
+    },
+    {
+      "story_id": "report-c511a092aed534bd",
+      "first_seen_at": "2026-12-26T17:35:48.733414+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "kyiv-strikes-after-christmas-truce",
+          "source_story_id": "report-c511a092aed534bd",
+          "url": "articles/2026-12-26-evening/kyiv-strikes-after-christmas-truce.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "kyiv-strikes-after-christmas-truce",
+        "source_story_id": "report-c511a092aed534bd",
+        "url": "articles/2026-12-26-evening/kyiv-strikes-after-christmas-truce.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
+      "first_seen_at": "2026-12-26T05:33:05.602834+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-26-morning",
+          "article_id": "chad-lake-patrol-attack",
+          "source_story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
+          "url": "articles/2026-12-26-morning/chad-lake-patrol-attack.html"
+        },
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "chad-lake-attack-army-toll",
+          "source_story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
+          "url": "articles/2026-12-26-evening/chad-lake-attack-army-toll.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "chad-lake-attack-army-toll",
+        "source_story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
+        "url": "articles/2026-12-26-evening/chad-lake-attack-army-toll.html"
+      },
+      "section": "world",
+      "priority": 2
     },
     {
       "story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
@@ -49,13 +108,19 @@
           "article_id": "china-response-ai-chip-restrictions",
           "source_story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
           "url": "articles/2026-12-26-morning/china-response-ai-chip-restrictions.html"
+        },
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "china-response-ai-chip-restrictions",
+          "source_story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
+          "url": "articles/2026-12-26-evening/china-response-ai-chip-restrictions.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-26-morning",
+        "edition_id": "2026-12-26-evening",
         "article_id": "china-response-ai-chip-restrictions",
         "source_story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
-        "url": "articles/2026-12-26-morning/china-response-ai-chip-restrictions.html"
+        "url": "articles/2026-12-26-evening/china-response-ai-chip-restrictions.html"
       },
       "section": "world",
       "priority": 2
@@ -82,25 +147,73 @@
       "priority": 3
     },
     {
-      "story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
+      "story_id": "yemen-taiz-displaced-school-strike-2026-12-26",
+      "first_seen_at": "2026-12-26T17:35:48.733414+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "yemen-taiz-school-displaced-strike",
+          "source_story_id": "yemen-taiz-displaced-school-strike-2026-12-26",
+          "url": "articles/2026-12-26-evening/yemen-taiz-school-displaced-strike.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "yemen-taiz-school-displaced-strike",
+        "source_story_id": "yemen-taiz-displaced-school-strike-2026-12-26",
+        "url": "articles/2026-12-26-evening/yemen-taiz-school-displaced-strike.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
       "first_seen_at": "2026-12-26T05:33:05.602834+00:00",
       "last_substantive_at": null,
       "references": [
         {
           "edition_id": "2026-12-26-morning",
-          "article_id": "chad-lake-patrol-attack",
-          "source_story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
-          "url": "articles/2026-12-26-morning/chad-lake-patrol-attack.html"
+          "article_id": "limassol-hotel-death",
+          "source_story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
+          "url": "articles/2026-12-26-morning/limassol-hotel-death.html"
+        },
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "limassol-hotel-death-scene-examination",
+          "source_story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
+          "url": "articles/2026-12-26-evening/limassol-hotel-death-scene-examination.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-26-morning",
-        "article_id": "chad-lake-patrol-attack",
-        "source_story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
-        "url": "articles/2026-12-26-morning/chad-lake-patrol-attack.html"
+        "edition_id": "2026-12-26-evening",
+        "article_id": "limassol-hotel-death-scene-examination",
+        "source_story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
+        "url": "articles/2026-12-26-evening/limassol-hotel-death-scene-examination.html"
       },
-      "section": "world",
+      "section": "cyprus",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-state-land-housing-plots-ministry-statement-2026-12-26",
+      "first_seen_at": "2026-12-26T17:35:48.733414+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "state-land-residential-plots",
+          "source_story_id": "cyprus-state-land-housing-plots-ministry-statement-2026-12-26",
+          "url": "articles/2026-12-26-evening/state-land-residential-plots.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "state-land-residential-plots",
+        "source_story_id": "cyprus-state-land-housing-plots-ministry-statement-2026-12-26",
+        "url": "articles/2026-12-26-evening/state-land-residential-plots.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "snappi-security-incident-potential-customer-data-exposure-2026-12-24",
@@ -124,22 +237,22 @@
       "priority": 5
     },
     {
-      "story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
-      "first_seen_at": "2026-12-26T05:33:05.602834+00:00",
+      "story_id": "cyprus-paphos-roof-works-premises-fire-2026-12-26",
+      "first_seen_at": "2026-12-26T17:35:48.733414+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-26-morning",
-          "article_id": "limassol-hotel-death",
-          "source_story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
-          "url": "articles/2026-12-26-morning/limassol-hotel-death.html"
+          "edition_id": "2026-12-26-evening",
+          "article_id": "paphos-premises-fire",
+          "source_story_id": "cyprus-paphos-roof-works-premises-fire-2026-12-26",
+          "url": "articles/2026-12-26-evening/paphos-premises-fire.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-26-morning",
-        "article_id": "limassol-hotel-death",
-        "source_story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
-        "url": "articles/2026-12-26-morning/limassol-hotel-death.html"
+        "edition_id": "2026-12-26-evening",
+        "article_id": "paphos-premises-fire",
+        "source_story_id": "cyprus-paphos-roof-works-premises-fire-2026-12-26",
+        "url": "articles/2026-12-26-evening/paphos-premises-fire.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,15 +267,42 @@
           "article_id": "limassol-mozart-concert",
           "source_story_id": "cyprus-limassol-mozart-270th-anniversary-concert-2026-12-30",
           "url": "articles/2026-12-26-morning/limassol-mozart-concert.html"
+        },
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "limassol-mozart-concert",
+          "source_story_id": "cyprus-limassol-mozart-270th-anniversary-concert-2026-12-30",
+          "url": "articles/2026-12-26-evening/limassol-mozart-concert.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-26-morning",
+        "edition_id": "2026-12-26-evening",
         "article_id": "limassol-mozart-concert",
         "source_story_id": "cyprus-limassol-mozart-270th-anniversary-concert-2026-12-30",
-        "url": "articles/2026-12-26-morning/limassol-mozart-concert.html"
+        "url": "articles/2026-12-26-evening/limassol-mozart-concert.html"
       },
       "section": "cyprus",
+      "priority": 7
+    },
+    {
+      "story_id": "football-aston-villa-leeds-boxing-day-2026-12-26",
+      "first_seen_at": "2026-12-26T17:35:48.733414+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-26-evening",
+          "article_id": "aston-villa-leeds-boxing-day",
+          "source_story_id": "football-aston-villa-leeds-boxing-day-2026-12-26",
+          "url": "articles/2026-12-26-evening/aston-villa-leeds-boxing-day.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "aston-villa-leeds-boxing-day",
+        "source_story_id": "football-aston-villa-leeds-boxing-day-2026-12-26",
+        "url": "articles/2026-12-26-evening/aston-villa-leeds-boxing-day.html"
+      },
+      "section": "sports",
       "priority": 7
     },
     {
@@ -298,6 +438,146 @@
         "article_id": "chad-lake-patrol-attack",
         "source_story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
         "url": "articles/2026-12-26-morning/chad-lake-patrol-attack.html"
+      }
+    },
+    {
+      "id": "248d7119c795f3d6bdd946f34ecf43008d8d62886a83c940219f4c8edf5049ba",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-state-land-housing-plots-ministry-statement-2026-12-26",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "state-land-residential-plots",
+        "source_story_id": "cyprus-state-land-housing-plots-ministry-statement-2026-12-26",
+        "url": "articles/2026-12-26-evening/state-land-residential-plots.html"
+      }
+    },
+    {
+      "id": "2e3a6b4a2623a7f8588446846263e2372edf893c3f1d9db9ffc19696086b0897",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "china-response-ai-chip-restrictions",
+        "source_story_id": "us-trump-ai-chip-export-bill-signing-intent-2026-12-25",
+        "url": "articles/2026-12-26-evening/china-response-ai-chip-restrictions.html"
+      }
+    },
+    {
+      "id": "4eb606386ebea35a43200e90f1f1a047f8d514fd6496c0befc3d83c3403d61ae",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "chad-lake-attack-army-toll",
+        "source_story_id": "chad-lake-patrol-boko-haram-attack-2026-12-24",
+        "url": "articles/2026-12-26-evening/chad-lake-attack-army-toll.html"
+      }
+    },
+    {
+      "id": "58e2c6aa6a15b6fe49edf3de8a2dc93720a398b5dc23fe81627d67ab7243a493",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "limassol-hotel-death-scene-examination",
+        "source_story_id": "cyprus-limassol-hotel-death-investigation-2026-12-25",
+        "url": "articles/2026-12-26-evening/limassol-hotel-death-scene-examination.html"
+      }
+    },
+    {
+      "id": "694ada66d8fe0f718d32d0d9aa0c10512a88fcc0bf36cc563b804e50bd550e15",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-paphos-roof-works-premises-fire-2026-12-26",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "paphos-premises-fire",
+        "source_story_id": "cyprus-paphos-roof-works-premises-fire-2026-12-26",
+        "url": "articles/2026-12-26-evening/paphos-premises-fire.html"
+      }
+    },
+    {
+      "id": "6bf4e70c9ed52e720865ce2e722fbc487d98ce73d5110fe621fd8bf3772f0a6c",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-limassol-mozart-270th-anniversary-concert-2026-12-30",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "limassol-mozart-concert",
+        "source_story_id": "cyprus-limassol-mozart-270th-anniversary-concert-2026-12-30",
+        "url": "articles/2026-12-26-evening/limassol-mozart-concert.html"
+      }
+    },
+    {
+      "id": "80005ed09774c843b801e18ff2495ccae113a1bbde7814558591eb06d2cc6575",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "peru-andes-landslide-deaths-2026-12-22",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "peru-landslide-toll-73",
+        "source_story_id": "peru-andes-landslide-deaths-2026-12-22",
+        "url": "articles/2026-12-26-evening/peru-landslide-toll-73.html"
+      }
+    },
+    {
+      "id": "96e7fd87391d76dbcdf8b8a69ed9f3e64ed845d3ccf0ff5e832483625d359a7d",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "yemen-taiz-displaced-school-strike-2026-12-26",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "yemen-taiz-school-displaced-strike",
+        "source_story_id": "yemen-taiz-displaced-school-strike-2026-12-26",
+        "url": "articles/2026-12-26-evening/yemen-taiz-school-displaced-strike.html"
+      }
+    },
+    {
+      "id": "99d5cc10494667a46526ca5da2aaa09f93757e380bffae8a894a5bb4816c2817",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-c511a092aed534bd",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "kyiv-strikes-after-christmas-truce",
+        "source_story_id": "report-c511a092aed534bd",
+        "url": "articles/2026-12-26-evening/kyiv-strikes-after-christmas-truce.html"
+      }
+    },
+    {
+      "id": "ea157d0c7d5d508853827b113debda35df58b78ab33d59b36dcbf7fe6d4292d3",
+      "kind": "provenance",
+      "at": "2026-12-26T17:35:48.733414+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "football-aston-villa-leeds-boxing-day-2026-12-26",
+      "origin": {
+        "edition_id": "2026-12-26-evening",
+        "article_id": "aston-villa-leeds-boxing-day",
+        "source_story_id": "football-aston-villa-leeds-boxing-day-2026-12-26",
+        "url": "articles/2026-12-26-evening/aston-villa-leeds-boxing-day.html"
       }
     }
   ],
@@ -507,16 +787,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Στους 73 ανέβηκαν οι νεκροί από την κατολίσθηση στο Περού. Στο εμπόριο, το Πεκίνο προειδοποιεί για αντίμετρα μετά την αμερικανική πρόθεση για αυστηρότερους περιορισμούς στα προηγμένα τσιπ.",
+        "text": "Ρωσικά πλήγματα στο Κίεβο μετά τη λήξη της εκεχειρίας άφησαν έναν νεκρό και διέκοψαν την ηλεκτροδότηση σε περιοχές της πόλης. Ο στρατός του Τσαντ ανακοίνωσε 56 νεκρούς στρατιώτες από την επίθεση της Μπόκο Χαράμ.",
         "story_ids": [
-          "peru-andes-landslide-deaths-2026-12-22",
-          "us-trump-ai-chip-export-bill-signing-intent-2026-12-25"
+          "report-c511a092aed534bd",
+          "chad-lake-patrol-boko-haram-attack-2026-12-24"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-26T05:36:41.380945+00:00",
-  "updated_at": "2026-12-26T05:36:41.380945+00:00",
-  "input_sha256": "a66e6a257c1dbe94b28093ec17c20b613300f0495360d3560460b7a2c69ee7d8"
+  "updated_at": "2026-12-26T17:38:18.041305+00:00",
+  "input_sha256": "7f8767807f9779423c4685f68f649016b19e41ef10ee88b5848b0d237d3780a0"
 }
