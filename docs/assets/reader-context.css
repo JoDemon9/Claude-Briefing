@@ -36,3 +36,13 @@
 @media print {
   [data-follow-panel] {display:none!important}
 }
+.publication-bar .wire-clock {
+  display:inline-flex;flex-wrap:wrap;gap:0 .25em;align-items:center;min-height:26px;
+  font:600 12px/1.5 Arial,sans-serif;color:var(--forest);text-underline-offset:3px
+}
+.wire-clock[data-health]:not([data-health="ok"]) {color:var(--ink);text-decoration:underline dotted}
+[data-edition-delay],#latest-status {
+  border-inline-start:3px solid var(--forest);background:var(--card);
+  color:var(--ink);font:15px/1.5 Arial,sans-serif;margin:12px 0;padding:10px 14px
+}
+@media print {.wire-clock,[data-edition-delay],#latest-status{display:none!important}}

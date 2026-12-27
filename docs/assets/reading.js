@@ -15,7 +15,17 @@ const applyFont=()=>doc.style.setProperty('--reader-font-size',fontSize+'px');ap
 document.querySelectorAll('[data-font-step]').forEach(b=>b.addEventListener('click',()=>{fontSize=Math.max(16,Math.min(24,fontSize+Number(b.dataset.fontStep)));applyFont();set('oracle:reader-font-size',String(fontSize))}));
 const links=[...document.querySelectorAll('.navs a[href^="#"]')];
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)links.forEach(a=>a.classList.toggle('is-active',a.hash==='#'+entry.target.id))},{rootMargin:'-15% 0px -65% 0px'});links.forEach(a=>{const target=document.querySelector(a.hash);if(target)observer.observe(target)})}
-const menus=[...document.querySelectorAll('.section-menu,.utility-menu,.edition-status,.intelligence-filters')];
+const menus=[...document.querySelectorAll('.section-menu,.utility-menu,.edition-status,.intelligence-filters,.mobile-editions')];
+document.addEventListener('focusin',event=>{
+ const target=event.target;
+ menus.forEach(menu=>{if(menu.open&&!menu.contains(target))menu.open=false});
+ if(!sticky||sticky.contains(target)||!target.matches(':focus-visible'))return;
+ requestAnimationFrame(()=>{
+   if(target!==document.activeElement||!['sticky','fixed'].includes(getComputedStyle(sticky).position))return;
+   const bar=sticky.getBoundingClientRect(),box=target.getBoundingClientRect();
+   if(bar.top<=1&&box.top<bar.bottom+6)window.scrollBy({top:box.top-bar.bottom-8,behavior:'instant'});
+ });
+});
 document.addEventListener('click',event=>menus.forEach(menu=>{if(menu.open&&(!menu.contains(event.target)||event.target.closest('a')))menu.open=false}));
 document.addEventListener('keydown',event=>{if(event.key==='Escape')menus.forEach(menu=>{if(menu.open){menu.open=false;menu.querySelector('summary').focus()}})});
 let printClosed=[];
@@ -75,9 +85,17 @@ if(controls){
    });
  }
  controls.querySelectorAll('button[data-reading-mode]').forEach(button=>button.addEventListener('click',()=>mode(button.dataset.readingMode)));
- document.querySelectorAll('[data-driver-tag]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();selectedTag=selectedTag===a.dataset.driverTag?'':a.dataset.driverTag;filter()}));
+ document.querySelectorAll('[data-driver-tag]').forEach(a=>{
+   a.setAttribute('role','button');
+   a.addEventListener('keydown',event=>{if(event.key===' '){event.preventDefault();a.click()}});
+   a.addEventListener('click',event=>{event.preventDefault();selectedTag=selectedTag===a.dataset.driverTag?'':a.dataset.driverTag;filter()});
+ });
  delta.addEventListener('change',filter);baseline.addEventListener('change',filter);controls.querySelector('[data-clear-filters]').addEventListener('click',()=>{selectedTag='';delta.checked=false;filter()});filter();
 }
+// The skip link comes first. At high zoom the return link sits after the text.
+const backTop=document.querySelector('.back-top');
+if(backTop)document.body.append(backTop);
+doc.dataset.readerReady='';
 const main=document.querySelector('[data-article-key]');if(!main)return;
 const key='oracle:article:'+main.dataset.articleKey,bookmark=document.querySelector('[data-bookmark]'),resume=document.querySelector('[data-resume]'),status=document.querySelector('[data-storage-status]');
 const saved=get(key+':bookmark')==='true';bookmark.setAttribute('aria-pressed',String(saved));bookmark.textContent=saved?'Αποθηκευμένο άρθρο':'Αποθήκευση άρθρου';
