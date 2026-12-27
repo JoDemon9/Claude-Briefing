@@ -256,9 +256,10 @@ def render(b, model, bundles, through_date=None):
             changes = (event for event in model['updates'] if event['story_id'] == story['story_id'])
             node['data-change-times'] = json.dumps(b.change_times(references, changes))
         eyebrow=node.select_one('.eyebrow')
-        eyebrow.clear()
-        if hero:eyebrow.append(BeautifulSoup(b.emblem('lead'),'html.parser'))
-        eyebrow.append('Πρώτο θέμα' if hero else {'cyprus':'Κύπρος','world':'Διεθνή','sports':'Αθλητικά'}[story['section']])
+        if not (hero and e.get('editorial_profile')=='oracle-v3'):
+            eyebrow.clear()
+            if hero:eyebrow.append(BeautifulSoup(b.emblem('lead'),'html.parser'))
+            eyebrow.append('Πρώτο θέμα' if hero else {'cyprus':'Κύπρος','world':'Διεθνή','sports':'Αθλητικά'}[story['section']])
         events = [x for x in model['updates'] if x['story_id'] == story['story_id'] and x['origin']['edition_id'] == e['id'] and e['id'] == bundles[-1][0]['id']]
         kinds = {x['kind'] for x in events}
         label = 'Συντακτική διόρθωση' if 'correction' in kinds else 'Ενημερώθηκε' if 'substantive_update' in kinds else 'Νέο' if 'new' in kinds else 'Από το πρωινό' if e['type'] == 'morning' else 'Από τη ' + b.TYPES[e['type']].lower()
@@ -302,7 +303,7 @@ def render(b, model, bundles, through_date=None):
             link = doc.new_tag('a', href='../' + ref['url']); link.string = b.TYPES[origin['type']] + ' · ' + b.stamp(origin['published_at'])
             provenance.append(link)
         (node.select_one('.lead-copy') if hero else node.select_one('.story-content')).append(provenance)
-        for link in node.select('.read-link'):
+        for link in node.select('.read-link,.lead-reader'):
             if link['href'].startswith('../articles/'):
                 link['href'] += '?from=daily/' + model['date'] + '.html'
         return str(node)
@@ -312,24 +313,34 @@ def render(b, model, bundles, through_date=None):
     html += '<div class="stickybar"><div class="wrap"><nav class="navs" aria-label="Περιεχόμενα ημέρας">' + ''.join('<a href="#' + target + '">' + b.icon(symbol) + label + '</a>' for target, symbol, label in [('main','news','Κύρια νέα'), ('summary','clock','60 δευτερόλεπτα'), ('changes','clock','Τι άλλαξε'), ('cyprus','news','Κύπρος'), ('world','globe','Διεθνή'), ('sports','sport','Αθλητικά'), ('markets','chart','Αγορές')]) + '<a href="../daily/index.html">' + b.icon('archive') + 'Αρχείο ημερών</a></nav><div class="tools"><button data-theme-toggle aria-label="Εναλλαγή θέματος">◐ Θέμα</button><a href="../search.html">' + b.icon('search') + 'Αναζήτηση</a><button data-print>Εκτύπωση</button></div></div></div><main class="wrap" id="main">'
     html += '<div class="introbar"><b>Εφημερίδα ημέρας · ' + model['date'] + '</b><span>Τελευταία ανανέωση: ' + b.stamp(model['updated_at'], model['timezone']) + '</span></div>'
     html += edition_desk(b, model['date'], model['editions'], through_date)
-    html += b.edition_scan(latest)
+    v3=latest.get('editorial_profile')=='oracle-v3'
+    if not v3:
+        html += b.edition_scan(latest)
     if 'missed' in slot_states(model['date'], model['editions'], through_date).values():
         html += '<p class="revision-note">Μερική ημέρα: περιλαμβάνονται μόνο οι διαθέσιμες δημοσιευμένες εκδόσεις.</p>'
     overview=model.get('overview') or load_editorial().overview(model['stories'],bundles)
     points=overview['points']
-    links=[[{'url':'#story-'+digest(sid)[:12],'label':selected(next(s for s in model['stories'] if s['story_id']==sid))[1]['headline']} for sid in point['story_ids']] for point in points]
-    html += b.load_module('newspaper_ui').summary(b,[p['text'] for p in points],'Η ημέρα σε 60 δευτερόλεπτα' if overview['kind']=='reviewed' else 'Επιλεγμένες ειδήσεις της ημέρας',links)
     lead = next(s for s in model['stories'] if s['story_id'] == model['lead_story_id'])
-    # One editorial opening, with links into unique cards further down the page.
-    picks = []
-    for section in ('world', 'cyprus'):
-        picks.extend([story for story in model['stories'] if story != lead and story['section'] == section][:2])
-    picks.sort(key=lambda story: (story['priority'], story['story_id']))
-    brief = ''.join('<div class="brief-line"><b>' + f'{i+1:02}' + '</b><p><a href="#story-' + digest(story['story_id'])[:12] + '">' + b.esc(selected(story)[1]['headline']) + '</a></p></div>' for i, story in enumerate(picks))
-    html += '<div class="hero-grid day-lead">' + card(lead, True) + '<aside class="hero-side"><div class="brief-panel"><div class="heading">Η επιλογή της ημέρας</div><h3>Σημαντικά<br><em>σε μία ματιά.</em></h3>' + brief + '</div></aside></div>'
-    v3=latest.get('editorial_profile')=='oracle-v3'
     if v3:
+        html += '<div class="hero-grid day-lead front-lead">' + card(lead, True) + '</div>'
+        targets = {}
+        for story in model['stories']:
+            _, article = selected(story)
+            url = '#story-' + digest(story['story_id'])[:12]
+            if story['section']=='sports' and story!=lead:
+                url = '../' + article['url']
+            targets[story['story_id']] = targets[article['story_id']] = (article, url)
+        html += b.load_module('opening').render(b,latest,bundles[-1][1],selected(lead)[1],targets,points)
         html += b.load_module('opportunities').dossier(b,latest,[selected(s)[1] for s in model['stories']],model.get('opportunities') or [],day=True)
+    else:
+        links=[[{'url':'#story-'+digest(sid)[:12],'label':selected(story_lookup[sid])[1]['headline']} for sid in point['story_ids']] for point in points]
+        html += b.load_module('newspaper_ui').summary(b,[p['text'] for p in points],'Η ημέρα σε 60 δευτερόλεπτα' if overview['kind']=='reviewed' else 'Επιλεγμένες ειδήσεις της ημέρας',links)
+        picks = []
+        for section in ('world', 'cyprus'):
+            picks.extend([story for story in model['stories'] if story != lead and story['section'] == section][:2])
+        picks.sort(key=lambda story: (story['priority'], story['story_id']))
+        brief = ''.join('<div class="brief-line"><b>' + f'{i+1:02}' + '</b><p><a href="#story-' + digest(story['story_id'])[:12] + '">' + b.esc(selected(story)[1]['headline']) + '</a></p></div>' for i, story in enumerate(picks))
+        html += '<div class="hero-grid day-lead">' + card(lead, True) + '<aside class="hero-side"><div class="brief-panel"><div class="heading">Η επιλογή της ημέρας</div><h3>Σημαντικά<br><em>σε μία ματιά.</em></h3>' + brief + '</div></aside></div>'
     changes_html = '<details class="section day-changes" id="changes"><summary>'+b.emblem('changes')+'Το χρονικό της ημέρας <span>Ενημερώσεις και προηγούμενες αναφορές</span></summary>'
     changes = [x for x in model['updates'] if x['kind'] != 'provenance']
     def event_html(event):

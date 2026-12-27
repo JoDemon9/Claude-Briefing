@@ -149,6 +149,13 @@ def run(root,edition_ids=(),output=None):
                     assert page.locator('main').is_visible(),relative
                     # Legacy full reports can contain further h2 headings inside the lead.
                     assert page.locator('.hero h2').first.inner_text()==lead['headline'],relative
+                    if page.locator('html[data-opening]').count():
+                        headline=page.locator('.front-lead h2 a.lead-reader')
+                        bounds=headline.bounding_box()
+                        assert bounds and 0 <= bounds['y'] and bounds['y']+bounds['height'] <= 844,relative
+                        assert headline.get_attribute('href').split('?')[0]=='../'+lead['url']
+                        assert page.locator('.opening-summary').count()==1
+                        assert page.locator('.front-lead .eyebrow time').is_visible()
                     findings=page.locator('.hero .story-findings')
                     if findings.count():
                         initially_open=bool(page.locator('html[data-intelligence="1"]').count())

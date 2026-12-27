@@ -193,9 +193,10 @@ def compile_payload(payload, root=ROOT):
     if payload.get('image_review', {}).get('completed_at') is None:
         payload.pop('image_review', None)
     scan = payload['executive_scan']
-    for key in ('geopolitics_macro', 'cyprus_institutions', 'markets_tech'):
-        if not scan.get(key):
-            scan[key] = 'Δεν υπάρχει νεότερη επαληθευμένη ενημέρωση για αυτόν τον άξονα.'
+    if payload.get('editorial_profile') != 'oracle-v3':
+        for key in ('geopolitics_macro', 'cyprus_institutions', 'markets_tech'):
+            if not scan.get(key):
+                scan[key] = 'Δεν υπάρχει νεότερη επαληθευμένη ενημέρωση για αυτόν τον άξονα.'
     scan['day_catalysts'] = ensure_str_list(scan.get('day_catalysts', []))
     if slot == 'midday' and not payload.get('delta_log'):
         notes.append('Δεν υποβλήθηκε τεκμηριωμένο ημερολόγιο μεταβολών από την πρωινή έκδοση.')
@@ -215,7 +216,6 @@ def compile_payload(payload, root=ROOT):
     if not isinstance(edition['daily']['summary_story_ids'], list):
         raise ValueError('summary_story_ids must be a list of explicit supporting groups')
     edition['daily']['summary_story_ids'] = [ensure_str_list(group) for group in edition['daily']['summary_story_ids']]
-    edition['summary_60s'] = edition['daily']['summary_60s']
     for key in ('selection_review', 'reading_review', 'image_review'):
         if key in edition and instant(edition[key]['completed_at']) > completed:
             raise ValueError(key + ' cannot follow editorial completion')
@@ -338,7 +338,8 @@ def compile_payload(payload, root=ROOT):
                 total += count
     edition['daily']['summary_60s'] = [p[0] for p in points]
     edition['daily']['summary_story_ids'] = [p[1] for p in points]
-    edition['summary_60s'] = edition['daily']['summary_60s']
+    if edition.get('editorial_profile') != 'oracle-v3':
+        edition['summary_60s'] = edition['daily']['summary_60s']
     # This traversal only verifies supplied times. It never refreshes them.
     def evidence_times(value):
         if isinstance(value, dict):

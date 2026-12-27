@@ -136,11 +136,14 @@ def hydrate(payload,pack,root,at=None,*,submission=False):
     if errors:
         raise ValueError(' | '.join(dict.fromkeys(errors)))
     payload['daily']={'summary_60s':[p['text'] for p in points],'summary_story_ids':[p['stories'] for p in points], 'follow_ups':[]}
-    for p in points:
-        scan[p['axis']].append(p['text'])
+    # V3 uses the reviewed points and their explicit story groups. A point
+    # can span several desks, so never reclassify its prose under one axis.
+    if not v3:
+        for p in points:
+            scan[p['axis']].append(p['text'])
     payload['executive_scan']={k:' '.join(v) for k,v in scan.items()} | {'day_catalysts':[]}
     market_scan=payload.pop('_market_scan','')
-    if not payload['executive_scan']['markets_tech'] and market_scan:
+    if not any(p['axis']=='markets_tech' for p in points) and market_scan:
         payload['executive_scan']['markets_tech']=market_scan
     payload['delta_log']=[a.get('delta_update') or a['summary'] for a in payload['articles']] if slot!='morning' else []
     payload['synthesis_profile']='single-turn-v1'

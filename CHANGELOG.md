@@ -2,6 +2,26 @@
 
 ## 2026-12-27
 
+- The V3 headline and its reader link were below repeated summary panels
+  and a long list of unlinked changes. Open the newspaper and individual
+  editions with the linked lead, edition time and a short reviewed
+  implication when available. scripts/v2/opening.py links developments
+  and sources, retains baseline facts by story ID and separates corrections.
+  Keep ambiguous historic notes as text. Retain independent market notes,
+  availability notices, complete story cards and the separate chronology.
+- New V3 editions keep the reviewed summary with its references under
+  daily.summary_60s and daily.summary_story_ids. Skip duplicate scan text
+  and empty axis notices. Count the summary once in reading estimates.
+  An archived summary that matches its linked headline appears just once
+  in the overview. Existing published inputs and legacy editions stay intact.
+- The 30-second view opens the linked overview. Jumps reveal the target
+  story or sources and move focus. Printing restores the original mode.
+  Check the first useful link in the existing preview. The new maintenance
+  tests cover 320px and 390px mobile, dark mode, keyboard navigation,
+  print, no-JavaScript desktop and original timestamps. Eight opening tests,
+  20 V3 tests and 22 synthesis tests passed locally. No new scheduled
+  requests, editorial fields or research budgets.
+
 - Daily cards lost the change times already supplied by reviewed articles.
   scripts/v2/build.py and daily.py now combine explicit statuses from all
   participating versions and documented events at their original instants.

@@ -463,6 +463,8 @@ def evaluate_edition(edition: dict, articles: list[dict], replay_site: Path) -> 
     total_words = 0
 
     scan = edition.get('executive_scan', {})
+    if edition.get('editorial_profile') == 'oracle-v3' and 'summary_60s' not in edition:
+        total_words += sum(len(text.split()) for text in edition['daily']['summary_60s'])
     for k in ('geopolitics_macro', 'cyprus_institutions', 'markets_tech'):
         total_words += len(str(scan.get(k, '')).split())
 

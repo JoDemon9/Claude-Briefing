@@ -411,6 +411,12 @@ class Phase4ReadingExperienceTests(unittest.TestCase):
             payload['research_pack_sha256'] = pack['sha256']
             data = packmod.hydrate(payload, pack, ROOT, AT.isoformat())
             v3_ed, v3_arts, _ = compose.compile_payload(data, ROOT)
+            self.assertEqual(v3_ed['daily']['summary_60s'],[p['text'] for p in payload['synthesis_points']])
+            self.assertEqual(v3_ed['daily']['summary_story_ids'],[p['stories'] for p in payload['synthesis_points']])
+            self.assertNotIn('summary_60s',v3_ed)
+            for value in v3_ed['executive_scan'].values():
+                self.assertNotIn(value,v3_ed['daily']['summary_60s'])
+                self.assertNotIn('Δεν υπάρχει νεότερη επαληθευμένη ενημέρωση',value)
 
             old_urls = []
             for prefix in ('2026-10-14-', '2026-10-24-'):
