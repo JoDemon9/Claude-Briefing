@@ -55,11 +55,39 @@ class DailyChecksTests(unittest.TestCase):
             def execute(name,command,fn):
                 if fn:fn()
                 elif command:raise AssertionError('Bad evidence must not reach preview')
-            with mock.patch.object(checks,'classify',return_value=self.classification()):
-                with self.assertRaises(ValueError):checks.run(root,execute=execute)
+            for ci in ('','true'):
+                with self.subTest(ci=ci),mock.patch.dict(checks.os.environ,GITHUB_ACTIONS=ci), \
+                        mock.patch.object(checks,'classify',return_value=self.classification()):
+                    with self.assertRaises(ValueError):checks.run(root,execute=execute)
+                    report=json.loads((root/'.work/check-report.json').read_text())
+                    self.assertEqual(report['failed_step'],'content')
+                    self.assertEqual(report['steps'][0]['error_type'],'ValueError')
+                    if ci:self.assertNotIn('detail',report['steps'][0])
+                    else:self.assertTrue(report['steps'][0]['detail'])
+
+    def test_failed_maintenance_reports_counts_without_private_output(self):
+        run=checks.subprocess.run
+        def simulate(command,**kwargs):
+            if 'unittest' not in command:return run(command,**kwargs)
+            kwargs['stdout'].write('ERROR: test_public (tests.C.test_public) (value=private_example)\n'
+                                   'FAIL: test_private_example (other)\nRan 12 tests in 0.1s\n\n'
+                                   'FAILED (failures=1, errors=1, skipped=3)\n')
+            return checks.subprocess.CompletedProcess(command,1)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=self.candidate(tmp)
+            (root/'tests').mkdir(exist_ok=True)
+            (root/'tests/test_fixture.py').write_text('def test_public(): pass\n')
+            with mock.patch.dict(checks.os.environ,GITHUB_ACTIONS='true'), \
+                    mock.patch.object(checks,'classify',return_value=self.classification('maintenance')), \
+                    mock.patch.object(checks.subprocess,'run',side_effect=simulate),mock.patch('builtins.print') as output:
+                with self.assertRaises(checks.subprocess.CalledProcessError):checks.run(root)
             report=json.loads((root/'.work/check-report.json').read_text())
-            self.assertEqual(report['failed_step'],'content')
-            self.assertTrue(report['steps'][0]['detail'])
+            self.assertEqual(report['failed_step'],'unit')
+            step=report['steps'][-1]
+            self.assertEqual([step[k] for k in ('tests','skipped','failures','errors')],[12,3,1,1])
+            self.assertNotIn('detail',step)
+            self.assertNotIn('private_example',str(report)+str(output.call_args_list))
+            output.assert_any_call('Failed public tests','test_public',flush=True)
 
     def test_changed_preview_bytes_cannot_receive_a_passing_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:

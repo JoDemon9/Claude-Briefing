@@ -407,6 +407,31 @@ def render(b, model, bundles, through_date=None):
     html += '<footer class="day-footer"><span>THE ORACLE SOVEREIGN · '+model['date']+'</span><a href="../'+model['url']+'">'+b.icon('book')+'Μόνιμο αρχείο αυτής της ημέρας</a><a href="../daily/index.html">'+b.icon('archive')+'Αρχείο ημερών</a><details class="edition-about"><summary>Τι αποθηκεύεται εδώ;</summary><p>Η εφημερίδα ημέρας συγκεντρώνει τα κύρια νέα των δημοσιευμένων εκδόσεων, χωρίς διπλές ιστορίες. Ανανεώνεται στην ίδια διεύθυνση και διατηρείται στο αρχείο ανά ημερομηνία. Κάθε έκδοση και κάθε άρθρο διατηρεί τη δική του διεύθυνση.</p><p>Δημιουργία ημερήσιου αρχείου: ' + b.stamp(model['created_at']) + ' · ' + model['timezone'] + '. Οι ώρες πηγών και τιμών διατηρούνται. Κάθε reader ανήκει στη συγκεκριμένη έκδοση.</p></details></footer></main></body></html>'
     return b.load_module('newspaper_ui').decorate(b,html,latest,model)
 
+def current_status(b, doc, day, portal):
+    """Keep live indicators out of dated editions and their saved review times."""
+    intro = doc.select_one('.publication-bar .introbar')
+    if not intro or day['date'] < COLLECTION_ONLY_FROM:
+        return
+    latest = max(day['editions'], key=lambda e: instant(e['published_at']))
+    row = intro.select_one('span:has(time)')
+    published = latest['published_at']
+    stamp = b.stamp(published, day['timezone'])
+    row.clear()
+    row['class'] = 'edition-clock'
+    row.append(b.TYPES[latest['type']] + ' · ')
+    clock = doc.new_tag('time', attrs={'datetime':published, 'title':stamp,
+                                      'data-published-slot':latest['type']})
+    clock.string = stamp.partition(' · ')[2] or stamp
+    row.append(clock)
+    wire = doc.new_tag('a', href=portal+'portal-archive.html#liveWireBar',
+                       attrs={'class':'wire-clock'})
+    wire.string = 'Ροή ειδήσεων ↗'
+    row.insert_after(wire)
+    notice = doc.new_tag('p', attrs={'role':'status', 'data-edition-delay':'', 'hidden':''})
+    intro.parent.insert_after(notice)
+    doc.head.append(doc.new_tag('script', src='../assets/publication-status.js', attrs={'defer':''}))
+
+
 def publish(b, latest_module, bundles, affected_dates=None):
     root = b.ROOT
     alias_path = root/'content/day-story-aliases.json'
@@ -434,6 +459,8 @@ def publish(b, latest_module, bundles, affected_dates=None):
         return
     record = records[-1]
     doc = BeautifulSoup((root/'docs'/record['url']).read_text(encoding='utf-8'), 'html.parser')
+    current_status(b, doc, b.read(root/'docs/data/days'/(record['date']+'.json')), latest_module.PORTAL)
+    doc = BeautifulSoup(latest_module.version_resources(str(doc), root, record['url']), 'html.parser')
     source = urljoin(b.BASE, record['url'])
     for node in doc.find_all(True):
         for attr in ('href','src','poster'):

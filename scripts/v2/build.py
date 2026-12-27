@@ -650,8 +650,11 @@ def _render(root=ROOT, affected=None):
             compat+=f'<meta name="briefing-root" content="{depth or "./"}"><main class="shell" id="main"><h1>Άνοιγμα άρθρου</h1><p id="reader-status" role="status">Φόρτωση της συγκεκριμένης έκδοσης…</p><a class="read-link" href="{depth}index.html">← Αρχείο εκδόσεων</a><noscript>Χρειάζεται JavaScript για αυτόν τον παλιό σύνδεσμο. Τα άρθρα της έκδοσης είναι διαθέσιμα από το αρχείο.</noscript></main><script src="{depth}assets/reader-route.js"></script></body></html>'
             write(ROOT/'docs'/route,compat)
     write(ROOT/'docs/data/reader-routes.json',json.dumps(route_registry,ensure_ascii=False,indent=2)+'\n')
-    for name in ['newspaper','article','newspaper-ui']:
-        write(ROOT/'docs/assets'/(name+'.css'),(ROOT/'templates/v2'/(name+'.css')).read_text(encoding='utf-8'))
+    # Stage reader assets with the HTML and receipt. Merging templates alone
+    # must leave the previous version of the published newspaper complete.
+    for asset in ('newspaper.css','article.css','newspaper-ui.css','accessibility.css',
+                  'reader-context.css','reading.js','publication-status.js'):
+        write(ROOT/'docs/assets'/asset,(ROOT/'templates/v2'/asset).read_text(encoding='utf-8'))
     archive=head('Αρχείο εκδόσεων','index.html','newspaper')+f'<header class="masthead wrap"><div class="brand"><h1>THE ORACLE <em>SOVEREIGN.</em></h1><p>Αρχείο δημοσιευμένων εκδόσεων</p></div></header><main class="wrap" id="main"><div class="tools"><button data-theme-toggle aria-label="Εναλλαγή θέματος">◐</button><a href="search.html">Αναζήτηση άρθρων</a><a href="https://jodemon9.github.io/oracle-briefing/">🗞️ Κύρια εφημερίδα ημέρας ↗</a><a href="daily/index.html">Αρχείο ημερών</a></div>'
     current_id=registry[0]['id'] if registry else None
     for edition_type, label in TYPES.items():

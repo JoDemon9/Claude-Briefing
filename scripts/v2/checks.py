@@ -97,14 +97,34 @@ def run(root=ROOT,base=None,prebuilt=False,profile=None,execute=None):
                 if name=='unit' and selection['profile']=='full':
                     env['ORACLE_TEST_FULL_ARCHIVE']='1'
                 with log.open('w', encoding='utf-8') as stream:
-                    subprocess.run(command,cwd=root,stdout=stream,stderr=subprocess.STDOUT,check=True,env=env)
+                    completed=subprocess.run(command,cwd=root,stdout=stream,stderr=subprocess.STDOUT,check=False,env=env)
+                if name == 'unit':
+                    # Preserve counts even when a test fails. Never publish exception
+                    # text, captured output or subtest parameters from the unit log.
+                    summary = log.read_text(encoding='utf-8', errors='replace')
+                    counts = re.findall(r'^Ran (\d+) tests? in [\d.]+s$', summary, re.M)
+                    if counts:
+                        results = re.findall(r'^(?:OK|FAILED)(?: \(([^)\n]+)\))?$', summary, re.M)
+                        totals = dict(re.findall(r'(skipped|failures|errors)=(\d+)',results[-1] if results else ''))
+                        record.update(tests=int(counts[-1]), **{k:int(totals.get(k,0)) for k in ('skipped','failures','errors')})
+                        print(f"Tests run {record['tests']}, skipped {record['skipped']}, "
+                              f"failures {record['failures']}, errors {record['errors']}", flush=True)
+                    if completed.returncode:
+                        names = set(re.findall(r'^(?:FAIL|ERROR): (test_\w+) \(',summary,re.M|re.ASCII))
+                        if names:
+                            public = {method for p in (root/'tests').rglob('test*.py')
+                                      for method in re.findall(r'\bdef (test_\w+)\(',p.read_text(encoding='utf-8'))}
+                            print('Failed public tests',*sorted(names & public)[:20],flush=True)
+                completed.check_returncode()
             elif fn:
                 with log.open('w', encoding='utf-8') as stream,redirect_stdout(stream):
                     value=fn()
                     if value is not None:print(json.dumps(value,ensure_ascii=False))
             record.update(status='passed',seconds=round(time.perf_counter()-start,3),log=str(log.relative_to(root)))
         except Exception as error:
-            record.update(status='failed',error_type=type(error).__name__,detail=str(error)[:400],log=str(log.relative_to(root)),seconds=round(time.perf_counter()-start,3))
+            record.update(status='failed',error_type=type(error).__name__,log=str(log.relative_to(root)),seconds=round(time.perf_counter()-start,3))
+            if not os.environ.get('GITHUB_ACTIONS'):
+                record['detail']=str(error)[:400]
             result.update(status='failed',failed_step=name);atomic.write_json(output,result);raise
         finally:
             print(f"{name} {record['status']} in {time.perf_counter()-start:.1f}s", file=sys.stderr, flush=True)

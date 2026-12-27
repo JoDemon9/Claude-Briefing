@@ -25,7 +25,7 @@ def decorate(b, doc, edition, day=None):
         if tags:
             row = doc.new_tag('nav', attrs={'class':'driver-tags','aria-label':'Κοινοί παράγοντες'})
             for tag in tags:
-                link = doc.new_tag('a', href=b.BASE+'search.html?tag='+tag, attrs={'data-driver-tag':tag,'aria-pressed':'false'})
+                link = doc.new_tag('a', href=b.BASE+'search.html?tag='+tag, attrs={'data-driver-tag':tag})
                 link.string = '#'+tag
                 row.append(link)
             heading.insert_after(row)
@@ -46,7 +46,8 @@ def decorate(b, doc, edition, day=None):
         options = [(baseline['id'], baseline['published_at'])]
     for eid, at in options:
         option = doc.new_tag('option', value=at)
-        option.string = eid
+        slot = eid.rsplit('-', 1)[-1]
+        option.string = b.TYPES.get(slot, eid) + ' · ' + b.stamp(at, edition.get('timezone','Asia/Nicosia'))
         select.append(option)
     if not options:
         option = doc.new_tag('option', value='')
