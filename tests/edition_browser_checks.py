@@ -2,6 +2,7 @@
 import argparse
 import functools
 import importlib.util
+from datetime import datetime
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 import json
 import re
@@ -65,6 +66,59 @@ def check_local_links(root,relative):
             raise ValueError('Missing preview anchor: '+relative+' -> '+value)
 
 
+def check_day_filters(page, root, relative):
+    """Derive expected IDs from the reviewed records, independently of card attributes."""
+    day=json.loads((root/'docs/data/days'/(Path(relative).stem+'.json')).read_text(encoding='utf-8'))
+    records={e['id']:e for e in day['editions']}
+    latest=json.loads((root/'content/editions'/(day['editions'][-1]['id']+'.json')).read_text(encoding='utf-8'))
+    if latest.get('intelligence_contract')!=1:
+        return
+    toggle=page.locator('.intelligence-filters > summary')
+    delta=page.locator('[data-delta-only]')
+    select=page.locator('[data-delta-baseline]')
+    cards=page.locator('[data-intelligence-story]')
+    def visible():
+        return page.locator('[data-intelligence-story]:visible').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.storyId)')
+    original=visible()
+    assert len(set(original))==len(original)==cards.count() and original, relative
+    assert day['lead_story_id'] in original
+    toggle.click()
+    if len(records)==1:
+        assert delta.is_disabled() and select.is_disabled()
+        toggle.click()
+        return
+    cutoff=day['editions'][0]['published_at']
+    assert select.input_value()==cutoff
+    baseline=datetime.fromisoformat(cutoff)
+    expected={event['story_id'] for event in day['updates']
+              if event['kind'] in ('new','correction','substantive_update') and datetime.fromisoformat(event['at'])>baseline}
+    tags={}
+    for story in day['stories']:
+        sid=story['story_id']
+        if sid not in original:continue  # Compact sports briefs are outside this control.
+        for ref in story['references']:
+            edition=records[ref['edition_id']]
+            article=json.loads((root/'content/articles'/edition['id']/(ref['article_id']+'.json')).read_text(encoding='utf-8'))
+            if ref==story['selected']:tags[sid]=article.get('driver_tags',[])
+            if (article.get('change_status') in ('NEW','UPDATED','REVERSAL','CORRECTION')
+                    and datetime.fromisoformat(edition['published_at'])>baseline):
+                expected.add(sid)
+    delta.check()
+    changed=[sid for sid in original if sid in expected]
+    assert visible()==changed, (relative,changed,visible())
+    if not changed:
+        assert 'Καμία μεταβολή' in page.locator('[data-filter-status]').inner_text()
+    tag=next((tag for sid in changed for tag in tags[sid]), None)
+    if tag:
+        toggle.click()
+        page.locator(f'[data-driver-tag="{tag}"]:visible').first.click()
+        assert visible()==[sid for sid in changed if tag in tags[sid]]
+        toggle.click()
+    page.locator('[data-clear-filters]').click()
+    assert visible()==original and not delta.is_checked()
+    toggle.click()
+
+
 def run(root,edition_ids=(),output=None):
     root=Path(root).resolve();editions,pages=preview_plan(root,edition_ids)
     output=Path(output) if output else None
@@ -116,6 +170,9 @@ def run(root,edition_ids=(),output=None):
                     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),relative
                     count+=1
                     if output:page.screenshot(path=str(output/(str(width)+'-'+relative.replace('/','-')+'.png')))
+                    if js and relative.startswith('daily/'):
+                        check_day_filters(page,root,relative)
+                        assert not errors,(relative,errors)
                 context.close()
             browser.close()
     finally:server.shutdown();server.server_close()

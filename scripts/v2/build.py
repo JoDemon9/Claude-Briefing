@@ -360,6 +360,17 @@ def edition_scan(e):
     return ''.join(out)
 
 
+def change_times(references, events):
+    """Keep the original instants of reviewed changes, including earlier versions."""
+    times = {edition['published_at'] for edition, article in references
+             if edition.get('intelligence_contract') == 1
+             and article.get('change_status') in ('NEW', 'UPDATED', 'REVERSAL', 'CORRECTION')}
+    times.update(event['at'] for event in events
+                 if event['kind'] == 'correction' or
+                 (event['kind'] in ('new', 'substantive_update') and event.get('source_urls')))
+    return sorted(times, key=lambda at: (datetime.fromisoformat(at), at))
+
+
 def card(e, a, hero=False):
     cl = 'hero' if hero else 'newscard'
     layered=(e.get('reading_review') or {}).get('version')==2
@@ -400,22 +411,9 @@ def card(e, a, hero=False):
     attributes = ''
     if e.get('intelligence_contract') == 1:
         status = a.get('change_status', 'UNKNOWN')
-        times = [event['at'] for event in a.get('daily',{}).get('events',[]) if event['kind'] in ('new','substantive_update','correction')]
-        if status in ('NEW','UPDATED','REVERSAL','CORRECTION'):
-            times.append(e['published_at'])
+        times = change_times([(e, a)], a.get('daily', {}).get('events', []))
         attributes = ' data-intelligence-story data-change-status="'+esc(status)+'" data-driver-tags="'+esc(' '.join(a.get('driver_tags',[])))+'" data-change-times="'+esc(json.dumps(times))+'"'
     return f'<article class="{cl}" id="{esc(a["id"])}"'+attributes+'>'+('' if hero else image(a,'../'))+'<div class="story-content">'+overview+'</div></article>'
-
-def edition_desk(e, registry):
-    out = ['<nav class="edition-desk" aria-label="Εκδόσεις της ημέρας"><b>Γραφείο εκδόσεων</b>']
-    for t, label in TYPES.items():
-        match = next((x for x in registry if x['date'] == e['date'] and x['type'] == t and x['status'] == 'published'), None)
-        if match:
-            state='Τρέχουσα έκδοση' if match['id']==e['id'] else 'Δημοσιευμένη'
-            out.append(f'<a href="../{match["url"]}" title="{label} · {state}" aria-label="{label} · {state}"'+(' aria-current="page"' if match['id'] == e['id'] else '')+f'>{icon({"morning":"sun","midday":"clock","evening":"moon"}[t])}{label}</a>')
-        else:
-            out.append(f'<span title="{label} · Δεν έχει δημοσιευτεί" aria-label="{label} · Δεν έχει δημοσιευτεί">{label} · —</span>')
-    return ''.join(out)+'</nav>'
 
 def head(title, canonical, css, depth='', edition=None):
     indicator = f' data-edition="{esc(edition)}"' if edition else ''
@@ -500,6 +498,8 @@ def _render(root=ROOT, affected=None):
     write(ROOT/'docs/data/research-index.json',json.dumps(load_module('research').index(ROOT),ensure_ascii=False,indent=2)+'\n')
     write(ROOT/'docs/data/photo-library.json',json.dumps(load_module('photo_library').catalog(ROOT),ensure_ascii=False,indent=2)+'\n')
     search = []
+    daily = load_module('daily')
+    through_date = max((record['date'] for record in registry), default=None)
     for e, aa in bundles:
         search.extend({'id':a['story_id'],'edition_id':e['id'],'date':e['date'],'headline':a['headline'],'summary':a['summary'],'driver_tags':a.get('driver_tags',[]),'body':' '.join(p for section in a['sections'] for p in section['paragraphs'])+' '+re.sub('<[^>]+>', ' ', article_layers(a)),'url':article_url(e,a)} for a in aa)
         if affected is not None and e['id'] not in affected:
@@ -509,7 +509,9 @@ def _render(root=ROOT, affected=None):
         slot = ' · '+esc(e['scheduled_slot']) if e.get('scheduled_slot') else ''
         body += f'<div class="line-top"></div><header class="masthead wrap"><div class="m-left">Ανεξάρτητο ημερήσιο briefing<br>Λεμεσός · Κύπρος</div><div class="brand"><h1>THE ORACLE <em>SOVEREIGN.</em></h1><p>Καθαρή ματιά πίσω από τους τίτλους</p></div><div class="m-right"><b>{e["date"]}</b>{TYPES[e["type"]]} έκδοση{slot}<br>Δημοσίευση: {date}</div></header>'
         body += f'<div class="stickybar"><div class="wrap"><nav class="navs" aria-label="Ενότητες εφημερίδας"><a href="#main">{icon('news')} Κύρια νέα</a><a href="#cyprus">{icon('news')} Κύπρος</a><a href="#world">{icon('globe')} Διεθνή</a><a href="#sports">{icon('sport')} Αθλητικά</a><a href="#markets">{icon('chart')} Αγορές</a><a href="#rates">Δόση</a><a href="../index.html">{icon('archive')} Αρχείο</a></nav><div class="tools"><button data-theme-toggle aria-label="Εναλλαγή θέματος">◐</button><a href="../search.html">{icon('search')} Αναζήτηση</a><button data-print>Εκτύπωση</button></div></div></div><main class="wrap" id="main">'
-        body += edition_desk(e,registry)+f'<div class="introbar"><b>{TYPES[e["type"]]} έκδοση{slot} · {e["date"]}</b><span>Δημοσίευση: {date}</span></div>'
+        same_day = [record for record in registry if record['date'] == e['date']]
+        desk = daily.edition_desk(SimpleNamespace(**globals()), e['date'], same_day, through_date, current=e['id'])
+        body += desk+f'<div class="introbar"><b>{TYPES[e["type"]]} έκδοση{slot} · {e["date"]}</b><span>Δημοσίευση: {date}</span></div>'
         if e.get('analysis_revision_at'):
             body += '<p class="revision-note">'+icon('photo')+' Εμπλουτισμός εικόνων και ανάλυσης: '+stamp(e['analysis_revision_at'])+' · Οι αρχικοί χρόνοι ειδήσεων και τιμών διατηρούνται.</p>'
         body += edition_scan(e)
@@ -547,7 +549,7 @@ def _render(root=ROOT, affected=None):
         if not e.get('preserve_legacy_html') or e.get('photo_policy')=='real-photos-v1' or not (ROOT/'docs'/e['url']).is_file():
             write(ROOT/'docs'/e['url'],body)
         elif e.get('image_review'):
-            write(ROOT/'docs'/e['url'],latest.compact_document((ROOT/'docs'/e['url']).read_text(encoding='utf-8'),edition_desk(e,registry)))
+            write(ROOT/'docs'/e['url'],latest.compact_document((ROOT/'docs'/e['url']).read_text(encoding='utf-8'),desk))
         for alias in e.get('aliases',[]) if not e.get('preserve_legacy_html') else []:
             # Preserve existing URLs as full edition pages; canonical stays on the primary path.
             write(ROOT/'docs'/alias,body)
@@ -605,7 +607,7 @@ def _render(root=ROOT, affected=None):
         path=ROOT/'docs'/page_url
         write(path,latest.version_resources(path.read_text(encoding='utf-8'),ROOT,page_url))
     latest.publish(ROOT,registry)
-    load_module('daily').publish(SimpleNamespace(**globals()),latest,bundles,affected_dates=None if affected is None else {e['date'] for e,_ in bundles if e['id'] in affected})
+    daily.publish(SimpleNamespace(**globals()),latest,bundles,affected_dates=None if affected is None else {e['date'] for e,_ in bundles if e['id'] in affected})
     write(ROOT/'docs/assets/latest-briefing.js',(ROOT/'templates/v2/latest-briefing.js').read_text(encoding='utf-8'))
     print(f'Built {len(bundles)} editions, {len(search)} separate articles, {len(registry)} archive entries')
 

@@ -2,6 +2,24 @@
 
 ## 2026-12-27
 
+- Daily cards lost the change times already supplied by reviewed articles.
+  scripts/v2/build.py and daily.py now combine explicit statuses from all
+  participating versions and documented events at their original instants.
+  An unchanged carry preserves earlier changes. The evidence rules for the
+  timeline remain in place. The reader reports an empty filter result.
+- The last three-edition day was December 16. Use morning and evening for
+  expected publications from December 17, retaining any published midday
+  links. The daily record, desktop and mobile menus use the same schedule.
+  An absent slot is pending until a later slot or day is published. The
+  incremental build revisits a prior unfinished day at rollover. The original
+  input fingerprint keeps the display fix from advancing news timestamps.
+- Local checks covered the 21 existing daily tests, synthetic changes,
+  correction and carry history, baseline availability, rollover and the
+  edition menus. Chromium checked 12 mobile days and three desktop dates
+  with and without JavaScript. December 20–27 each returned exactly six
+  changed cards. The mobile preview now checks story IDs, tags and reset
+  inside its existing session. No change to scheduling or research budgets.
+
 - Maintenance tests were copying the growing archive and repeatedly building
   unrelated editions. Use isolated, dated inputs in tests/build_fixture.py for
   staging, rollback, corrections, incremental parity, photo reuse and rendering.

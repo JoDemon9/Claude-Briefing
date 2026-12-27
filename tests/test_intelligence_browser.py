@@ -43,7 +43,7 @@ class IntelligenceBrowserTests(unittest.TestCase):
                     context=browser.new_context(java_script_enabled=js,viewport={'width':width,'height':950},reduced_motion='reduce')
                     def route(request):
                         path=request.request.url.removeprefix('http://oracle.test/')
-                        if path=='preview':return request.fulfill(body=text,content_type='text/html')
+                        if path=='preview':return request.fulfill(body=text,content_type='text/html; charset=utf-8')
                         asset=ROOT/'docs'/path
                         if path.startswith('assets/') and asset.is_file():return request.fulfill(path=str(asset))
                         return request.abort()
@@ -71,6 +71,13 @@ class IntelligenceBrowserTests(unittest.TestCase):
                         page.locator('[data-driver-tag="energy"]').click()
                         self.assertFalse(page.locator('.newscard').is_visible())
                         self.assertIn('tag=energy',page.locator('[data-tag-archive]').get_attribute('href'))
+                        page.locator('.intelligence-filters > summary').click()
+                        page.locator('[data-delta-only]').check()
+                        self.assertEqual(page.locator('[data-intelligence-story]:visible').count(),0)
+                        self.assertIn('Κανένα θέμα',page.locator('[data-filter-status]').inner_text())
+                        page.locator('[data-clear-filters]').click()
+                        self.assertEqual(page.locator('[data-intelligence-story]:visible').count(),2)
+                        page.locator('[data-driver-tag="energy"]').click()
                         self.assertLess(page.locator('.stickybar').bounding_box()['height'],130)
                         page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
                         page.emulate_media(media='print')

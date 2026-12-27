@@ -77,6 +77,112 @@ class DailyTests(unittest.TestCase):
         result=self.compose(self.bundles[1:])
         self.assertEqual(result['missing_slots'],['morning'])
         self.assertFalse(any(x['type']=='morning' for x in result['editions']))
+
+    def test_change_filter_uses_all_reviewed_versions_and_documented_instants(self):
+        morning,midday,evening=self.bundles
+        for e,articles in self.bundles:
+            e.update(intelligence_contract=1,changes=[])
+            for article in articles:article['change_status']='UNKNOWN'
+        start,noon,end=[e['published_at'] for e,_ in self.bundles]
+        morning[1][0].update(story_id='ongoing',change_status='NEW')
+        midday[1][0].update(story_id='earlier-id',change_status='UPDATED')
+        evening[1][0].update(story_id='ongoing',change_status='UNCHANGED')
+        for i,status in enumerate(('UPDATED','NEW','REVERSAL','CORRECTION'),1):
+            evening[1][i].update(story_id=status.lower(),change_status=status)
+        morning[1][1].update(story_id='carried',change_status='NEW')
+        midday[1][1].update(story_id='carried',change_status='UNCHANGED')
+        midday[1][2].update(story_id='provenance-only',change_status='UNKNOWN')
+        midday[0]['image_revision_at']=end
+        at='2026-10-13T15:00:00+03:00'
+        event={'id':'reviewed-correction','kind':'correction','summary':'Διόρθωση','at':at,'source_urls':[]}
+        evening[1][4]['daily']={'events':[event,dict(event,id='duplicate-time',at=end)]}
+        model=daily.compose('2026-10-13',self.bundles,aliases={'earlier-id':'ongoing'})
+        doc=BeautifulSoup(daily.render(build,model,self.bundles),'html.parser')
+        times={node['data-story-id']:json.loads(node['data-change-times'])
+               for node in doc.select('[data-intelligence-story]')}
+        self.assertEqual(times['ongoing'],[start,noon])
+        self.assertEqual(times['carried'],[start])
+        self.assertEqual(times['provenance-only'],[])
+        self.assertEqual(times['correction'],[at,end])
+        self.assertEqual(build.change_times([(evening[0],evening[1][4])], [event]),[at,end])
+        self.assertEqual(build.change_times([], [dict(event,kind='substantive_update')]),[])
+        self.assertEqual([x['value'] for x in doc.select('[data-delta-baseline] option')],[start,noon])
+        def changed(since):
+            return {sid for sid,values in times.items() if any(daily.instant(t)>daily.instant(since) for t in values)}
+        last={'new','updated','reversal','correction'}
+        self.assertEqual(changed(start),last|{'ongoing'})
+        self.assertEqual(changed(noon),last)
+        self.assertFalse(any(x['kind']=='substantive_update' for x in model['updates']))
+
+    def test_publication_schedule_and_missing_baseline(self):
+        self.assertEqual(daily.expected_slots('2026-12-16'),daily.SLOTS)
+        self.assertEqual(daily.expected_slots('2026-12-17'),('morning','evening'))
+        date='2026-12-17'
+        e=json.loads((ROOT/'content/editions/2026-12-17-morning.json').read_text(encoding='utf-8'))
+        bundles=[(e,[json.loads((ROOT/'content'/p).read_text(encoding='utf-8')) for p in e['articles']])]
+        model=daily.compose(date,bundles)
+        self.assertEqual(model['missing_slots'],['evening'])
+        self.assertEqual(daily.slot_states(date,model['editions']),
+                         {'morning':'published','midday':'collection-only','evening':'pending'})
+        for through,state in [(date,'pending'),('2026-12-18','missed')]:
+            doc=BeautifulSoup(daily.render(build,model,bundles,through_date=through),'html.parser')
+            self.assertEqual(doc.select_one('.edition-count').text,'1/2 εκδόσεις')
+            self.assertIn('1/2',doc.select_one('.mobile-editions summary').text)
+            for selector in ('.edition-desk','.mobile-edition-links'):
+                self.assertEqual(doc.select_one(selector+' [data-slot-state]')['data-slot-state'],state)
+                self.assertNotIn('Μεσημεριανή',doc.select_one(selector).text)
+            self.assertEqual('Μερική ημέρα' in doc.text,state=='missed')
+            for selector in ('[data-delta-only]','[data-delta-baseline]'):
+                self.assertTrue(doc.select_one(selector).has_attr('disabled'))
+        self.assertEqual(daily.slot_states(date,[{'type':'evening'}])['morning'],'missed')
+        self.assertEqual(daily.slot_states(date,[{'type':'midday'}])['midday'],'published')
+
+    def test_new_cadence_keeps_the_reviewed_day_clock_and_both_links(self):
+        date='2026-12-27'
+        bundles=[]
+        for slot in ('morning','evening'):
+            e=build.read(ROOT/'content/editions'/f'{date}-{slot}.json')
+            bundles.append((e,[build.read(ROOT/'content'/p) for p in e['articles']]))
+        model=daily.compose(date,bundles,now=self.now)
+        legacy={key:value for key,value in model.items() if key not in ('created_at','updated_at','input_sha256')}
+        legacy['missing_slots']=['midday']
+        fingerprint=daily.digest({'model':legacy,'inputs':bundles,'aliases':{}})
+        previous=dict(model,missing_slots=['midday'],input_sha256=fingerprint)
+        rebuilt=daily.compose(date,bundles,previous)
+        self.assertEqual(model,rebuilt)
+        self.assertEqual(rebuilt['missing_slots'],[])
+        doc=BeautifulSoup(daily.render(build,rebuilt,bundles),'html.parser')
+        self.assertEqual(doc.select_one('.edition-count').text,'2/2 εκδόσεις')
+        self.assertIn('2/2',doc.select_one('.mobile-editions summary').text)
+        self.assertNotIn('Μερική ημέρα',doc.text)
+        self.assertFalse(doc.select('.slot-state'))
+        for selector in ('.edition-desk','.mobile-edition-links'):
+            self.assertEqual([a['href'] for a in doc.select(selector+' a')],['../'+e['url'] for e,_ in bundles])
+        with self.assertRaisesRegex(ValueError,'publishing schedule'):
+            daily.validate(ROOT,previous,bundles)
+
+    def test_next_day_only_reopens_an_unfinished_previous_day(self):
+        incremental=module('incremental')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            for name in ('scripts','docs','.work','content/editions'):(root/name).mkdir(parents=True)
+            def publish(date,slot):
+                eid=date+'-'+slot
+                record=dict(id=eid,date=date,type=slot,status='published',articles=[],published_at=date+'T07:30:00+02:00')
+                (root/'content/editions'/f'{eid}.json').write_text(json.dumps(record))
+                return eid
+            def save():
+                cache={'inputs':incremental.inputs(root,root/'scripts'),'outputs':{}}
+                (root/'.work/build-cache.json').write_text(json.dumps(cache))
+            first=publish('2026-12-17','morning')
+            save()
+            second=publish('2026-12-18','morning')
+            self.assertEqual(incremental.affected(root,root/'scripts',True),{first,second})
+            publish('2026-12-18','evening')
+            save()
+            third=publish('2026-12-19','morning')
+            self.assertEqual(incremental.affected(root,root/'scripts',True),{third})
+
     def test_new_day_never_recycles_previous_stories(self):
         first=self.compose()
         e,aa=copy.deepcopy(self.bundles[:1][0]);e['date']='2026-10-14';e['id']='2026-10-14-morning';e['published_at']='2026-10-14T07:30:00+03:00'
@@ -121,6 +227,9 @@ class DailyTests(unittest.TestCase):
         self.assertFalse(rendered.select('.edition-desk [aria-current]'))
         self.assertEqual(len(rendered.select('[data-story-id]')),len(model['stories']))
         self.assertIn('Συμμετέχουσες',rendered.select_one('.edition-desk').text)
+        self.assertIn('3/3',rendered.select_one('.mobile-editions summary').text)
+        self.assertEqual(rendered.select_one('.edition-count').text,'3/3 εκδόσεις')
+        self.assertIn('../'+self.bundles[1][0]['url'],[a['href'] for a in rendered.select('.edition-desk a')])
         self.assertTrue(all('articles/' in a['href'] for a in rendered.select('.story-history a')))
     def test_missing_reader_or_edition_rejected(self):
         model=self.compose();model['stories'][0]['selected']['url']='articles/not-found.html'

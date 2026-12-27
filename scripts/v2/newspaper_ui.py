@@ -29,6 +29,10 @@ def date_label(value):
     day=date.fromisoformat(value)
     return f'{DAYS[day.weekday()]} {day.day} {MONTHS[day.month-1]} {day.year}'
 
+def edition_count(day):
+    published = len(day['editions'])
+    return f"{published}/{published + len(day['missing_slots'])}"
+
 def mobile_publication(doc, edition, day):
     """Compact native mobile navigation, derived from the same edition records."""
     bar=doc.select_one('.publication-bar')
@@ -42,8 +46,8 @@ def mobile_publication(doc, edition, day):
     menu=doc.new_tag('details',attrs={'class':'mobile-editions'})
     toggle=doc.new_tag('summary')
     edition_name={'morning':'Πρωινή','midday':'Μεσημεριανή','evening':'Βραδινή'}[edition['type']]
-    toggle.string=f'Εκδόσεις · {len(day["editions"])}/3' if day else edition_name
-    toggle['aria-label']='Επιλογή εκδόσεων' if day else edition_name+' έκδοση · Επιλογή εκδόσεων'
+    toggle.string='Εκδόσεις · '+edition_count(day) if day else edition_name
+    toggle['aria-label']='Επιλογή εκδόσεων · '+edition_count(day) if day else edition_name+' έκδοση · Επιλογή εκδόσεων'
     menu.append(toggle)
     panel=doc.new_tag('div',attrs={'class':'mobile-edition-panel'})
     label=doc.new_tag('strong');label.string='Εφημερίδα ημέρας' if day else edition_name+' έκδοση'
@@ -156,12 +160,12 @@ def decorate(b, text, edition, day=None):
             if 'participating-caption' in node.get('class',[]):continue
             original=node.get('aria-label') or node.get('title') or node.get_text(' ',strip=True)
             node['title']=original;node['aria-label']=original
-            slot=node.get_text(' ',strip=True).partition(' · ')[0]
+            slot, _, hint=node.get_text(' ',strip=True).partition(' · ')
             node.clear();node.append(slot)
-            state=doc.new_tag('small',attrs={'class':'slot-state'});state.string='Μη διαθέσιμη';node.append(state)
-        if day and day['missing_slots']:
-            note=doc.select_one('main > .revision-note')
-            status=doc.new_tag('span',attrs={'class':'edition-count'});status.string=f'{len(day["editions"])}/3 εκδόσεις'
+            state=doc.new_tag('small',attrs={'class':'slot-state'});state.string=hint if node.get('data-slot-state') else 'Μη διαθέσιμη';node.append(state)
+        if day:
+            note=doc.select_one('main > .revision-note') if day['missing_slots'] else None
+            status=doc.new_tag('span',attrs={'class':'edition-count'});status.string=edition_count(day)+' εκδόσεις'
             if note:
                 about=doc.select_one('.edition-about')
                 if about:about.append(note.extract())

@@ -26,7 +26,9 @@ def inputs(root, scripts):
         edition = json.loads(path.read_text(encoding='utf-8'))
         if any(not re.fullmatch(r'articles/[a-z0-9-]+/[a-z0-9-]+\.json',relative) for relative in edition['articles']):
             raise ValueError('Unsafe article path')
-        editions[edition['id']] = {'date':edition['date'], 'fingerprint':fingerprint([edition,
+        editions[edition['id']] = {'date':edition['date'], 'type':edition['type'],
+            'published':edition['status']=='published' and bool(edition.get('published_at')),
+            'fingerprint':fingerprint([edition,
             [(root/'content'/relative).read_text(encoding='utf-8') for relative in edition['articles']]])}
     return {'common':fingerprint(common),'editions':editions}
 
@@ -43,6 +45,16 @@ def affected(root, scripts, enabled):
         prior = saved['inputs']['editions']
         changed_dates = {item['date'] for key,item in {**prior,**current['editions']}.items()
                          if prior.get(key) != current['editions'].get(key)}
+        # A new day closes an unfinished previous day. Complete days have no
+        # pending slot to update and need no extra work on the morning run.
+        def latest_day(records):
+            return max((e['date'] for e in records.values() if e['published']), default=None)
+        old, new = latest_day(prior), latest_day(current['editions'])
+        if old != new:
+            for date in (old, new):
+                if date and not any(e['date']==date and e['published'] and e['type']=='evening'
+                                    for e in current['editions'].values()):
+                    changed_dates.add(date)
         # All slots of a changed day depend on its edition navigation and selected stories.
         return {key for key,value in current['editions'].items() if value['date'] in changed_dates}
     except (OSError, ValueError, KeyError, TypeError):
