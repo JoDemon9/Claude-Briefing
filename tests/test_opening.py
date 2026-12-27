@@ -41,6 +41,17 @@ class OpeningTests(unittest.TestCase):
             self.assertEqual([doc.select_one(a['href'])['data-story-id'] for a in row.select('a')],point['story_ids'])
         self.assertEqual([s.text for s in doc.select('#summary .opening-link span')],['Διεθνή','Κύπρος'])
 
+    def test_headline_only_archive_points_are_linked_once_and_survive_missing_targets(self):
+        ed=build.read(ROOT/'content/editions/2026-12-19-evening.json')
+        points=opening.edition_points(ed)
+        articles=[build.read(ROOT/'content'/path) for path in ed['articles']]
+        targets={a['story_id']:(a,'../'+a['url']) for a in articles}
+        for links in (targets,{}):
+            doc=BeautifulSoup(opening.overview(build,points,links),'html.parser')
+            self.assertEqual(len(doc.select('.opening-link')),2 if links else 0)
+            for point in points:
+                self.assertEqual(doc.text.count(point['text']),1)
+
     def test_six_reviewed_changes_reach_the_exact_card_and_evidence(self):
         rows = self.doc.select('li[data-update-story]')
         self.assertEqual(len(rows),6)

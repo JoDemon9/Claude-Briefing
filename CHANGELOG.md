@@ -12,12 +12,13 @@
 - New V3 editions keep the reviewed summary with its references under
   daily.summary_60s and daily.summary_story_ids. Skip duplicate scan text
   and empty axis notices. Count the summary once in reading estimates.
-  Existing published inputs and legacy editions stay intact.
+  An archived summary that matches its linked headline appears just once
+  in the overview. Existing published inputs and legacy editions stay intact.
 - The 30-second view opens the linked overview. Jumps reveal the target
   story or sources and move focus. Printing restores the original mode.
   Check the first useful link in the existing preview. The new maintenance
   tests cover 320px and 390px mobile, dark mode, keyboard navigation,
-  print, no-JavaScript desktop and original timestamps. Seven opening tests,
+  print, no-JavaScript desktop and original timestamps. Eight opening tests,
   20 V3 tests and 22 synthesis tests passed locally. No new scheduled
   requests, editorial fields or research budgets.
 

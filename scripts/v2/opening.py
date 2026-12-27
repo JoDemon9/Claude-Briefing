@@ -51,12 +51,16 @@ def overview(b, points, targets):
     rows = []
     for point in points:
         links = []
+        linked_text = False
         for sid in dict.fromkeys(point['story_ids']):
             if sid in targets:
                 article, url = targets[sid]
+                linked_text |= article['headline'] == point['text']
                 links.append('<a class="opening-link" href="' + b.esc(url) + '">' +
                              '<span>' + b.esc(desk(article)) + '</span> ' + b.esc(article['headline']) + '</a>')
-        rows.append('<li class="summary-point"><p>' + b.esc(point['text']) + '</p>' +
+        # Some archived points are the headline itself. Keep it as a single link.
+        prose = '' if linked_text else '<p>' + b.esc(point['text']) + '</p>'
+        rows.append('<li class="summary-point">' + prose +
                     '<div class="summary-story-links">' + ''.join(links) + '</div></li>')
     return ('<details class="day-summary opening-summary" id="summary"><summary>Με μια ματιά</summary>'
             '<ol>' + ''.join(rows) + '</ol></details>')
