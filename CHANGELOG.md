@@ -2,6 +2,16 @@
 
 ## 2026-12-28
 
+- Today's paper separates the reviewed edition time from the last successful
+  Wire collection. It flags a missing edition after a 30-minute grace period
+  and keeps dated copies independent. Reader controls support keyboard access,
+  reduced motion and zoom. Script-only actions stay hidden without JavaScript.
+  The build now stages shared reader assets with the pages they support.
+- Validation uses read-only source access. Only the publisher on a verified
+  main push can write the release. Pull requests retain a compact check report
+  without raw logs or a copy of the site. Added browser and workflow regressions
+  for interrupted refreshes, unavailable media, freshness and retry boundaries.
+
 - The sources panel now groups read evidence by its recorded reporting
   origin, shows shared wire credit and links to the reviewed outlook where
   available. Different publishers may rely on the same account.

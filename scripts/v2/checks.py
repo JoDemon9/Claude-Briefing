@@ -98,13 +98,23 @@ def run(root=ROOT,base=None,prebuilt=False,profile=None,execute=None):
                     env['ORACLE_TEST_FULL_ARCHIVE']='1'
                 with log.open('w', encoding='utf-8') as stream:
                     subprocess.run(command,cwd=root,stdout=stream,stderr=subprocess.STDOUT,check=True,env=env)
+                if name == 'unit':
+                    # Preserve useful public counts without uploading the test output.
+                    summary = log.read_text(encoding='utf-8', errors='replace')
+                    counts = re.search(r'^Ran (\d+) tests? in [\d.]+s$', summary, re.M)
+                    if counts:
+                        skipped = re.search(r'^OK \(skipped=(\d+)\)$', summary, re.M)
+                        record.update(tests=int(counts[1]), skipped=int(skipped[1]) if skipped else 0)
+                        print(f"Tests run {record['tests']}, skipped {record['skipped']}", flush=True)
             elif fn:
                 with log.open('w', encoding='utf-8') as stream,redirect_stdout(stream):
                     value=fn()
                     if value is not None:print(json.dumps(value,ensure_ascii=False))
             record.update(status='passed',seconds=round(time.perf_counter()-start,3),log=str(log.relative_to(root)))
         except Exception as error:
-            record.update(status='failed',error_type=type(error).__name__,detail=str(error)[:400],log=str(log.relative_to(root)),seconds=round(time.perf_counter()-start,3))
+            record.update(status='failed',error_type=type(error).__name__,log=str(log.relative_to(root)),seconds=round(time.perf_counter()-start,3))
+            if not os.environ.get('GITHUB_ACTIONS'):
+                record['detail']=str(error)[:400]
             result.update(status='failed',failed_step=name);atomic.write_json(output,result);raise
         finally:
             print(f"{name} {record['status']} in {time.perf_counter()-start:.1f}s", file=sys.stderr, flush=True)

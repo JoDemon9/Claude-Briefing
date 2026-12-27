@@ -1,5 +1,18 @@
 # Maintenance operations
 
+Edit shared reading controls, accessibility and publication clocks in
+`templates/v2`. The maintained build writes their versioned assets into
+the candidate alongside the HTML. Leave the served copies under
+`docs/assets` for the verified publisher. This keeps the previous Pages
+release usable between a maintenance merge and publication.
+
+Validation checks out the source read-only without storing credentials.
+Only a main push in the source repository stages the public candidate and
+grants the separate publisher contents and Pages write access. PRs and
+manual checks retain the check report. Detailed logs remain in the runner
+workspace. The same-run publisher retry must still match the checked
+commit, receipt and current inputs.
+
 Read only the relevant section. Active editorial rules are in [the spec](../BRIEFING_SPEC.md), execution in [the task contract](../CHATGPT_TASK_INSTRUCTIONS.md). Historical incident reports under `history/` are not current deployment assertions.
 
 ## Cloud preparation and submission
