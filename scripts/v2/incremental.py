@@ -27,6 +27,7 @@ def inputs(root, scripts):
         if any(not re.fullmatch(r'articles/[a-z0-9-]+/[a-z0-9-]+\.json',relative) for relative in edition['articles']):
             raise ValueError('Unsafe article path')
         editions[edition['id']] = {'date':edition['date'], 'type':edition['type'],
+            'history':edition.get('editorial_profile') == 'oracle-v3',
             'published':edition['status']=='published' and bool(edition.get('published_at')),
             'fingerprint':fingerprint([edition,
             [(root/'content'/relative).read_text(encoding='utf-8') for relative in edition['articles']]])}
@@ -50,6 +51,12 @@ def affected(root, scripts, enabled):
         def latest_day(records):
             return max((e['date'] for e in records.values() if e['published']), default=None)
         old, new = latest_day(prior), latest_day(current['editions'])
+        # A corrected or removed edition can change all later story histories.
+        # A normal append still rebuilds only the affected day.
+        if old and changed_dates and min(changed_dates) < old:
+            earliest = min(changed_dates)
+            changed_dates.update(e['date'] for e in current['editions'].values()
+                                 if e['date'] >= earliest and e['history'])
         if old != new:
             for date in (old, new):
                 if date and not any(e['date']==date and e['published'] and e['type']=='evening'

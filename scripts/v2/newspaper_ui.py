@@ -92,6 +92,9 @@ def decorate(b, text, edition, day=None):
         else:nav.append(anchor)
     if edition.get('editorial_profile')=='oracle-v3':
         doc.html['data-opening']='lead'
+        doc.head.append(doc.new_tag('link', rel='stylesheet', href='../assets/reader-context.css'))
+        if doc.select_one('[data-follow-panel]'):
+            doc.head.append(doc.new_tag('script', src='../assets/follows.js', attrs={'defer':''}))
         if nav:
             if doc.select_one('#latest-changes') and not nav.select_one('a[href="#latest-changes"]'):
                 history=nav.select_one('a[href="#changes"]')
@@ -188,14 +191,20 @@ def decorate(b, text, edition, day=None):
     for card in doc.select('[data-story-id]'):
         history=card.select_one('.story-history')
         sources=card.select_one('.lead-copy > .sources-disclosure,.story-content > .sources-disclosure')
-        if history and sources and history!=sources:
+        archive = getattr(b, 'archive', None) if doc.html.get('data-opening') else None
+        details = archive.render(b, card['data-story-id'], edition) if archive else ''
+        if sources and history != sources and (history or details):
             sources['class']=list(dict.fromkeys(sources.get('class',[])+['article-meta']))
             sources.summary.clear();sources.summary.append(BeautifulSoup(b.icon('book'),'html.parser'));sources.summary.append('Πηγές και εκδόσεις')
             body=sources.select_one('.disclosure-body')
-            heading=doc.new_tag('h4');heading.string='Προηγούμενες αναφορές'
-            body.append(heading)
-            for anchor in list(history.select('a')):body.append(anchor.extract())
-            history.decompose()
+            if details:
+                body.append(BeautifulSoup(details,'html.parser'))
+            else:
+                heading=doc.new_tag('h4');heading.string='Προηγούμενες αναφορές'
+                body.append(heading)
+                for anchor in list(history.select('a')):body.append(anchor.extract())
+            if history:
+                history.decompose()
     # DEC-006: concise controls share one row; their native panels span below it.
     for card in doc.select('.hero,.newscard'):
         parent=card.select_one('.lead-copy') or card.select_one('.story-content')
