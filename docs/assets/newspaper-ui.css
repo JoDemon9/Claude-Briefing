@@ -226,12 +226,14 @@ figure.photo figcaption{padding:10px 14px 4px;font:12px/1.5 Arial,sans-serif}.ph
 .scenario-buttons button{min-height:44px;max-width:100%;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;font:600 13px Arial,sans-serif}
 .scenario-panel{padding:8px 0}.scenario-panel h4{font:600 17px Georgia,serif;margin:0 0 8px}
 [data-intelligence] [data-reading-mode=executive]{scroll-margin-top:var(--sticky-height)}
+@media screen{
 html[data-reading-mode=executive] [data-intelligence-story],html[data-reading-mode=executive] .hero-side,
 html[data-reading-mode=executive] .edition-changes,html[data-reading-mode=executive] .day-changes,
 html[data-reading-mode=executive] .market-details,html[data-reading-mode=executive] .sports,
 html[data-reading-mode=executive] .panel-items,html[data-reading-mode=executive] .article-actions{display:none}
 html[data-reading-mode=executive] .hero-grid{display:block}
 html[data-reading-mode=executive] main>.section:not(.compact-markets),html[data-reading-mode=executive] .quote-groups,html[data-reading-mode=executive] .market-evidence,html[data-reading-mode=executive] .market-movers{display:none}
+}
 @media(max-width:699px){.intelligence-controls{gap:2px 6px}.intelligence-controls button{padding:5px 7px}.intelligence-controls [data-filter-status]{width:100%}.lead-copy>.driver-tags{order:2}.lead-copy>.intelligence-status{order:1}.intelligence-controls select{max-width:170px}}
 @media print{.intelligence-controls,.scenario-buttons{display:none!important}[data-intelligence-story][hidden],html[data-reading-mode=executive] [data-intelligence-story],.scenario-panel[hidden]{display:block!important}.scenario-panel{break-inside:avoid}.card-analysis>.article-layer,.card-analysis>.card-context{display:block!important}}
 /* DEC-027: a readable sports desk with real archive photographs and structured facts. */
@@ -313,4 +315,80 @@ main.wrap{min-width:0}
  .personal-dossier{padding:16px;margin:14px 0 20px}
  .hero .abstract p,.newscard .abstract p,.card-context p,.newscard .card-context p{font-size:16.5px;line-height:1.68}
  .dossier-deadlines .opportunities-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* The lead, opening notes and linked overview share the paper's type and rules. */
+.front-lead{margin:14px 0 24px}
+.front-lead .hero{border:0;border-top:3px solid var(--forest);border-radius:0;background:transparent}
+.front-lead .hero .story-content{padding:18px 0 0}
+.front-lead .hero .lead-overview{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px}
+.front-lead .lead-copy{display:flex;flex-direction:column}
+.front-lead .lead-copy>.eyebrow{order:0;gap:12px;margin:0;font:700 11px/1.45 Arial,sans-serif;letter-spacing:.1em;color:var(--forest)}
+.front-lead .eyebrow time{border-left:1px solid var(--amber);padding-left:12px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.front-lead .lead-jump{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 -12px auto;font:600 13px/1.35 Arial,sans-serif;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px}
+.front-lead .hero .story-content h2{order:1;font:700 clamp(29px,3vw,42px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:10px 0 12px;text-wrap:pretty}
+.lead-reader{color:var(--ink);text-decoration:none}
+.lead-reader:hover,.lead-reader:focus-visible,.opening-link:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.lead-reader::after{content:" ↗";font:500 .68em Arial,sans-serif;color:var(--forest)}
+.front-lead .lead-copy>.lead-impact{order:2;font:17px/1.55 Arial,sans-serif;color:var(--ink);margin:0 0 14px;padding-left:13px;border-left:3px solid var(--amber)}
+.lead-impact strong{color:var(--forest);font-size:.87em;margin-right:.32em}
+.front-lead .hero .lead-overview figure.photo{order:3;border-radius:2px;max-width:none}
+.front-lead .hero .lead-overview figure.photo img{height:auto;max-height:460px;object-fit:contain}
+.front-lead .lead-copy>.article-delta-callout,.front-lead .lead-copy>.story-follow-up{order:4}
+.front-lead .lead-copy>.story-findings{order:5}
+.front-lead .lead-copy>.driver-tags{order:6;margin:0}
+.front-lead .lead-copy>.article-actions{order:8}
+.front-lead .lead-copy>.muted{order:7;font:13px/1.5 Arial,sans-serif;margin:0 0 10px}
+.front-lead .lead-copy>.story-origin{display:none}
+.front-lead .lead-copy>.intelligence-status{order:6;margin:0;font-size:12px}
+.opening-updates{margin:18px 0 12px}
+.opening-updates h2{font:700 clamp(22px,2.1vw,30px)/1.2 Georgia,serif;margin:18px 0 0;padding:0 0 10px;border-bottom:2px solid var(--ink)}
+.opening-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.opening-list>li{padding:0 20px;margin:16px 0;overflow-wrap:anywhere;min-width:0}
+.opening-list>li:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.opening-list>li:nth-child(3n+1){padding-left:0}
+.opening-list>li:nth-child(3n){padding-right:0}
+.opening-list>li:only-child{grid-column:1/-1;max-width:76ch}
+.opening-desk{display:block;color:var(--forest);margin-bottom:5px;font:700 12px/1.4 Arial,sans-serif}
+.opening-link{display:block;color:var(--ink);text-decoration:none;font:700 20px/1.3 Georgia,serif;text-wrap:pretty}
+.opening-list p,.opening-summary .summary-point p{font:16px/1.58 Arial,sans-serif;margin:8px 0}
+.opening-evidence,.opening-before>summary,.opening-more>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 14px/1.5 Arial,sans-serif;color:var(--forest)}
+.opening-evidence svg{width:15px;height:15px}
+.opening-before,.opening-more{border:0;border-top:1px solid var(--line);margin:0;padding:0}
+.opening-before .opening-link{font:600 16px/1.45 Georgia,serif}
+.opening-before>summary::before,.opening-more>summary::before{content:"+";font:20px/1 Arial,sans-serif}
+.opening-before[open]>summary::before,.opening-more[open]>summary::before{content:"−"}
+.opening-more>summary{display:flex;justify-content:center;cursor:pointer}
+.opening-summary{background:transparent;padding:0;border:0;border-block:1px solid var(--line);border-radius:0}
+.opening-summary ol{list-style:none;padding:0;margin:0 0 12px}
+.opening-summary .summary-point{max-width:75ch;padding:2px 0 12px}
+.opening-summary .summary-story-links{gap:0}
+.opening-summary .summary-story-links .opening-link{display:grid;grid-template-columns:6em 1fr;min-height:44px;padding:8px 0;border-top:1px solid var(--line);color:var(--ink);font:600 16px/1.4 Georgia,serif}
+.opening-summary .opening-link span{font:700 12px/1.5 Arial,sans-serif;color:var(--forest)}
+html[data-opening] :is(article,.disclosure-body):focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+html[data-opening] [id]{scroll-margin-top:8px}
+@media(max-width:699px){
+ .front-lead{margin:8px 0 20px}
+ .front-lead .hero .story-content{padding-top:12px}
+ .front-lead .hero .lead-overview{gap:10px}
+ .front-lead .lead-copy{display:contents}
+ .front-lead .hero .story-content h2{margin:0;font-size:clamp(24px,6.9vw,33px);line-height:1.16}
+ .front-lead .lead-copy>.lead-impact{margin:0;font-size:16px;line-height:1.45}
+ .front-lead .hero .lead-overview figure.photo img{height:auto;aspect-ratio:auto}
+ .front-lead .lead-copy>.article-delta-callout{margin:0}
+ .opening-list{display:block}
+ .opening-list>li:nth-child(n){margin:0;padding:14px 0 4px;border:0;border-bottom:1px solid var(--line)}
+ .opening-list .opening-link{min-height:44px;display:flex;align-items:center}
+ .opening-summary .summary-story-links .opening-link{grid-template-columns:1fr;gap:4px;padding-block:12px}
+}
+@media screen{
+ html[data-opening][data-reading-mode=executive] main:has(.opening-summary)>:not(.publication-bar,.opening-summary){display:none}
+ html[data-opening][data-reading-mode=executive] .opening-summary{max-width:74ch;margin:12px auto}
+ html[data-opening][data-reading-mode=executive] .opening-summary>summary{font-size:24px}
+ html[data-opening][data-filter-active]:not([data-reading-mode=executive]) :is(.opening-updates,.opening-summary){display:none}
+}
+@media print{
+ .opening-before>summary,.opening-more>summary,.opening-evidence{display:none}
+ .opening-list>li{break-inside:avoid}
+ .lead-reader::after{content:none}
 }
