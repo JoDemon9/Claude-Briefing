@@ -1,1 +1,95 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Αναζήτηση · The Oracle Sovereign</title><link rel="stylesheet" href="assets/article.css"><link rel="stylesheet" href="assets/accessibility.css"><script defer src="assets/reading.js"></script><script defer src="assets/search.js"></script></head><body><main class="search-shell"><a href="index.html">← Αρχείο εκδόσεων</a><button data-theme-toggle aria-label="Εναλλαγή θέματος">◐</button><h1>Αναζήτηση άρθρων</h1><label for="query">Τίτλοι, περιλήψεις και πλήρεις αναλύσεις</label><input id="query" type="search" autocomplete="off"><label class="read-link"><input id="saved-only" type="checkbox"> Μόνο αποθηκευμένα άρθρα σε αυτόν τον browser</label><button id="retry" hidden>Επανάληψη φόρτωσης</button><p id="search-status" role="status">Φόρτωση ευρετηρίου…</p><div id="results"></div></main></body></html>
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Αναζήτηση · The Oracle Sovereign</title>
+  <link rel="stylesheet" href="assets/article.css">
+  <link rel="stylesheet" href="assets/accessibility.css">
+  <link rel="stylesheet" href="assets/search.css">
+  <script defer src="assets/reading.js"></script>
+  <script defer src="assets/search.js"></script>
+</head>
+<body>
+  <header class="search-masthead">
+    <a class="brand" href="today.html" lang="en">THE ORACLE <span>SOVEREIGN.</span></a>
+    <a class="archive-link" href="index.html">Αρχείο</a>
+    <button type="button" data-theme-toggle aria-label="Εναλλαγή θέματος">◐</button>
+  </header>
+  <main class="search-shell">
+    <h1>Αναζήτηση άρθρων</h1>
+    <p id="coverage"></p>
+    <noscript>Η αναζήτηση χρειάζεται JavaScript. <a href="daily/index.html">Διάβασε τις εφημερίδες ανά ημέρα.</a></noscript>
+    <form role="search" id="search-form" hidden>
+      <div class="query-row">
+        <label for="query" class="visually-hidden">Αναζήτηση σε τίτλους, περιλήψεις και κείμενα</label>
+        <input id="query" type="search" placeholder="Λέξεις ή «ακριβής φράση»" autocomplete="off" enterkeyhint="search" maxlength="250">
+        <button type="submit" aria-label="Μετάβαση στα αποτελέσματα">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+        </button>
+      </div>
+      <div class="search-choices">
+        <label><input id="saved-only" type="checkbox">Αποθηκευμένα <span id="saved-count"></span></label>
+        <button type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">Φίλτρα</button>
+      </div>
+      <div id="filters" hidden>
+        <label>Ενότητα
+          <select id="desk">
+            <option value="">Όλες οι ενότητες</option>
+            <option value="world">Διεθνή</option>
+            <option value="cyprus">Κύπρος</option>
+            <option value="sports">Αθλητικά</option>
+            <option value="lead">Πρώτο θέμα</option>
+          </select>
+        </label>
+        <label>Από<input id="from" type="date"></label>
+        <label>Έως<input id="to" type="date"></label>
+        <label class="changes"><input id="changes-only" type="checkbox">Μόνο νέα θέματα και μεταβολές</label>
+      </div>
+      <div id="active-filters" hidden>
+        <span id="filter-description"></span>
+        <button id="clear-tag" type="button" hidden></button>
+        <button id="reset" type="button">Καθαρισμός</button>
+      </div>
+      <div class="presentation" hidden>
+        <label>Προβολή
+          <select id="view">
+            <option value="stories">Ανά θέμα</option>
+            <option value="editions">Ανά έκδοση</option>
+          </select>
+        </label>
+        <label>Σειρά
+          <select id="sort">
+            <option value="relevance">Συνάφεια</option>
+            <option value="newest">Νεότερα πρώτα</option>
+            <option value="oldest">Παλαιότερα πρώτα</option>
+          </select>
+        </label>
+      </div>
+    </form>
+    <p id="storage-note" role="status"></p>
+    <p id="search-status" role="status" aria-atomic="true"></p>
+    <button id="retry" hidden>Επανάληψη φόρτωσης</button>
+    <div id="explore" hidden>
+      <h2>Πρόσφατα ανά ενότητα</h2>
+      <div class="topics">
+        <button data-desk="world">Διεθνή</button>
+        <button data-desk="cyprus">Κύπρος</button>
+        <button data-desk="sports">Αθλητικά</button>
+      </div>
+      <p>Για μια συγκεκριμένη φράση βάλε τις λέξεις σε εισαγωγικά. Με το πλήκτρο / επιστρέφεις στην αναζήτηση.</p>
+    </div>
+    <div id="results" aria-busy="false"></div>
+    <nav id="pagination" aria-label="Σελίδες αποτελεσμάτων" hidden>
+      <button id="prev" aria-label="Προηγούμενη σελίδα">← Πίσω</button>
+      <span id="page-count"></span>
+      <button id="next" aria-label="Επόμενη σελίδα">Επόμενη →</button>
+    </nav>
+    <footer>
+      <a href="daily/index.html">Αρχείο ανά ημέρα</a>
+      <a href="today.html">Η σημερινή εφημερίδα</a>
+      <p>Οι αποθηκεύσεις αφορούν τη συγκεκριμένη έκδοση του άρθρου και μένουν σε αυτό το πρόγραμμα περιήγησης.</p>
+    </footer>
+  </main>
+</body>
+</html>
