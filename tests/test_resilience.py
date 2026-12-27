@@ -152,11 +152,11 @@ class Resilience(unittest.TestCase):
         self.assertEqual(edition['panels'],self.pack['data']['panels'])
         self.assertNotIn(reason,json.dumps(edition))
 
-    @patch.dict(os.environ, GEMINI_API_KEY='')
+    @patch.object(os, 'environ', dict(os.environ, GEMINI_API_KEY=''))
     def test_no_key(self):
         self.check_fallback('missing_key')
 
-    @patch.dict(os.environ, GEMINI_API_KEY='fixture', GEMINI_MODEL='')
+    @patch.object(os, 'environ', dict(os.environ, GEMINI_API_KEY='fixture', GEMINI_MODEL=''))
     def test_throttled(self):
         with patch.object(r.http.client,'HTTPSConnection') as conn:
             conn.return_value.getresponse.return_value.__enter__.return_value.status = 429

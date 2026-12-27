@@ -11,6 +11,8 @@ import unittest
 from unittest import mock
 import urllib.error
 
+from build_fixture import build_fixture
+
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -85,11 +87,8 @@ class EfficiencyTests(unittest.TestCase):
 
     def test_draft_scaffold_copies_stable_data_without_fabricating_reviews(self):
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory)/'public';private=Path(directory)/'private'
-            for name in ('content','templates'):shutil.copytree(ROOT/name,root/name)
-            # This fixture models a new slot even after the real dated edition exists.
-            (root/'content/editions/2026-10-16-morning.json').unlink(missing_ok=True)
-            shutil.rmtree(root/'content/articles/2026-10-16-morning',ignore_errors=True)
+            root=build_fixture(Path(directory)/'public', '2026-10-15')
+            private=Path(directory)/'private'
             packet,path=research.prepare(root,'2026-10-16','morning','2026-10-16T07:30:00+03:00',private)
             eid=packet['edition_id'];article_path=f'articles/{eid}/lead.json'
             local=root/'content'/article_path;local.parent.mkdir(parents=True)
@@ -174,11 +173,10 @@ class EfficiencyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'matching draft'):collector.apply_quotes(root,edition['id'],report,['^GSPC'],'2026-10-15T20:40:00+03:00')
 
     def test_photo_reuse_requires_explicit_editorial_review_and_keeps_rights(self):
-        candidates=photos.find(ROOT,'tsmc-q3-2026-results-preview');self.assertTrue(candidates)
-        candidate=candidates[0]
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory)
-            for name in ('content','docs'):shutil.copytree(ROOT/name,root/name)
+            root=build_fixture(directory, '2026-10-15')
+            candidates=photos.find(root,'tsmc-q3-2026-results-preview');self.assertTrue(candidates)
+            candidate=candidates[0]
             eid='2026-10-16-midday';article_id='reused-photo'
             old=json.loads((ROOT/'content/editions/2026-10-15-midday.json').read_text())
             edition={**old,'id':eid,'date':'2026-10-16','status':'draft','articles':[f'articles/{eid}/{article_id}.json']}
@@ -231,6 +229,32 @@ class EfficiencyTests(unittest.TestCase):
     def test_code_changes_cannot_downgrade_to_content_checks(self):
         with mock.patch.object(checks,'classify',return_value={'profile':'full','changed_files':['templates/v2/x.css'],'edition_ids':[]}):
             with self.assertRaisesRegex(ValueError,'cannot use'):checks.run(ROOT,profile='content',execute=mock.Mock())
+
+    def test_archive_parity_is_automatic_for_full_audits(self):
+        for profile in ('maintenance','full'):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as directory:
+                root=Path(directory)
+                (root/'docs/data').mkdir(parents=True)
+                (root/'docs/index.html').write_text('edition')
+                (root/'docs/data/editions.json').write_text('[{"id":"test","status":"published","url":"index.html"}]')
+                # Exercise the real check orchestration without starting nested tests.
+                original_module=checks.module
+                builder=mock.Mock()
+                builder.build.return_value=None
+                def load_module(name):
+                    return builder if name=='build' else original_module(name)
+                with mock.patch.object(checks,'selected_editions',return_value=[]), \
+                     mock.patch.object(checks,'prepare_candidate_images'), \
+                     mock.patch.object(checks,'module',side_effect=load_module), \
+                     mock.patch.object(checks.os,'environ',{'ORACLE_TEST_FULL_ARCHIVE':'0'}), \
+                     mock.patch.object(checks.subprocess,'check_output',return_value='local'), \
+                     mock.patch.object(checks.subprocess,'run') as run:
+                    checks.run(root,profile=profile)
+                commands=run.call_args_list
+                self.assertEqual(len(commands),5 if profile=='full' else 2)
+                self.assertIn('discover',commands[0].args[0])
+                self.assertEqual(commands[0].kwargs['env']['ORACLE_TEST_FULL_ARCHIVE'], '1' if profile=='full' else '0')
+                self.assertTrue(all(call.kwargs['env']['ORACLE_TEST_FULL_ARCHIVE']=='0' for call in commands[1:]))
 
     def test_source_only_ci_builds_before_file_validation_and_still_rejects_missing_readers(self):
         fixture_spec=importlib.util.spec_from_file_location('source_only_fixture',ROOT/'tests/test_structured_content.py')

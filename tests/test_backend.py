@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -8,6 +9,8 @@ import subprocess
 import unittest
 from unittest import mock
 from urllib.parse import urlsplit
+
+from build_fixture import build_fixture
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -28,10 +31,6 @@ class BackendTests(unittest.TestCase):
     def article(self, sid='story-one', headline='A sufficiently specific headline',url='https://example.org/report'):
         return {'id':sid,'story_id':sid,'headline':headline,'url':sid+'.html',
                 'sources':[{'url':url,'used_for_claims':True,'access':'read'}]}
-
-    def root_copy(self,root):
-        for name in ('content','templates','docs','scripts'):
-            shutil.copytree(ROOT/name,root/name)
 
     def test_contract_is_exact_and_historical_acceptance_requires_unchanged_sources(self):
         edition=self.edition()
@@ -239,7 +238,7 @@ class BackendTests(unittest.TestCase):
 
     def test_changed_inputs_during_render_keep_previous_output(self):
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);self.root_copy(root)
+            root=build_fixture(directory, '2026-10-17')
             original=(root/'docs/index.html').read_bytes();render=build._render
             def changed(*args,**kwargs):
                 render(*args,**kwargs)
@@ -252,7 +251,7 @@ class BackendTests(unittest.TestCase):
     def test_build_stages_outside_synced_checkout_on_same_filesystem(self):
         with tempfile.TemporaryDirectory() as directory:
             workspace=Path(directory)/'synced-workspace'
-            root=workspace/'checkout';root.mkdir(parents=True);self.root_copy(root)
+            root=build_fixture(workspace/'checkout', '2026-10-17')
             render=build._render
             def isolated(candidate,*args,**kwargs):
                 self.assertFalse(candidate.is_relative_to(workspace),
@@ -267,7 +266,7 @@ class BackendTests(unittest.TestCase):
 
     def test_failed_build_promotion_restores_previous_docs(self):
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory)/'checkout';root.mkdir();self.root_copy(root)
+            root=build_fixture(Path(directory)/'checkout', '2026-10-17')
             original=(root/'docs/index.html').read_bytes();replace=build.os.replace
             def promote(source,target):
                 if Path(source).name=='docs' and Path(source).parent.name=='candidate':
@@ -308,7 +307,14 @@ class BackendTests(unittest.TestCase):
 
     def test_incremental_matches_full_build_and_repairs_modified_outputs(self):
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);self.root_copy(root)
+            root=Path(directory)
+            if os.environ.get('ORACLE_TEST_FULL_ARCHIVE') == '1':
+                for name in ('content','templates','docs','scripts'):
+                    shutil.copytree(ROOT/name,root/name)
+            else:
+                # Edit the middle day. Preserve both older and newer readers,
+                # including a day with a producer contract and no external baseline.
+                build_fixture(root, '2026-10-13', '2026-10-15', '2026-10-16')
             build.build(root)
             with mock.patch.object(build,'card',wraps=build.card) as render:
                 result=build.build(root,incremental=True)
@@ -318,6 +324,7 @@ class BackendTests(unittest.TestCase):
             article=json.loads(path.read_text());article['evidence_note']+=' Verified editorial note.';path.write_text(json.dumps(article,ensure_ascii=False))
             result=build.build(root,incremental=True)
             expected={json.loads(p.read_text())['id'] for p in (root/'content/editions').glob('2026-10-15-*.json')}
+            self.assertEqual(len(expected), 3)
             self.assertEqual(set(result['rendered_editions']),expected)
             incremental=load('incremental');expected=incremental.hashes(root/'docs')
             build.build(root)

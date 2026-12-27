@@ -37,7 +37,7 @@ class PagesDeliveryTests(unittest.TestCase):
                 Mock(side_effect=ValueError('Rebuild the receipt; local files changed')), request)
         request.assert_not_called()
 
-    @patch.dict('os.environ', {'ORACLE_PAGES_BUILD_TOKEN':'fixture'})
+    @patch('os.environ', {'ORACLE_PAGES_BUILD_TOKEN':'fixture'})
     def test_exact_active_deployment_is_not_duplicated(self):
         response = io.BytesIO(json.dumps({'commit':'same','status':'building'}).encode())
         opener = Mock(return_value=response)

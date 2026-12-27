@@ -89,10 +89,15 @@ def run(root=ROOT,base=None,prebuilt=False,profile=None,execute=None):
     def step(name,command=None,fn=None):
         start=time.perf_counter();record={'name':name,'status':'running'};result['steps'].append(record);atomic.write_json(output,result)
         log=folder/(name+'.log')
+        print(f'Running {name}', file=sys.stderr, flush=True)
         try:
             if execute:execute(name,command,fn)
             elif command:
-                with log.open('w', encoding='utf-8') as stream:subprocess.run(command,cwd=root,stdout=stream,stderr=subprocess.STDOUT,check=True,env=dict(os.environ, PYTHONUTF8='1'))
+                env=dict(os.environ, PYTHONUTF8='1')
+                if name=='unit' and selection['profile']=='full':
+                    env['ORACLE_TEST_FULL_ARCHIVE']='1'
+                with log.open('w', encoding='utf-8') as stream:
+                    subprocess.run(command,cwd=root,stdout=stream,stderr=subprocess.STDOUT,check=True,env=env)
             elif fn:
                 with log.open('w', encoding='utf-8') as stream,redirect_stdout(stream):
                     value=fn()
@@ -101,6 +106,8 @@ def run(root=ROOT,base=None,prebuilt=False,profile=None,execute=None):
         except Exception as error:
             record.update(status='failed',error_type=type(error).__name__,detail=str(error)[:400],log=str(log.relative_to(root)),seconds=round(time.perf_counter()-start,3))
             result.update(status='failed',failed_step=name);atomic.write_json(output,result);raise
+        finally:
+            print(f"{name} {record['status']} in {time.perf_counter()-start:.1f}s", file=sys.stderr, flush=True)
         atomic.write_json(output,result)
     def content():
         inventory=module('selection');rows=[]
@@ -124,7 +131,10 @@ def run(root=ROOT,base=None,prebuilt=False,profile=None,execute=None):
         result.update(status='failed',failed_step='content');atomic.write_json(output,result)
         raise ValueError('Candidate release receipt is stale')
     if PROFILES[selection['profile']]>=PROFILES['maintenance']:
-        step('unit',command=[sys.executable,'-X','utf8','-m','unittest','discover','-s','tests','-q'])
+        unit=[sys.executable,'-X','utf8','-m','unittest','discover','-s','tests','-q']
+        if sys.version_info >= (3,12):
+            unit.extend(['--durations','10'])
+        step('unit',command=unit)
     command=[sys.executable,'-X','utf8','tests/edition_browser_checks.py','--root',str(root),'--screenshots',str(folder/'current-preview')]
     for eid in selection['edition_ids']:command.extend(['--edition',eid])
     step('preview',command=command)

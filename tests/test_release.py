@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest import mock
-import shutil
+from build_fixture import build_fixture
 import urllib.error
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,9 +61,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_failed_render_keeps_existing_website(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for name in ['content', 'templates', 'docs']:
-                shutil.copytree(ROOT/name, root/name)
+            root = build_fixture(directory, '2026-10-17')
             marker = root/'docs/index.html'
             original = marker.read_bytes()
             with mock.patch.object(builder, 'write', side_effect=OSError('disk failure')):
@@ -73,9 +71,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_failed_promotion_restores_existing_website(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for name in ['content', 'templates', 'docs']:
-                shutil.copytree(ROOT/name, root/name)
+            root = build_fixture(directory, '2026-10-17')
             original = (root/'docs/index.html').read_bytes()
             real_replace = builder.os.replace
             def replace(source, target):
