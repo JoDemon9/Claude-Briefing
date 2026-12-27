@@ -33,10 +33,47 @@ const controls=document.querySelector('[data-intelligence-controls]');
 if(controls){
  controls.hidden=false;const stories=[...document.querySelectorAll('[data-intelligence-story]')],delta=controls.querySelector('[data-delta-only]'),baseline=controls.querySelector('[data-delta-baseline]'),status=controls.querySelector('[data-filter-status]');let selectedTag='';
  const filter=()=>{const cutoff=Date.parse(baseline.value);let shown=0,unclassified=0;stories.forEach(story=>{let times=[];try{times=JSON.parse(story.dataset.changeTimes)}catch{}const changed=times.some(at=>Date.parse(at)>cutoff);if(delta.checked&&!changed&&story.dataset.changeStatus==='UNKNOWN')unclassified++;const visible=(!selectedTag||story.dataset.driverTags.split(' ').includes(selectedTag))&&(!delta.checked||changed);story.hidden=!visible;if(visible)shown++});document.querySelectorAll('[data-driver-tag]').forEach(a=>a.setAttribute('aria-pressed',String(a.dataset.driverTag===selectedTag)));
+ doc.toggleAttribute('data-filter-active',delta.checked||!!selectedTag);
  const result=shown ? (shown===1?'1 θέμα':shown+' θέματα')
     : selectedTag?'Κανένα θέμα με αυτά τα φίλτρα.':delta.checked?'Καμία μεταβολή μετά την επιλεγμένη έκδοση.':'Δεν υπάρχουν θέματα.';
  status.textContent=result+(unclassified?' · '+unclassified+' χωρίς ταξινόμηση μεταβολής':'');const archive=controls.querySelector('[data-tag-archive]');archive.hidden=!selectedTag;if(selectedTag){archive.href='https://jodemon9.github.io/Claude-Briefing/search.html?tag='+encodeURIComponent(selectedTag);archive.textContent='#'+selectedTag+' στο αρχείο ↗'}};
- const mode=value=>{doc.dataset.readingMode=value;controls.querySelectorAll('button[data-reading-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingMode===value)));stories.forEach(story=>{story.querySelectorAll('.story-findings').forEach(d=>d.open=value!=='executive');story.querySelectorAll('.card-analysis,.story-more').forEach(d=>d.open=value==='full')})};
+ const overview=document.querySelector('.opening-summary');
+ const mode=value=>{
+   doc.dataset.readingMode=value;
+   controls.querySelectorAll('button[data-reading-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingMode===value)));
+   if(overview)overview.open=value==='executive';
+   stories.forEach(story=>{
+     story.querySelectorAll('.story-findings').forEach(d=>d.open=value!=='executive');
+     story.querySelectorAll('.card-analysis,.story-more').forEach(d=>d.open=value==='full');
+   });
+ };
+ if(overview){
+   const reveal=hash=>{
+     const target=document.getElementById(hash.slice(1));
+     if(!target)return;
+     if(doc.dataset.readingMode==='executive'&&target!==overview)mode('standard');
+     if(target.closest('article[hidden]')||target.matches('.opening-summary,.opening-updates')){
+       selectedTag='';delta.checked=false;filter();
+     }
+     for(let node=target;node;node=node.parentElement){
+       if(node.tagName==='DETAILS')node.open=true;
+     }
+     target.tabIndex=-1;
+     target.focus({preventScroll:true});
+     target.scrollIntoView({block:'start'});
+   };
+   document.addEventListener('click',event=>{
+     const link=event.target.closest('a[href^="#"]');
+     if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+     requestAnimationFrame(()=>reveal(link.hash));
+   });
+   if(location.hash)reveal(location.hash);
+   window.addEventListener('hashchange',()=>reveal(location.hash));
+   // Opening all disclosures for print must not count as a reader action.
+   controls.querySelector('.intelligence-filters > summary').addEventListener('click',()=>{
+     if(doc.dataset.readingMode==='executive')mode('standard');
+   });
+ }
  controls.querySelectorAll('button[data-reading-mode]').forEach(button=>button.addEventListener('click',()=>mode(button.dataset.readingMode)));
  document.querySelectorAll('[data-driver-tag]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();selectedTag=selectedTag===a.dataset.driverTag?'':a.dataset.driverTag;filter()}));
  delta.addEventListener('change',filter);baseline.addEventListener('change',filter);controls.querySelector('[data-clear-filters]').addEventListener('click',()=>{selectedTag='';delta.checked=false;filter()});filter();

@@ -285,11 +285,13 @@ def calculator(e):
         return ''
     return f'<section class="section" id="rates"><div class="sectionhead"><h2>Υπολογιστής δόσης.</h2></div><div class="calc" data-calculator><h3>Υποθετική σταθερή μηνιαία δόση</h3><p>Μαθηματικό παράδειγμα χωρίς έξοδα και ασφάλιση· δεν είναι τραπεζική προσφορά.</p><div class="field"><label for="principal">Κεφάλαιο · EUR</label><input id="principal" type="number" min="1" max="10000000" value="{c["principal"]}"></div><div class="field"><label for="years">Διάρκεια · έτη</label><input id="years" type="number" min="1" max="40" value="{c["years"]}"></div><div class="field"><label for="interest">Ετήσιο επιτόκιο · %</label><input id="interest" type="number" min="0" max="30" step="0.01" value="{c["annual_rate"]}"></div><output id="payment" aria-live="polite"></output></div></section>'
 
-def article_layers(a):
+def article_layers(a, *, omit_effects=False):
     """Shared Greek analytical content for cards, independent readers and the day."""
     out = []
     for key, title in [('mechanics_and_incentives', 'Μηχανισμοί και κίνητρα'),
                        ('second_order_effects', 'Δευτερογενείς συνέπειες')]:
+        if omit_effects and key == 'second_order_effects':
+            continue
         value = a.get(key)
         if value:
             paragraphs = value if isinstance(value, list) else [value]
@@ -373,6 +375,9 @@ def change_times(references, events):
 
 def card(e, a, hero=False):
     cl = 'hero' if hero else 'newscard'
+    front = hero and e.get('editorial_profile') == 'oracle-v3'
+    effects = a.get('second_order_effects')
+    impact = effects if front and a.get('analysis_sources') and isinstance(effects,str) and len(effects.split())<=38 else None
     layered=(e.get('reading_review') or {}).get('version')==2
     abstract='<details class="story-findings"><summary>'+icon('news')+'Ευρήματα</summary>'+f'<div class="abstract"><p>{esc(a["summary"])}</p></div></details>'
     shown=[]
@@ -387,7 +392,7 @@ def card(e, a, hero=False):
         if analysis:
             context+=f'<div class="card-context"><b>Συντακτική ανάλυση · {esc(analysis["heading"])}</b><p>{esc(analysis["paragraphs"][0])}</p></div>'
     more='' if a.get('newspaper_analysis') or layered else '<details class="story-more"><summary>Περισσότερα μέσα στην έκδοση</summary>'+blocks(a,shown)+'</details>'
-    context += article_layers(a)
+    context += article_layers(a, omit_effects=bool(impact))
     if context:
         if layered:
             context='<details class="card-analysis'+(' lead-analysis' if hero else '')+'"><summary>'+icon('book')+'Τι σημαίνει · ανάλυση</summary>'+context+'</details>'
@@ -407,6 +412,18 @@ def card(e, a, hero=False):
         copy='<p class="muted">'+evidence+'</p>'+copy
     label='Πρώτο θέμα' if hero else 'Κύπρος' if a['category']=='Πρώτο θέμα' else a['category']
     heading=f'<div class="eyebrow">'+(emblem('lead') if hero else '')+f'{esc(label)}</div><h{2 if hero else 3}>{esc(a["headline"])}</h{2 if hero else 3}>'
+    if front:
+        when = e['published_at']
+        display = stamp(when,e['timezone'])
+        original = a.get('published_at')
+        title = 'Έκδοση · ' + display
+        if original and original != when:
+            title += ' · Αρχική δημοσίευση · ' + stamp(original,e['timezone'])
+        heading = ('<div class="eyebrow">Πρώτο θέμα <time datetime="'+esc(when)+'" title="'+esc(title)+'">'+
+                   esc(display.partition(' · ')[2] or display)+'</time></div>'
+                   '<h2><a class="lead-reader" href="../'+article_url(e,a)+'">'+esc(a['headline'])+'</a></h2>')
+        if impact:
+            heading += '<p class="lead-impact"><strong>Τι σημαίνει</strong> '+esc(impact)+'</p>'
     overview='<div class="lead-overview"><div class="lead-copy">'+heading+copy+'</div>'+image(a,'../')+'</div>' if hero else heading+copy
     attributes = ''
     if e.get('intelligence_contract') == 1:
@@ -514,21 +531,29 @@ def _render(root=ROOT, affected=None):
         body += desk+f'<div class="introbar"><b>{TYPES[e["type"]]} έκδοση{slot} · {e["date"]}</b><span>Δημοσίευση: {date}</span></div>'
         if e.get('analysis_revision_at'):
             body += '<p class="revision-note">'+icon('photo')+' Εμπλουτισμός εικόνων και ανάλυσης: '+stamp(e['analysis_revision_at'])+' · Οι αρχικοί χρόνοι ειδήσεων και τιμών διατηρούνται.</p>'
-        body += edition_scan(e)
+        v3=e.get('editorial_profile')=='oracle-v3'
+        if not v3:
+            body += edition_scan(e)
         requested_lead=(e.get('daily') or {}).get('lead_story_id')
         lead=next((a for a in aa if a['story_id']==requested_lead),None) if requested_lead else aa[0] if aa and aa[0]['category']=='Πρώτο θέμα' else None
         ordered=sorted(aa,key=lambda a:(a.get('daily') or {}).get('priority',1000+aa.index(a)))
-        v3=e.get('editorial_profile')=='oracle-v3'
         hide_unchanged=v3 and e['type']=='evening'
         visible_ordered=[a for a in ordered if a.get('change_status')!='UNCHANGED'] if hide_unchanged else ordered
         unchanged_ordered=[a for a in ordered if a.get('change_status')=='UNCHANGED'] if hide_unchanged else []
         if hide_unchanged and lead and lead.get('change_status')=='UNCHANGED':
             lead=next((a for a in visible_ordered if a['category'] in ('Πρώτο θέμα','Κύπρος','Διεθνή')), visible_ordered[0] if visible_ordered else None)
-        if lead:
+        if lead and v3:
+            body += '<div class="hero-grid front-lead">'+card(e,lead,True)+'</div>'
+        elif lead:
             selected=[a for a in visible_ordered if a!=lead and a['category'] in ['Πρώτο θέμα','Κύπρος','Διεθνή']][:5]
             picks=''.join(f'<div class="brief-line"><b>{i+1:02}</b><p><a href="#{a["id"]}">{esc(a["headline"])}</a></p></div>' for i,a in enumerate(selected))
             body += '<div class="hero-grid">'+card(e,lead,True)+'<aside class="hero-side"><div class="brief-panel"><div class="heading">Η επιλογή της έκδοσης</div><h3>Όσα αξίζουν<br><em>την προσοχή σου.</em></h3>'+picks+'</div></aside></div>'
-        if e.get('summary_60s'):
+        if v3:
+            opening=load_module('opening')
+            targets={a['story_id']:(a,'#'+a['id'] if a==lead or a['category'] in ('Πρώτο θέμα','Κύπρος','Διεθνή')
+                                    else '../'+a['url']) for a in aa}
+            body += opening.render(SimpleNamespace(**globals()),e,aa,lead,targets,opening.edition_points(e))
+        elif e.get('summary_60s'):
             body += load_module('newspaper_ui').summary(SimpleNamespace(**globals()),e['summary_60s'],'Η έκδοση σε 60 δευτερόλεπτα')
         if v3:
             body += load_module('opportunities').dossier(SimpleNamespace(**globals()),e,aa,e.get('opportunities') or [])
@@ -537,7 +562,8 @@ def _render(root=ROOT, affected=None):
             body += f'<section class="section" id="{anchor}"><div class="sectionhead"><h2>'+emblem(anchor)+f'{category}.</h2></div><div class="g3">'+''.join(card(e,a) for a in visible_ordered if a!=lead and (a['category']==category or category=='Κύπρος' and a['category']=='Πρώτο θέμα'))+'</div></section>'
         if unchanged_ordered:
             body += f'<details class="edition-unchanged section" id="unchanged-morning"><summary>Αμετάβλητες από το πρωί ({len(unchanged_ordered)})</summary><div class="g3">'+''.join(card(e,a) for a in unchanged_ordered)+'</div></details>'
-        body += load_module('newspaper_ui').changes(SimpleNamespace(**globals()),e.get('changes') or [])
+        if not v3 or e.get('changes'):
+            body += load_module('newspaper_ui').changes(SimpleNamespace(**globals()),e.get('changes') or [])
         if not e.get('calculator'):
             body = body.replace('<a href="#rates">Δόση</a>', '<a href="#watch">Στη συνέχεια</a>' if any(p['id']=='watch' for p in (e.get('panels') or [])) else '')
         if v3:

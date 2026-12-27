@@ -91,7 +91,19 @@ def decorate(b, text, edition, day=None):
         if markets:markets.insert_before(anchor)
         else:nav.append(anchor)
     if edition.get('editorial_profile')=='oracle-v3':
+        doc.html['data-opening']='lead'
         if nav:
+            if doc.select_one('#latest-changes') and not nav.select_one('a[href="#latest-changes"]'):
+                history=nav.select_one('a[href="#changes"]')
+                if history:
+                    history['href']='#latest-changes'
+                else:
+                    jump=doc.new_tag('a',href='#latest-changes')
+                    jump.string='Τι άλλαξε'
+                    nav.select_one('a[href="#main"]').insert_after(jump)
+            summary_link=nav.select_one('a[href="#summary"]')
+            if summary_link:
+                summary_link.string='Με μια ματιά'
             world=nav.select_one('a[href="#world"]')
             cyprus=nav.select_one('a[href="#cyprus"]')
             if world and cyprus:cyprus.insert_before(world.extract())
@@ -210,4 +222,30 @@ def decorate(b, text, edition, day=None):
         link=doc.new_tag('a',href=b.BASE+'photo-credits.html',attrs={'class':'image-credits-link'})
         link.string='Συντελεστές εικόνων';footer.append(link)
     b.load_module('intelligence_ui').decorate(b, doc, edition, day)
+    if doc.html.get('data-opening'):
+        kicker=doc.select_one('.front-lead .eyebrow')
+        if kicker and doc.select_one('#summary') and not kicker.select_one('.lead-jump'):
+            photo=doc.select_one('.front-lead figure.photo img')
+            if photo:
+                photo['loading']='eager'
+                photo['fetchpriority']='high'
+            jump=doc.new_tag('a',href='#latest-changes' if edition.get('delta_log') else '#summary',
+                             attrs={'class':'lead-jump'})
+            jump.string='Τι άλλαξε ↓' if edition.get('delta_log') else 'Σύνοψη ↓'
+            kicker.append(jump)
+        # A change has one copy on the page. Evidence targets live inside
+        # native details so the link also opens its sources without script.
+        for article in doc.select('article[data-intelligence-story]'):
+            article['tabindex']='-1'
+            body=article.select_one('.sources-disclosure .disclosure-body')
+            if body:
+                body['id']='sources-'+article['id']
+                body['tabindex']='-1'
+        for item in doc.select('[data-update-story]'):
+            href=item.select_one('.opening-link')['href']
+            if href.startswith('#'):
+                card=doc.find(id=href[1:])
+                delta=card.select_one('.article-delta-callout')
+                if delta and delta.get_text(strip=True).removeprefix('Τι άλλαξε:').strip()==item.p.get_text(strip=True):
+                    delta.decompose()
     return str(doc)
