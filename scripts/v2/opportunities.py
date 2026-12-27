@@ -179,7 +179,8 @@ def dossier(b,edition,articles,records,day=False):
     deadlines=[]
     watch=[]
     for r in records:
-        if at and not r.get('review_due') and r.get('status')=='open' and r.get('deadline') and instant(r['verified_at'])<=at:
+        if (at and not r.get('review_due') and r.get('status')=='open' and r.get('deadline')
+                and not expired_at(r, edition.get('date')) and instant(r['verified_at'])<=at):
             due=r['deadline']
             expired=(date.fromisoformat(due)<at.astimezone(ZONE).date() if len(due)==10 else instant(due)<=at)
             if not expired:
@@ -194,6 +195,10 @@ def dossier(b,edition,articles,records,day=False):
             weather_summary='<div class="dossier-weather"><strong>Λεμεσός · Καιρός:</strong> '+b.esc(panel['paragraphs'][0])+'</div>'
             break
     html='<section class="edition-panel opportunities personal-dossier" id="opportunities"><div class="sectionhead"><h2>'+b.emblem('info')+'Ο φάκελός μου</h2>'+badge+'</div>'
+    html+=('<div data-follow-panel hidden><details class="follow-choices"><summary>Επιλογή θεμάτων και προγραμμάτων</summary>'
+           '<p>Οι επιλογές αποθηκεύονται μόνο σε αυτό το πρόγραμμα περιήγησης. Δεν στέλνονται ειδοποιήσεις.</p>'
+           '<div data-follow-options></div><button type="button" data-follow-clear>Διαγραφή επιλογών</button></details>'
+           '<p role="status" data-follow-status></p><div data-follow-list hidden></div></div>')
     if weather_summary:
         html+=weather_summary
     html+='<div class="dossier-layout"><div class="dossier-topics"><h3>Κυπριακές εξελίξεις που σε αφορούν</h3>'
@@ -210,7 +215,8 @@ def dossier(b,edition,articles,records,day=False):
     if watch:
         def _watch_row(r):
             title=r.get('title','')
-            is_exp=expired_at(r, edition.get('date'))
+            due=r['deadline']
+            is_exp=expired_at(r, edition.get('date')) or (at and due and len(due)>10 and instant(due)<=at)
             if is_exp and 'επομενη' in _strip_accents(title):
                 cleaned=re.sub(r'\s*[:·-]\s*επόμενη[^·|]*$','',title,flags=re.I).strip()
                 if cleaned:
@@ -218,8 +224,20 @@ def dossier(b,edition,articles,records,day=False):
             status_label=('Έληξε · απαιτείται επανέλεγχος' if is_exp else
                           'Απαιτείται επανέλεγχος' if r.get('review_due') and r.get('status') in ('open','upcoming') else
                           STATUS.get(r.get('status',''),'Προς έλεγχο'))
-            return '<li><strong>'+b.esc(title)+'</strong> · <span>'+b.esc(status_label)+'</span></li>'
-        watch_items=''.join(_watch_row(r) for r in watch[:6])
+            if r['status']=='closed':
+                status_label=STATUS['closed']
+            elif r.get('status')=='open' and not r.get('review_due') and not is_exp:
+                status_label='Χωρίς επιβεβαιωμένη ενεργή προθεσμία'
+            source=next(s for s in r['sources'] if s['kind']=='primary' and s['access']=='read' and s.get('used_for_claims'))
+            check=b.stamp(r['verified_at'], 'Asia/Nicosia')
+            key=b.esc(r['id'])
+            return (f'<li id="opportunity-{key}" data-follow-program="{key}"><strong data-program-title>'+b.esc(title)+
+                    '</strong> · <span data-program-status>'+b.esc(status_label)+'</span>'
+                    '<p>Τελευταίος έλεγχος <time datetime="'+b.esc(r['verified_at'])+'">'+check+'</time></p>'
+                    '<p>Κατά τον έλεγχο · '+b.esc(r['eligibility'])+'</p>'
+                    '<p>Η σημερινή επιλεξιμότητα δεν έχει επιβεβαιωθεί.</p>'
+                    '<a href="'+b.esc(source['url'])+'" rel="noopener noreferrer">Επίσημη πηγή · '+b.esc(source['publisher'])+' ↗</a></li>')
+        watch_items=''.join(_watch_row(r) for r in watch)
         html+='<details class="opportunity-watch"><summary>Παρακολούθηση προγραμμάτων και αρχείο ('+str(len(watch))+')</summary><ul class="dossier-watch-list">'+watch_items+'</ul></details>'
     return html+'</section>'
 
@@ -237,7 +255,8 @@ def render(b, records, cards_only=False):
         if r['opens_at']:rows.append(('Έναρξη',timing(r['opens_at'])))
         rows.extend([('Προθεσμία αίτησης',due),('Όροι προθεσμίας',r['deadline_note']),('Επόμενο βήμα',r['action'])])
         status = 'Παλιότερη ενημέρωση · απαιτείται επανέλεγχος' if r.get('review_due') else STATUS[r['status']]
-        return '<article class="opportunity-card" id="opportunity-'+b.esc(r['id'])+'"><p class="opportunity-type">'+b.esc(KIND[r['kind']])+' · '+b.esc(r['jurisdiction'])+'</p><h3>'+b.esc(r['title'])+'</h3><p class="opportunity-status">'+b.esc(status)+' <small>κατά τον έλεγχο '+b.stamp(r['verified_at'],'Asia/Nicosia')+'</small></p><p>'+b.esc(r['summary'])+'</p><dl>'+''.join('<div><dt>'+label+'</dt><dd>'+b.esc(value)+'</dd></div>' for label,value in rows)+'</dl>'+link+b.source_disclosure(r['sources'],'Επίσημες πηγές')+'</article>'
+        follow=' data-follow-program="'+b.esc(r['id'])+'" data-current-call' if cards_only else ''
+        return '<article class="opportunity-card" id="opportunity-'+b.esc(r['id'])+'"'+follow+'><p class="opportunity-type">'+b.esc(KIND[r['kind']])+' · '+b.esc(r['jurisdiction'])+'</p><h3>'+b.esc(r['title'])+'</h3><p class="opportunity-status">'+b.esc(status)+' <small>κατά τον έλεγχο '+b.stamp(r['verified_at'],'Asia/Nicosia')+'</small></p><p>'+b.esc(r['summary'])+'</p><dl>'+''.join('<div><dt>'+label+'</dt><dd>'+b.esc(value)+'</dd></div>' for label,value in rows)+'</dl>'+link+b.source_disclosure(r['sources'],'Επίσημες πηγές')+'</article>'
     if cards_only:
         return '<div class="opportunities-grid">'+''.join(card(r) for r in sorted(records,key=lambda r:r['deadline']))+'</div>'
     active=[r for r in records if r['status'] in ('open','upcoming') and not r.get('review_due')]

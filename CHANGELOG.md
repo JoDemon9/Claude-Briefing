@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-28
+
+- The sources panel now groups read evidence by its recorded reporting
+  origin, shows shared wire credit and links to the reviewed outlook where
+  available. Different publishers may rely on the same account.
+- Readers can trace a story from its first report through the most recent
+  change, corrections and earlier editions available at publication.
+  The renderer uses the story registry and reviewed links. An edit to an
+  earlier issue also refreshes later histories in incremental builds.
+- Readers can follow topics and programmes on this device or clear those
+  choices. The complete archive includes the last review time, terms and
+  official source. Expired or conflicting notices cannot prompt an application.
+  The full briefing and archive remain available without JavaScript.
+- Local checks passed for all 11 recent daily pages, the 20 edition tests,
+  eight opening tests and five new regressions including keyboard access
+  with browser storage unavailable. Collection and publishing budgets are unchanged.
+
 ## 2026-12-27
 
 - Archive search used to normalize the entire index and render every match

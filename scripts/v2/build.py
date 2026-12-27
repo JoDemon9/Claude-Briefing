@@ -9,6 +9,7 @@ import os
 import shutil
 import tempfile
 import importlib.util
+from functools import lru_cache
 from types import SimpleNamespace
 from datetime import datetime
 from pathlib import Path
@@ -307,7 +308,14 @@ def calculator(e):
         return ''
     return f'<section class="section" id="rates"><div class="sectionhead"><h2>Υπολογιστής δόσης.</h2></div><div class="calc" data-calculator><h3>Υποθετική σταθερή μηνιαία δόση</h3><p>Μαθηματικό παράδειγμα χωρίς έξοδα και ασφάλιση· δεν είναι τραπεζική προσφορά.</p><div class="field"><label for="principal">Κεφάλαιο · EUR</label><input id="principal" type="number" min="1" max="10000000" value="{c["principal"]}"></div><div class="field"><label for="years">Διάρκεια · έτη</label><input id="years" type="number" min="1" max="40" value="{c["years"]}"></div><div class="field"><label for="interest">Ετήσιο επιτόκιο · %</label><input id="interest" type="number" min="0" max="30" step="0.01" value="{c["annual_rate"]}"></div><output id="payment" aria-live="polite"></output></div></section>'
 
-def article_layers(a, *, omit_effects=False):
+@lru_cache(maxsize=1)
+def reader_modules():
+    return load_module('reader_context'), load_module('editorial_ranking')
+
+def scenario_prefix(a):
+    return 'scenario-' + hashlib.sha256((a.get('edition_id','')+'/'+a.get('id','')+'/'+a.get('story_id','')).encode()).hexdigest()[:12]
+
+def article_layers(a, *, omit_effects=False, watch_anchor=False):
     """Shared Greek analytical content for cards, independent readers and the day."""
     out = []
     for key, title in [('mechanics_and_incentives', 'Μηχανισμοί και κίνητρα'),
@@ -329,7 +337,7 @@ def article_layers(a, *, omit_effects=False):
                     out.append('<div class="scenario-card"><strong>'+label+'</strong><p>'+esc(value)+'</p></div>')
             out.append('</section>')
             return ''.join(out)
-        prefix = 'scenario-' + hashlib.sha256((a.get('edition_id','')+'/'+a.get('id','')+'/'+a.get('story_id','')).encode()).hexdigest()[:12]
+        prefix = scenario_prefix(a)
         cases = [(key, label, scenarios[key]) for key, label in [('base_case','Βάση'), ('alternative_case', scenarios.get('alternative_label') or 'Εναλλακτικό'), ('tail_risk','Ακραίος κίνδυνος')] if scenarios.get(key)]
         if cases:
             out.append('<div class="scenario-switcher" data-scenarios><div class="scenario-buttons" data-scenario-buttons hidden role="tablist" aria-label="Σενάρια">')
@@ -342,7 +350,8 @@ def article_layers(a, *, omit_effects=False):
         for key, label in [('watch_next','Τι παρακολουθούμε')]:
             value = scenarios.get(key) or (scenarios.get('what_to_watch') if key == 'watch_next' else None)
             if value:
-                out.append('<div class="scenario-card"><strong>'+label+'</strong><p>'+esc(value)+'</p></div>')
+                anchor = ' id="' + prefix + '-watch"' if watch_anchor else ''
+                out.append('<div class="scenario-card"'+anchor+'><strong>'+label+'</strong><p>'+esc(value)+'</p></div>')
         out.append('</section>')
     return ''.join(out)
 
@@ -414,24 +423,29 @@ def card(e, a, hero=False):
         if analysis:
             context+=f'<div class="card-context"><b>Συντακτική ανάλυση · {esc(analysis["heading"])}</b><p>{esc(analysis["paragraphs"][0])}</p></div>'
     more='' if a.get('newspaper_analysis') or layered else '<details class="story-more"><summary>Περισσότερα μέσα στην έκδοση</summary>'+blocks(a,shown)+'</details>'
-    context += article_layers(a, omit_effects=bool(impact))
+    modern = e.get('editorial_profile') == 'oracle-v3'
+    context += article_layers(a, omit_effects=bool(impact), watch_anchor=modern)
     if context:
         if layered:
             context='<details class="card-analysis'+(' lead-analysis' if hero else '')+'"><summary>'+icon('book')+'Τι σημαίνει · ανάλυση</summary>'+context+'</details>'
         else:
             context=('<section class="lead-analysis"><h3>'+icon('book')+'Γιατί έχει σημασία</h3>'+context+'</section>') if hero else '<details class="card-analysis"><summary>'+icon('book')+'Η ουσία</summary>'+context+'</details>'
-    sources=source_disclosure(a['sources'], 'Πηγές και στοιχεία', '<p class="muted">'+sources_label(a['sources'])+'</p>')
+    guide = '<p class="muted">'+sources_label(a['sources'])+'</p>'
+    if modern:
+        reader_context, ranking = reader_modules()
+        scenarios = a.get('scenarios', {})
+        watch = scenarios.get('watch_next') or scenarios.get('what_to_watch')
+        anchor = scenario_prefix(a) + '-watch' if watch and 'change_status' in a else None
+        evidence, guide = reader_context.evidence(a, ranking, esc, anchor)
+    sources=source_disclosure(a['sources'], 'Πηγές και στοιχεία', guide)
     reader=f'<a class="read-link" href="../{article_url(e,a)}">{icon("book")} Πλήρης ανάλυση{icon("arrow")}</a>'
     if layered and a.get('reader_mode')=='source':
         source=next(s for s in a['sources'] if s.get('access')=='read' and s.get('used_for_claims'))
         reader='<a class="read-link original-report" href="'+esc(source['url'])+'" rel="noopener noreferrer">'+icon('book')+'Πλήρες ρεπορτάζ · '+esc(source['publisher'])+' ↗</a>'
     delta = '<p class="article-delta-callout"><strong>Τι άλλαξε:</strong> '+esc(a['delta_update'])+'</p>' if a.get('delta_update') and a['delta_update']!=a['summary'] else ''
     copy=delta+abstract+context+more+'<div class="story-actions">'+reader+'</div>'+sources
-    if e.get('editorial_profile')=='oracle-v3':
-        chains={s.get('reporting_group') or s['publisher'] for s in a['sources']
-                if s.get('access')=='read' and s.get('used_for_claims')}
-        evidence='Μονή πηγή' if len(chains)==1 else f'{len(chains)} πηγές αναφοράς'
-        copy='<p class="muted">'+evidence+'</p>'+copy
+    if modern:
+        copy='<p class="muted evidence-count">'+evidence+'</p>'+copy
     label='Πρώτο θέμα' if hero else 'Κύπρος' if a['category']=='Πρώτο θέμα' else a['category']
     heading=f'<div class="eyebrow">'+(emblem('lead') if hero else '')+f'{esc(label)}</div><h{2 if hero else 3}>{esc(a["headline"])}</h{2 if hero else 3}>'
     if front:
@@ -452,6 +466,8 @@ def card(e, a, hero=False):
         status = a.get('change_status', 'UNKNOWN')
         times = change_times([(e, a)], a.get('daily', {}).get('events', []))
         attributes = ' data-intelligence-story data-change-status="'+esc(status)+'" data-driver-tags="'+esc(' '.join(a.get('driver_tags',[])))+'" data-change-times="'+esc(json.dumps(times))+'"'
+        if modern:
+            attributes += ' data-story-id="' + esc(a['story_id']) + '"'
     return f'<article class="{cl}" id="{esc(a["id"])}"'+attributes+'>'+('' if hero else image(a,'../'))+'<div class="story-content">'+overview+'</div></article>'
 
 def head(title, canonical, css, depth='', edition=None):
@@ -538,6 +554,7 @@ def _render(root=ROOT, affected=None):
     write(ROOT/'docs/data/photo-library.json',json.dumps(load_module('photo_library').catalog(ROOT),ensure_ascii=False,indent=2)+'\n')
     article_count = write_search_index(ROOT/'docs/search-index.json', bundles)
     daily = load_module('daily')
+    reader = SimpleNamespace(**globals(), archive=reader_modules()[0].Archive(identity, bundles))
     through_date = max((record['date'] for record in registry), default=None)
     for e, aa in bundles:
         if affected is not None and e['id'] not in affected:
@@ -592,7 +609,7 @@ def _render(root=ROOT, affected=None):
         else:
             body += load_module('opportunities').render(SimpleNamespace(**globals()),e.get('opportunities') or [])+sports(e,aa)+markets(e)+calculator(e)+edition_panels(e)
         body += '<p class="warning">Η προσβασιμότητα συνδέσμων και η πραγματολογική διασταύρωση είναι διαφορετικοί έλεγχοι. Οι σελίδες διατηρούν την εικόνα της δικής τους έκδοσης.</p></main><footer class="footer"><div class="wrap">THE ORACLE SOVEREIGN · '+date+'</div></footer></body></html>'
-        body=load_module('newspaper_ui').decorate(SimpleNamespace(**globals()),body,e)
+        body=load_module('newspaper_ui').decorate(reader,body,e)
         if not e.get('preserve_legacy_html') or e.get('photo_policy')=='real-photos-v1' or not (ROOT/'docs'/e['url']).is_file():
             write(ROOT/'docs'/e['url'],body)
         elif e.get('image_review'):
@@ -653,7 +670,7 @@ def _render(root=ROOT, affected=None):
         path=ROOT/'docs'/page_url
         write(path,latest.version_resources(path.read_text(encoding='utf-8'),ROOT,page_url))
     latest.publish(ROOT,registry)
-    daily.publish(SimpleNamespace(**globals()),latest,bundles,affected_dates=None if affected is None else {e['date'] for e,_ in bundles if e['id'] in affected})
+    daily.publish(reader,latest,bundles,affected_dates=None if affected is None else {e['date'] for e,_ in bundles if e['id'] in affected})
     write(ROOT/'docs/assets/latest-briefing.js',(ROOT/'templates/v2/latest-briefing.js').read_text(encoding='utf-8'))
     print(f'Built {len(bundles)} editions, {article_count} separate articles, {len(registry)} archive entries')
 

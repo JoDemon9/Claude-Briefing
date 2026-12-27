@@ -116,6 +116,9 @@ class CoverageTests(unittest.TestCase):
         self.assertIn('Στεγαστικά δάνεια',grants.dossier(build,edition,[article],records,day=True))
         grant=next(r for r in records if r['status']=='open' and r['deadline'])
         grant['deadline']='2026-12-14'
+        # A new ISO date alone cannot renew the expired November notice.
+        self.assertNotIn('opportunity-apply',grants.dossier(build,edition,[],[grant]))
+        grant.update(title='Αίτηση έως 14 Δεκεμβρίου',deadline_note='14 Δεκεμβρίου')
         self.assertIn('opportunity-apply',grants.dossier(build,edition,[],[grant]))
         grant['review_due']=True
         self.assertNotIn('opportunity-apply',grants.dossier(build,edition,[],[grant]))
