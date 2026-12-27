@@ -11,6 +11,9 @@
   main push can write the release. Pull requests retain a compact check report
   without raw logs or a copy of the site. Added browser and workflow regressions
   for interrupted refreshes, unavailable media, freshness and retry boundaries.
+- Fixed a regression test that assumed local error details were always public.
+  The 16 targeted tests passed with the Actions flag set. Failed unit runs
+  retain numeric totals and can identify public test methods in the job log.
 
 - The sources panel now groups read evidence by its recorded reporting
   origin, shows shared wire credit and links to the reviewed outlook where
