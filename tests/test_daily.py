@@ -4,10 +4,11 @@ import importlib.util
 import json
 import tempfile
 import unittest
-import shutil
+from build_fixture import build_fixture
 from datetime import datetime, timezone
 from pathlib import Path
 from bs4 import BeautifulSoup
+from PIL import UnidentifiedImageError
 
 ROOT = Path(__file__).resolve().parents[1]
 def module(name):
@@ -140,18 +141,17 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(len(doc.select('[data-quote-key]')),len(e['markets']))
 
     def fixture(self, directory):
-        root=Path(directory)
-        for folder in ('content','templates','docs'):
-            shutil.copytree(ROOT/folder,root/folder)
-        return root
+        # A later day keeps a correction from becoming today's lead.
+        return build_fixture(directory, '2026-10-13', '2026-10-15')
 
     def test_invalid_image_preserves_previous_day_and_independent_snapshot(self):
         with tempfile.TemporaryDirectory() as directory:
             root=self.fixture(directory)
+            build.build(root)
             before={p:(root/'docs'/p).read_bytes() for p in ('today.html','latest.html','daily/2026-10-13.html')}
             image=self.bundles[-1][1][0]['image']['url']
             (root/'docs'/image).write_bytes(b'not an image')
-            with self.assertRaises(Exception):build.build(root)
+            with self.assertRaises(UnidentifiedImageError):build.build(root)
             for p,raw in before.items():self.assertEqual((root/'docs'/p).read_bytes(),raw)
 
     def test_correction_build_updates_day_without_changing_publication_or_quotes(self):
@@ -168,8 +168,8 @@ class DailyTests(unittest.TestCase):
             first=corrected_day.read_bytes()
             self.assertIn(a['headline'],first.decode())
             latest_day=json.loads((root/'docs/data/day-latest.json').read_text())['day_id']
-            if latest_day!=e['date']:
-                self.assertNotIn(a['headline'],(root/'docs/today.html').read_text())
+            self.assertEqual(latest_day,'2026-10-15')
+            self.assertNotIn(a['headline'],(root/'docs/today.html').read_text())
             model=json.loads((root/'docs/data/days/2026-10-13.json').read_text())
             self.assertEqual(next(x for x in model['updates'] if x['id']=='integrated-correction')['kind'],'correction')
             build.build(root)

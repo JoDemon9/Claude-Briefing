@@ -25,6 +25,26 @@ Source photos: install the private workflow updates from `deployment/private-pre
 
 `python scripts/v2/backend.py` derives fresh capabilities from code/schema. `checks.py --base <sha>` chooses content or maintenance; `--profile full` explicitly includes historical browser audits. Daily publication has content, preview and integrity only; maintenance adds unit regressions. `quick_validate.py` is not a release gate replacement.
 
+For local development use Python 3.12 from the repository root. Start with
+the failing test name or a distinctive substring. Drop `-k` for the whole
+module, then run discovery for maintenance. Check the reported test count
+because a misspelled filter can select zero tests.
+
+```sh
+python -X utf8 -m unittest discover -s tests -p test_backend.py -k test_build_stages_outside_synced_checkout --durations 5
+python -X utf8 -m unittest discover -s tests -q --durations 10
+```
+
+The focused command is for iteration only. Keep the normal candidate checks
+before publication. The gate runner reports elapsed time per step on stderr
+and saves the slowest tests in `.work/check-logs/unit.log`. Maintenance
+compares incremental and clean renders on three fixed days. The full audit
+also exercises that comparison against the complete archive in place of
+the fixed days. To run just the archive comparison, set
+`ORACLE_TEST_FULL_ARCHIVE=1` for the unittest process and use
+`-k test_incremental_matches_full_build` in the focused command. Full audits
+are intentionally slower. All profiles still validate the actual candidate.
+
 CI stores the exact `docs/` artifact and its check receipt. The separate **Publish and verify checked release** job restores that exact artifact from the same run and rejects a changed commit or superseded content. If deployment or live verification fails, rerun only that job, while the artifact is retained. Do not rerun the generated Pages build job: GitHub can retain duplicate Pages artifacts within that run. The publisher checks whether the exact release is already served before requesting a Pages build, avoids a duplicate request for the same active commit when build status is available, and retries a live mismatch once. Each Pages deployment still has GitHub’s own time limit. `PORTAL_DEPLOY_TOKEN` in Claude-Briefing needs Contents read/write for oracle-briefing; the source workflow GITHUB_TOKEN cannot grant cross-repository access. Local role-specific `ORACLE_PUBLIC_PUSH_TOKEN` and `ORACLE_PORTAL_PUSH_TOKEN` are preflighted separately. Existing source Pages build requests use pages:write.
 
 ```sh

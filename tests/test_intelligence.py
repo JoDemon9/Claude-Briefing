@@ -98,7 +98,7 @@ class IntelligenceTests(unittest.TestCase):
 
     def test_role_credentials_survive_worktrees_without_command_line_secrets(self):
         token='test-credential-not-a-real-secret'
-        with mock.patch.dict(os.environ,{'ORACLE_PORTAL_PUSH_TOKEN':token,'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'test.key','GIT_CONFIG_VALUE_0':'existing'}):
+        with mock.patch.object(os,'environ',{'ORACLE_PORTAL_PUSH_TOKEN':token,'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'test.key','GIT_CONFIG_VALUE_0':'existing'}):
             adapter=publish.GitPublisher(ROOT,'portal');env=adapter.environment()
             self.assertEqual(env['GIT_CONFIG_COUNT'],'3')
             self.assertEqual(env['GIT_CONFIG_VALUE_1'],'')

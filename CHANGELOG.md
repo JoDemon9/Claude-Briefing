@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-27
+
+- Maintenance tests were copying the growing archive and repeatedly building
+  unrelated editions. Use isolated, dated inputs in tests/build_fixture.py for
+  staging, rollback, corrections, incremental parity, photo reuse and rendering.
+  Keep the original photo bytes, reviewed reuse sources, contracts and earlier
+  publication state needed by each case. Require the exact invalid-image
+  exception and verify that an old correction stays off the later front page.
+- Keep all maintenance tests and the normal candidate checks. Compare every
+  rendered file across clean and incremental builds on three days by default.
+  scripts/v2/checks.py selects the complete archive for that test during an
+  explicit full audit, reports step timings and logs the slowest unit cases.
+  Documented focused commands and the archive option in maintenance/OPERATIONS.md.
+- Reproduced a Windows order dependency. Restoring environment mocks in
+  place dropped an empty Git configuration value from the environment of
+  later subprocesses. Swap the mock mapping without clearing the process
+  environment. All seven affected tests passed together in discovery order.
+- Local Windows staging regression went from 829.801 seconds to 14.180 and
+  44.782 seconds in separate focused runs. The current source preview passed
+  four Chromium cases. Local discovery took 1,488.401 seconds for 440 tests
+  with one Git initialization error before the mock repair. The affected
+  rerun passed. Full discovery was not repeated after the targeted fix.
+  This is a local maintenance change. Hosted timings and an explicit historical
+  audit remain unverified.
+
 ## 2026-12-24
 
 - Pages also built a maintenance merge before the publisher recorded its

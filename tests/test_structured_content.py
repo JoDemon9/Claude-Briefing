@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from bs4 import BeautifulSoup
 from jsonschema import ValidationError
+from build_fixture import copy_assets
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('structured_builder',ROOT/'scripts/v2/build.py')
@@ -33,7 +34,7 @@ class StructuredContentTests(unittest.TestCase):
     def fixture_root(self,directory,e,aa):
         root=Path(directory)
         shutil.copytree(ROOT/'templates',root/'templates')
-        shutil.copytree(ROOT/'docs/assets',root/'docs/assets')
+        copy_assets(root, aa)
         (root/'content/editions').mkdir(parents=True)
         (root/'content/legacy-editions.json').write_text('[]')
         (root/'content/editions'/(e['id']+'.json')).write_text(json.dumps(e))

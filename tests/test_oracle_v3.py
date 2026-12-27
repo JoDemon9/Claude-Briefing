@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from bs4 import BeautifulSoup
+from build_fixture import copy_assets, copy_photo
 
 from test_financial_insights import current, ROOT, AT, load, news, packmod, compose, build, finance
 
@@ -400,7 +401,7 @@ class Phase4ReadingExperienceTests(unittest.TestCase):
             (tmp / 'content/editions').mkdir(parents=True)
             (tmp / 'content/articles').mkdir(parents=True)
             (tmp / 'content/legacy-editions.json').write_text('[]', encoding='utf-8')
-            shutil.copytree(ROOT / 'docs/assets', tmp / 'docs/assets')
+            copy_assets(tmp)
             (tmp / 'docs/data').mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / 'docs/data/edition-contracts.json', tmp / 'docs/data/edition-contracts.json')
 
@@ -423,26 +424,14 @@ class Phase4ReadingExperienceTests(unittest.TestCase):
                         dst.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copyfile(src, dst)
                         art = json.loads(src.read_text(encoding='utf-8'))
-                        im = art.get('image')
-                        if im and im.get('url') and not im['url'].startswith(('https://', 'data:')):
-                            isrc = ROOT / 'docs' / im['url']
-                            idst = tmp / 'docs' / im['url']
-                            if isrc.exists():
-                                idst.parent.mkdir(parents=True, exist_ok=True)
-                                shutil.copyfile(isrc, idst)
+                        copy_photo(tmp, art)
 
             (tmp / 'content/editions' / f"{v3_ed['id']}.json").write_text(json.dumps(v3_ed, ensure_ascii=False, indent=2), encoding='utf-8')
             for a in v3_arts:
                 dst = tmp / 'content' / f"articles/{v3_ed['id']}/{a['id']}.json"
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_text(json.dumps(a, ensure_ascii=False, indent=2), encoding='utf-8')
-                im = a.get('image')
-                if im and im.get('url') and not im['url'].startswith(('https://', 'data:')):
-                    isrc = ROOT / 'docs' / im['url']
-                    idst = tmp / 'docs' / im['url']
-                    if isrc.exists():
-                        idst.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copyfile(isrc, idst)
+                copy_photo(tmp, a)
 
             build.build(tmp)
             for page_rel in old_urls + [v3_ed['url'], f"daily/{v3_ed['date']}.html", 'daily/2026-10-14.html', 'daily/2026-10-24.html']:
@@ -529,7 +518,7 @@ class Phase5AuditRegressionTests(unittest.TestCase):
             (tmp / 'content/editions').mkdir(parents=True)
             (tmp / 'content/articles').mkdir(parents=True)
             (tmp / 'content/legacy-editions.json').write_text('[]', encoding='utf-8')
-            shutil.copytree(ROOT / 'docs/assets', tmp / 'docs/assets')
+            copy_assets(tmp)
             (tmp / 'docs/data').mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / 'docs/data/edition-contracts.json', tmp / 'docs/data/edition-contracts.json')
 
@@ -578,13 +567,7 @@ class Phase5AuditRegressionTests(unittest.TestCase):
                 p = tmp / 'content' / f"articles/{ed['id']}/{a['id']}.json"
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(json.dumps(a, ensure_ascii=False), encoding='utf-8')
-                im = a.get('image')
-                if im and im.get('url') and not im['url'].startswith(('https://', 'data:')):
-                    isrc = ROOT / 'docs' / im['url']
-                    idst = tmp / 'docs' / im['url']
-                    if isrc.exists():
-                        idst.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copyfile(isrc, idst)
+                copy_photo(tmp, a)
             build._render(tmp)
             doc = BeautifulSoup((tmp / 'docs' / ed['url']).read_text(encoding='utf-8'), 'html.parser')
             unchanged_box = doc.select_one('details#unchanged-morning')
