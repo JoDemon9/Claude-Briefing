@@ -9,6 +9,8 @@ from bs4 import BeautifulSoup
 from jsonschema import Draft202012Validator, FormatChecker
 
 SLOTS = ('morning', 'midday', 'evening')
+# The final three-edition day was 16 December. Midday discovery continues.
+COLLECTION_ONLY_FROM = '2026-12-17'
 KINDS = {'Προσθήκη': 'new', 'Εξέλιξη': 'substantive_update', 'Διόρθωση': 'correction', 'Πλαίσιο': 'provenance'}
 LABELS = {'new': 'Νέο', 'substantive_update': 'Ενημερώθηκε', 'correction': 'Συντακτική διόρθωση', 'enrichment': 'Εμπλουτισμός', 'provenance': 'Προέλευση'}
 
@@ -22,6 +24,46 @@ def digest(value):
 
 def instant(value):
     return datetime.fromisoformat(value.replace('Z', '+00:00'))
+
+def expected_slots(date):
+    return SLOTS if date < COLLECTION_ONLY_FROM else ('morning', 'evening')
+
+def slot_states(date, editions, through_date=None):
+    """Use published history as the clock so archive rebuilds are reproducible."""
+    present = {e['type'] for e in editions}
+    states = {}
+    for i, slot in enumerate(SLOTS):
+        if slot in present:
+            states[slot] = 'published'
+        elif slot not in expected_slots(date):
+            states[slot] = 'collection-only'
+        elif (through_date or date) > date or present.intersection(SLOTS[i+1:]):
+            states[slot] = 'missed'
+        else:
+            states[slot] = 'pending'
+    return states
+
+def edition_desk(b, date, editions, through_date, current=None):
+    title = 'Γραφείο εκδόσεων' if current else 'Συμμετέχουσες εκδόσεις'
+    label = 'Εκδόσεις της ημέρας' if current else title
+    out = [f'<nav class="edition-desk" aria-label="{label}"><b>{title}</b>']
+    by_slot = {e['type']: e for e in editions}
+    for slot, state in slot_states(date, editions, through_date).items():
+        label = b.TYPES[slot]
+        if state == 'collection-only':
+            continue
+        if state == 'published':
+            ref = by_slot[slot]
+            active = ref['id'] == current
+            description = label + (' · Τρέχουσα έκδοση' if active else ' · Δημοσιευμένη')
+            marker = ' aria-current="page"' if active else ''
+            icon = b.icon({'morning':'sun', 'midday':'clock', 'evening':'moon'}[slot])
+            out.append(f'<a href="../{ref["url"]}" title="{description}" aria-label="{description}"{marker}>{icon}{label}</a>')
+        else:
+            hint = 'Αναμένεται' if state == 'pending' else 'Δεν δημοσιεύτηκε'
+            description = label + ' · Δεν έχει δημοσιευτεί' + (' ακόμη' if state == 'pending' else '')
+            out.append(f'<span data-slot-state="{state}" aria-label="{description}">{label} · {hint}</span>')
+    return ''.join(out) + '</nav>'
 
 def newer_quote(candidate, previous, timezone_name):
     """Compare real quote instants; unknown same-day hours use edition order."""
@@ -137,7 +179,9 @@ def compose(date, bundles, previous=None, aliases=None, now=None):
         lead_id = min(stories.values(), key=lambda story: (story['priority'], story['story_id']))['story_id'] if stories else None
     if lead_id not in stories:
         raise ValueError('Daily lead must reference a participating published story')
-    model = {'schema_version': 1, 'date': date, 'timezone': participating[0][0]['timezone'], 'status': 'published', 'url': f'daily/{date}.html', 'editions': edition_refs, 'missing_slots': [slot for slot in SLOTS if slot not in {e['type'] for e, _ in participating}], 'lead_story_id': lead_id, 'stories': sorted(stories.values(), key=lambda s: (s['priority'], s['story_id'])), 'updates': sorted(events.values(), key=lambda event: (instant(event['at']), event['id']))}
+    published = {e['type'] for e in edition_refs}
+    missing = [slot for slot in expected_slots(date) if slot not in published]
+    model = {'schema_version': 1, 'date': date, 'timezone': participating[0][0]['timezone'], 'status': 'published', 'url': f'daily/{date}.html', 'editions': edition_refs, 'missing_slots': missing, 'lead_story_id': lead_id, 'stories': sorted(stories.values(), key=lambda s: (s['priority'], s['story_id'])), 'updates': sorted(events.values(), key=lambda event: (instant(event['at']), event['id']))}
     # Select the most recently verified record per stable programme ID.
     import importlib.util
     spec=importlib.util.spec_from_file_location('day_opportunities',Path(__file__).with_name('opportunities.py'))
@@ -145,7 +189,10 @@ def compose(date, bundles, previous=None, aliases=None, now=None):
     model['opportunities']=opportunity.collect(participating)
     model['overview']=load_editorial().overview(model['stories'],participating,canonical)
     model['follow_ups']=collect_follow_ups(stories,participating,canonical)
-    fingerprint = digest({'model': model, 'inputs': participating, 'aliases': aliases})
+    # Keep the original three-slot input fingerprint. Correcting a derived
+    # availability label must never move a reviewed day's update time.
+    inputs = dict(model, missing_slots=[slot for slot in SLOTS if slot not in published])
+    fingerprint = digest({'model': inputs, 'inputs': participating, 'aliases': aliases})
     moment = (now or datetime.now(timezone.utc)).isoformat()
     model['created_at'] = previous['created_at'] if previous else moment
     model['updated_at'] = previous['updated_at'] if previous and previous.get('input_sha256') == fingerprint else moment
@@ -156,6 +203,9 @@ def validate(root, model, bundles):
     schema = json.loads((root/'templates/v2/day.schema.json').read_text(encoding='utf-8'))
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(model)
     lookup = {e['id']: (e, {a['id']: a for a in aa}) for e, aa in bundles}
+    missing = [slot for slot in expected_slots(model['date']) if slot not in {e['type'] for e in model['editions']}]
+    if model['missing_slots'] != missing:
+        raise ValueError('Missing slots must match the publishing schedule')
     if len({s['story_id'] for s in model['stories']}) != len(model['stories']):
         raise ValueError('Duplicate daily story')
     known={s['story_id'] for s in model['stories']}
@@ -184,13 +234,15 @@ def validate(root, model, bundles):
             if a['url'] != ref['url'] or not (root/'docs'/a['url']).is_file():
                 raise ValueError('Day references an unavailable reader')
 
-def render(b, model, bundles):
+def render(b, model, bundles, through_date=None):
     lookup = {e['id']: (e, {a['id']: a for a in aa}) for e, aa in bundles}
     follow_ups={r['from_story_id']:r['to_story_id'] for r in model.get('follow_ups',[])}
     story_lookup={s['story_id']:s for s in model['stories']}
+    def resolve(ref):
+        e, aa = lookup[ref['edition_id']]
+        return e, aa[ref['article_id']]
     def selected(story):
-        e, aa = lookup[story['selected']['edition_id']]
-        return e, aa[story['selected']['article_id']]
+        return resolve(story['selected'])
     def card(story, hero=False):
         e, a = selected(story)
         doc = BeautifulSoup(b.card(e, a, hero), 'html.parser')
@@ -198,7 +250,11 @@ def render(b, model, bundles):
         node['id'] = 'story-' + digest(story['story_id'])[:12]
         node['data-story-id'] = story['story_id']
         if 'data-intelligence-story' in node.attrs:
-            node['data-change-times'] = json.dumps([event['at'] for event in model['updates'] if event['story_id']==story['story_id'] and event['kind'] in ('new','substantive_update','correction')])
+            # A later carry keeps the earlier change at its original time. The
+            # timeline still requires documented events, independent of status.
+            references = (resolve(ref) for ref in story['references'])
+            changes = (event for event in model['updates'] if event['story_id'] == story['story_id'])
+            node['data-change-times'] = json.dumps(b.change_times(references, changes))
         eyebrow=node.select_one('.eyebrow')
         eyebrow.clear()
         if hero:eyebrow.append(BeautifulSoup(b.emblem('lead'),'html.parser'))
@@ -254,13 +310,10 @@ def render(b, model, bundles):
     html = b.head('Εφημερίδα ημέρας · ' + model['date'], model['url'], 'newspaper', '../', 'daily')
     html += '<div class="line-top"></div><header class="masthead wrap"><div class="m-left">Εφημερίδα της ημέρας<br>Λεμεσός · Κύπρος</div><div class="brand"><h1>THE ORACLE <em>SOVEREIGN.</em></h1><p>Η ημέρα σε μία εφημερίδα</p></div><div class="m-right">' + model['date'] + '</div></header>'
     html += '<div class="stickybar"><div class="wrap"><nav class="navs" aria-label="Περιεχόμενα ημέρας">' + ''.join('<a href="#' + target + '">' + b.icon(symbol) + label + '</a>' for target, symbol, label in [('main','news','Κύρια νέα'), ('summary','clock','60 δευτερόλεπτα'), ('changes','clock','Τι άλλαξε'), ('cyprus','news','Κύπρος'), ('world','globe','Διεθνή'), ('sports','sport','Αθλητικά'), ('markets','chart','Αγορές')]) + '<a href="../daily/index.html">' + b.icon('archive') + 'Αρχείο ημερών</a></nav><div class="tools"><button data-theme-toggle aria-label="Εναλλαγή θέματος">◐ Θέμα</button><a href="../search.html">' + b.icon('search') + 'Αναζήτηση</a><button data-print>Εκτύπωση</button></div></div></div><main class="wrap" id="main">'
-    html += '<div class="introbar"><b>Εφημερίδα ημέρας · ' + model['date'] + '</b><span>Τελευταία ανανέωση: ' + b.stamp(model['updated_at'], model['timezone']) + '</span></div><nav class="edition-desk" aria-label="Συμμετέχουσες εκδόσεις"><b>Συμμετέχουσες εκδόσεις</b>'
-    for slot in SLOTS:
-        ref = next((x for x in model['editions'] if x['type'] == slot), None)
-        html += '<a href="../' + ref['url'] + '" title="Συμμετέχουσα δημοσιευμένη έκδοση">' + b.icon({'morning':'sun','midday':'clock','evening':'moon'}[slot]) + b.TYPES[slot] + '</a>' if ref else '<span>' + b.TYPES[slot] + ' · Μη διαθέσιμη</span>'
-    html += '</nav>'
+    html += '<div class="introbar"><b>Εφημερίδα ημέρας · ' + model['date'] + '</b><span>Τελευταία ανανέωση: ' + b.stamp(model['updated_at'], model['timezone']) + '</span></div>'
+    html += edition_desk(b, model['date'], model['editions'], through_date)
     html += b.edition_scan(latest)
-    if model['missing_slots']:
+    if 'missed' in slot_states(model['date'], model['editions'], through_date).values():
         html += '<p class="revision-note">Μερική ημέρα: περιλαμβάνονται μόνο οι διαθέσιμες δημοσιευμένες εκδόσεις.</p>'
     overview=model.get('overview') or load_editorial().overview(model['stories'],bundles)
     points=overview['points']
@@ -289,7 +342,7 @@ def render(b, model, bundles):
         evidence='<details class="update-sources"><summary>Αναφορά και πηγές <span class="disclosure-count">'+str(len(event['source_urls']))+'</span></summary><div class="update-source-links">'+origin_link+links+'</div></details>'
         return '<li class="update-card"><div class="update-meta"><span class="story-status status-'+event['kind']+'">'+LABELS[event['kind']]+'</span><time datetime="'+b.esc(event['at'])+'">'+b.stamp(event['at'],model['timezone'])+'</time></div><div class="update-body"><h3 class="visually-hidden">'+b.esc(title)+'</h3><p>'+b.esc(event['summary'])+'</p></div><div class="update-actions">'+evidence+'</div></li>'
     from urllib.parse import urlsplit
-    changes_html += '<ol class="update-timeline">' + ''.join(event_html(x) for x in changes[-5:][::-1]) + '</ol>' if changes else '<p class="empty-state">Δεν έχει τεκμηριωθεί νέα ουσιαστική εξέλιξη. Η προέλευση αναγράφεται σε κάθε ιστορία.</p>'
+    changes_html += '<ol class="update-timeline">' + ''.join(event_html(x) for x in changes[-5:][::-1]) + '</ol>' if changes else '<p class="empty-state">Δεν υπάρχουν ξεχωριστές καταχωρίσεις στο χρονικό. Δείτε τις ενδείξεις και τις πηγές σε κάθε θέμα.</p>'
     if len(changes) > 5:
         changes_html += '<details class="changes-history"><summary>Όλο το ιστορικό ενημερώσεων</summary><ol class="update-timeline">' + ''.join(event_html(x) for x in changes[:-5][::-1]) + '</ol></details>'
     changes_html += '</details>'
@@ -340,7 +393,7 @@ def render(b, model, bundles):
     if not v3:
         html += b.load_module('opportunities').render(b,model.get('opportunities') or [])
     html += b.markets(market_edition) + b.calculator(latest) + b.edition_panels(market_edition)
-    html += '<footer class="day-footer"><span>THE ORACLE SOVEREIGN · '+model['date']+'</span><a href="../'+model['url']+'">'+b.icon('book')+'Μόνιμο αρχείο αυτής της ημέρας</a><a href="../daily/index.html">'+b.icon('archive')+'Αρχείο ημερών</a><details class="edition-about"><summary>Τι αποθηκεύεται εδώ;</summary><p>Η εφημερίδα ημέρας συγκεντρώνει τα κύρια νέα των δημοσιευμένων πρωινών, μεσημεριανών και βραδινών εκδόσεων, χωρίς διπλές ιστορίες. Ανανεώνεται στην ίδια διεύθυνση και διατηρείται στο αρχείο ανά ημερομηνία. Τα τρία briefings και οι αναλυτικοί readers παραμένουν στα δικά τους URLs.</p><p>Δημιουργία ημερήσιου αρχείου: ' + b.stamp(model['created_at']) + ' · ' + model['timezone'] + '. Οι ώρες πηγών και τιμών διατηρούνται. Κάθε reader ανήκει στη συγκεκριμένη έκδοση.</p></details></footer></main></body></html>'
+    html += '<footer class="day-footer"><span>THE ORACLE SOVEREIGN · '+model['date']+'</span><a href="../'+model['url']+'">'+b.icon('book')+'Μόνιμο αρχείο αυτής της ημέρας</a><a href="../daily/index.html">'+b.icon('archive')+'Αρχείο ημερών</a><details class="edition-about"><summary>Τι αποθηκεύεται εδώ;</summary><p>Η εφημερίδα ημέρας συγκεντρώνει τα κύρια νέα των δημοσιευμένων εκδόσεων, χωρίς διπλές ιστορίες. Ανανεώνεται στην ίδια διεύθυνση και διατηρείται στο αρχείο ανά ημερομηνία. Κάθε έκδοση και κάθε άρθρο διατηρεί τη δική του διεύθυνση.</p><p>Δημιουργία ημερήσιου αρχείου: ' + b.stamp(model['created_at']) + ' · ' + model['timezone'] + '. Οι ώρες πηγών και τιμών διατηρούνται. Κάθε reader ανήκει στη συγκεκριμένη έκδοση.</p></details></footer></main></body></html>'
     return b.load_module('newspaper_ui').decorate(b,html,latest,model)
 
 def publish(b, latest_module, bundles, affected_dates=None):
@@ -348,7 +401,8 @@ def publish(b, latest_module, bundles, affected_dates=None):
     alias_path = root/'content/day-story-aliases.json'
     aliases = b.read(alias_path) if alias_path.exists() else {}
     records = []
-    for date in sorted({e['date'] for e, _ in bundles if e.get('published_at')}):
+    dates = sorted({e['date'] for e, _ in bundles if e.get('published_at')})
+    for date in dates:
         day_bundles = sorted([(e, aa) for e, aa in bundles if e['date'] == date], key=lambda pair: SLOTS.index(pair[0]['type']))
         path = root/'docs/data/days'/f'{date}.json'
         previous = b.read(path) if path.exists() else None
@@ -358,7 +412,7 @@ def publish(b, latest_module, bundles, affected_dates=None):
         model = compose(date, day_bundles, previous, aliases)
         validate(root, model, bundles)
         b.write(path, json.dumps(model, ensure_ascii=False, indent=2)+'\n')
-        text = render(b, model, day_bundles)
+        text = render(b, model, day_bundles, through_date=dates[-1])
         text = latest_module.version_resources(text, root, model['url'])
         b.write(root/'docs'/model['url'], text)
         records.append({k: model[k] for k in ('date','url','created_at','updated_at','missing_slots')})
