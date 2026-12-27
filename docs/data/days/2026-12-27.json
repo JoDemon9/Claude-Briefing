@@ -10,14 +10,40 @@
       "type": "morning",
       "url": "morning/2026-12-27.html",
       "published_at": "2026-12-27T05:33:00.027457+00:00"
+    },
+    {
+      "id": "2026-12-27-evening",
+      "type": "evening",
+      "url": "evening/2026-12-27.html",
+      "published_at": "2026-12-27T17:30:37.782104+00:00"
     }
   ],
   "missing_slots": [
-    "midday",
-    "evening"
+    "midday"
   ],
-  "lead_story_id": "saudi-riyadh-intercepted-missile-debris-deaths-2026-12-26",
+  "lead_story_id": "lebanon-hezbollah-commander-sharaf-killed-2026-12-27",
   "stories": [
+    {
+      "story_id": "lebanon-hezbollah-commander-sharaf-killed-2026-12-27",
+      "first_seen_at": "2026-12-27T17:30:37.782104+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "hezbollah-commander-killed-lebanon",
+          "source_story_id": "lebanon-hezbollah-commander-sharaf-killed-2026-12-27",
+          "url": "articles/2026-12-27-evening/hezbollah-commander-killed-lebanon.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "hezbollah-commander-killed-lebanon",
+        "source_story_id": "lebanon-hezbollah-commander-sharaf-killed-2026-12-27",
+        "url": "articles/2026-12-27-evening/hezbollah-commander-killed-lebanon.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "saudi-riyadh-intercepted-missile-debris-deaths-2026-12-26",
       "first_seen_at": "2026-12-27T05:33:00.027457+00:00",
@@ -28,13 +54,19 @@
           "article_id": "riyadh-intercepted-missile-debris",
           "source_story_id": "saudi-riyadh-intercepted-missile-debris-deaths-2026-12-26",
           "url": "articles/2026-12-27-morning/riyadh-intercepted-missile-debris.html"
+        },
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "riyadh-intercepted-missile-debris",
+          "source_story_id": "saudi-riyadh-intercepted-missile-debris-deaths-2026-12-26",
+          "url": "articles/2026-12-27-evening/riyadh-intercepted-missile-debris.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-27-morning",
+        "edition_id": "2026-12-27-evening",
         "article_id": "riyadh-intercepted-missile-debris",
         "source_story_id": "saudi-riyadh-intercepted-missile-debris-deaths-2026-12-26",
-        "url": "articles/2026-12-27-morning/riyadh-intercepted-missile-debris.html"
+        "url": "articles/2026-12-27-evening/riyadh-intercepted-missile-debris.html"
       },
       "section": "world",
       "priority": 1
@@ -59,6 +91,54 @@
       },
       "section": "world",
       "priority": 2
+    },
+    {
+      "story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+      "first_seen_at": "2026-12-27T17:30:37.782104+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "ukraine-new-wave-death-toll",
+          "source_story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+          "url": "articles/2026-12-27-evening/ukraine-new-wave-death-toll.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "ukraine-new-wave-death-toll",
+        "source_story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+        "url": "articles/2026-12-27-evening/ukraine-new-wave-death-toll.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
+      "first_seen_at": "2026-12-27T05:33:00.027457+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-27-morning",
+          "article_id": "cameroon-yaounde-stadium-crowd-crush",
+          "source_story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
+          "url": "articles/2026-12-27-morning/cameroon-yaounde-stadium-crowd-crush.html"
+        },
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "yaounde-stadium-crush-official-toll",
+          "source_story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
+          "url": "articles/2026-12-27-evening/yaounde-stadium-crush-official-toll.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "yaounde-stadium-crush-official-toll",
+        "source_story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
+        "url": "articles/2026-12-27-evening/yaounde-stadium-crush-official-toll.html"
+      },
+      "section": "world",
+      "priority": 3
     },
     {
       "story_id": "nigeria-bauchi-government-house-crowd-crush-2026-12-26",
@@ -103,24 +183,45 @@
       "priority": 4
     },
     {
-      "story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
-      "first_seen_at": "2026-12-27T05:33:00.027457+00:00",
+      "story_id": "hormuz-seafarer-deaths-oman-oil-spills-report-2026-12-27",
+      "first_seen_at": "2026-12-27T17:30:37.782104+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-27-morning",
-          "article_id": "cameroon-yaounde-stadium-crowd-crush",
-          "source_story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
-          "url": "articles/2026-12-27-morning/cameroon-yaounde-stadium-crowd-crush.html"
+          "edition_id": "2026-12-27-evening",
+          "article_id": "hormuz-seafarer-deaths-and-pollution",
+          "source_story_id": "hormuz-seafarer-deaths-oman-oil-spills-report-2026-12-27",
+          "url": "articles/2026-12-27-evening/hormuz-seafarer-deaths-and-pollution.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-27-morning",
-        "article_id": "cameroon-yaounde-stadium-crowd-crush",
-        "source_story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
-        "url": "articles/2026-12-27-morning/cameroon-yaounde-stadium-crowd-crush.html"
+        "edition_id": "2026-12-27-evening",
+        "article_id": "hormuz-seafarer-deaths-and-pollution",
+        "source_story_id": "hormuz-seafarer-deaths-oman-oil-spills-report-2026-12-27",
+        "url": "articles/2026-12-27-evening/hormuz-seafarer-deaths-and-pollution.html"
       },
       "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "cyprus-bank-of-cyprus-suspicious-activity-services-suspended-2026-12-27",
+      "first_seen_at": "2026-12-27T17:30:37.782104+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "bank-of-cyprus-services-suspension",
+          "source_story_id": "cyprus-bank-of-cyprus-suspicious-activity-services-suspended-2026-12-27",
+          "url": "articles/2026-12-27-evening/bank-of-cyprus-services-suspension.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "bank-of-cyprus-services-suspension",
+        "source_story_id": "cyprus-bank-of-cyprus-suspicious-activity-services-suspended-2026-12-27",
+        "url": "articles/2026-12-27-evening/bank-of-cyprus-services-suspension.html"
+      },
+      "section": "cyprus",
       "priority": 5
     },
     {
@@ -133,13 +234,40 @@
           "article_id": "akrotiri-weather-balloon-assessment",
           "source_story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
           "url": "articles/2026-12-27-morning/akrotiri-weather-balloon-assessment.html"
+        },
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "akrotiri-weather-balloon-assessment",
+          "source_story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
+          "url": "articles/2026-12-27-evening/akrotiri-weather-balloon-assessment.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-27-morning",
+        "edition_id": "2026-12-27-evening",
         "article_id": "akrotiri-weather-balloon-assessment",
         "source_story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
-        "url": "articles/2026-12-27-morning/akrotiri-weather-balloon-assessment.html"
+        "url": "articles/2026-12-27-evening/akrotiri-weather-balloon-assessment.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "cyprus-christmas-public-hospital-emergency-visits-2026-12-27",
+      "first_seen_at": "2026-12-27T17:30:37.782104+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "christmas-public-hospital-emergency-visits",
+          "source_story_id": "cyprus-christmas-public-hospital-emergency-visits-2026-12-27",
+          "url": "articles/2026-12-27-evening/christmas-public-hospital-emergency-visits.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "christmas-public-hospital-emergency-visits",
+        "source_story_id": "cyprus-christmas-public-hospital-emergency-visits-2026-12-27",
+        "url": "articles/2026-12-27-evening/christmas-public-hospital-emergency-visits.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -154,13 +282,19 @@
           "article_id": "aphrodite-shell-mol-deal-announcement",
           "source_story_id": "cyprus-aphrodite-shell-mol-stake-deal-2026",
           "url": "articles/2026-12-27-morning/aphrodite-shell-mol-deal-announcement.html"
+        },
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "aphrodite-shell-mol-deal-announcement",
+          "source_story_id": "cyprus-aphrodite-shell-mol-stake-deal-2026",
+          "url": "articles/2026-12-27-evening/aphrodite-shell-mol-deal-announcement.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-27-morning",
+        "edition_id": "2026-12-27-evening",
         "article_id": "aphrodite-shell-mol-deal-announcement",
         "source_story_id": "cyprus-aphrodite-shell-mol-stake-deal-2026",
-        "url": "articles/2026-12-27-morning/aphrodite-shell-mol-deal-announcement.html"
+        "url": "articles/2026-12-27-evening/aphrodite-shell-mol-deal-announcement.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -175,13 +309,19 @@
           "article_id": "cyprus-justice-ministry-annual-review",
           "source_story_id": "cyprus-justice-ministry-annual-review-2026",
           "url": "articles/2026-12-27-morning/cyprus-justice-ministry-annual-review.html"
+        },
+        {
+          "edition_id": "2026-12-27-evening",
+          "article_id": "cyprus-justice-ministry-annual-review",
+          "source_story_id": "cyprus-justice-ministry-annual-review-2026",
+          "url": "articles/2026-12-27-evening/cyprus-justice-ministry-annual-review.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-27-morning",
+        "edition_id": "2026-12-27-evening",
         "article_id": "cyprus-justice-ministry-annual-review",
         "source_story_id": "cyprus-justice-ministry-annual-review-2026",
-        "url": "articles/2026-12-27-morning/cyprus-justice-ministry-annual-review.html"
+        "url": "articles/2026-12-27-evening/cyprus-justice-ministry-annual-review.html"
       },
       "section": "cyprus",
       "priority": 8
@@ -333,6 +473,146 @@
         "article_id": "brazil-retirement-home-fire",
         "source_story_id": "brazil-santa-catarina-retirement-home-fire-2026-12-25",
         "url": "articles/2026-12-27-morning/brazil-retirement-home-fire.html"
+      }
+    },
+    {
+      "id": "1c96004c2678239e3a392e974a6af51ed35204bfa7e91171495cabf7c253f350",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-aphrodite-shell-mol-stake-deal-2026",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "aphrodite-shell-mol-deal-announcement",
+        "source_story_id": "cyprus-aphrodite-shell-mol-stake-deal-2026",
+        "url": "articles/2026-12-27-evening/aphrodite-shell-mol-deal-announcement.html"
+      }
+    },
+    {
+      "id": "24c48006b8622243375ecd0b591e4831e303ff5a3e0294b6c2c9f972c067139f",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "akrotiri-weather-balloon-assessment",
+        "source_story_id": "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24",
+        "url": "articles/2026-12-27-evening/akrotiri-weather-balloon-assessment.html"
+      }
+    },
+    {
+      "id": "8e991c97eca201b5c63b35cf03f37dbe7cbef63f63c4eccc540234a2fe7b991d",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "yaounde-stadium-crush-official-toll",
+        "source_story_id": "cameroon-yaounde-stadium-crowd-crush-2026-12-26",
+        "url": "articles/2026-12-27-evening/yaounde-stadium-crush-official-toll.html"
+      }
+    },
+    {
+      "id": "9f0156338e8e9dde492819989dd9194952fc13eb067e58fcc550f9e629f3b9b4",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "saudi-riyadh-intercepted-missile-debris-deaths-2026-12-26",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "riyadh-intercepted-missile-debris",
+        "source_story_id": "saudi-riyadh-intercepted-missile-debris-deaths-2026-12-26",
+        "url": "articles/2026-12-27-evening/riyadh-intercepted-missile-debris.html"
+      }
+    },
+    {
+      "id": "a7b83e46714f5cf1428f03af4fec90c8c9e84af9ad5efe836ec491f6eb49aee5",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "lebanon-hezbollah-commander-sharaf-killed-2026-12-27",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "hezbollah-commander-killed-lebanon",
+        "source_story_id": "lebanon-hezbollah-commander-sharaf-killed-2026-12-27",
+        "url": "articles/2026-12-27-evening/hezbollah-commander-killed-lebanon.html"
+      }
+    },
+    {
+      "id": "b2db78633e83711ef277fd5e19f3d6ff71c937d976f39d1d97842b792c67ce9b",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "hormuz-seafarer-deaths-oman-oil-spills-report-2026-12-27",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "hormuz-seafarer-deaths-and-pollution",
+        "source_story_id": "hormuz-seafarer-deaths-oman-oil-spills-report-2026-12-27",
+        "url": "articles/2026-12-27-evening/hormuz-seafarer-deaths-and-pollution.html"
+      }
+    },
+    {
+      "id": "bc175eaffd7adcc0c76cb28c8f4d218cffab5c17092f5210b72bf7886a16a9d5",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-christmas-public-hospital-emergency-visits-2026-12-27",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "christmas-public-hospital-emergency-visits",
+        "source_story_id": "cyprus-christmas-public-hospital-emergency-visits-2026-12-27",
+        "url": "articles/2026-12-27-evening/christmas-public-hospital-emergency-visits.html"
+      }
+    },
+    {
+      "id": "c90340133974e2a26bd977a5826a5800dfa75664d50e4dfcc4a9d476faea0a07",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "ukraine-new-wave-death-toll",
+        "source_story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+        "url": "articles/2026-12-27-evening/ukraine-new-wave-death-toll.html"
+      }
+    },
+    {
+      "id": "d819ecd095fa735db494e70604a2abd59993b0fdb1c0f73388b32ff7a77b7497",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-bank-of-cyprus-suspicious-activity-services-suspended-2026-12-27",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "bank-of-cyprus-services-suspension",
+        "source_story_id": "cyprus-bank-of-cyprus-suspicious-activity-services-suspended-2026-12-27",
+        "url": "articles/2026-12-27-evening/bank-of-cyprus-services-suspension.html"
+      }
+    },
+    {
+      "id": "e93b59ebd54f2af7c3d2aeb9e1a1367b38626836ba224a249981c221ca0fb3c8",
+      "kind": "provenance",
+      "at": "2026-12-27T17:30:37.782104+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-justice-ministry-annual-review-2026",
+      "origin": {
+        "edition_id": "2026-12-27-evening",
+        "article_id": "cyprus-justice-ministry-annual-review",
+        "source_story_id": "cyprus-justice-ministry-annual-review-2026",
+        "url": "articles/2026-12-27-evening/cyprus-justice-ministry-annual-review.html"
       }
     }
   ],
@@ -542,16 +822,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Δύο γυναίκες σκοτώθηκαν στο Ριάντ, σύμφωνα με τις σαουδαραβικές αρχές, από συντρίμμια πυραύλου που αναχαιτίστηκε. Στην Κύπρο, ο υπουργός Άμυνας εκτιμά ότι τον συναγερμό στο Ακρωτήρι πιθανότατα προκάλεσε μετεωρολογικό μπαλόνι.",
+        "text": "Η Χεζμπολάχ επιβεβαίωσε τον θάνατο του στρατιωτικού διοικητή της σε ισραηλινό πλήγμα νότια της Βηρυτού. Η Τράπεζα Κύπρου ανέστειλε προσωρινά ψηφιακές υπηρεσίες και ανέφερε ότι μέχρι τότε δεν είχε εντοπίσει ενδείξεις διαρροής δεδομένων ή μη εξουσιοδοτημένων συναλλαγών.",
         "story_ids": [
-          "saudi-riyadh-intercepted-missile-debris-deaths-2026-12-26",
-          "cyprus-akrotiri-air-raid-warning-all-clear-2026-12-24"
+          "lebanon-hezbollah-commander-sharaf-killed-2026-12-27",
+          "cyprus-bank-of-cyprus-suspicious-activity-services-suspended-2026-12-27"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-27T05:36:34.899971+00:00",
-  "updated_at": "2026-12-27T05:36:34.899971+00:00",
-  "input_sha256": "d559dfcd3d46aa31203f61a965e16a9988c616bdca512cdd105216463c1dbac5"
+  "updated_at": "2026-12-27T17:34:09.924876+00:00",
+  "input_sha256": "6ac04d0e17e2e407789f69265403f9a6fe4548061ce31eb45839f7a65bd8e45e"
 }
