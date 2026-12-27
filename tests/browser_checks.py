@@ -136,9 +136,13 @@ def run(screenshots=None):
                 page.goto(base+'/real/search.html');page.locator('#saved-only').check();page.wait_for_function('document.querySelectorAll(".search-result").length>0')
                 assert page.locator('.search-result a').first.get_attribute('href')=='articles/2026-10-12-morning/cyprus-1.html'
                 checks.append('Local bookmark list opens the saved dated article')
-                page.goto(base+'/real/search.html');page.locator('#query').fill('παρονομαστής');page.wait_for_function('document.querySelectorAll(".search-result").length>0')
-                first=page.locator('.search-result a').first;assert first.get_attribute('href')=='articles/2026-10-12-morning/cyprus-1.html'
-                first.click();assert '/articles/2026-10-12-morning/cyprus-1.html' in page.url
+                page.goto(base+'/real/search.html?from=2026-10-12&to=2026-10-14&view=editions')
+                page.locator('#query').fill('παρονομαστής')
+                results=page.locator('.search-result h2 a')
+                page.wait_for_function('document.querySelectorAll(".search-result h2 a").length===2 && document.querySelector("#results").ariaBusy==="false"')
+                assert results.evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')==[
+                    'articles/2026-10-14-evening/cyprus-nursing.html','articles/2026-10-12-morning/cyprus-1.html']
+                results.last.click();assert '/articles/2026-10-12-morning/cyprus-1.html' in page.url
                 checks.append('Search finds body-only terms and opens the correct dated article')
                 for path,expected in [('/real/reader.html?story=cyprus-1','Μόρφου'),('/real/readers/2026-10-12.html?story=cyprus-1','Προϋπολογισμός')]:
                     page.goto(base+path);page.wait_for_url('**/articles/**');assert expected in page.locator('h1').inner_text()

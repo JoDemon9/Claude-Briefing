@@ -106,6 +106,28 @@ def photo_credits(bundles):
 def article_url(e, a):
     return f'articles/{e["id"]}/{a["id"]}.html'
 
+def search_record(edition, article):
+    """Keep the original story and edition together, including unchanged snapshots."""
+    desk = article.get('daily', {}).get('section')
+    if not desk:
+        desk = {'Κύπρος': 'cyprus', 'Διεθνή': 'world', 'Αθλητικά': 'sports'}.get(article['category'], 'lead')
+    paragraphs = (p for section in article['sections'] for p in section['paragraphs'])
+    return {
+        'id': article['story_id'], 'edition_id': edition['id'], 'date': edition['date'],
+        'edition_at': edition['published_at'], 'desk': desk,
+        'change_status': article.get('change_status', ''),
+        'headline': article['headline'], 'summary': article['summary'],
+        'driver_tags': article.get('driver_tags', []),
+        'body': ' '.join(paragraphs) + ' ' + re.sub('<[^>]+>', ' ', article_layers(article)),
+        'url': article_url(edition, article),
+    }
+
+def write_search_index(path, bundles):
+    """Index all published editions even when only some pages need rendering."""
+    records = [search_record(e, a) for e, articles in bundles for a in articles]
+    write(path, json.dumps(records, ensure_ascii=False, separators=(',', ':')) + '\n')
+    return len(records)
+
 def validate(e, articles):
     """Semantic gates complement the reusable JSON Schema."""
     from jsonschema import Draft202012Validator, FormatChecker
@@ -514,11 +536,10 @@ def _render(root=ROOT, affected=None):
     write(ROOT/'docs/data/freshness.json',json.dumps({'schema_version':1,'editions':[backend.freshness(e,aa) for e,aa in bundles]},ensure_ascii=False,indent=2)+'\n')
     write(ROOT/'docs/data/research-index.json',json.dumps(load_module('research').index(ROOT),ensure_ascii=False,indent=2)+'\n')
     write(ROOT/'docs/data/photo-library.json',json.dumps(load_module('photo_library').catalog(ROOT),ensure_ascii=False,indent=2)+'\n')
-    search = []
+    article_count = write_search_index(ROOT/'docs/search-index.json', bundles)
     daily = load_module('daily')
     through_date = max((record['date'] for record in registry), default=None)
     for e, aa in bundles:
-        search.extend({'id':a['story_id'],'edition_id':e['id'],'date':e['date'],'headline':a['headline'],'summary':a['summary'],'driver_tags':a.get('driver_tags',[]),'body':' '.join(p for section in a['sections'] for p in section['paragraphs'])+' '+re.sub('<[^>]+>', ' ', article_layers(a)),'url':article_url(e,a)} for a in aa)
         if affected is not None and e['id'] not in affected:
             continue
         date = stamp(e['published_at'],e['timezone'])
@@ -602,7 +623,6 @@ def _render(root=ROOT, affected=None):
     write(ROOT/'docs/photo-credits.html',photo_credits(bundles))
     registry.sort(key=lambda x:x['published_at'] or x['date'],reverse=True)
     write(ROOT/'docs/data/editions.json',json.dumps(registry,ensure_ascii=False,indent=2)+'\n')
-    write(ROOT/'docs/search-index.json',json.dumps(search,ensure_ascii=False,indent=2)+'\n')
     routes={e['id']:{a['id']:article_url(e,a) for a in aa} for e,aa in bundles}
     route_registry={'articles':routes}
     for e,_ in bundles:
@@ -635,7 +655,7 @@ def _render(root=ROOT, affected=None):
     latest.publish(ROOT,registry)
     daily.publish(SimpleNamespace(**globals()),latest,bundles,affected_dates=None if affected is None else {e['date'] for e,_ in bundles if e['id'] in affected})
     write(ROOT/'docs/assets/latest-briefing.js',(ROOT/'templates/v2/latest-briefing.js').read_text(encoding='utf-8'))
-    print(f'Built {len(bundles)} editions, {len(search)} separate articles, {len(registry)} archive entries')
+    print(f'Built {len(bundles)} editions, {article_count} separate articles, {len(registry)} archive entries')
 
 
 def build(root=ROOT, incremental=False):

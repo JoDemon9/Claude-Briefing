@@ -2,6 +2,22 @@
 
 ## 2026-12-27
 
+- Archive search used to normalize the entire index and render every match
+  for each keystroke. A browser worker now prepares the complete text once,
+  ranks title and tag matches, and returns 24 results per page. Readers can
+  switch between grouped stories and exact editions, sort by date, filter
+  by section, date range, changes or saved articles and revisit older links.
+- The compact index retains the existing text, IDs and dated URLs. It adds
+  edition time, section and recorded change status from published records.
+  Unknown statuses stay unclassified. Bookmarks use the existing per-edition
+  keys. Search, pagination and expanded history survive a trip to an article.
+  No new collection, model calls, scheduled checks or reader analytics.
+- Added index and browser regressions. Local full-archive comparisons found
+  identical dated URL sets for both tested Greek queries in both views,
+  including 2,029 matches across 85 pages. Updated the older browser check
+  to verify both body-only matches and the original dated link in the new
+  relevance order.
+
 - The V3 headline and its reader link were below repeated summary panels
   and a long list of unlinked changes. Open the newspaper and individual
   editions with the linked lead, edition time and a short reviewed

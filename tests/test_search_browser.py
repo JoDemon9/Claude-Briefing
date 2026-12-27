@@ -1,0 +1,143 @@
+"""Maintenance checks for the real search page and worker with a synthetic archive."""
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+
+DOCS = Path(__file__).resolve().parents[1]/'docs'
+SEARCH = 'http://archive.test/search.html'
+
+
+def article(story, day, title, *, desk='cyprus', status='NEW', evening=False, body=''):
+    date = f'2026-01-{day:02d}'
+    edition = date + ('-evening' if evening else '-morning')
+    return {
+        'id': story, 'edition_id': edition, 'date': date,
+        'edition_at': date + ('T19:30:00+02:00' if evening else 'T07:30:00+02:00'),
+        'url': f'articles/{edition}/{story}.html', 'desk': desk, 'change_status': status,
+        'headline': title, 'summary': 'Περίληψη', 'body': body, 'driver_tags': [],
+    }
+
+
+MORNING = article('port', 3, 'Κύπρος και θάλασσα')
+EVENING = article('port', 3, MORNING['headline'], evening=True, status='UNCHANGED')
+OTHER = article('seas', 4, MORNING['headline'], desk='world', status='')
+BODY = article('freight', 5, 'Μεταφορές', body='Κύπρος και ανοικτή θάλασσα', status='UPDATED')
+LITERAL = article('literal', 6, 'Δοκιμή <img src=x alt=sample>')
+INDEX = [MORNING, EVENING, OTHER, BODY, LITERAL] + [
+    article(f'stadium-{n}', 7, f'Στάδιο {n}', desk='sports') for n in range(25)
+]
+
+
+def serve(route):
+    path = urlsplit(route.request.url).path
+    if path == '/search-index.json':
+        route.fulfill(json=INDEX)
+    elif path == '/search.html' or re.fullmatch(r'/assets/[\w.-]+\.(js|css)', path):
+        route.fulfill(path=DOCS/path[1:])
+    else:
+        route.fulfill(status=404)
+
+
+class SearchBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        playwright = sync_playwright().start()
+        cls.addClassCleanup(playwright.stop)
+        cls.browser = playwright.chromium.launch(headless=True)
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        self.page = self.browser.new_page()
+        self.addCleanup(self.page.close)
+        self.page.context.route('**/*', serve)
+        self.query = self.page.locator('#query')
+        self.cards = self.page.locator('#results .search-result')
+        self.links = self.cards.locator('h2 a')
+
+    def test_phrase_groups_only_exact_story_ids_and_saves_the_earlier_url(self):
+        self.page.goto(SEARCH)
+        self.query.fill('«κυπροσ και θαλασσα»')
+        self.query.press('Enter')
+        expect(self.links).to_have_count(2)
+        expect(self.links.first).to_be_focused()
+        expect(self.links.first).to_have_attribute('href', OTHER['url'])
+        expect(self.links.last).to_have_attribute('href', EVENING['url'])
+        self.page.keyboard.press('/')
+        expect(self.query).to_be_focused()
+        self.cards.locator('summary').press('Enter')
+        earlier = self.cards.locator('details')
+        expect(earlier.locator('a')).to_have_attribute('href', MORNING['url'])
+        earlier.locator('.save').click()
+        key = 'oracle:article:2026-01-03-morning/port:bookmark'
+        self.assertEqual(self.page.evaluate('key => localStorage.getItem(key)', key), 'true')
+        self.page.reload()
+        self.page.locator('#saved-only').check()
+        expect(self.links).to_have_count(1)
+        expect(self.links).to_have_attribute('href', MORNING['url'])
+        expect(self.cards.locator('.save')).to_have_attribute('aria-pressed', 'true')
+
+    def test_relevance_edition_order_and_combined_filters(self):
+        self.page.goto(SEARCH)
+        self.query.fill('κυπροσ θαλασσα')
+        expect(self.links).to_have_count(3)
+        expect(self.links.last).to_have_attribute('href', BODY['url'])
+        self.page.locator('#sort').select_option('newest')
+        expect(self.links.first).to_have_attribute('href', BODY['url'])
+        self.page.locator('#sort').select_option('oldest')
+        self.page.locator('#view').select_option('editions')
+        expect(self.links).to_have_count(4)
+        expect(self.links.first).to_have_attribute('href', MORNING['url'])
+        self.page.locator('#filters-toggle').click()
+        self.page.locator('#desk').select_option('cyprus')
+        expect(self.links).to_have_count(3)
+        self.page.locator('#changes-only').check()
+        expect(self.links).to_have_count(2)
+        self.page.locator('#to').fill(MORNING['date'])
+        expect(self.links).to_have_count(1)
+        expect(self.links).to_have_attribute('href', MORNING['url'])
+        self.page.locator('#to').fill(BODY['date'])
+        expect(self.links).to_have_count(2)
+        self.page.locator('#from').fill(BODY['date'])
+        expect(self.links).to_have_count(1)
+        expect(self.links).to_have_attribute('href', BODY['url'])
+        self.page.locator('#reset').click()
+        expect(self.query).to_have_value('')
+        expect(self.cards).to_have_count(0)
+
+    def test_page_limit_query_replacement_and_literal_text(self):
+        self.page.goto(SEARCH)
+        self.query.fill('σταδιο')
+        expect(self.cards).to_have_count(24)
+        first_page = self.links.all_text_contents()
+        self.page.locator('#next').click()
+        expect(self.cards).to_have_count(1)
+        self.assertNotIn(self.links.inner_text(), first_page)
+        self.query.fill('κυπροσ')
+        self.query.fill('δοκιμη')
+        expect(self.links).to_have_text([LITERAL['headline']])
+        expect(self.cards.locator('img')).to_have_count(0)
+
+    def test_failed_index_leaves_archive_available_and_retries_current_query(self):
+        self.page.route('**/search-index.json', lambda route: route.fulfill(status=503), times=1)
+        self.page.goto(SEARCH)
+        expect(self.page.locator('#retry')).to_be_visible()
+        expect(self.page.locator('a[href="index.html"]')).to_be_visible()
+        self.query.fill('Μεταφορές')
+        self.page.locator('#retry').click()
+        expect(self.links).to_have_attribute('href', BODY['url'])
+        expect(self.page.locator('#retry')).to_be_hidden()
+        self.assertTrue(any(w.url.endswith('/assets/search-worker.js') for w in self.page.workers))
+
+    def test_denied_bookmark_storage_keeps_search_readable(self):
+        self.page.add_init_script("""Object.defineProperty(window, 'localStorage', {
+            get() { throw new DOMException('Denied', 'SecurityError'); }
+        })""")
+        self.page.goto(SEARCH + '?q=μεταφορές')
+        expect(self.links).to_have_attribute('href', BODY['url'])
+        expect(self.page.locator('#saved-only')).to_be_disabled()
+        expect(self.cards.locator('.save')).to_be_disabled()
+        expect(self.page.locator('#storage-note')).to_be_visible()
