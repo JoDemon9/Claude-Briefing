@@ -722,11 +722,18 @@ def _phase3_collection(scored_groups, client, at, *, policy, news_led, cyprus_tr
         fetched[item['url']] = _read_evidence(item, pages[item['url']], policy)
         return True
 
+    # A failed trial read must not claim another desk's repair or corroboration.
+    # It remains unavailable as evidence. Ordinary failures still get repairs.
+    local_target = targets['cyprus']
+    if plan.get('cyprus_changes'):
+        incoming = {change['incoming'] for change in plan['cyprus_changes']}
+        local_target -= sum(ranking.canonical_url(i['url']) in incoming and not usable(i) for i in chosen)
+
     # 1. Repair failed desks and core favourite lanes within the shared 24-request cap.
     while len(chosen) < MAX_ARTICLE_REQUESTS:
         picked = False
         desk_targets = [
-            ('cyprus', queues['cyprus'], targets['cyprus']),
+            ('cyprus', queues['cyprus'], local_target),
             ('world', queues['world'], targets['world']),
         ]
         if news_led:

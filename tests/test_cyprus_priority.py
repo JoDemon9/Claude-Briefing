@@ -120,6 +120,34 @@ class LocalReadTests(unittest.TestCase):
         self.assertEqual(new[-1]['independent_confirmed'],1)
         self.assertEqual(new[3]['https://paper.example/road'],'cyprus_service_priority')
 
+    def test_unavailable_swap_cannot_spend_last_confirmation_or_sports_repair(self):
+        rows = [self.recap]+[pair(str(i),f'Report {i}') for i in range(5)]+[self.road]
+        rows += [pair('w'+str(i),f'World {i}',section='world',exceptional=True) for i in range(10)]
+        rows[7][0].append(pair('confirm','Independent confirmation',section='world')[0][0])
+        rows += [pair('f'+str(i),f'Finance {i}',section='world',finance_candidate=True) for i in range(3)]
+        rows += [pair(lane,lane,section='sports',sports_lane=lane) for lane in ranking.CORE_FAVOURITES]
+        lane = next(iter(ranking.CORE_FAVOURITES))
+        rows.append(pair('backup','Second club report',section='sports',sports_lane=lane))
+
+        class Client:
+            def many(self,urls):
+                return {url:{} for url in urls}
+
+        for unavailable, final in [({'road'},'confirm'),({'road',lane},'backup')]:
+            def evidence(item, *args):
+                failed = item['url'].rsplit('/',1)[1] in unavailable
+                return {'access':'unavailable' if failed else 'article_excerpt'}
+            with self.subTest(final=final), patch.object(news,'_read_evidence',side_effect=evidence):
+                old = news._phase3_collection(rows,Client(),AT,policy='phase2-v1',news_led=True)
+                new = news._phase3_collection(rows,Client(),AT,policy='phase2-v1',news_led=True,cyprus_trial=[])
+                self.assertEqual(len(old[1]),24)
+                self.assertEqual(len(new[1]),24)
+                self.assertEqual(new[-1],old[-1])
+                self.assertEqual(new[-1]['independent_confirmed'],int(final=='confirm'))
+                self.assertIn('https://paper.example/'+final,new[1])
+                self.assertNotIn('https://paper.example/recap',new[1])
+                self.assertEqual(new[2]['https://paper.example/road']['access'],'unavailable')
+
     def test_explicit_trial_only_accepts_ranked_mornings(self):
         for slot,rank in [('midday','phase3-v1'),('evening','phase3-v1'),('morning','legacy')]:
             with self.assertRaisesRegex(ValueError,'ranked morning'):

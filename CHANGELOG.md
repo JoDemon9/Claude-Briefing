@@ -4,8 +4,9 @@
 
 - Added an opt-in morning comparison for Cyprus service and decision leads.
   At most two ordinary local reads can change within the existing budget.
-  The comparison protects known clusters and source diversity. Eight focused
+  The comparison protects known clusters and source diversity. Nine focused
   tests cover eligibility, priority, repeat coverage and the 24-read queue.
+  An unavailable replacement cannot take a repair or confirmation from another desk.
   Scheduled collection and editorial rules are unchanged.
 
 - Today's paper separates the reviewed edition time from the last successful
