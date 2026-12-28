@@ -58,6 +58,20 @@ the fixed days. To run just the archive comparison, set
 `-k test_incremental_matches_full_build` in the focused command. Full audits
 are intentionally slower. All profiles still validate the actual candidate.
 
+The check report records the build mode, reason and affected edition count.
+New content-addressed source photographs must match their bytes and be
+referenced by articles. Existing output changes, unrecognized assets,
+shared inputs or a missing cache require a full render. The image review,
+reuse, rights and source checks run across all editions on both paths.
+
+Only the publisher reads Actions artifacts from a previous run. It accepts a
+successful full Pages audit for the immediately preceding main commit, tied
+to the tracked release ID, origin, file count and complete hash map. This
+receipt can only reduce repeated archive downloads. The checked candidate
+still comes from the same run. Missing or inconsistent proof requires a
+full live check. The independent deployment audit always verifies the entire
+archive, and portal publication retains its separate verification.
+
 CI stores the exact `docs/` artifact and its check receipt. The separate **Publish and verify checked release** job restores that exact artifact from the same run and rejects a changed commit or superseded content. If deployment or live verification fails, rerun only that job, while the artifact is retained. Do not rerun the generated Pages build job: GitHub can retain duplicate Pages artifacts within that run. The publisher checks whether the exact release is already served before requesting a Pages build, avoids a duplicate request for the same active commit when build status is available, and retries a live mismatch once. Each Pages deployment still has GitHub’s own time limit. `PORTAL_DEPLOY_TOKEN` in Claude-Briefing needs Contents read/write for oracle-briefing; the source workflow GITHUB_TOKEN cannot grant cross-repository access. Local role-specific `ORACLE_PUBLIC_PUSH_TOKEN` and `ORACLE_PORTAL_PUSH_TOKEN` are preflighted separately. Existing source Pages build requests use pages:write.
 
 ```sh

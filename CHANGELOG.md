@@ -2,6 +2,15 @@
 
 ## 2026-12-28
 
+- The builder can reuse unaffected editions when reviewed articles add new
+  content-addressed source photos. Shared changes, missing files and edited
+  outputs still trigger a full render. Candidate checks report the reason.
+- Main publication can use the preceding commit's successful full Pages
+  audit after checking the exact release and file hashes. It still verifies
+  the live receipt, changed files, current editions and reader assets.
+  Missing proof triggers full verification. The independent Pages audit
+  always checks every file. Portal checks and editorial gates are unchanged.
+
 - Archive search lays out the first results immediately during typing and
   defers off-screen layout briefly. Returning to a report uses real card
   heights. Added a mobile test for focus and exact scroll restoration.

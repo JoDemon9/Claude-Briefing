@@ -106,35 +106,51 @@ def stage(root, destination):
     return receipt
 
 
-def verify_live(root=ROOT, base=BASE, opener=None, full=False, workers=6):
+def verify_live(root=ROOT, base=BASE, opener=None, full=False, workers=6, *, predecessor=None):
     """Check exact deployed bytes, not just HTTP 200 or a green code test."""
     if base != BASE:
         raise ValueError('Only the configured public Pages origin may be verified')
     root = Path(root)
     receipt = json.loads((root/'docs/data/release.json').read_text(encoding='utf-8'))
-    if manifest(root)['release_id'] != receipt['release_id']:
+    if manifest(root) != receipt:
         raise ValueError('Rebuild the receipt; local files changed')
     opener = opener or urllib.request.urlopen
     output = root/'.work/publication-check.json'
     try:
-        previous = json.loads(output.read_text())
-        trusted = previous.get('files',{}) if previous.get('status')=='verified' and previous.get('base_url')==base else {}
-    except (OSError,ValueError,TypeError):
+        previous = json.loads(output.read_text()) if predecessor is None else predecessor
+        trusted = previous.get('files') if (previous.get('schema_version')==2
+                  and previous.get('status')=='verified' and previous.get('base_url')==base) else {}
+        if not isinstance(trusted,dict):
+            trusted = {}
+    except (OSError,ValueError,TypeError,AttributeError):
         trusted = {}
     changed = {name for name,sha in receipt['files'].items() if trusted.get(name)!=sha}
     critical = {'data/release.json','data/editions.json'}
     critical.update(name for name in ('index.html','latest.html','data/latest.json','today.html','data/day-latest.json','data/days.json','data/capabilities.json','data/story-registry.json','data/freshness.json') if name in receipt['files'])
     records = json.loads((root/'docs/data/editions.json').read_text())
     current_date = max((r.get('date','') for r in records),default='')
+    critical.update(name for name in receipt['files'] if name in {
+        'search.html','search-index.json','daily/index.html','data/reader-routes.json',
+        'data/edition-contracts.json',f'daily/{current_date}.html',f'data/days/{current_date}.json'
+    } or (name.startswith('assets/') and not name.startswith('assets/editorial/')))
     for record in records:
         if record.get('date','') == current_date:
             critical.add(record['url'])
+            source = root/'content/editions'/(record['id']+'.json')
+            if source.is_file():
+                edition = json.loads(source.read_text(encoding='utf-8'))
+                critical.update(edition.get('aliases',[]))
+                for article in edition['articles']:
+                    image = json.loads((root/'content'/article).read_text(encoding='utf-8')).get('image') or {}
+                    for asset in (image.get('url'),(image.get('reuse_review') or {}).get('source_asset')):
+                        if asset in receipt['files']:
+                            critical.add(asset)
             critical.update(name for name in receipt['files'] if name.startswith(('articles/'+record['id']+'/', 'data/articles/'+record['id']+'/')))
     for descriptor in ('data/latest.json','data/day-latest.json'):
         if descriptor in receipt['files']:
             info=json.loads((root/'docs'/descriptor).read_text())
             critical.update(urlsplit(url).path.removeprefix('/Claude-Briefing/') for url in info.get('asset_sha256',{}))
-    names = ['data/release.json',*sorted((set(receipt['files']) if full else changed)|critical-{'data/release.json'})]
+    names = ['data/release.json',*sorted(((set(receipt['files']) if full else changed)|critical)-{'data/release.json'})]
     def check(name):
         expected = digest(root/'docs'/name)
         request = urllib.request.Request(base+name+'?release='+receipt['release_id'], headers={'User-Agent': 'OracleReleaseCheck/1.0', 'Cache-Control': 'no-cache'})

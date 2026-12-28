@@ -18,31 +18,58 @@ def inputs(root, scripts):
     common = {'templates':hashes(root/'templates/v2'), 'scripts':hashes(scripts),
               'assets':hashes(root/'docs/assets')}
     common['runtime_policy']=(root/'BRIEFING_SPEC.md').read_text(encoding='utf-8') if (root/'BRIEFING_SPEC.md').exists() else None
-    for name in ('legacy-editions.json','day-story-aliases.json','story-identity-reviews.json'):
-        path = root/'content'/name
-        common[name] = path.read_text(encoding='utf-8') if path.exists() else None
+    common['policies'] = {p.name:p.read_text(encoding='utf-8') for p in (root/'content').glob('*.json')}
     editions = {}
+    photos = {}
     for path in sorted((root/'content/editions').glob('*.json')):
         edition = json.loads(path.read_text(encoding='utf-8'))
         if any(not re.fullmatch(r'articles/[a-z0-9-]+/[a-z0-9-]+\.json',relative) for relative in edition['articles']):
             raise ValueError('Unsafe article path')
+        articles = [(root/'content'/relative).read_text(encoding='utf-8') for relative in edition['articles']]
+        dependencies = {}
+        for article in articles:
+            image = json.loads(article).get('image') or {}
+            for url in (image.get('url'), (image.get('reuse_review') or {}).get('source_asset')):
+                if not url or not re.fullmatch(r'assets/editorial/source/[a-f0-9]{64}\.webp', url):
+                    continue
+                relative = url.removeprefix('assets/')
+                sha = common['assets'].get(relative)
+                if sha and sha == Path(url).stem:
+                    dependencies[url] = photos[url] = sha
         editions[edition['id']] = {'date':edition['date'], 'type':edition['type'],
             'history':edition.get('editorial_profile') == 'oracle-v3',
             'published':edition['status']=='published' and bool(edition.get('published_at')),
-            'fingerprint':fingerprint([edition,
-            [(root/'content'/relative).read_text(encoding='utf-8') for relative in edition['articles']]])}
-    return {'common':fingerprint(common),'editions':editions}
+            'fingerprint':fingerprint([edition,articles,dependencies])}
+    # Keep library, legacy, unowned and malformed assets in the global key.
+    for url in photos:
+        del common['assets'][url.removeprefix('assets/')]
+    return {'common':fingerprint(common),'editions':editions,'photos':photos}
 
 
-def affected(root, scripts, enabled):
-    if not enabled:
+def affected(root, scripts, enabled, *, current=None, report=None):
+    def full(reason):
+        if report is not None:
+            report.update(reason=reason)
         return None
-    current = inputs(root,scripts)
+
+    if not enabled:
+        return full('requested_full')
+    if current is None:
+        current = inputs(root,scripts)
     try:
         saved = json.loads((root/'.work/build-cache.json').read_text(encoding='utf-8'))
+        if saved['inputs']['common'] != current['common']:
+            return full('shared_inputs_changed')
         outputs = hashes(root/'docs'); outputs.pop('data/release.json',None)
-        if not enabled or saved['inputs']['common'] != current['common'] or saved['outputs'] != outputs:
-            return None
+        # Never ignore a modified or missing cached output. Only a new,
+        # referenced, content-addressed image can be an additive input.
+        old_photos = saved['inputs'].get('photos', {})
+        photos = current.get('photos', {})
+        if not old_photos.items() <= photos.items():
+            return full('photo_removed_or_changed')
+        additions = {k:v for k,v in photos.items() if k not in old_photos}
+        if additions.keys() & saved['outputs'].keys() or {**saved['outputs'], **additions} != outputs:
+            return full('output_mismatch')
         prior = saved['inputs']['editions']
         changed_dates = {item['date'] for key,item in {**prior,**current['editions']}.items()
                          if prior.get(key) != current['editions'].get(key)}
@@ -63,9 +90,13 @@ def affected(root, scripts, enabled):
                                     for e in current['editions'].values()):
                     changed_dates.add(date)
         # All slots of a changed day depend on its edition navigation and selected stories.
-        return {key for key,value in current['editions'].items() if value['date'] in changed_dates}
-    except (OSError, ValueError, KeyError, TypeError):
-        return None
+        affected_ids = {key for key,value in current['editions'].items() if value['date'] in changed_dates}
+        if report is not None:
+            report.update(reason='editions_changed' if changed_dates else 'unchanged',
+                          added_photos=len(additions))
+        return affected_ids
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return full('cache_missing_or_invalid')
 
 
 def save(root, scripts, atomic):
