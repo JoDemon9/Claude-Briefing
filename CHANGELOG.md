@@ -2,6 +2,11 @@
 
 ## 2026-12-28
 
+- Readers can open saved articles directly from the paper or an article.
+  The list keeps dated editions separate, updates across tabs and keeps
+  keyboard focus in reach after removal. Bookmarks stay in the browser.
+  Browser tests cover narrow screens, keyboard use and unavailable storage.
+
 - The builder can reuse unaffected editions when reviewed articles add new
   content-addressed source photos. Shared changes, missing files and edited
   outputs still trigger a full render. Candidate checks report the reason.

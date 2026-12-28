@@ -37,8 +37,20 @@ def serve(route):
     path = urlsplit(route.request.url).path
     if path == '/search-index.json':
         route.fulfill(json=INDEX)
-    elif path in ('/assets/search.js', '/assets/search.css'):
+    elif path in ('/assets/search.js', '/assets/search.css','/assets/reading.js','/assets/accessibility.css'):
         route.fulfill(path=TEMPLATES/path.split('/')[-1])
+    elif path == '/daily/paper.html':
+        route.fulfill(path=DOCS/'daily/2026-12-27.html')
+    elif path in ('/'+MORNING['url'], '/'+EVENING['url']):
+        key = path.removeprefix('/articles/').removesuffix('.html')
+        route.fulfill(content_type='text/html; charset=utf-8',body=f'''<!doctype html><html lang="el">
+            <link rel="stylesheet" href="../../assets/accessibility.css">
+            <script defer src="../../assets/reading.js"></script>
+            <nav class="navlinks"><a href="../../search.html">Αναζήτηση</a></nav>
+            <progress id="reading-progress"></progress>
+            <main data-article-key="{key}"><div class="actions">
+            <button data-bookmark>Αποθήκευση άρθρου</button><button data-resume hidden></button>
+            <span data-storage-status role="status"></span></div></main></html>''')
     elif path == '/search.html' or re.fullmatch(r'/assets/[\w.-]+\.(js|css)', path):
         route.fulfill(path=DOCS/path[1:])
     else:
@@ -54,8 +66,9 @@ class SearchBrowserTests(unittest.TestCase):
         cls.addClassCleanup(cls.browser.close)
 
     def setUp(self):
-        self.page = self.browser.new_page()
-        self.addCleanup(self.page.close)
+        context = self.browser.new_context()
+        self.addCleanup(context.close)
+        self.page = context.new_page()
         self.page.context.route('**/*', serve)
         self.query = self.page.locator('#query')
         self.cards = self.page.locator('#results .search-result')
@@ -165,3 +178,62 @@ class SearchBrowserTests(unittest.TestCase):
         expect(self.page.locator('#saved-only')).to_be_disabled()
         expect(self.cards.locator('.save')).to_be_disabled()
         expect(self.page.locator('#storage-note')).to_be_visible()
+
+    def test_paper_shortcut_opens_each_saved_edition_and_syncs_open_articles(self):
+        self.page.set_viewport_size({'width':320,'height':650})
+        self.page.goto(SEARCH.replace('search.html','daily/paper.html'))
+        self.page.evaluate("""() => {
+          localStorage.setItem('oracle:article:date/story:progress','true');
+          localStorage.setItem('oracle:article:date/story:bookmark','false');
+        }""")
+        shortcut = self.page.locator('.saved-shortcut')
+        expect(shortcut).to_be_hidden()
+        articles = []
+        for n,row in enumerate((MORNING,EVENING),1):
+            article_page = self.page.context.new_page()
+            articles.append(article_page)
+            article_page.goto('http://archive.test/'+row['url'])
+            article_page.locator('[data-bookmark]').press('Enter')
+            expect(article_page.locator('[data-bookmark]')).to_have_attribute('aria-pressed','true')
+            expect(article_page.locator('.saved-shortcut')).to_have_accessible_name(f'Αποθηκευμένα άρθρα ({n})')
+            expect(shortcut).to_have_accessible_name(f'Αποθηκευμένα άρθρα ({n})')
+        for width in (320,390,1100,1440):
+            self.page.set_viewport_size({'width':width,'height':800})
+            expect(shortcut).to_be_visible()
+            self.assertTrue(shortcut.evaluate("""link=>{
+                const box=link.getBoundingClientRect();
+                const nav=document.querySelector('.stickybar .wrap');
+                const menu=[...nav.querySelectorAll('.section-menu,.navs')].find(e=>e.clientWidth);
+                return box.width>=44 && box.height>=44 && box.right<=innerWidth &&
+                    Math.abs(menu.getBoundingClientRect().top-box.top)<2 &&
+                    document.documentElement.scrollWidth<=innerWidth+1;
+            }"""))
+        saved_url = SEARCH+'?saved=1&view=editions'
+        expect(shortcut).to_have_attribute('href',saved_url)
+        shortcut.press('Enter')
+        self.page.wait_for_url(saved_url)
+        expect(self.page.locator('h1')).to_have_text('Αποθηκευμένα άρθρα')
+        expect(self.links).to_have_count(2)
+        expect(self.links.first).to_have_attribute('href',EVENING['url'])
+        expect(self.links.last).to_have_attribute('href',MORNING['url'])
+        self.cards.first.locator('.save').press('Enter')
+        expect(self.links).to_have_count(1)
+        expect(self.links.first).to_be_focused()
+        expect(articles[1].locator('[data-bookmark]')).to_have_attribute('aria-pressed','false')
+        expect(articles[0].locator('.saved-shortcut')).to_have_accessible_name('Αποθηκευμένα άρθρα (1)')
+        self.cards.first.locator('.save').press('Enter')
+        expect(self.links).to_have_count(0)
+        expect(self.page.locator('#saved-only')).to_be_focused()
+        expect(articles[0].locator('.saved-shortcut')).to_be_hidden()
+        self.page.locator('#saved-only').press('Space')
+        expect(self.page.locator('h1')).to_have_text('Αναζήτηση άρθρων')
+
+    def test_blocked_storage_never_claims_an_article_was_saved(self):
+        self.page.add_init_script("""Object.defineProperty(window, 'localStorage', {
+            get() { throw new DOMException('Denied', 'SecurityError'); }
+        })""")
+        self.page.goto('http://archive.test/'+EVENING['url'])
+        self.page.locator('[data-bookmark]').click()
+        expect(self.page.locator('[data-storage-status]')).to_contain_text('δεν είναι διαθέσιμη')
+        expect(self.page.locator('[data-bookmark]')).to_have_attribute('aria-pressed','false')
+        expect(self.page.locator('.saved-shortcut')).to_be_hidden()

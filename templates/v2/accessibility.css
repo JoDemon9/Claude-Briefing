@@ -19,5 +19,24 @@ html:not([data-reader-ready]) :is([data-print],[data-theme-toggle],[data-calcula
 html{scroll-padding-top:calc(var(--sticky-height,82px) + 16px)}[id]{scroll-margin-top:calc(var(--sticky-height,82px) + 16px)}#reading-progress{top:var(--sticky-height,65px)}
 
 .masthead>.brand:only-child{grid-column:1/-1}.search-shell input[type=checkbox]{width:24px;min-height:24px;margin-right:10px}
+.actions .saved-shortcut,.tools .saved-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none}
+.saved-shortcut b{font:700 12px/1.2 Arial,sans-serif}
+.saved-shortcut:hover span,.saved-shortcut:focus-visible span{text-decoration:underline}
+@media(max-width:699px){
+  .tools .saved-shortcut{position:relative;width:44px}
+  .tools .saved-shortcut span{display:none}
+  .tools .saved-shortcut b{position:absolute;top:2px;right:0;background:var(--ink);color:var(--paper);border:1px solid var(--paper);border-radius:1em;padding:2px 4px;font-size:10px}
+}
+@media(max-width:389px){
+  .stickybar .wrap:has(.has-saved) .section-menu>summary{padding-inline:1px}
+  .stickybar .tools.has-saved{gap:2px}
+  .tools.has-saved a:has(.search-caption){width:44px}
+  .tools.has-saved .search-caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+}
+@media(min-width:1100px) and (max-width:1399px){
+  .stickybar .wrap:has(.tools.has-saved) .navs{display:none}
+  .stickybar .wrap:has(.tools.has-saved) .section-menu{display:block}
+  .stickybar .wrap:has(.tools.has-saved){justify-content:space-between}
+}
 
 .hero-grid>*{min-width:0}@media(max-width:890px){.brand h1{white-space:normal}.hero-side{grid-template-columns:1fr}}@media(max-width:600px){.brand h1 em{display:block;margin-top:5px}}
