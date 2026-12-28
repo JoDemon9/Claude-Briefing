@@ -8,6 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 DOCS = Path(__file__).resolve().parents[1]/'docs'
+TEMPLATES = DOCS.parent/'templates/v2'
 SEARCH = 'http://archive.test/search.html'
 
 
@@ -36,6 +37,8 @@ def serve(route):
     path = urlsplit(route.request.url).path
     if path == '/search-index.json':
         route.fulfill(json=INDEX)
+    elif path in ('/assets/search.js', '/assets/search.css'):
+        route.fulfill(path=TEMPLATES/path.split('/')[-1])
     elif path == '/search.html' or re.fullmatch(r'/assets/[\w.-]+\.(js|css)', path):
         route.fulfill(path=DOCS/path[1:])
     else:
@@ -120,6 +123,27 @@ class SearchBrowserTests(unittest.TestCase):
         self.query.fill('δοκιμη')
         expect(self.links).to_have_text([LITERAL['headline']])
         expect(self.cards.locator('img')).to_have_count(0)
+
+    def test_return_to_deep_result_after_typing_keeps_focus_and_exact_scroll(self):
+        self.page.set_viewport_size({'width': 390, 'height': 844})
+        self.page.route('**/articles/**', lambda route: route.fulfill(
+            content_type='text/html', body='<title>Report</title>'))
+        self.page.goto(SEARCH)
+        expect(self.page.locator('#coverage')).to_contain_text('άρθρα')
+        self.query.fill('σταδιο')
+        expect(self.cards).to_have_count(24)
+        target = self.links.nth(19)
+        target.evaluate("link => { link.focus(); link.scrollIntoView({block:'center'}); }")
+        y = self.page.evaluate('scrollY')
+        self.assertGreater(y, 1000)
+        url = target.get_attribute('href')
+        target.press('Enter')
+        self.page.wait_for_url('http://archive.test/'+url)
+        self.page.go_back()
+        expect(target).to_be_focused()
+        expect(target).to_have_attribute('href', url)
+        expect(self.query).to_have_value('σταδιο')
+        self.assertEqual(self.page.evaluate('scrollY'), y)
 
     def test_failed_index_leaves_archive_available_and_retries_current_query(self):
         self.page.route('**/search-index.json', lambda route: route.fulfill(status=503), times=1)
