@@ -96,10 +96,72 @@ if(controls){
 const backTop=document.querySelector('.back-top');
 if(backTop)document.body.append(backTop);
 doc.dataset.readerReady='';
-const main=document.querySelector('[data-article-key]');if(!main)return;
-const key='oracle:article:'+main.dataset.articleKey,bookmark=document.querySelector('[data-bookmark]'),resume=document.querySelector('[data-resume]'),status=document.querySelector('[data-storage-status]');
-const saved=get(key+':bookmark')==='true';bookmark.setAttribute('aria-pressed',String(saved));bookmark.textContent=saved?'Αποθηκευμένο άρθρο':'Αποθήκευση άρθρου';
-bookmark.addEventListener('click',()=>{const next=bookmark.getAttribute('aria-pressed')!=='true';if(set(key+':bookmark',String(next))){bookmark.setAttribute('aria-pressed',String(next));bookmark.textContent=next?'Αποθηκευμένο άρθρο':'Αποθήκευση άρθρου';status.textContent='Η αποθήκευση ισχύει μόνο σε αυτόν τον browser.'}else{status.textContent='Η αποθήκευση δεν είναι διαθέσιμη στον browser.'}});
+const main=document.querySelector('[data-article-key]');
+const key=main && 'oracle:article:'+main.dataset.articleKey;
+const bookmark=document.querySelector('[data-bookmark]');
+const status=document.querySelector('[data-storage-status]');
+const search=document.querySelector('.stickybar .tools > a[href$="search.html"], .navlinks a[href$="search.html"]');
+if(search || bookmark){
+  // Use the paper's existing archive address, including on the separate portal.
+  // The URL contains only view settings. The dated article keys stay local.
+  const shortcut=document.createElement('a');
+  shortcut.className='saved-shortcut';
+  shortcut.hidden=true;
+  shortcut.innerHTML='<svg aria-hidden="true" width="16" height="19" viewBox="0 0 18 22" fill="currentColor"><path d="M2 2h14v18l-7-5-7 5z"/></svg><span>Αποθηκευμένα</span><b aria-hidden="true"></b>';
+  if(search){
+    shortcut.href=search.href+'?saved=1&view=editions';
+    (bookmark || search).after(shortcut);
+    if(!bookmark && search.querySelector('svg')){
+      // On very narrow screens keep the search name available to assistive technology.
+      for(const node of [...search.childNodes]){
+        if(node.nodeType!==Node.TEXT_NODE || !node.textContent.trim())continue;
+        const label=document.createElement('span');
+        label.className='search-caption';
+        node.replaceWith(label);
+        label.append(node);
+      }
+    }
+  }
+  function syncSaved(){
+    const saved=bookmark && get(key+':bookmark')==='true';
+    if(bookmark){
+      bookmark.setAttribute('aria-pressed',String(saved));
+      bookmark.textContent=saved?'Αποθηκευμένο άρθρο':'Αποθήκευση άρθρου';
+    }
+    if(!search)return;
+    let count=0;
+    try{
+      for(const name of Object.keys(localStorage)){
+        if(/^oracle:article:[\w-]+\/[\w-]+:bookmark$/.test(name) && localStorage.getItem(name)==='true')count++;
+      }
+    }catch{count=0}
+    if(!count && document.activeElement===shortcut)(bookmark || search).focus();
+    shortcut.hidden=!count;
+    shortcut.querySelector('b').textContent=count>99?'99+':String(count);
+    const label='Αποθηκευμένα άρθρα ('+count+')';
+    shortcut.setAttribute('aria-label',label);
+    shortcut.title=label;
+    if(!bookmark)search.parentElement.classList.toggle('has-saved',count>0);
+  }
+  syncSaved();
+  window.addEventListener('pageshow',event=>{if(event.persisted)syncSaved()});
+  window.addEventListener('storage',event=>{
+    if(event.key && !event.key.endsWith(':bookmark'))return;
+    syncSaved();
+    if(status && (!event.key || event.key===key+':bookmark'))status.textContent='';
+  });
+  if(bookmark)bookmark.addEventListener('click',()=>{
+    const next=get(key+':bookmark')!=='true';
+    if(!set(key+':bookmark',String(next))){
+      status.textContent='Η αποθήκευση δεν είναι διαθέσιμη σε αυτό το πρόγραμμα περιήγησης.';
+      return;
+    }
+    syncSaved();
+    status.textContent=next?'Το άρθρο αποθηκεύτηκε μόνο σε αυτό το πρόγραμμα περιήγησης.':'Το άρθρο αφαιρέθηκε από τα αποθηκευμένα.';
+  });
+}
+if(!main)return;
+const resume=document.querySelector('[data-resume]');
 const previous=Number(get(key+':progress'));if(previous>0.03&&previous<0.98){resume.hidden=false;resume.addEventListener('click',()=>window.scrollTo({top:previous*Math.max(0,doc.scrollHeight-innerHeight),behavior:'auto'}))}
 let timer;function progress(persist=false){const amount=Math.max(0,Math.min(1,scrollY/Math.max(1,doc.scrollHeight-innerHeight)));document.querySelector('#reading-progress').value=amount*100;clearTimeout(timer);if(persist)timer=setTimeout(()=>set(key+':progress',String(amount)),250)}
 document.addEventListener('scroll',()=>progress(true),{passive:true});progress();
