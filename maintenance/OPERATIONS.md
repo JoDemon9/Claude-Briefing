@@ -1,6 +1,6 @@
 # Maintenance operations
 
-Edit shared reading controls, accessibility and publication clocks in
+Edit shared reading controls, search.js, search.css, accessibility and publication clocks in
 `templates/v2`. The maintained build writes their versioned assets into
 the candidate alongside the HTML. Leave the served copies under
 `docs/assets` for the verified publisher. This keeps the previous Pages

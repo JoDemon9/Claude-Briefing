@@ -653,7 +653,7 @@ def _render(root=ROOT, affected=None):
     # Stage reader assets with the HTML and receipt. Merging templates alone
     # must leave the previous version of the published newspaper complete.
     for asset in ('newspaper.css','article.css','newspaper-ui.css','accessibility.css',
-                  'reader-context.css','reading.js','publication-status.js'):
+                  'reader-context.css','reading.js','publication-status.js','search.js','search.css'):
         write(ROOT/'docs/assets'/asset,(ROOT/'templates/v2'/asset).read_text(encoding='utf-8'))
     archive=head('Αρχείο εκδόσεων','index.html','newspaper')+f'<header class="masthead wrap"><div class="brand"><h1>THE ORACLE <em>SOVEREIGN.</em></h1><p>Αρχείο δημοσιευμένων εκδόσεων</p></div></header><main class="wrap" id="main"><div class="tools"><button data-theme-toggle aria-label="Εναλλαγή θέματος">◐</button><a href="search.html">Αναζήτηση άρθρων</a><a href="https://jodemon9.github.io/oracle-briefing/">🗞️ Κύρια εφημερίδα ημέρας ↗</a><a href="daily/index.html">Αρχείο ημερών</a></div>'
     current_id=registry[0]['id'] if registry else None

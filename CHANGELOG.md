@@ -2,6 +2,11 @@
 
 ## 2026-12-28
 
+- Archive search lays out the first results immediately during typing and
+  defers off-screen layout briefly. Returning to a report uses real card
+  heights. Added a mobile test for focus and exact scroll restoration.
+  Search styling and controls now ship with the verified candidate.
+
 - Today's paper separates the reviewed edition time from the last successful
   Wire collection. It flags a missing edition after a 30-minute grace period
   and keeps dated copies independent. Reader controls support keyboard access,
