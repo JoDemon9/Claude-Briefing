@@ -2,6 +2,13 @@
 
 ## 2026-12-28
 
+- Added an opt-in morning comparison for Cyprus service and decision leads.
+  At most two ordinary local reads can change within the existing budget.
+  The comparison protects known clusters and source diversity. Nine focused
+  tests cover eligibility, priority, repeat coverage and the 24-read queue.
+  An unavailable replacement cannot take a repair or confirmation from another desk.
+  Scheduled collection and editorial rules are unchanged.
+
 - Today's paper separates the reviewed edition time from the last successful
   Wire collection. It flags a missing edition after a 30-minute grace period
   and keeps dated copies independent. Reader controls support keyboard access,
