@@ -5,12 +5,15 @@
   const status = byId('search-status'), savedOnly = byId('saved-only'), changes = byId('changes-only');
   const desk = byId('desk'), from = byId('from'), to = byId('to');
   const view = byId('view'), sort = byId('sort'), filters = byId('filters');
+  const heading = document.querySelector('.search-shell h1');
+  const searchHeading = heading.textContent, searchTitle = document.title;
   const desks = {world: 'Διεθνή', cyprus: 'Κύπρος', sports: 'Αθλητικά', lead: 'Πρώτο θέμα'};
   const slots = {morning: 'Πρωινή', midday: 'Μεσημεριανή', evening: 'Βραδινή'};
   const labels = {NEW: 'Νέο', UPDATED: 'Ενημέρωση', CORRECTION: 'Διόρθωση', REVERSAL: 'Ανατροπή'};
   const date = value => value.split('-').reverse().join('/');
   let worker, ready = false, serial = 0, page = 1, tag = '', queued;
   let bookmarks = new Set(), restore, focusResults = false;
+  let savedFocus;
   history.scrollRestoration = 'manual';
 
   function element(name, text, cls) {
@@ -81,6 +84,15 @@
     byId('saved-count').textContent = bookmarks.size || '';
   }
 
+  function refreshSavedResults(target) {
+    const card = target?.closest('.search-result');
+    if (card && out.contains(card)) {
+      savedFocus = {index: [...out.children].indexOf(card),
+        url: target.dataset.save || target.getAttribute('href'), button: target.matches('[data-save]')};
+    }
+    request();
+  }
+
   function toggleBookmark(button) {
     const url = button.dataset.save;
     const key = 'oracle:article:' + url.slice('articles/'.length, -'.html'.length) + ':bookmark';
@@ -91,10 +103,7 @@
     button.setAttribute('aria-pressed', String(save));
     byId('saved-count').textContent = bookmarks.size || '';
     byId('storage-note').textContent = save ? 'Το άρθρο αποθηκεύτηκε.' : 'Το άρθρο αφαιρέθηκε από τα αποθηκευμένα.';
-    if (savedOnly.checked) {
-      focusResults = true;
-      request();
-    }
+    if (savedOnly.checked) refreshSavedResults(button);
   }
 
   const saveButton = element('button', '', 'save');
@@ -140,6 +149,8 @@
 
   function finish() {
     out.setAttribute('aria-busy', 'false');
+    const prior = savedFocus;
+    savedFocus = null;
     if (restore) {
       const state = restore;
       restore = null;
@@ -148,6 +159,13 @@
         if (state.link) [...out.querySelectorAll('a')].find(a => a.getAttribute('href') === state.link)?.focus({preventScroll:true});
         window.scrollTo(0, state.y);
       });
+    } else if (prior && savedOnly.checked && document.activeElement === document.body) {
+      // Keep the same dated entry on external updates. After removal focus
+      // a nearby link, so a second Enter cannot remove another article.
+      const same = [...out.querySelectorAll(prior.button ? '[data-save]' : 'a')]
+        .find(node => (node.dataset.save || node.getAttribute('href')) === prior.url);
+      const nearby = out.children[Math.min(prior.index, out.children.length - 1)];
+      (same || nearby?.querySelector('a') || savedOnly).focus();
     } else if (focusResults) {
       const first = out.querySelector('a');
       if (first) {
@@ -198,6 +216,11 @@
   function request() {
     serial++;
     clearTimeout(queued);
+    const title = savedOnly.checked ? 'Αποθηκευμένα άρθρα' : searchHeading;
+    if (heading.textContent !== title) {
+      heading.textContent = title;
+      document.title = savedOnly.checked ? title + ' · The Oracle Sovereign' : searchTitle;
+    }
     const q = query.value.trim();
     const active = [desks[desk.value], from.value && 'Από ' + date(from.value),
       to.value && 'Έως ' + date(to.value), changes.checked && 'Νέα και μεταβολές'].filter(Boolean);
@@ -229,6 +252,7 @@
   function update() {
     page = 1;
     restore = null;
+    savedFocus = null;
     writeLocation();
     request();
   }
@@ -337,9 +361,12 @@
     if (event.persisted) { readLocation(); refreshBookmarks(); request(); }
   });
   window.addEventListener('storage', event => {
-    if (!event.key || event.key.endsWith(':bookmark')) {
-      refreshBookmarks();
-      request();
+    if (event.key && !event.key.endsWith(':bookmark')) return;
+    byId('storage-note').textContent = '';
+    refreshBookmarks();
+    if (savedOnly.checked) refreshSavedResults(document.activeElement);
+    else for (const button of out.querySelectorAll('[data-save]')) {
+      button.setAttribute('aria-pressed', String(bookmarks.has(button.dataset.save)));
     }
   });
   readLocation();
