@@ -55,6 +55,7 @@
 
   // Restore only the history entry the reader left. Never change a dated article URL.
   function remember() {
+    settle();
     const open = [...out.querySelectorAll('details[open]')].map(d => d.dataset.url);
     const target = document.activeElement;
     history.replaceState({y: scrollY, open, filters: !filters.hidden,
@@ -96,21 +97,24 @@
     }
   }
 
+  const saveButton = element('button', '', 'save');
+  saveButton.innerHTML = '<svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22"><path d="M2 2h14v18l-7-5-7 5z" stroke="currentColor" stroke-width="1.7"/></svg>';
+
   function entry(row, nested = false) {
     const box = element(nested ? 'li' : 'article', '', nested ? 'earlier' : 'search-result');
     const slot = slots[row.edition_id.split('-').at(-1)];
-    const meta = element('div', [desks[row.desk], date(row.date), slot].filter(Boolean).join(' · '), 'result-meta');
+    const day = date(row.date);
+    const meta = element('div', [desks[row.desk], day, slot].filter(Boolean).join(' · '), 'result-meta');
     if (labels[row.change_status]) meta.append(element('span', labels[row.change_status]));
     const title = element(nested ? 'h3' : 'h2');
     const link = element('a', row.headline);
     link.href = row.url;
     title.append(link);
-    const button = element('button', '', 'save');
+    const button = saveButton.cloneNode(true);
     button.dataset.save = row.url;
     button.disabled = savedOnly.disabled;
-    button.setAttribute('aria-label', 'Αποθήκευση · ' + row.headline + ' · ' + date(row.date) + ' · ' + slot);
+    button.setAttribute('aria-label', 'Αποθήκευση · ' + row.headline + ' · ' + day + ' · ' + slot);
     button.setAttribute('aria-pressed', String(bookmarks.has(row.url)));
-    button.innerHTML = '<svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22"><path d="M2 2h14v18l-7-5-7 5z" stroke="currentColor" stroke-width="1.7"/></svg>';
     box.append(meta, title, button);
     if (!nested) box.append(element('p', row.excerpt));
     if (row.earlier?.length) {
@@ -154,8 +158,26 @@
     focusResults = false;
   }
 
+  // During typing, lay out the first screen immediately. Always use real
+  // heights for navigation, including Back to an expanded report.
+  let settleTimer, typedSerial;
+  function settle() {
+    typedSerial = null;
+    clearTimeout(settleTimer);
+    out.classList.remove('typing');
+    window.removeEventListener('scroll', settle);
+  }
+  out.addEventListener('focusin', settle);
+  out.addEventListener('pointerdown', settle);
+
   function display(data) {
     if (data.serial !== serial) return;
+    if (serial === typedSerial && !restore && !focusResults && data.results.length > 2) {
+      clearTimeout(settleTimer);
+      out.classList.add('typing');
+      window.addEventListener('scroll', settle, {passive: true, once: true});
+      settleTimer = setTimeout(settle, 250);
+    } else settle();
     page = data.page;
     writeLocation();
     const articles = data.articles === 1 ? '1 άρθρο' : data.articles + ' άρθρα';
@@ -192,6 +214,7 @@
       status.textContent = invalid ? 'Η αρχική ημερομηνία πρέπει να προηγείται της τελικής.'
         : 'Γράψε τουλάχιστον δύο χαρακτήρες ή επίλεξε φίλτρα.';
       worker.postMessage({type: 'cancel', serial});
+      settle();
       out.replaceChildren();
       byId('pagination').hidden = true;
       finish();
@@ -272,7 +295,10 @@
     focusResults = true;
     request();
   });
-  query.addEventListener('input', update);
+  query.addEventListener('input', () => {
+    update();
+    typedSerial = serial;
+  });
   form.addEventListener('change', event => { if (event.target !== query) update(); });
   byId('filters-toggle').onclick = () => showFilters(filters.hidden);
   byId('clear-tag').onclick = () => { tag = ''; update(); query.focus(); };
