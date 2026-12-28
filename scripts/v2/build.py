@@ -684,8 +684,9 @@ def build(root=ROOT, incremental=False):
     actual = Path(root).resolve()
     previous = ROOT
     cache = load_module('incremental')
-    affected = cache.affected(actual,Path(__file__).parent,incremental)
     input_state = cache.inputs(actual,Path(__file__).parent)
+    report = {}
+    affected = cache.affected(actual,Path(__file__).parent,incremental,current=input_state,report=report)
     # Keep disposable candidates out of workspace synchronisation, which can
     # recreate moved/deleted files during cleanup. Promotion still requires the
     # same filesystem; fall back to a sibling when system temp is another mount.
@@ -718,7 +719,7 @@ def build(root=ROOT, incremental=False):
             cache.save(actual,Path(__file__).parent,load_module('atomic'))
     finally:
         ROOT = previous
-    return {'mode':'full' if affected is None else 'incremental','rendered_editions':None if affected is None else sorted(affected)}
+    return {**report,'mode':'full' if affected is None else 'incremental','rendered_editions':None if affected is None else sorted(affected)}
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)

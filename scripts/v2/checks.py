@@ -143,7 +143,13 @@ def run(root=ROOT,base=None,prebuilt=False,profile=None,execute=None):
         else:
             # The builder already checks source/schema/reading/rights/coverage/
             # dates/identity and generated reader references. Do that once.
-            module('build').build(root,incremental=True)
+            built = module('build').build(root,incremental=True)
+            if isinstance(built, dict) and 'reason' in built:
+                rendered = built['rendered_editions']
+                result['build'] = dict(mode=built['mode'],reason=built['reason'],
+                                       rendered='all' if rendered is None else len(rendered),
+                                       added_photos=built.get('added_photos',0))
+                print('Build selection',json.dumps(result['build']),file=sys.stderr,flush=True)
         return {'editions':selection['edition_ids'],'source_review_required':True,'section_coverage':rows}
     step('content',fn=content)
     receipt=module('release').manifest(root)

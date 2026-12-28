@@ -19,7 +19,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(set(self.flow['on']), {'pull_request','push','workflow_dispatch'})
         self.assertEqual(self.checks['permissions'], {'contents':'read'})
         self.assertNotIn('secrets.',str(self.checks))
-        self.assertEqual(self.publisher['permissions'], {'contents':'write','pages':'write'})
+        self.assertEqual(self.publisher['permissions'], {'contents':'write','pages':'write','actions':'read'})
         self.assertEqual(self.publisher['needs'],'checks')
         for job in self.flow['jobs'].values():
             for step in job['steps']:
@@ -51,6 +51,19 @@ class WorkflowTests(unittest.TestCase):
                 actual = dict(event_name=event,ref=ref,repository=project,head_repository=head)
                 self.assertEqual(all(actual[k]==v for k,v in required.items()),allowed,(event,ref,project))
         self.assertEqual(self.flow['on']['push']['branches'],['main'])
+
+    def test_previous_audit_is_read_before_staging_and_never_replaces_full_audit(self):
+        steps = self.publisher['steps']
+        prior = next(s for s in steps if s.get('run')=='python scripts/v2/verification_history.py')
+        self.assertEqual(prior['env']['PREVIOUS_SHA'],'${{ github.event.before }}')
+        self.assertLess(steps.index(prior),next(i for i,s in enumerate(steps)
+                                               if 'checked_commit_sha' in s.get('run','')))
+        publish = next(s for s in steps if 'scripts/v2/publish.py' in s.get('run',''))
+        self.assertEqual(publish['env']['ORACLE_PREVIOUS_SHA'],prior['env']['PREVIOUS_SHA'])
+        audit = Path(__file__).resolve().parents[1]/'.github/workflows/verify-deployment.yml'
+        flow = yaml.load(audit.read_text(encoding='utf8'),Loader=yaml.BaseLoader)
+        self.assertIn('release.py --verify-live --full',str(flow))
+        self.assertNotIn('actions/cache',str(flow))
 
     def test_retry_uses_the_same_run_and_commit(self):
         downloads = [s['with'] for s in self.publisher['steps']

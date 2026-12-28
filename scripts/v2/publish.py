@@ -330,7 +330,11 @@ def run(root=ROOT, portal=None, publish=False, handlers=None, checks_receipt=Non
         # Live state may change between attempts; never promote the portal using an old check.
         def verify_public():
             commit=state['stages']['public_published']['result']['commit']
-            return deliver_source_pages(lambda: release.verify_live(root),
+            previous = None
+            if 'ORACLE_PREVIOUS_SHA' in os.environ:
+                # Never substitute a workspace cache for an unavailable predecessor.
+                previous = module('verification_history').load(root,os.environ['ORACLE_PREVIOUS_SHA'],release.BASE)
+            return deliver_source_pages(lambda: release.verify_live(root,predecessor=previous),
                                         lambda: request_public_pages_build(commit=commit))
 
         state['stages'].pop('public_verified',None)

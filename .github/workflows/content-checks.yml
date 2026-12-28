@@ -86,6 +86,7 @@ jobs:
     permissions:
       contents: write
       pages: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -108,6 +109,11 @@ jobs:
         with:
           name: briefing-gate-report
           path: .work
+      - name: Look up the previous main commit's successful full Pages audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_SHA: ${{ github.event.before }}
+        run: python scripts/v2/verification_history.py
       - name: Restore only the exact candidate and refuse stale inputs
         run: |
           git fetch origin refs/heads/main:refs/remotes/origin/main
@@ -150,6 +156,7 @@ jobs:
           persist-credentials: false
       - name: Publish exact checked candidate and verify both sites
         env:
+          ORACLE_PREVIOUS_SHA: ${{ github.event.before }}
           ORACLE_PAGES_BUILD_TOKEN: ${{ github.token }}
           ORACLE_PUBLIC_PUSH_TOKEN: ${{ github.token }}
           ORACLE_PORTAL_PUSH_TOKEN: ${{ secrets.PORTAL_DEPLOY_TOKEN }}
