@@ -10,13 +10,38 @@
       "type": "morning",
       "url": "morning/2026-12-28.html",
       "published_at": "2026-12-28T05:35:16.849411+00:00"
+    },
+    {
+      "id": "2026-12-28-evening",
+      "type": "evening",
+      "url": "evening/2026-12-28.html",
+      "published_at": "2026-12-28T17:32:54.510690+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+  "missing_slots": [],
+  "lead_story_id": "report-e31d59641e03b1ba",
   "stories": [
+    {
+      "story_id": "report-e31d59641e03b1ba",
+      "first_seen_at": "2026-12-28T17:32:54.510690+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "report-e31d59641e03b1ba",
+          "source_story_id": "report-e31d59641e03b1ba",
+          "url": "articles/2026-12-28-evening/report-e31d59641e03b1ba.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-e31d59641e03b1ba",
+        "source_story_id": "report-e31d59641e03b1ba",
+        "url": "articles/2026-12-28-evening/report-e31d59641e03b1ba.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
       "first_seen_at": "2026-12-28T05:35:16.849411+00:00",
@@ -27,13 +52,19 @@
           "article_id": "ukraine-strikes-neighbours-report-drone-crashes",
           "source_story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
           "url": "articles/2026-12-28-morning/ukraine-strikes-neighbours-report-drone-crashes.html"
+        },
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "ukraine-strikes-neighbours-report-drone-crashes",
+          "source_story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+          "url": "articles/2026-12-28-evening/ukraine-strikes-neighbours-report-drone-crashes.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-28-morning",
+        "edition_id": "2026-12-28-evening",
         "article_id": "ukraine-strikes-neighbours-report-drone-crashes",
         "source_story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
-        "url": "articles/2026-12-28-morning/ukraine-strikes-neighbours-report-drone-crashes.html"
+        "url": "articles/2026-12-28-evening/ukraine-strikes-neighbours-report-drone-crashes.html"
       },
       "section": "world",
       "priority": 1
@@ -48,15 +79,42 @@
           "article_id": "nigeria-third-holiday-crowd-crush",
           "source_story_id": "nigeria-southeast-holiday-crowd-crush-2026-12-27",
           "url": "articles/2026-12-28-morning/nigeria-third-holiday-crowd-crush.html"
+        },
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "nigeria-third-holiday-crowd-crush",
+          "source_story_id": "nigeria-southeast-holiday-crowd-crush-2026-12-27",
+          "url": "articles/2026-12-28-evening/nigeria-third-holiday-crowd-crush.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-28-morning",
+        "edition_id": "2026-12-28-evening",
         "article_id": "nigeria-third-holiday-crowd-crush",
         "source_story_id": "nigeria-southeast-holiday-crowd-crush-2026-12-27",
-        "url": "articles/2026-12-28-morning/nigeria-third-holiday-crowd-crush.html"
+        "url": "articles/2026-12-28-evening/nigeria-third-holiday-crowd-crush.html"
       },
       "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "report-30836442b41f6338",
+      "first_seen_at": "2026-12-28T17:32:54.510690+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "report-30836442b41f6338",
+          "source_story_id": "report-30836442b41f6338",
+          "url": "articles/2026-12-28-evening/report-30836442b41f6338.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-30836442b41f6338",
+        "source_story_id": "report-30836442b41f6338",
+        "url": "articles/2026-12-28-evening/report-30836442b41f6338.html"
+      },
+      "section": "cyprus",
       "priority": 2
     },
     {
@@ -79,6 +137,48 @@
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "report-4a0095544ef7f406",
+      "first_seen_at": "2026-12-28T17:32:54.510690+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "report-4a0095544ef7f406",
+          "source_story_id": "report-4a0095544ef7f406",
+          "url": "articles/2026-12-28-evening/report-4a0095544ef7f406.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-4a0095544ef7f406",
+        "source_story_id": "report-4a0095544ef7f406",
+        "url": "articles/2026-12-28-evening/report-4a0095544ef7f406.html"
+      },
+      "section": "world",
+      "priority": 3
+    },
+    {
+      "story_id": "report-0b2237cf6266bd98",
+      "first_seen_at": "2026-12-28T17:32:54.510690+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "report-0b2237cf6266bd98",
+          "source_story_id": "report-0b2237cf6266bd98",
+          "url": "articles/2026-12-28-evening/report-0b2237cf6266bd98.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-0b2237cf6266bd98",
+        "source_story_id": "report-0b2237cf6266bd98",
+        "url": "articles/2026-12-28-evening/report-0b2237cf6266bd98.html"
+      },
+      "section": "world",
+      "priority": 4
     },
     {
       "story_id": "yemen-taiz-market-saudi-strike-al-masirah-report-2026-12-27",
@@ -123,6 +223,27 @@
       "priority": 5
     },
     {
+      "story_id": "report-db79b0b0774a0ebe",
+      "first_seen_at": "2026-12-28T17:32:54.510690+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "report-db79b0b0774a0ebe",
+          "source_story_id": "report-db79b0b0774a0ebe",
+          "url": "articles/2026-12-28-evening/report-db79b0b0774a0ebe.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-db79b0b0774a0ebe",
+        "source_story_id": "report-db79b0b0774a0ebe",
+        "url": "articles/2026-12-28-evening/report-db79b0b0774a0ebe.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
       "story_id": "cyprus-sports-ethics-committee-powers-bill-consultation-2026-12-28",
       "first_seen_at": "2026-12-28T05:35:16.849411+00:00",
       "last_substantive_at": null,
@@ -132,13 +253,40 @@
           "article_id": "sports-ethics-committee-powers-consultation",
           "source_story_id": "cyprus-sports-ethics-committee-powers-bill-consultation-2026-12-28",
           "url": "articles/2026-12-28-morning/sports-ethics-committee-powers-consultation.html"
+        },
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "sports-ethics-committee-powers-consultation",
+          "source_story_id": "cyprus-sports-ethics-committee-powers-bill-consultation-2026-12-28",
+          "url": "articles/2026-12-28-evening/sports-ethics-committee-powers-consultation.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-28-morning",
+        "edition_id": "2026-12-28-evening",
         "article_id": "sports-ethics-committee-powers-consultation",
         "source_story_id": "cyprus-sports-ethics-committee-powers-bill-consultation-2026-12-28",
-        "url": "articles/2026-12-28-morning/sports-ethics-committee-powers-consultation.html"
+        "url": "articles/2026-12-28-evening/sports-ethics-committee-powers-consultation.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "report-d10374cf8f270fa5",
+      "first_seen_at": "2026-12-28T17:32:54.510690+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "report-d10374cf8f270fa5",
+          "source_story_id": "report-d10374cf8f270fa5",
+          "url": "articles/2026-12-28-evening/report-d10374cf8f270fa5.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-d10374cf8f270fa5",
+        "source_story_id": "report-d10374cf8f270fa5",
+        "url": "articles/2026-12-28-evening/report-d10374cf8f270fa5.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -153,13 +301,19 @@
           "article_id": "meneou-residential-development-planning-permission",
           "source_story_id": "cyprus-meneou-740-homes-planning-permission-2026-12-28",
           "url": "articles/2026-12-28-morning/meneou-residential-development-planning-permission.html"
+        },
+        {
+          "edition_id": "2026-12-28-evening",
+          "article_id": "meneou-residential-development-planning-permission",
+          "source_story_id": "cyprus-meneou-740-homes-planning-permission-2026-12-28",
+          "url": "articles/2026-12-28-evening/meneou-residential-development-planning-permission.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-28-morning",
+        "edition_id": "2026-12-28-evening",
         "article_id": "meneou-residential-development-planning-permission",
         "source_story_id": "cyprus-meneou-740-homes-planning-permission-2026-12-28",
-        "url": "articles/2026-12-28-morning/meneou-residential-development-planning-permission.html"
+        "url": "articles/2026-12-28-evening/meneou-residential-development-planning-permission.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -367,6 +521,146 @@
         "article_id": "ustel-airport-operator-allegation-denial",
         "source_story_id": "cyprus-ustel-tymbou-airport-allegation-denial-2026-12-27",
         "url": "articles/2026-12-28-morning/ustel-airport-operator-allegation-denial.html"
+      }
+    },
+    {
+      "id": "19020eee41c02a51656d11e62eb1cc00e84827afff7ee6287992e55c4dfa5dae",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-4a0095544ef7f406",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-4a0095544ef7f406",
+        "source_story_id": "report-4a0095544ef7f406",
+        "url": "articles/2026-12-28-evening/report-4a0095544ef7f406.html"
+      }
+    },
+    {
+      "id": "1c9b0f2656bd119e3fda90131fb60fba39af23b601e6a77686ff778ea2b9488b",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-meneou-740-homes-planning-permission-2026-12-28",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "meneou-residential-development-planning-permission",
+        "source_story_id": "cyprus-meneou-740-homes-planning-permission-2026-12-28",
+        "url": "articles/2026-12-28-evening/meneou-residential-development-planning-permission.html"
+      }
+    },
+    {
+      "id": "397e3809b73b926a22efedb30e689a96f48ad3d13faf0b0287bd11323393c782",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "ukraine-strikes-neighbours-report-drone-crashes",
+        "source_story_id": "ukraine-russian-strikes-nationwide-toll-2026-12-27",
+        "url": "articles/2026-12-28-evening/ukraine-strikes-neighbours-report-drone-crashes.html"
+      }
+    },
+    {
+      "id": "6f87a50eaaf462ef779f7e60c5a38c4c645b198dd338588ec8afa04a0055a9e2",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nigeria-southeast-holiday-crowd-crush-2026-12-27",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "nigeria-third-holiday-crowd-crush",
+        "source_story_id": "nigeria-southeast-holiday-crowd-crush-2026-12-27",
+        "url": "articles/2026-12-28-evening/nigeria-third-holiday-crowd-crush.html"
+      }
+    },
+    {
+      "id": "8cc04828d1c1c76057467fe1fa5382e29510ffba35e8caa19d49c20e356a0971",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-sports-ethics-committee-powers-bill-consultation-2026-12-28",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "sports-ethics-committee-powers-consultation",
+        "source_story_id": "cyprus-sports-ethics-committee-powers-bill-consultation-2026-12-28",
+        "url": "articles/2026-12-28-evening/sports-ethics-committee-powers-consultation.html"
+      }
+    },
+    {
+      "id": "a635f5ddfa1aec5b13727ed603c159453941a3f1495857f81ab0a7211763658a",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-30836442b41f6338",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-30836442b41f6338",
+        "source_story_id": "report-30836442b41f6338",
+        "url": "articles/2026-12-28-evening/report-30836442b41f6338.html"
+      }
+    },
+    {
+      "id": "cb5c578e4d96274aba907ef9354b0d03a1b98d2225e36d3f5b3d3436faad2d1c",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-db79b0b0774a0ebe",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-db79b0b0774a0ebe",
+        "source_story_id": "report-db79b0b0774a0ebe",
+        "url": "articles/2026-12-28-evening/report-db79b0b0774a0ebe.html"
+      }
+    },
+    {
+      "id": "e8e9f9a5445dee858e936de435f758ead103ad4ae9ad19090e1525ca9d4a498c",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-e31d59641e03b1ba",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-e31d59641e03b1ba",
+        "source_story_id": "report-e31d59641e03b1ba",
+        "url": "articles/2026-12-28-evening/report-e31d59641e03b1ba.html"
+      }
+    },
+    {
+      "id": "f85bf7a2bb17d65a1890de5c604273ba565b4fe50560c14a717e85ceb4b9b368",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-d10374cf8f270fa5",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-d10374cf8f270fa5",
+        "source_story_id": "report-d10374cf8f270fa5",
+        "url": "articles/2026-12-28-evening/report-d10374cf8f270fa5.html"
+      }
+    },
+    {
+      "id": "fa8ac2cf4477cf648f16cf8149e4f9a6bb30d3e9963e9d0a8b9ab997295f4fc3",
+      "kind": "provenance",
+      "at": "2026-12-28T17:32:54.510690+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-0b2237cf6266bd98",
+      "origin": {
+        "edition_id": "2026-12-28-evening",
+        "article_id": "report-0b2237cf6266bd98",
+        "source_story_id": "report-0b2237cf6266bd98",
+        "url": "articles/2026-12-28-evening/report-0b2237cf6266bd98.html"
       }
     }
   ],
@@ -576,16 +870,21 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Μολδαβία και Πολωνία ανέφεραν πτώσεις μη επανδρωμένων αεροσκαφών στο έδαφός τους, ενώ ο απολογισμός των ρωσικών πληγμάτων στην Ουκρανία παραμένει τουλάχιστον 12 νεκροί. Στην Κύπρο, τέθηκε σε διαβούλευση νομοσχέδιο για διεύρυνση των εξουσιών της Επιτροπής Δεοντολογίας του Αθλητισμού.",
+        "text": "Mαζικές νεκρώσεις δέντρων και προσβολές από έντομα οι επιπτώσεις της ανομβρίας – Τι δείχνει έρευνα του Τμήματος Δασών",
         "story_ids": [
-          "ukraine-russian-strikes-nationwide-toll-2026-12-27",
-          "cyprus-sports-ethics-committee-powers-bill-consultation-2026-12-28"
+          "report-30836442b41f6338"
+        ]
+      },
+      {
+        "text": "Hezbollah says top commander killed in Israeli strike near Beirut",
+        "story_ids": [
+          "report-e31d59641e03b1ba"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-28T05:38:45.420358+00:00",
-  "updated_at": "2026-12-28T05:38:45.420358+00:00",
-  "input_sha256": "5376e86c1712cbbb12decc40b75d8ebcb51f983090e7a8c03d6b69811c1024c0"
+  "updated_at": "2026-12-28T17:34:33.973591+00:00",
+  "input_sha256": "1f85275a2ec8b95dffe035ea98db381a41e92624f6d54ff3444bec6f83272ce5"
 }
