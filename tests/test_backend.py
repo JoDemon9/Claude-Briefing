@@ -127,6 +127,63 @@ class BackendTests(unittest.TestCase):
             self.assertEqual(calls.count('portal_verified'),2)
             self.assertEqual(publish.status(root)['slots']['evening']['content_status'],'missing')
 
+    def test_retry_clears_live_results_before_any_new_publication_work(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'content/editions').mkdir(parents=True)
+            (root/'content/editions/edition.json').write_text(json.dumps(self.edition()))
+            handlers={name:mock.Mock(return_value={}) for name in publish.STAGES}
+            for site in ('public','portal'):
+                handlers[site+'_verified'].return_value={'status':'verified','release_id':site}
+            state=publish.run(root,root/'portal',True,handlers)
+            state.update(release_id='public',portal_release_id='portal')
+            journal=root/'.work/publication-state.json'
+            journal.write_text(json.dumps(state))
+            def live():
+                slot=publish.status(root)['slots']['morning']
+                return slot['public_verified'],slot['portal_verified']
+            self.assertEqual(live(),('complete','complete'))
+            for failure,expected in [('credentials_checked',('pending','pending')),
+                                     ('public_verified',('failed','pending')),
+                                     ('portal_verified',('complete','failed'))]:
+                handlers[failure].side_effect=TimeoutError('retry interrupted')
+                with self.assertRaises(TimeoutError):publish.run(root,root/'portal',True,handlers)
+                self.assertEqual(live(),expected)
+                handlers[failure].side_effect=None
+                state=publish.run(root,root/'portal',True,handlers)
+                self.assertEqual(live(),('complete','complete'))
+            self.assertEqual(sum(a['status']=='failed' for a in state['attempts']),3)
+            handlers['public_published'].assert_called_once()
+            handlers['portal_published'].assert_called_once()
+
+    def test_status_rejects_stale_unverified_or_interrupted_journal_results(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'content/editions').mkdir(parents=True)
+            (root/'content/editions/edition.json').write_text(json.dumps(self.edition()))
+            handlers={name:mock.Mock(return_value={}) for name in publish.STAGES}
+            state=publish.run(root,root/'portal',True,handlers)
+            state.update(release_id='source',portal_release_id='portal')
+            state.pop('attempts')  # Legacy journal with no attempt history.
+            source=state['stages']['public_verified']['result']
+            portal=state['stages']['portal_verified']['result']
+            def live():
+                (root/'.work/publication-state.json').write_text(json.dumps(state))
+                slot=publish.status(root)['slots']['morning']
+                return slot['public_verified'],slot['portal_verified']
+            self.assertEqual(live(),('pending','pending'))
+            source.update(status='verified',release_id='source')
+            portal.update(status='verified',release_id='wrong')
+            self.assertEqual(live(),('complete','pending'))
+            portal['release_id']='portal'
+            self.assertEqual(live(),('complete','complete'))
+            source['status']='pending'
+            self.assertEqual(live(),('pending','pending'))
+            source['status']='verified'
+            state['active_stage']='credentials_checked'
+            self.assertEqual(live(),('pending','pending'))
+            state['active_stage']=None
+            state['attempts']=[{'stage':'credentials_checked','status':'complete'}]
+            self.assertEqual(live(),('pending','pending'))
+
     def test_changed_inputs_start_a_new_run_and_archive_prior_receipt(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'content/editions').mkdir(parents=True)
@@ -172,6 +229,25 @@ class BackendTests(unittest.TestCase):
             proof['selection']['profile']='full';report.write_text(json.dumps(proof))
             (root/'docs/index.html').write_text('Changed after CI')
             with self.assertRaisesRegex(ValueError,'release/profile'):publish.accept_checks(root,report)
+
+    def test_resumed_publication_rechecks_proof_and_rejects_replaced_candidate(self):
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(publish.GitPublisher,'preflight') as preflight:
+            root=Path(directory);(root/'docs/data').mkdir(parents=True)
+            (root/'docs/index.html').write_text('First candidate')
+            (root/'docs/data/editions.json').write_text(json.dumps([{'id':'candidate','status':'published','url':'index.html'}]))
+            report=root/'checks.json'
+            proof={'status':'passed','release_id':release.record(root)['release_id'],'selection':{'profile':'full'}}
+            report.write_text(json.dumps(proof))
+            publish.run(root,root/'portal',checks_receipt=report)
+            report.write_text(json.dumps({**proof,'status':'failed'}))
+            with self.assertRaisesRegex(ValueError,'release/profile'):
+                publish.run(root,root/'portal',True,checks_receipt=report)
+            (root/'docs/index.html').write_text('Replacement candidate')
+            proof['release_id']=release.record(root)['release_id']
+            report.write_text(json.dumps(proof))
+            with self.assertRaisesRegex(ValueError,'prepare again'):
+                publish.run(root,root/'portal',True,checks_receipt=report)
+            preflight.assert_not_called()
 
     def test_local_preparation_builds_and_checks_once_without_repeated_validation(self):
         with tempfile.TemporaryDirectory() as directory:

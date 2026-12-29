@@ -40,6 +40,32 @@ For the first seven days, review the normal editions for summary usefulness, sig
 
 Source photos: install the private workflow updates from `deployment/private-prepare-synthesis.yml.example` (Pillow) and `deployment/private-submit-synthesis.yml.example` (stage `docs/assets/editorial/source/`) before deploying the public collector. Existing schedules/settings stay unchanged. Python extracts image candidates from already-read article HTML; `templates/v2/source-photo-policy.json` separates allowed image hosts from exact reviewed image rights. The private sealed pack holds optimized assets and coverage metrics outside the model digest. Only selected, validated images and public credit metadata cross into the public candidate. Unknown rights, failed downloads and duplicate candidates use the existing licensed fallback; the compiler and public CI never fetch publisher images. Do not add blanket publisher licences or promote automated source photos into the visually reviewed archive library.
 
+### Confirming delivery of a slot
+
+When a scheduled backup has nothing to compile, the private job checks that
+slot without generating or submitting another edition. Read the job summary
+for Markdown presence, composition, coverage by the published release and
+live source and portal results. A fallback can have no Markdown. A pending
+candidate can include a separate CI result for the exact main push.
+Unavailable CI metadata leaves that diagnostic unknown.
+
+The check binds the edition and article bytes to the source receipt. It
+reads the dated reader, daily model, registries, descriptors and current
+snapshots from Pages and compares the portal copies to the same source
+files. The two sites have independent release IDs. A same-day morning
+paper can be part of the current evening edition. An older archive entry
+cannot establish that it was delivered on time. This is a focused check.
+The publisher and the full archive verification still own release approval.
+
+If delivery is unconfirmed the skipped backup fails with no candidate output.
+Only transient reads get a bounded second attempt. Inspect the failed gate.
+Leave content failures blocked. For a transfer failure, use the existing
+same-run publisher procedure below after confirming the candidate remains
+current. The monitor has no write or rerun operation. The next scheduled
+morning or evening preparation checks the preceding active slot as a warning
+only, with a 15-second limit. A missed tick can delay observation. Midday,
+manual dry runs, checks, generation and publication schedules are unchanged.
+
 ## Checks and publication
 
 `python scripts/v2/backend.py` derives fresh capabilities from code/schema. `checks.py --base <sha>` chooses content or maintenance; `--profile full` explicitly includes historical browser audits. Daily publication has content, preview and integrity only; maintenance adds unit regressions. `quick_validate.py` is not a release gate replacement.

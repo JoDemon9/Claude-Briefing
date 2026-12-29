@@ -2,6 +2,7 @@
 """Compile one reviewed private Markdown commit. Invoked by an approved host workflow."""
 import argparse
 import importlib.util
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -34,6 +35,8 @@ def main():
     spec=importlib.util.spec_from_file_location('synthesis_resilience',Path(__file__).with_name('resilience.py'))
     value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value)
     if not value.compile_slot(args.root,args.private_root,edition,path):
+        if args.backup and os.getenv('GITHUB_EVENT_NAME') == 'schedule':
+            value.module('delivery').monitor(args.root,args.private_root,edition)
         return
     # Keep editorial conflicts out of public main and outside generation retries.
     value.module('backend').archive_registry(args.root)
