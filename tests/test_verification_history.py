@@ -32,7 +32,8 @@ class HistoryTests(unittest.TestCase):
         records = [dict(id=self.latest,url='morning.html',date='2026-10-12',status='published')]
         self.put('data/editions.json',json.dumps(records))
         for name in ('morning.html','daily/2026-10-12.html','data/days/2026-10-12.json','assets/search.js',
-                     'assets/editorial/reused.webp','articles/'+self.latest+'/example.html','archive.html','old.html'):
+                     'data/saved-revisions.json','assets/editorial/reused.webp',
+                     'articles/'+self.latest+'/example.html','archive.html','old.html'):
             self.put(name,'before')
         (self.root/'content/editions').mkdir(parents=True)
         (self.root/'content/editions'/(self.latest+'.json')).write_text('{"articles":["story.json"]}')

@@ -1,10 +1,16 @@
 # Maintenance operations
 
-Edit shared reading controls, search.js, search.css, accessibility and publication clocks in
+Edit shared reading controls, search.js, search-worker.js, search.css, accessibility and publication clocks in
 `templates/v2`. The maintained build writes their versioned assets into
 the candidate alongside the HTML. Leave the served copies under
 `docs/assets` for the verified publisher. This keeps the previous Pages
 release usable between a maintenance merge and publication.
+
+When correcting a published edition, retain its exact fingerprinted manifest
+and original article files. The builder derives data/saved-revisions.json
+from these public copies for local bookmark matching. A missing original
+page or a mismatched public record stops the build. Restore the verified
+public copy and keep the original URL.
 
 Validation checks out the source read-only without storing credentials.
 Only a main push in the source repository stages the public candidate and

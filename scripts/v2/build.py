@@ -129,6 +129,39 @@ def write_search_index(path, bundles):
     write(path, json.dumps(records, ensure_ascii=False, separators=(',', ':')) + '\n')
     return len(records)
 
+def write_saved_revisions(root, bundles):
+    """Keep exact, still-public previous URLs available only to saved searches."""
+    baseline = load_module('baseline')
+    published = {e['id']: e for e, _ in bundles}
+    seen = {article_url(e, a) for e, articles in bundles for a in articles}
+    records = []
+    for path in sorted((root/'content/edition-revisions').glob('*.json')):
+        eid = read(path)['id']
+        prior, articles = baseline.load(root, {'edition_id': eid, 'fingerprint': path.stem})
+        current = published.get(eid)
+        if (not current or any(prior[k] != current[k] for k in ('date','type','url','published_at'))
+                or eid != f"{prior['date']}-{prior['type']}"
+                or prior['url'] != f"{prior['type']}/{prior['date']}.html"):
+            raise ValueError('Saved revision must match the published edition and time')
+        for relative, article in zip(prior['articles'], articles):
+            url = article_url(prior, article)
+            if (article['edition_id'] != eid or article['url'] != url
+                    or relative != url.removesuffix('.html')+'.json'):
+                raise ValueError('Saved revision article identity mismatch')
+            if url in seen:
+                continue
+            # Only expose an existing public copy, never an unrendered source file.
+            page = root/'docs'/url
+            data = root/'docs/data'/relative
+            key = f'data-article-key="{eid}/{article["id"]}"'
+            if (not page.is_file() or key not in page.read_text(encoding='utf-8')
+                    or not data.is_file() or read(data) != article):
+                raise ValueError('Missing or inconsistent published revision: '+url)
+            seen.add(url)
+            records.append(search_record(prior, article))
+    write(root/'docs/data/saved-revisions.json', json.dumps(records, ensure_ascii=False, separators=(',', ':'))+'\n')
+    return len(records)
+
 def validate(e, articles):
     """Semantic gates complement the reusable JSON Schema."""
     from jsonschema import Draft202012Validator, FormatChecker
@@ -553,6 +586,7 @@ def _render(root=ROOT, affected=None):
     write(ROOT/'docs/data/research-index.json',json.dumps(load_module('research').index(ROOT),ensure_ascii=False,indent=2)+'\n')
     write(ROOT/'docs/data/photo-library.json',json.dumps(load_module('photo_library').catalog(ROOT),ensure_ascii=False,indent=2)+'\n')
     article_count = write_search_index(ROOT/'docs/search-index.json', bundles)
+    write_saved_revisions(ROOT, bundles)
     daily = load_module('daily')
     reader = SimpleNamespace(**globals(), archive=reader_modules()[0].Archive(identity, bundles))
     through_date = max((record['date'] for record in registry), default=None)
@@ -653,7 +687,7 @@ def _render(root=ROOT, affected=None):
     # Stage reader assets with the HTML and receipt. Merging templates alone
     # must leave the previous version of the published newspaper complete.
     for asset in ('newspaper.css','article.css','newspaper-ui.css','accessibility.css',
-                  'reader-context.css','reading.js','publication-status.js','search.js','search.css'):
+                  'reader-context.css','reading.js','publication-status.js','search.js','search-worker.js','search.css'):
         write(ROOT/'docs/assets'/asset,(ROOT/'templates/v2'/asset).read_text(encoding='utf-8'))
     archive=head('Αρχείο εκδόσεων','index.html','newspaper')+f'<header class="masthead wrap"><div class="brand"><h1>THE ORACLE <em>SOVEREIGN.</em></h1><p>Αρχείο δημοσιευμένων εκδόσεων</p></div></header><main class="wrap" id="main"><div class="tools"><button data-theme-toggle aria-label="Εναλλαγή θέματος">◐</button><a href="search.html">Αναζήτηση άρθρων</a><a href="https://jodemon9.github.io/oracle-briefing/">🗞️ Κύρια εφημερίδα ημέρας ↗</a><a href="daily/index.html">Αρχείο ημερών</a></div>'
     current_id=registry[0]['id'] if registry else None

@@ -21,11 +21,17 @@ def inputs(root, scripts):
     common['policies'] = {p.name:p.read_text(encoding='utf-8') for p in (root/'content').glob('*.json')}
     editions = {}
     photos = {}
-    for path in sorted((root/'content/editions').glob('*.json')):
+    revisions = root/'content/edition-revisions'
+    common['revisions'] = {}
+    for path in sorted((root/'content/editions').glob('*.json')) + sorted(revisions.glob('*.json')):
         edition = json.loads(path.read_text(encoding='utf-8'))
         if any(not re.fullmatch(r'articles/[a-z0-9-]+/[a-z0-9-]+\.json',relative) for relative in edition['articles']):
             raise ValueError('Unsafe article path')
         articles = [(root/'content'/relative).read_text(encoding='utf-8') for relative in edition['articles']]
+        if path.parent == revisions:
+            # Multiple versions can have the same ID. Never replace the live edition's cache key.
+            common['revisions'][path.name] = fingerprint([edition, articles])
+            continue
         dependencies = {}
         for article in articles:
             image = json.loads(article).get('image') or {}

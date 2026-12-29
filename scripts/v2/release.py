@@ -49,7 +49,7 @@ def manifest(root=ROOT):
         if path.suffix.lower() not in SUFFIXES:
             raise ValueError('Non-public file in docs: '+relative)
         files[relative] = digest(path)
-    # Earlier manifests are inputs to baseline validation only. Keep them
+    # Earlier manifests support exact baselines and saved links. Keep them
     # and their original articles in the receipt, outside the live registry.
     editions = sorted((root/'content/editions').glob('*.json'))
     editions += sorted((root/'content/edition-revisions').glob('*.json'))
@@ -133,7 +133,7 @@ def verify_live(root=ROOT, base=BASE, opener=None, full=False, workers=6, *, pre
     records = json.loads((root/'docs/data/editions.json').read_text())
     current_date = max((r.get('date','') for r in records),default='')
     critical.update(name for name in receipt['files'] if name in {
-        'search.html','search-index.json','daily/index.html','data/reader-routes.json',
+        'search.html','search-index.json','data/saved-revisions.json','daily/index.html','data/reader-routes.json',
         'data/edition-contracts.json',f'daily/{current_date}.html',f'data/days/{current_date}.json'
     } or (name.startswith('assets/') and not name.startswith('assets/editorial/')))
     for record in records:
