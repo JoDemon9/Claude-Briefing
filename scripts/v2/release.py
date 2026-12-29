@@ -49,7 +49,10 @@ def manifest(root=ROOT):
         if path.suffix.lower() not in SUFFIXES:
             raise ValueError('Non-public file in docs: '+relative)
         files[relative] = digest(path)
+    # Earlier manifests are inputs to baseline validation only. Keep them
+    # and their original articles in the receipt, outside the live registry.
     editions = sorted((root/'content/editions').glob('*.json'))
+    editions += sorted((root/'content/edition-revisions').glob('*.json'))
     source_paths = [root/'content/legacy-editions.json', *editions]
     for path in editions:
         edition = json.loads(path.read_text(encoding='utf-8'))

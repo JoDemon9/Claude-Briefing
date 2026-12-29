@@ -38,7 +38,8 @@ def deterministic(pack, root=compose.ROOT):
     selected = []
     exclusions = {}
     counts = dict(cyprus=0, world=0)
-    for candidate in pack['candidates']:
+    ranking = module('editorial_ranking')
+    for candidate in sorted(pack['candidates'], key=ranking.world_priority, reverse=True):
         desk = candidate['section']
         if desk not in counts:
             continue
@@ -60,10 +61,16 @@ def deterministic(pack, root=compose.ROOT):
                         any((int(photo,16)^int(other,16)).bit_count() <= 4 for other in visuals)):
                     reason = 'Επαναλαμβάνεται πηγή, τίτλος ή φωτογραφία της επιλογής.'
                     continue
-                passages = news.focused_excerpt(ev['excerpt'], title, 360).split('[…]')
-                extract = ' '.join(max(passages, key=len).split())
-                if (len(extract) < 60 or len(extract.split()) > 60 or re.search(r'[<>\[\]]', title+extract)
-                        or not source.get('published_at') or not source['used_for_claims']):
+                passages = list(ranking.current_action_passages(ev['excerpt'])) if desk == 'world' else []
+                if not passages:
+                    passages = news.focused_excerpt(ev['excerpt'], title, 360).split('[…]')
+                eligible = [p for p in passages if 60 <= len(p.strip()) <= 360
+                            and len(p.split()) <= 60 and packs.greek_prose(p)]
+                if not packs.greek_prose(title) or not eligible:
+                    reason = 'Δεν υπάρχει κατάλληλος ελληνικός τίτλος με αυτοτελές ελληνικό απόσπασμα.'
+                    continue
+                extract = ' '.join(max(eligible, key=len).split())
+                if re.search(r'[<>\[\]]', title+extract) or not source.get('published_at') or not source['used_for_claims']:
                     continue
                 sid = 'report-'+hashlib.sha256(url.encode()).hexdigest()[:16]
                 lines.extend(['## '+desk, f'### {sid} | story={sid} identity={sid} status=NEW lead={str(not selected).lower()}',
@@ -107,7 +114,8 @@ def deterministic(pack, root=compose.ROOT):
         if cid in exclusions and counts[candidate['section']] < 4:
             lines.append(f'@Exclude candidate={cid} reason="{exclusions[cid]}"')
         if candidate.get('priority_required'):
-            lines.append(f'@SkipPriority candidate={cid} reason="Δεν επιλέχθηκε αυτοτελές τεκμήριο για την εξέλιξη στην περιορισμένη ανασκόπηση."')
+            reason = exclusions.get(cid, 'Δεν επιλέχθηκε αυτοτελές τεκμήριο για την εξέλιξη στην περιορισμένη ανασκόπηση.')
+            lines.append(f'@SkipPriority candidate={cid} reason="{reason}"')
     if not morning and not auto_carry:
         for story in pack['baseline_stories']:
             lines.append(f'@Omit id={story["story_id"]} reason="Η αυτόματη επιλογή δεν τεκμηριώνει νέα εξέλιξη για την προηγούμενη ιστορία."')

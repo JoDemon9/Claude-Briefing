@@ -4,6 +4,16 @@ This is the canonical editorial and data contract. Execution budgets belong to [
 
 ## Product and selection
 
+Keep the paper in Greek during recovery too. Use only intact Greek headlines
+and attributed Greek passages for the excerpt edition. If none qualify, retain
+the last good paper. The separate Wire keeps original publisher text.
+
+The ranked digest can mark one major international event for world_review.
+Cover it as news or record a specific @SkipPriority reason for its exact ID.
+Prefer major developments, including diplomatic responses, when filling the
+remaining evening places from same-day reporting. Explicit editorial choices,
+evidence checks and desk limits still apply.
+
 Write in natural Greek for Limassol. The morning edition explains the day. Evening leads with material changes since morning and draws on the noon discoveries. The 13:30 slot only collects. Keep historical midday snapshots, independent readers, original timestamps and the cumulative day. Open both editions with the linked lead and supported developments. Keep the reviewed overview with its story links in one place. International news precedes Cyprus, followed by favourite sports, markets, weather and personal follow-ups.
 
 Under `editorial_profile=oracle-v3`, aim for five distinct international events. Assess documented disruption or harm (0–4), geographic reach (0–3), scale or persistence (0–2) and a confirmed change (0–1). Treat the headline score as a discovery hint. Reassess the evidence, including credible counterevidence. Include all distinct events at 8/10 or above, up to ten total within the evidence and token ceilings. Give one `@WorldException reason="8/10 event and impact, 9/10 event and impact"` with a separate score and reason per extra event. Combine related reports, retain distinct developments and disclose uncertainty. Missing evidence cannot be replaced with a score.

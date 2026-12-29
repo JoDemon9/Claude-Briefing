@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-29
+
+- Restored the December 28 and 29 evening papers in Greek with the original
+  publication times. Cuba leads the first paper. The second keeps the Cyprus
+  foreign ministry report with its morning attribution. Labeled the historic
+  Cuba photograph and reviewed Greek image descriptions. The former manifests
+  and original articles remain available to verify earlier references.
+  Both corrected editions passed composition and 108 focused tests passed.
+
+- Normalize underscores in Markdown tags and ignore a redundant skip only
+  for a non-priority item already covered with its exact reporting source.
+  Keep unknown IDs, contradictory priority decisions and invalid tags blocked.
+- Require Greek news headlines and summaries. Select Greek evidence for
+  emergency excerpts and keep the last good edition if none qualify.
+  Protect a major world event for explicit review and rank significant
+  international developments ahead of routine automatic evening carries.
+  Prefer intact sentences reporting a current action over background or
+  memorial coverage. Include earlier public manifests in the release receipt.
+- Support an exact previous edition manifest under content/edition-revisions
+  so a correction can preserve the baseline used by a later paper. Validate
+  its ID, timestamp, status and fingerprint with the original articles.
+  Added regression coverage for recovery, priority and tampering.
+
 ## 2026-12-28
 
 - Readers can open saved articles directly from the paper or an article.

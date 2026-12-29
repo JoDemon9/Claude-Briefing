@@ -18,10 +18,17 @@ def load(root, reference, published_at=None):
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}-(morning|midday|evening)', eid) or not re.fullmatch(r'[a-f0-9]{64}', expected):
         raise ValueError('Unsafe baseline reference')
     root = Path(root).resolve()
-    edition_path = root/'content/editions'/(eid+'.json')
-    if edition_path.is_symlink() or not edition_path.resolve().is_relative_to(root/'content/editions'):
+    # An already published successor can cite the exact pre-correction
+    # manifest. Its original articles must still pass the same canonical
+    # fingerprint, status and time checks.
+    revision = root/'content/edition-revisions'/(expected+'.json')
+    edition_path = revision if revision.exists() else root/'content/editions'/(eid+'.json')
+    if (edition_path.is_symlink() or edition_path.parent.is_symlink()
+            or not edition_path.resolve().is_relative_to(root/'content')):
         raise ValueError('Unsafe baseline edition')
     edition = json.loads(edition_path.read_text(encoding='utf-8'))
+    if edition['id'] != eid:
+        raise ValueError('Baseline edition ID mismatch')
     articles = []
     for relative in edition['articles']:
         if not re.fullmatch(r'articles/[a-z0-9-]+/[a-z0-9-]+\.json', relative):

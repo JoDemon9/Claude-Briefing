@@ -234,6 +234,51 @@ def normalized(value):
     return ''.join(c for c in unicodedata.normalize('NFD', str(value or '').casefold()) if not unicodedata.combining(c))
 
 
+def military_escalation(value):
+    """Specific military action, including a diplomatic report about it."""
+    return bool(re.search(
+        r'\b(?:air\s?strikes?|invasion|(?:military|missile|drone|naval|us|u\.s\.)\s+'
+        r'(?:operations?|attacks?|strikes?|bombings?))\b|'
+        r'\b(?:αεροπορικ|στρατιωτικ|πυραυλικ|αμερικανικ)\w*\s+'
+        r'(?:πληγμ|επιθεσ|επιχειρησ|βομβαρδισμ)\w*|\b(?:εισβολη|βομβαρδισμ)\w*',
+        normalized(value)))
+
+
+def current_action_passages(excerpt):
+    """Keep the timing and attribution in the same sentence as the action."""
+    # Look near the top of the report. Exclude the last unit if the
+    # window ends inside it, so a quoted qualification cannot be cut off.
+    units = re.split(r'\n|\[…\]|(?<=[.!?·])\s+', excerpt[:1200])
+    if len(excerpt) > 1200:
+        units.pop()
+    for passage in units:
+        text = normalized(passage)
+        if not military_escalation(text) or re.search(
+                r'\b(?:19\d\d|funeral|memorial|anniversary|κηδει\w*|επετει\w*)\b', text):
+            continue
+        if re.search(r'\b(?:today|yesterday|tonight|(?:mon|tues|wednes|thurs|fri|satur|sun)day|'
+                     r'said|announced|confirmed|σημερα|χθεσ|χτεσ|αποψε|ξημερωματα|'
+                     r'ανακοινωσε|επιβεβαιωσε|δηλωσε|δευτερασ?|τριτησ?|τεταρτησ?|'
+                     r'πεμπτησ?|παρασκευησ?|σαββατο|κυριακησ?)\b', text):
+            yield passage.strip()
+
+
+def world_priority(candidate):
+    """Prioritize current action over a secondary mention of a past event."""
+    if candidate['section'] != 'world':
+        return 0
+    rank = candidate.get('ranking') or {}
+    excerpts = [ev.get('excerpt') or '' for ev in candidate['evidence']
+                if ev.get('access') == 'article_excerpt' and ev.get('source')]
+    if not excerpts or rank.get('evidence_delta', 0) <= -2:
+        return 0
+    if any(passage for text in excerpts for passage in current_action_passages(text)):
+        return 3
+    if ((candidate.get('impact_hint') or 0) >= 8 or military_escalation(candidate.get('title', ''))):
+        return 2
+    return int(bool(rank.get('exceptional')))
+
+
 def words(text):
     return set(re.findall(r'[^\W\d_]{4,}', normalized(text))) - _STOP_WORDS
 
@@ -339,7 +384,8 @@ def score_discovery(group, stories=(), at=None):
     # 1. Scale (0..6, single tier - never stacks)
     scale = 0
     if section != 'sports':
-        if not restored_or_minor and not minor_traffic and not secondary_casualties and re.search(_SCALE_6, title):
+        escalation = section == 'world' and not retrospective and military_escalation(combined)
+        if not restored_or_minor and not minor_traffic and not secondary_casualties and (re.search(_SCALE_6, title) or escalation):
             scale = 6
             reasons.append('scale:major_crisis_or_critical_disruption')
         elif not restored_or_minor and not routine_tech and re.search(_SCALE_4, title):

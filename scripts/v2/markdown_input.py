@@ -288,7 +288,9 @@ def parse(text, root, pack=None):
                 elif name == '@Watch':
                     article.setdefault('scenarios', {})['watch_next'] = value
                 elif name == '@Tags':
-                    article['driver_tags'] = value.split(',')
+                    # Accept the common separator typo only in tag metadata.
+                    # The normal validator still checks length and syntax.
+                    article['driver_tags'] = [tag.replace('_', '-') for tag in value.split(',')]
                 elif name == '@AnalysisSources':
                     analysis_ids = value.split(',')
                     if len(set(analysis_ids)) != len(analysis_ids):

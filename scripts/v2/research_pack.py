@@ -152,6 +152,13 @@ def hydrate(payload,pack,root,at=None,*,submission=False):
     return payload
 
 
+def greek_prose(text):
+    """Allow names, tickers and acronyms inside otherwise Greek news copy."""
+    letters = [c for c in text if c.isalpha()]
+    greek = sum('\u0370' <= c <= '\u03ff' or '\u1f00' <= c <= '\u1fff' for c in letters)
+    return greek >= 2 and 2 * greek >= len(letters)
+
+
 def submission_errors(payload,old_records):
     """Report independent source and desk defects before schema validation."""
     articles=payload['articles']
@@ -159,6 +166,9 @@ def submission_errors(payload,old_records):
         yield 'Articles need a single unambiguous lead'
     seen=set()
     for article in articles:
+        if article.get('section') in ('world','cyprus') and not all(
+                greek_prose(article.get(key, '')) for key in ('headline','summary')):
+            yield 'News headlines and summaries must be in Greek'
         if article['story_id'] in seen:
             yield f"Duplicate story ID: {article['story_id']}"
         seen.add(article['story_id'])
@@ -266,7 +276,18 @@ def _apply_evening_auto_carries(payload, pack, old_records, errors):
     caps={'cyprus':5,'world':world_cap,'sports':3}
     counts=dict(fresh_counts)
     sports_topics=set(fresh_sports_topics)
-    candidate_ids=list(dict.fromkeys(explicit_carries+[s['story_id'] for s in pack.get('baseline_stories',[]) if s['story_id'] in old_records]))
+    ranking=module('editorial_ranking')
+    def carry_priority(record):
+        # A local diplomatic response may be the only same-day coverage
+        # of an international crisis. Keep order stable within each tier.
+        if (record.get('daily') or {}).get('section') not in ('world','cyprus'):
+            return 0
+        headline=record.get('headline','')
+        return int(ranking.military_escalation(headline+' '+record.get('summary',''))
+                   or news.impact(headline)>=8)
+    automatic=[s['story_id'] for s in pack.get('baseline_stories',[]) if s['story_id'] in old_records]
+    automatic.sort(key=lambda sid:carry_priority(old_records[sid]),reverse=True)
+    candidate_ids=list(dict.fromkeys(explicit_carries+automatic))
     kept=[]
     for sid in candidate_ids:
         if sid in authored_ids or sid in omitted:
@@ -286,6 +307,10 @@ def _apply_evening_auto_carries(payload, pack, old_records, errors):
             omitted[sid]='Αποσύρθηκε αυτόματα λόγω έλλειψης ελεγμένης φωτογραφίας.'
             continue
         desk=rec.get('daily',{}).get('section') or selection.section(rec)
+        if desk in ('cyprus','world') and any(
+                rec.get(key) and not greek_prose(rec[key]) for key in ('headline','summary')):
+            omitted[sid]='Δεν υπάρχει ελληνικό κείμενο για πιστή αναδημοσίευση της είδησης.'
+            continue
         if desk=='sports':
             topic_tags=set(rec.get('driver_tags',[])) & set(sports_mod.TOPICS)
             if rec.get('sports_interest')!='other' or len(topic_tags)!=1 or (topic_tags & sports_topics) or counts['sports']>=caps['sports']:
