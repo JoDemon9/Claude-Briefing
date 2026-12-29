@@ -7,15 +7,20 @@ const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/ς/g, 'σ').replace(/\s+/g, ' ').trim();
 
 let index;
+let byUrl, revisions;
 let current;
 
-function prepare(bytes) {
+function prepare(bytes, previous = false) {
   const rows = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes));
-  if (!Array.isArray(rows) || !rows.length) throw Error('Empty index');
+  if (!Array.isArray(rows) || (!previous && !rows.length)) throw Error('Empty index');
   for (const row of rows) {
     if (!row.id || !row.headline || !row.edition_id || !Array.isArray(row.driver_tags) ||
         !/^articles\/[\w-]+\/[\w-]+\.html$/.test(row.url) || !/^\d{4}-\d\d-\d\d$/.test(row.date))
       throw Error('Invalid article');
+    if (previous && (!/^\d{4}-\d\d-\d\d-(morning|midday|evening)$/.test(row.edition_id)
+        || row.date !== row.edition_id.slice(0, 10) || row.url.split('/')[1] !== row.edition_id))
+      throw Error('Mismatched revision');
+    row.previous = previous;
     row.title = fold(row.headline);
     row.tags = fold(row.driver_tags.join(' '));
     row.intro = fold(row.summary);
@@ -56,28 +61,38 @@ function excerpt(row, words) {
 
 function reference(row) {
   const {url, headline, date, edition_id, desk, change_status} = row;
-  return {url, headline, date, edition_id, desk, change_status};
+  return {url, headline, date, edition_id, desk, change_status, previous: row.previous};
 }
 
 async function search(request) {
   const {q, tag, desk, from, to, saved, changes, view, sort, serial} = request;
   const words = terms(q);
-  const bookmarks = saved && new Set(saved);
+  let rows = index, missing = 0;
+  if (saved) {
+    // Keep retired articles out of ordinary results, including grouped history.
+    byUrl ??= new Map(index.map(row => [row.url, row]));
+    rows = [];
+    for (const url of new Set(saved)) {
+      const row = byUrl.get(url) || revisions?.get(url);
+      if (row) rows.push(row);
+      else missing++;
+    }
+    rows.sort((a, b) => b.time - a.time);
+  }
   const matches = new Map();
   let articles = 0;
   let start = performance.now();
 
-  for (let i = 0; i < index.length; i++) {
+  for (let i = 0; i < rows.length; i++) {
     // Let newer queries supersede a slow scan on a busy or low-power device.
     if (i % 128 === 0 && performance.now() - start > 8) {
       await new Promise(resolve => setTimeout(resolve, 0));
       if (serial !== current) return;
       start = performance.now();
     }
-    const row = index[i];
+    const row = rows[i];
     if ((desk && desk !== row.desk) || (from && row.date < from) || (to && row.date > to)
-        || (changes && !changed.has(row.change_status)) || (tag && !row.driver_tags.includes(tag))
-        || (bookmarks && !bookmarks.has(row.url))) continue;
+        || (changes && !changed.has(row.change_status)) || (tag && !row.driver_tags.includes(tag))) continue;
     const score = rank(row, words);
     if (score < 0) continue;
     articles++;
@@ -101,20 +116,25 @@ async function search(request) {
   const results = groups.slice(offset, offset + PAGE_SIZE).map(({row, earlier}) => ({
     ...reference(row), excerpt: excerpt(row, words), earlier: earlier.map(reference)
   }));
-  postMessage({type: 'results', serial, page, pages, offset, total: matches.size, articles, results});
+  postMessage({type: 'results', serial, page, pages, offset, total: matches.size, articles, results,
+    missing, needsRevisions: missing > 0 && !revisions});
 }
 
 self.onmessage = async ({data}) => {
   try {
     if (data.type === 'load') {
       index = prepare(data.bytes);
+      byUrl = revisions = undefined;
       postMessage({type: 'ready', size: index.length, first: index.at(-1).date, last: index[0].date,
         classified: index.every(row => row.desk && 'change_status' in row)});
+    } else if (data.type === 'revisions') {
+      revisions = new Map(prepare(data.bytes, true).map(row => [row.url, row]));
+      postMessage({type: 'revisions', size: revisions.size});
     } else {
       current = data.serial;
       if (data.type === 'search') await search(data);
     }
   } catch {
-    postMessage({type: 'error'});
+    postMessage({type: data.type === 'revisions' ? 'revisions-error' : 'error'});
   }
 };
