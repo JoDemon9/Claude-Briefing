@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 import importlib.util
 import json
+import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -30,6 +31,9 @@ def main():
         with args.github_output.open('a',encoding='utf-8') as stream:
             stream.write('edition_id='+result['edition_id']+'\n')
     print(json.dumps(result,ensure_ascii=False))
+    # A delayed scheduled runner may have missed every backup tick for the previous paper.
+    if slot in ('morning','evening') and os.getenv('GITHUB_EVENT_NAME') == 'schedule':
+        value.module('delivery').monitor(args.root,args.private_root,result['edition_id'],previous=True)
 
 
 if __name__=='__main__':main()

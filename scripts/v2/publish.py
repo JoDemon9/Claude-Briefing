@@ -268,6 +268,12 @@ def run(root=ROOT, portal=None, publish=False, handlers=None, checks_receipt=Non
             if attempt['status']=='running':attempt.update(status='interrupted',ended_at=timestamp())
         def persist():
             state['updated_at']=timestamp();atomic.write_json(state_path,state)
+        if publish:
+            # Keep completed pushes and all attempts, but a failed or interrupted
+            # retry must never inherit either site's previous live result.
+            for stage in ('checked','credentials_checked','public_verified','portal_verified'):
+                state['stages'].pop(stage,None)
+            persist()
         def action(stage,fn):
             if state['stages'].get(stage,{}).get('status')=='complete':return
             state['active_stage']=stage;state['failed_stage']=None
@@ -302,12 +308,16 @@ def run(root=ROOT, portal=None, publish=False, handlers=None, checks_receipt=Non
             state['source_identity']=source_identity(root)
             return {**result,'build':'built and checked once'}
         call('built',build)
-        # A resumed run cannot trust a formerly completed stage if its output was altered.
-        if not handlers and release.manifest(root)['release_id']!=state.get('release_id'):
+        # Only preparation may replace a changed candidate. A publication
+        # retry rechecks the receipt against the original release below.
+        if not publish and not handlers and release.manifest(root)['release_id']!=state.get('release_id'):
             for stage in STAGES[2:]:state['stages'].pop(stage,None)
             persist();call('built',build)
         def checked():
-            return accept_checks(root,candidate_report)
+            result=accept_checks(root,candidate_report)
+            if result['release_id']!=state.get('release_id'):
+                raise ValueError('Checked release changed; prepare again before publishing')
+            return result
         call('checked',checked)
         if not publish:
             state['mode']='prepared';persist();return state
@@ -317,7 +327,6 @@ def run(root=ROOT, portal=None, publish=False, handlers=None, checks_receipt=Non
             GitPublisher(root,'public').preflight()
             GitPublisher(portal,'portal').preflight()
             return {'status':'both repository write routes checked'}
-        state['stages'].pop('credentials_checked',None)
         call('credentials_checked', credentials)
         def public_publish():
             if source_identity(root)!=state['source_identity']:
@@ -337,7 +346,6 @@ def run(root=ROOT, portal=None, publish=False, handlers=None, checks_receipt=Non
             return deliver_source_pages(lambda: release.verify_live(root,predecessor=previous),
                                         lambda: request_public_pages_build(commit=commit))
 
-        state['stages'].pop('public_verified',None)
         call('public_verified', verify_public)
         def sync():
             if release.manifest(root)['release_id']!=state['release_id']:
@@ -359,9 +367,28 @@ def run(root=ROOT, portal=None, publish=False, handlers=None, checks_receipt=Non
         def verify_portal():
             return await_live(lambda: central().verify(portal))
 
-        state['stages'].pop('portal_verified',None)
         call('portal_verified', verify_portal)
         return state
+
+
+def stage_statuses(state):
+    """Require current, matching live proof even for journals written before retry invalidation."""
+    stages=state['stages']
+    statuses={name:stages.get(name,{}).get('status','pending') for name in STAGES}
+    for name,key in (('public_verified','release_id'),('portal_verified','portal_release_id')):
+        if statuses[name]!='complete':continue
+        proof=stages[name].get('result')
+        # An older journal can stop between a fresh preflight and the next
+        # live check, leaving an apparently complete entry from a prior run.
+        through=STAGES[:STAGES.index(name)+1]
+        last=next((a for a in reversed(state.get('attempts',[])) if a.get('stage') in through),None)
+        if (not state.get(key) or not isinstance(proof,dict) or proof.get('status')!='verified'
+                or proof.get('release_id')!=state[key]
+                or any(statuses[step]!='complete' for step in through)
+                or state.get('active_stage') in through or state.get('failed_stage') in through
+                or last and (last['stage']!=name or last.get('status')!='complete')):
+            statuses[name]='pending'
+    return statuses
 
 
 def status(root, date=None):
@@ -369,6 +396,7 @@ def status(root, date=None):
     state=json.loads(path.read_text()) if path.exists() else {'stages':{},'editions':{}}
     date=date or max((e['date'] for e in inventory(Path(root))),default=None)
     matches=state.get('source_identity')==source_identity(Path(root))
+    statuses=stage_statuses(state)
     result={'date':date,'failed_stage':state.get('failed_stage'),'source_matches':matches,
             'release_id':state.get('release_id'),'portal_release_id':state.get('portal_release_id'),
             'updated_at':state.get('updated_at'),
@@ -377,7 +405,7 @@ def status(root, date=None):
     for slot in ('morning','midday','evening'):
         edition=state['editions'].get(f'{date}-{slot}')
         result['slots'][slot]={'generated':bool(edition),'content_status':edition.get('content_status') if edition else 'missing',
-                               **{stage:state['stages'].get(stage,{}).get('status','pending') if edition and matches and (stage in ('validated','built','checked') or edition.get('content_status')=='published') else ('pending' if edition else 'missing')
+                               **{stage:statuses[stage] if edition and matches and (stage in ('validated','built','checked') or edition.get('content_status')=='published') else ('pending' if edition else 'missing')
                                   for stage in STAGES[1:]}}
     return result
 

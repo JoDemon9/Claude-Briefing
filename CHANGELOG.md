@@ -2,6 +2,14 @@
 
 ## 2026-12-30
 
+- Report per-edition delivery in the private job summary. Scheduled backup
+  skips now check the exact published inputs and both live newspapers.
+  Distinguish an archive entry from the current day. A later preparation
+  checks the previous active slot in case the recovery window was missed.
+- Invalidate old live results before a publication retry, keep completed
+  pushes and require the original checked release. Cover stale receipts,
+  interruptions, delayed publication and recovery with synthetic tests.
+
 - Preserve exact saved article links across corrections. A separate public
   index covers previously published copies that are absent from ordinary
   search. Load it only for unresolved bookmarks. Label earlier copies and
