@@ -10,13 +10,38 @@
       "type": "morning",
       "url": "morning/2026-12-29.html",
       "published_at": "2026-12-29T05:32:27.913412+00:00"
+    },
+    {
+      "id": "2026-12-29-evening",
+      "type": "evening",
+      "url": "evening/2026-12-29.html",
+      "published_at": "2026-12-29T17:31:53.966583+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
+  "missing_slots": [],
+  "lead_story_id": "report-3c6cb6999499574b",
   "stories": [
+    {
+      "story_id": "report-3c6cb6999499574b",
+      "first_seen_at": "2026-12-29T17:31:53.966583+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "report-3c6cb6999499574b",
+          "source_story_id": "report-3c6cb6999499574b",
+          "url": "articles/2026-12-29-evening/report-3c6cb6999499574b.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-3c6cb6999499574b",
+        "source_story_id": "report-3c6cb6999499574b",
+        "url": "articles/2026-12-29-evening/report-3c6cb6999499574b.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
       "first_seen_at": "2026-12-29T05:32:27.913412+00:00",
@@ -27,13 +52,19 @@
           "article_id": "ukraine-strikes-before-second-holiday-truce",
           "source_story_id": "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
           "url": "articles/2026-12-29-morning/ukraine-strikes-before-second-holiday-truce.html"
+        },
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "ukraine-strikes-before-second-holiday-truce",
+          "source_story_id": "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
+          "url": "articles/2026-12-29-evening/ukraine-strikes-before-second-holiday-truce.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-29-morning",
+        "edition_id": "2026-12-29-evening",
         "article_id": "ukraine-strikes-before-second-holiday-truce",
         "source_story_id": "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
-        "url": "articles/2026-12-29-morning/ukraine-strikes-before-second-holiday-truce.html"
+        "url": "articles/2026-12-29-evening/ukraine-strikes-before-second-holiday-truce.html"
       },
       "section": "world",
       "priority": 1
@@ -48,16 +79,64 @@
           "article_id": "zamfara-tungar-sakke-attack",
           "source_story_id": "nigeria-zamfara-tungar-sakke-gunmen-attack-2026-12-27",
           "url": "articles/2026-12-29-morning/zamfara-tungar-sakke-attack.html"
+        },
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "zamfara-tungar-sakke-attack",
+          "source_story_id": "nigeria-zamfara-tungar-sakke-gunmen-attack-2026-12-27",
+          "url": "articles/2026-12-29-evening/zamfara-tungar-sakke-attack.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-29-morning",
+        "edition_id": "2026-12-29-evening",
         "article_id": "zamfara-tungar-sakke-attack",
         "source_story_id": "nigeria-zamfara-tungar-sakke-gunmen-attack-2026-12-27",
-        "url": "articles/2026-12-29-morning/zamfara-tungar-sakke-attack.html"
+        "url": "articles/2026-12-29-evening/zamfara-tungar-sakke-attack.html"
       },
       "section": "world",
       "priority": 2
+    },
+    {
+      "story_id": "report-28a6c683c09d5099",
+      "first_seen_at": "2026-12-29T17:31:53.966583+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "report-28a6c683c09d5099",
+          "source_story_id": "report-28a6c683c09d5099",
+          "url": "articles/2026-12-29-evening/report-28a6c683c09d5099.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-28a6c683c09d5099",
+        "source_story_id": "report-28a6c683c09d5099",
+        "url": "articles/2026-12-29-evening/report-28a6c683c09d5099.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "report-1c20caf8c64a2a1d",
+      "first_seen_at": "2026-12-29T17:31:53.966583+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "report-1c20caf8c64a2a1d",
+          "source_story_id": "report-1c20caf8c64a2a1d",
+          "url": "articles/2026-12-29-evening/report-1c20caf8c64a2a1d.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-1c20caf8c64a2a1d",
+        "source_story_id": "report-1c20caf8c64a2a1d",
+        "url": "articles/2026-12-29-evening/report-1c20caf8c64a2a1d.html"
+      },
+      "section": "world",
+      "priority": 3
     },
     {
       "story_id": "yemen-taiz-hamdi-shukri-commander-killed-2026-12-28",
@@ -102,6 +181,27 @@
       "priority": 4
     },
     {
+      "story_id": "report-0c39fe65923ed5c5",
+      "first_seen_at": "2026-12-29T17:31:53.966583+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "report-0c39fe65923ed5c5",
+          "source_story_id": "report-0c39fe65923ed5c5",
+          "url": "articles/2026-12-29-evening/report-0c39fe65923ed5c5.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-0c39fe65923ed5c5",
+        "source_story_id": "report-0c39fe65923ed5c5",
+        "url": "articles/2026-12-29-evening/report-0c39fe65923ed5c5.html"
+      },
+      "section": "cyprus",
+      "priority": 4
+    },
+    {
       "story_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
       "first_seen_at": "2026-12-29T05:32:27.913412+00:00",
       "last_substantive_at": null,
@@ -123,6 +223,27 @@
       "priority": 5
     },
     {
+      "story_id": "report-91d1a1e1a0a6000a",
+      "first_seen_at": "2026-12-29T17:31:53.966583+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "report-91d1a1e1a0a6000a",
+          "source_story_id": "report-91d1a1e1a0a6000a",
+          "url": "articles/2026-12-29-evening/report-91d1a1e1a0a6000a.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-91d1a1e1a0a6000a",
+        "source_story_id": "report-91d1a1e1a0a6000a",
+        "url": "articles/2026-12-29-evening/report-91d1a1e1a0a6000a.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
       "story_id": "cyprus-112-emergency-response-system-launch-plan-2028",
       "first_seen_at": "2026-12-29T05:32:27.913412+00:00",
       "last_substantive_at": null,
@@ -132,13 +253,40 @@
           "article_id": "cyprus-112-emergency-response-system",
           "source_story_id": "cyprus-112-emergency-response-system-launch-plan-2028",
           "url": "articles/2026-12-29-morning/cyprus-112-emergency-response-system.html"
+        },
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "cyprus-112-emergency-response-system",
+          "source_story_id": "cyprus-112-emergency-response-system-launch-plan-2028",
+          "url": "articles/2026-12-29-evening/cyprus-112-emergency-response-system.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-29-morning",
+        "edition_id": "2026-12-29-evening",
         "article_id": "cyprus-112-emergency-response-system",
         "source_story_id": "cyprus-112-emergency-response-system-launch-plan-2028",
-        "url": "articles/2026-12-29-morning/cyprus-112-emergency-response-system.html"
+        "url": "articles/2026-12-29-evening/cyprus-112-emergency-response-system.html"
+      },
+      "section": "cyprus",
+      "priority": 6
+    },
+    {
+      "story_id": "report-89dd0e7402484bf1",
+      "first_seen_at": "2026-12-29T17:31:53.966583+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "report-89dd0e7402484bf1",
+          "source_story_id": "report-89dd0e7402484bf1",
+          "url": "articles/2026-12-29-evening/report-89dd0e7402484bf1.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-89dd0e7402484bf1",
+        "source_story_id": "report-89dd0e7402484bf1",
+        "url": "articles/2026-12-29-evening/report-89dd0e7402484bf1.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -153,13 +301,19 @@
           "article_id": "pensions-reform-january-target-missed",
           "source_story_id": "cyprus-pensions-reform-january-2027-target-missed-2026-12-29",
           "url": "articles/2026-12-29-morning/pensions-reform-january-target-missed.html"
+        },
+        {
+          "edition_id": "2026-12-29-evening",
+          "article_id": "pensions-reform-january-target-missed",
+          "source_story_id": "cyprus-pensions-reform-january-2027-target-missed-2026-12-29",
+          "url": "articles/2026-12-29-evening/pensions-reform-january-target-missed.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-29-morning",
+        "edition_id": "2026-12-29-evening",
         "article_id": "pensions-reform-january-target-missed",
         "source_story_id": "cyprus-pensions-reform-january-2027-target-missed-2026-12-29",
-        "url": "articles/2026-12-29-morning/pensions-reform-january-target-missed.html"
+        "url": "articles/2026-12-29-evening/pensions-reform-january-target-missed.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -367,6 +521,146 @@
         "article_id": "ukraine-strikes-before-second-holiday-truce",
         "source_story_id": "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
         "url": "articles/2026-12-29-morning/ukraine-strikes-before-second-holiday-truce.html"
+      }
+    },
+    {
+      "id": "027c3533c32f14e4e68970c4316ad7a120f8ac11cdeacea4d393f561e1029c00",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-89dd0e7402484bf1",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-89dd0e7402484bf1",
+        "source_story_id": "report-89dd0e7402484bf1",
+        "url": "articles/2026-12-29-evening/report-89dd0e7402484bf1.html"
+      }
+    },
+    {
+      "id": "714755c15a28267a8ad1c2d0f087c508f8d8999829b8fd70d4b4f0833a329d92",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "nigeria-zamfara-tungar-sakke-gunmen-attack-2026-12-27",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "zamfara-tungar-sakke-attack",
+        "source_story_id": "nigeria-zamfara-tungar-sakke-gunmen-attack-2026-12-27",
+        "url": "articles/2026-12-29-evening/zamfara-tungar-sakke-attack.html"
+      }
+    },
+    {
+      "id": "773fd8d1c5c081d508b685d3cdf6d3f52d642692c85ca8a521b7d1ed750cd42f",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-1c20caf8c64a2a1d",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-1c20caf8c64a2a1d",
+        "source_story_id": "report-1c20caf8c64a2a1d",
+        "url": "articles/2026-12-29-evening/report-1c20caf8c64a2a1d.html"
+      }
+    },
+    {
+      "id": "78d442bf7dce13620267bd82efc7db1eba97c582c2c363179b54123c744a3739",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-pensions-reform-january-2027-target-missed-2026-12-29",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "pensions-reform-january-target-missed",
+        "source_story_id": "cyprus-pensions-reform-january-2027-target-missed-2026-12-29",
+        "url": "articles/2026-12-29-evening/pensions-reform-january-target-missed.html"
+      }
+    },
+    {
+      "id": "9d3368f8a758bd618db74cc803a62b1690f21ae2fd7b3c9b23390c485f1a1346",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-112-emergency-response-system-launch-plan-2028",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "cyprus-112-emergency-response-system",
+        "source_story_id": "cyprus-112-emergency-response-system-launch-plan-2028",
+        "url": "articles/2026-12-29-evening/cyprus-112-emergency-response-system.html"
+      }
+    },
+    {
+      "id": "9e2d5138ed285cfa66ae0f8f63b824d8ec2216740cce52f5f2959490b0f5c7e3",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-91d1a1e1a0a6000a",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-91d1a1e1a0a6000a",
+        "source_story_id": "report-91d1a1e1a0a6000a",
+        "url": "articles/2026-12-29-evening/report-91d1a1e1a0a6000a.html"
+      }
+    },
+    {
+      "id": "b5af2b17de1bd90cc2c70f982c2cc58d1224629f5be847d16da5a34c15b302d1",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-3c6cb6999499574b",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-3c6cb6999499574b",
+        "source_story_id": "report-3c6cb6999499574b",
+        "url": "articles/2026-12-29-evening/report-3c6cb6999499574b.html"
+      }
+    },
+    {
+      "id": "da0823fcc992de0706df0efa687dd7fc14c45e82e6c2ffeb7b58aedd87378709",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "ukraine-strikes-before-second-holiday-truce",
+        "source_story_id": "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
+        "url": "articles/2026-12-29-evening/ukraine-strikes-before-second-holiday-truce.html"
+      }
+    },
+    {
+      "id": "db9cbffe8a504cf3ff073b8bc9b64e0245122a572e35a094e180ebda52530fc2",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-28a6c683c09d5099",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-28a6c683c09d5099",
+        "source_story_id": "report-28a6c683c09d5099",
+        "url": "articles/2026-12-29-evening/report-28a6c683c09d5099.html"
+      }
+    },
+    {
+      "id": "f1c65e0d164d7ae2ec11bd15aed5f3b670d2de217d097904a681a52f13dee962",
+      "kind": "provenance",
+      "at": "2026-12-29T17:31:53.966583+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "report-0c39fe65923ed5c5",
+      "origin": {
+        "edition_id": "2026-12-29-evening",
+        "article_id": "report-0c39fe65923ed5c5",
+        "source_story_id": "report-0c39fe65923ed5c5",
+        "url": "articles/2026-12-29-evening/report-0c39fe65923ed5c5.html"
       }
     }
   ],
@@ -576,16 +870,21 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Νέα ρωσικά πλήγματα άφησαν τουλάχιστον τέσσερις νεκρούς στην Ουκρανία και προκάλεσαν διακοπές ρεύματος στο Κίεβο. Στην Κύπρο, ο στόχος για τη λειτουργία του νέου συστήματος έκτακτης ανάγκης 112 είναι ο Μάρτιος του 2028.",
+        "text": "Mazotos council rejects legal bid to halt desalination works",
         "story_ids": [
-          "ukraine-russian-strikes-before-second-holiday-truce-2026-12-28",
-          "cyprus-112-emergency-response-system-launch-plan-2028"
+          "report-0c39fe65923ed5c5"
+        ]
+      },
+      {
+        "text": "Drone attack kills Indian seafarer in Strait of Hormuz",
+        "story_ids": [
+          "report-3c6cb6999499574b"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-29T05:34:15.414237+00:00",
-  "updated_at": "2026-12-29T05:34:15.414237+00:00",
-  "input_sha256": "1081f1c4da6547a6391ee896bf4c00abb86afb90a09206912a379be3cc3b4882"
+  "updated_at": "2026-12-29T17:33:45.610752+00:00",
+  "input_sha256": "03645f9e022640f385dd265d9291131d9f5faa787078c495657e318591ef021c"
 }
