@@ -242,9 +242,10 @@ def local_topics(title, *, policy='legacy'):
 
 def protect_world_event(candidates, ranking):
     """Require one explicit decision in addition to the market priorities."""
-    urgent = [c for c in candidates if ranking.world_priority(c) == 2]
+    urgent = [c for c in candidates if ranking.world_priority(c) >= 2]
     if urgent:
-        lead = max(urgent, key=lambda c: (c.get('impact_hint') or 0, c['ranking']['post_fetch_score']))
+        lead = max(urgent, key=lambda c: (ranking.world_priority(c), c.get('impact_hint') or 0,
+                                          c['ranking']['post_fetch_score']))
         lead['world_review'] = True
         lead['priority_required'] = True
 

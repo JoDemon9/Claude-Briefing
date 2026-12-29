@@ -37,9 +37,9 @@ def validate(edition, articles, root):
     if edition.get('baseline') and edition.get('intelligence_contract') == 1:
         previous, _ = baseline.load(root, edition['baseline'], edition['published_at'])
     baseline_insights = None
-    if edition.get('editorial_profile') == 'oracle-v3' and edition.get('baseline') and edition['baseline'].get('edition_id', '')[:10] != edition['date']:
-        if previous is not None:
-            baseline_insights = previous.get('financial_insights', [])
+    if (previous is not None and edition.get('editorial_profile') == 'oracle-v3'
+            and edition['baseline']['edition_id'][:10] != edition['date']):
+        baseline_insights = previous.get('financial_insights', [])
     financial.validate(edition, baseline_insights=baseline_insights)
     if edition.get('intelligence_contract') != 1:
         current = hashlib.sha256((Path(root)/'templates/v2/content.schema.json').read_bytes()).hexdigest()

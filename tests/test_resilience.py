@@ -130,6 +130,27 @@ class Resilience(unittest.TestCase):
                       list(r.packs.submission_errors(dict(articles=[article]), {})))
         self.assertTrue(r.packs.greek_prose('Η ΕΕ ζητά εξηγήσεις από την OpenAI'))
 
+    def test_current_report_beats_funeral_and_history_in_both_paths(self):
+        ranking = r.module('editorial_ranking')
+        world = [c for c in self.pack['candidates'] if c['section'] == 'world']
+        funeral, lead = world[0], world[-1]
+        funeral['ranking'] = dict(post_fetch_score=14, exceptional=True)
+        funeral['title'] = 'Funeral held for commander killed in air strike'
+        funeral['evidence'][0]['excerpt'] = 'The funeral took place on Monday after an air strike.'
+        lead['ranking'] = dict(post_fetch_score=8, exceptional=True)
+        lead['title'] = lead['evidence'][0]['title'] = 'Μια αναδρομή στην παλαιότερη εισβολή'
+        past = 'Η εισβολή τον Απρίλιο του 1961 αποδείχθηκε μεγάλη αποτυχία, όπως ανακοίνωσε η τότε κυβέρνηση.'
+        current = 'Η νέα στρατιωτική επίθεση ξεκίνησε τα ξημερώματα της Δευτέρας στο λιμάνι.'
+        lead['evidence'][0]['excerpt'] = past
+        self.assertFalse(list(ranking.current_action_passages(past)))
+        lead['evidence'][0]['excerpt'] += '\n[…]\n'+current
+        r.module('news_digest').protect_world_event([funeral, lead], ranking)
+        self.assertTrue(lead['world_review'])
+        self.assertNotIn('world_review', funeral)
+        first = next(l for l in r.deterministic(self.pack).splitlines() if l.startswith('@Fact '))
+        self.assertIn(current, first)
+        self.assertNotIn(past, first)
+
     def test_crisis_survives_evening_cap_but_respects_explicit_omission(self):
         records = {key:dict(story_id=key, id=key, image={'url':'photo'}, daily={'section':'cyprus'},
                             headline='Ανακοίνωση του υπουργείου', summary='Νέα μέτρα στην πόλη.')

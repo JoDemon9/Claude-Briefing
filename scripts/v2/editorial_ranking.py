@@ -244,8 +244,27 @@ def military_escalation(value):
         normalized(value)))
 
 
+def current_action_passages(excerpt):
+    """Keep the timing and attribution in the same sentence as the action."""
+    # Look near the top of the report. Exclude the last unit if the
+    # window ends inside it, so a quoted qualification cannot be cut off.
+    units = re.split(r'\n|\[…\]|(?<=[.!?·])\s+', excerpt[:1200])
+    if len(excerpt) > 1200:
+        units.pop()
+    for passage in units:
+        text = normalized(passage)
+        if not military_escalation(text) or re.search(
+                r'\b(?:19\d\d|funeral|memorial|anniversary|κηδει\w*|επετει\w*)\b', text):
+            continue
+        if re.search(r'\b(?:today|yesterday|tonight|(?:mon|tues|wednes|thurs|fri|satur|sun)day|'
+                     r'said|announced|confirmed|σημερα|χθεσ|χτεσ|αποψε|ξημερωματα|'
+                     r'ανακοινωσε|επιβεβαιωσε|δηλωσε|δευτερασ?|τριτησ?|τεταρτησ?|'
+                     r'πεμπτησ?|παρασκευησ?|σαββατο|κυριακησ?)\b', text):
+            yield passage.strip()
+
+
 def world_priority(candidate):
-    """Rank verified excerpts ahead of routine items without merging events."""
+    """Prioritize current action over a secondary mention of a past event."""
     if candidate['section'] != 'world':
         return 0
     rank = candidate.get('ranking') or {}
@@ -253,9 +272,9 @@ def world_priority(candidate):
                 if ev.get('access') == 'article_excerpt' and ev.get('source')]
     if not excerpts or rank.get('evidence_delta', 0) <= -2:
         return 0
-    if ((candidate.get('impact_hint') or 0) >= 8 or
-            military_escalation(candidate.get('title', '')) or
-            any(military_escalation(text[:1200]) for text in excerpts)):
+    if any(passage for text in excerpts for passage in current_action_passages(text)):
+        return 3
+    if ((candidate.get('impact_hint') or 0) >= 8 or military_escalation(candidate.get('title', ''))):
         return 2
     return int(bool(rank.get('exceptional')))
 

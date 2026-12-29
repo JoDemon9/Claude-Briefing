@@ -19,8 +19,8 @@ def load(root, reference, published_at=None):
         raise ValueError('Unsafe baseline reference')
     root = Path(root).resolve()
     # An already published successor can cite the exact pre-correction
-    # manifest. Its referenced public articles must still verify byte for
-    # byte under the same canonical fingerprint, status and time checks.
+    # manifest. Its original articles must still pass the same canonical
+    # fingerprint, status and time checks.
     revision = root/'content/edition-revisions'/(expected+'.json')
     edition_path = revision if revision.exists() else root/'content/editions'/(eid+'.json')
     if (edition_path.is_symlink() or edition_path.parent.is_symlink()

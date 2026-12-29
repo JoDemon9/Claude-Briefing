@@ -16,6 +16,8 @@
   emergency excerpts and keep the last good edition if none qualify.
   Protect a major world event for explicit review and rank significant
   international developments ahead of routine automatic evening carries.
+  Prefer intact sentences reporting a current action over background or
+  memorial coverage. Include earlier public manifests in the release receipt.
 - Support an exact previous edition manifest under content/edition-revisions
   so a correction can preserve the baseline used by a later paper. Validate
   its ID, timestamp, status and fingerprint with the original articles.
