@@ -38,7 +38,8 @@ def deterministic(pack, root=compose.ROOT):
     selected = []
     exclusions = {}
     counts = dict(cyprus=0, world=0)
-    for candidate in pack['candidates']:
+    ranking = module('editorial_ranking')
+    for candidate in sorted(pack['candidates'], key=ranking.world_priority, reverse=True):
         desk = candidate['section']
         if desk not in counts:
             continue
@@ -62,6 +63,9 @@ def deterministic(pack, root=compose.ROOT):
                     continue
                 passages = news.focused_excerpt(ev['excerpt'], title, 360).split('[…]')
                 extract = ' '.join(max(passages, key=len).split())
+                if not packs.greek_prose(title) or not packs.greek_prose(extract):
+                    reason = 'Δεν υπάρχει κατάλληλος ελληνικός τίτλος με αυτοτελές ελληνικό απόσπασμα.'
+                    continue
                 if (len(extract) < 60 or len(extract.split()) > 60 or re.search(r'[<>\[\]]', title+extract)
                         or not source.get('published_at') or not source['used_for_claims']):
                     continue

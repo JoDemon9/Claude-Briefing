@@ -143,6 +143,10 @@ class MarketBriefingTests(unittest.TestCase):
         result=packmod.hydrate(payload,pack,ROOT,AT.isoformat())
         self.assertEqual(result['selection_review']['priority_candidates']['c1'],'covered:binance-incident')
         self.assertEqual(result['technology_briefing'][0]['story_id'],'binance-incident')
+        for cid, reason in [('c1','cannot also be omitted'), ('unseen','required visible candidate')]:
+            payload['priority_skips']={cid:'Η παράλειψη απαιτεί συγκεκριμένη τεκμηρίωση.'}
+            with self.assertRaisesRegex(ValueError,reason):
+                packmod.hydrate(payload,pack,ROOT,AT.isoformat())
 
     def test_secondary_summary_adds_detail_and_sourced_meaning_with_hard_bounds(self):
         pack,payload,_=prepared()

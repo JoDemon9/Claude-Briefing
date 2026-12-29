@@ -90,6 +90,76 @@ class Resilience(unittest.TestCase):
         self.assertEqual(self.submit(self.submission),'chatgpt')
         self.ask.assert_not_called()
 
+    def test_metadata_repairs_keep_report_and_require_real_priority_review(self):
+        ev = next(line.split()[1] for line in self.text.splitlines() if line.startswith('@Evidence '))
+        cid = next(c['id'] for c in self.pack['candidates'] if c['evidence'][0]['id'] == ev)
+        text = self.text.replace('@Headline ', '@Tags red_sea,power_outages\n@Headline ', 1)
+        text += f'@SkipPriority candidate={cid} reason="Το ρεπορτάζ υπάρχει ήδη στην έκδοση."\n'
+        self.submission.write_text(text, encoding='utf-8')
+        self.assertEqual(self.submit(self.submission), 'chatgpt')
+        self.ask.assert_not_called()
+        self.assertEqual(self.submission.read_text(encoding='utf-8'), text)
+        first = read(self.root/'content'/read(self.target)['articles'][0])
+        self.assertEqual(first['driver_tags'], ['red-sea','power-outages'])
+        self.assertIn('@Headline '+first['headline'], self.text)
+
+    def test_backup_chooses_greek_and_protects_late_international_event(self):
+        world = [c for c in self.pack['candidates'] if c['section'] == 'world']
+        world[0]['evidence'][0]['title'] = 'An English headline about Cyprus'
+        world[1]['evidence'][0]['excerpt'] = 'An English report from an agency with a single Greek name Κύπρος. ' * 3
+        last = world[-1]
+        last['title'] = last['evidence'][0]['title'] = 'Στρατιωτική επίθεση σε λιμάνι'
+        last['ranking'] = dict(post_fetch_score=8)
+        ranking = r.module('editorial_ranking')
+        r.module('news_digest').protect_world_event(self.pack['candidates'], ranking)
+        self.assertTrue(last['priority_required'])
+        self.assertTrue(last['world_review'])
+        text = r.deterministic(self.pack)
+        self.assertEqual(next(l for l in text.splitlines() if l.startswith('@Headline ')),
+                         '@Headline '+last['title'])
+        self.assertNotIn('An English', text)
+        for candidate in self.pack['candidates']:
+            candidate['evidence'][0]['title'] = 'Only English is available'
+        with self.assertRaisesRegex(ValueError, 'no_eligible_reporting'):
+            r.deterministic(self.pack)
+
+    def test_mixed_language_submission_cannot_publish(self):
+        article = dict(story_id='a', section='world', headline='Ελληνικός τίτλος',
+                       summary='A full English news report about Αθήνα.')
+        self.assertIn('News headlines and summaries must be in Greek',
+                      list(r.packs.submission_errors(dict(articles=[article]), {})))
+        self.assertTrue(r.packs.greek_prose('Η ΕΕ ζητά εξηγήσεις από την OpenAI'))
+
+    def test_crisis_survives_evening_cap_but_respects_explicit_omission(self):
+        records = {key:dict(story_id=key, id=key, image={'url':'photo'}, daily={'section':'cyprus'},
+                            headline='Ανακοίνωση του υπουργείου', summary='Νέα μέτρα στην πόλη.')
+                   for key in ('local','diplomacy')}
+        records['diplomacy']['summary'] = 'Ανησυχία για τη στρατιωτική επιχείρηση στο εξωτερικό.'
+        pack = dict(baseline={'edition_id':ID}, baseline_stories=list(records.values()))
+        for omitted in ({}, {'diplomacy':'Η πρωινή ανακοίνωση έχει ήδη αντικατασταθεί.'}):
+            payload = dict(edition_id=ID.replace('morning','evening'),
+                           articles=[dict(section='cyprus') for _ in range(4)],
+                           selection_review={'omitted_stories':dict(omitted)})
+            errors = []
+            r.packs._apply_evening_auto_carries(payload, pack, records, errors)
+            self.assertEqual(errors, [])
+            self.assertEqual(payload['carry_story_ids'], ['local' if omitted else 'diplomacy'])
+
+    def test_republished_baseline_still_requires_exact_historical_evidence(self):
+        baseline = r.module('baseline')
+        prior = dict(id=ID, status='published', articles=['articles/day/a.json'])
+        ref = dict(edition_id=ID, fingerprint=baseline.fingerprint(prior, [{'id':'a'}]))
+        for name,value in [('editions/'+ID+'.json', dict(prior,title='Διόρθωση')),
+                           ('edition-revisions/'+ref['fingerprint']+'.json',prior),
+                           ('articles/day/a.json',{'id':'a'})]:
+            path = self.root/'content'/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text(json.dumps(value),encoding='utf-8')
+        self.assertEqual(baseline.load(self.root,ref)[0],prior)
+        path.write_text('{"id":"other"}',encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'fingerprint mismatch'):
+            baseline.load(self.root,ref)
+
     def test_single_repair(self):
         broken = self.text.replace('lead=false','lead=true',1)
         indexes = [i for i,line in enumerate(broken.splitlines(),1) if 'lead=true' in line]

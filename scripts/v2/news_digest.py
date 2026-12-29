@@ -240,6 +240,15 @@ def local_topics(title, *, policy='legacy'):
     return matched
 
 
+def protect_world_event(candidates, ranking):
+    """Require one explicit decision in addition to the market priorities."""
+    urgent = [c for c in candidates if ranking.world_priority(c) == 2]
+    if urgent:
+        lead = max(urgent, key=lambda c: (c.get('impact_hint') or 0, c['ranking']['post_fetch_score']))
+        lead['world_review'] = True
+        lead['priority_required'] = True
+
+
 def impact(title):
     """Discovery estimate only. A single keyword cannot trigger extended coverage."""
     text=normalized(title)
@@ -1005,6 +1014,8 @@ def collect(root,packet,client,at,private_folder,*,discovery_policy=None,ranking
         required=sorted([c for c in clustered if c['section']!='sports' and c['market_priority']>=6
                          and any(e['access']=='article_excerpt' for e in c['evidence'])],key=lambda c:c['market_priority'],reverse=True)[:2]
     for c in required:c['priority_required']=True
+    if ranking_mod is not None:
+        protect_world_event(clustered, ranking_mod)
     grouped_urls={i['url'] for g in groups for i in g}
     for item in unique.values():
         if item['url'] not in pages:

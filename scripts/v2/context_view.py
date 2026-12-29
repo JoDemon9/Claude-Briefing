@@ -88,6 +88,11 @@ def synthesis(pack,max_bytes=48000):
         lines.insert(-1,'Later slots update only material new reporting. @CarryInsight index=1 preserves an unchanged SAME-DAY baseline financial insight, including original analysis/source/chart times. At most 3 new+carried insights total; never carry yesterday or duplicate one event in several insights. These replace @Market and percentage-only overview prose within the unchanged 48,000-byte digest, 6500/4000 output, search and single-pass caps. Required priority evidence may be covered in an insight or selected news article.')
     if v3:
         # Replace legacy guidance, keeping the exact old grammar for archived pack replays.
+        if any(c.get('world_review') for c in pack['candidates']):
+            lines=[line.replace('At most two candidates marked priority_required',
+                    'Every priority_required candidate (including world_review)')
+                   for line in lines]
+            lines.insert(-1, 'Cover world_review as Greek news or use @SkipPriority with the exact ID and a specific reason. Retain major same-day developments with @CarryOver when useful.')
         lines=[line for line in lines if not line.startswith((
             'Coverage contract:', 'Editorial focus within', 'Executive:', 'Beyond my four:',
             'If either news desk','News depth:', 'Financial reporting is','After articles write 2–3',
@@ -294,7 +299,7 @@ def synthesis(pack,max_bytes=48000):
             metadata={k:v for k,v in c.items() if k!='evidence'}
             if financial:metadata={k:v for k,v in metadata.items() if k in ('id','section','title','sports_lane','finance_candidate','priority_required','baseline_matches','known_story_matches') and v is not None}
             if v3:
-                metadata.update({k:c[k] for k in ('impact_hint','local_topics') if c.get(k)})
+                metadata.update({k:c[k] for k in ('impact_hint','local_topics','world_review') if c.get(k)})
             if phase3 and isinstance(c.get('ranking'),dict):
                 r=c['ranking']
                 hint={'post':r.get('post_fetch_score'),'pre':r.get('pre_fetch_score'),'delta':r.get('evidence_delta'),'topic':r.get('topic_key')}

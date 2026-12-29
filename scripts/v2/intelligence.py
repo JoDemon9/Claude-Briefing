@@ -31,11 +31,15 @@ def validate(edition, articles, root):
     continuity.validate(edition, articles, root)
     spec=importlib.util.spec_from_file_location('intelligence_financial',Path(__file__).with_name('financial_insights.py'))
     financial=importlib.util.module_from_spec(spec);spec.loader.exec_module(financial)
+    spec = importlib.util.spec_from_file_location('intelligence_baseline', Path(__file__).with_name('baseline.py'))
+    baseline = importlib.util.module_from_spec(spec);spec.loader.exec_module(baseline)
+    previous = None
+    if edition.get('baseline') and edition.get('intelligence_contract') == 1:
+        previous, _ = baseline.load(root, edition['baseline'], edition['published_at'])
     baseline_insights = None
     if edition.get('editorial_profile') == 'oracle-v3' and edition.get('baseline') and edition['baseline'].get('edition_id', '')[:10] != edition['date']:
-        b_path = Path(root) / 'content/editions' / f"{edition['baseline']['edition_id']}.json"
-        if b_path.exists():
-            baseline_insights = json.loads(b_path.read_text(encoding='utf-8')).get('financial_insights', [])
+        if previous is not None:
+            baseline_insights = previous.get('financial_insights', [])
     financial.validate(edition, baseline_insights=baseline_insights)
     if edition.get('intelligence_contract') != 1:
         current = hashlib.sha256((Path(root)/'templates/v2/content.schema.json').read_bytes()).hexdigest()
@@ -44,10 +48,6 @@ def validate(edition, articles, root):
         return
     if edition.get('edition_mode') != MODES[edition['type']]:
         raise ValueError('Edition mode must match its scheduled slot')
-    spec = importlib.util.spec_from_file_location('intelligence_baseline', Path(__file__).with_name('baseline.py'))
-    baseline = importlib.util.module_from_spec(spec);spec.loader.exec_module(baseline)
-    if edition.get('baseline'):
-        baseline.load(root, edition['baseline'], edition['published_at'])
     inventory = json.loads((Path(root)/'templates/v2/market-instruments.json').read_text(encoding='utf-8'))
     expected = {q['instrument'] for q in inventory}
     if edition.get('briefing_policy') != 'depth-markets-v1':

@@ -139,6 +139,16 @@ def hydrate(payload, pack, old_records):
     records = fresh_records + carried_records
     required = [c for c in pack['candidates'] if c.get('priority_required')]
     skips = payload.pop('priority_skips', {})
+    # A stray skip on an already reported, non-priority item is a no-op.
+    # Never infer a different ID or waive a required decision.
+    if skips:
+        reported = {s['url'] for a in fresh_records for s in a.get('sources', [])
+                    if s.get('access') == 'read' and s.get('used_for_claims')}
+        for c in pack['candidates']:
+            if c['id'] in skips and not c.get('priority_required') and any(
+                    ev.get('access') == 'article_excerpt' and (ev.get('source') or {}).get('url') in reported
+                    for ev in c['evidence']):
+                del skips[c['id']]
     if set(skips) - {c['id'] for c in required}:
         raise ValueError('Priority omission must refer to a required visible candidate')
     review = {}
@@ -162,7 +172,7 @@ def hydrate(payload, pack, old_records):
                 and (carried_at := _aware(s.get('retrieved_at'))) is not None
                 and cand_at <= carried_at
                 for e in cand_evs for s in a.get('sources', []))), None)
-        if not covered and pack.get('financial_policy')=='news-insights-v1':
+        if not covered and not candidate.get('world_review') and pack.get('financial_policy')=='news-insights-v1':
             covered=next(('financial-insight' for brief in payload.get('financial_briefs',[]) if any(
                 (pack['evidence'].get(alias,{}).get('source') or {}).get('url') in urls for alias in brief['evidence'])),None)
         if covered and candidate['id'] in skips:
