@@ -13,6 +13,7 @@
   const date = value => value.split('-').reverse().join('/');
   let worker, ready = false, serial = 0, page = 1, tag = '', queued;
   let bookmarks = new Set(), restore, focusResults = false;
+  let revisionState = 'idle';
   let savedFocus;
   history.scrollRestoration = 'manual';
 
@@ -56,13 +57,16 @@
     else if (url !== location.pathname + location.search) history.replaceState(null, '', url);
   }
 
+  // Several saved articles may point to the same corrected edition.
+  const linkKey = link => link?.dataset.revisionFor ? 'revision:' + link.dataset.revisionFor : link?.getAttribute('href');
+
   // Restore only the history entry the reader left. Never change a dated article URL.
   function remember() {
     settle();
     const open = [...out.querySelectorAll('details[open]')].map(d => d.dataset.url);
     const target = document.activeElement;
     history.replaceState({y: scrollY, open, filters: !filters.hidden,
-      link: target.closest('.search-result a')?.getAttribute('href')}, '');
+      link: linkKey(target.closest('.search-result a'))}, '');
   }
 
   function storageError() {
@@ -88,7 +92,7 @@
     const card = target?.closest('.search-result');
     if (card && out.contains(card)) {
       savedFocus = {index: [...out.children].indexOf(card),
-        url: target.dataset.save || target.getAttribute('href'), button: target.matches('[data-save]')};
+        url: target.dataset.save || linkKey(target), button: target.matches('[data-save]')};
     }
     request();
   }
@@ -114,7 +118,8 @@
     const slot = slots[row.edition_id.split('-').at(-1)];
     const day = date(row.date);
     const meta = element('div', [desks[row.desk], day, slot].filter(Boolean).join(' · '), 'result-meta');
-    if (labels[row.change_status]) meta.append(element('span', labels[row.change_status]));
+    if (row.previous) meta.append(element('span', 'Προηγούμενη έκδοση'));
+    else if (labels[row.change_status]) meta.append(element('span', labels[row.change_status]));
     const title = element(nested ? 'h3' : 'h2');
     const link = element('a', row.headline);
     link.href = row.url;
@@ -126,6 +131,13 @@
     button.setAttribute('aria-pressed', String(bookmarks.has(row.url)));
     box.append(meta, title, button);
     if (!nested) box.append(element('p', row.excerpt));
+    if (row.previous) {
+      const edition = element('a', 'Διορθωμένο φύλλο', 'revision-link');
+      edition.dataset.revisionFor = row.url;
+      edition.href = row.edition_id.split('-').at(-1) + '/' + row.date + '.html';
+      edition.setAttribute('aria-label', 'Διορθωμένο φύλλο · ' + day + ' · ' + slot);
+      box.append(edition);
+    }
     if (row.earlier?.length) {
       const details = element('details');
       details.dataset.url = row.url;
@@ -156,14 +168,14 @@
       restore = null;
       requestAnimationFrame(() => {
         if (out.getAttribute('aria-busy') === 'true') return;
-        if (state.link) [...out.querySelectorAll('a')].find(a => a.getAttribute('href') === state.link)?.focus({preventScroll:true});
+        if (state.link) [...out.querySelectorAll('a')].find(a => linkKey(a) === state.link)?.focus({preventScroll:true});
         window.scrollTo(0, state.y);
       });
     } else if (prior && savedOnly.checked && document.activeElement === document.body) {
       // Keep the same dated entry on external updates. After removal focus
       // a nearby link, so a second Enter cannot remove another article.
       const same = [...out.querySelectorAll(prior.button ? '[data-save]' : 'a')]
-        .find(node => (node.dataset.save || node.getAttribute('href')) === prior.url);
+        .find(node => (node.dataset.save || linkKey(node)) === prior.url);
       const nearby = out.children[Math.min(prior.index, out.children.length - 1)];
       (same || nearby?.querySelector('a') || savedOnly).focus();
     } else if (focusResults) {
@@ -188,8 +200,35 @@
   out.addEventListener('focusin', settle);
   out.addEventListener('pointerdown', settle);
 
+  function revisionsFinished(success) {
+    revisionState = success ? 'ready' : 'failed';
+    if (savedOnly.checked) request();
+  }
+
+  // One shared public file. A bookmark URL never becomes part of a request.
+  async function loadRevisions() {
+    revisionState = 'loading';
+    const active = worker, controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch('data/saved-revisions.json', {
+        signal: controller.signal, cache: 'no-cache', referrerPolicy: 'no-referrer'
+      });
+      if (!response.ok) throw Error('Revisions unavailable');
+      const bytes = await response.arrayBuffer();
+      if (ready && worker === active) active.postMessage({type: 'revisions', bytes}, [bytes]);
+    } catch {
+      if (ready && worker === active) revisionsFinished(false);
+    } finally { clearTimeout(timeout); }
+  }
+
   function display(data) {
     if (data.serial !== serial) return;
+    if (data.needsRevisions && revisionState !== 'failed') {
+      status.textContent = 'Αναζήτηση σε προηγούμενες εκδόσεις…';
+      if (revisionState === 'idle') loadRevisions();
+      return;
+    }
     if (serial === typedSerial && !restore && !focusResults && data.results.length > 2) {
       clearTimeout(settleTimer);
       out.classList.add('typing');
@@ -205,6 +244,12 @@
       : savedOnly.checked && savedOnly.disabled ? 'Άνοιξε την αναζήτηση χωρίς το φίλτρο αποθηκευμένων.'
       : savedOnly.checked && !bookmarks.size ? 'Δεν έχεις αποθηκεύσει άρθρα σε αυτό το πρόγραμμα περιήγησης.'
       : 'Δεν βρέθηκαν άρθρα. Δοκίμασε άλλες λέξεις ή άλλαξε τα φίλτρα.';
+    if (data.missing) {
+      const note = data.needsRevisions ? 'Δεν φορτώθηκαν οι προηγούμενες εκδόσεις. Δοκίμασε ξανά.'
+        : 'Αποθηκευμένοι σύνδεσμοι εκτός ευρετηρίου (' + data.missing + ').';
+      status.textContent = (data.total ? status.textContent + ' · ' : '') + note;
+      byId('retry').hidden = !data.needsRevisions;
+    }
     out.replaceChildren(...data.results.map(row => entry(row)));
     byId('pagination').hidden = data.pages < 2;
     byId('page-count').textContent = page + ' / ' + data.pages;
@@ -229,6 +274,7 @@
     byId('clear-tag').textContent = '#' + tag + ' ×';
     byId('active-filters').hidden = !(tag || savedOnly.checked || active.length);
     if (!ready) return;
+    byId('retry').hidden = true;
     const blank = !(q || tag || savedOnly.checked || active.length);
     byId('explore').hidden = !blank;
     form.querySelector('.presentation').hidden = blank;
@@ -266,6 +312,7 @@
   }
 
   function load() {
+    revisionState = 'idle';
     const controller = new AbortController();
     const timer = setTimeout(fail, 15000);
     function fail() {
@@ -283,7 +330,7 @@
     status.textContent = 'Φόρτωση ευρετηρίου…';
     byId('retry').hidden = true;
     try {
-      worker = new Worker('assets/search-worker.js');
+      worker = new Worker('assets/search-worker.js?v=2');
       worker.onerror = fail;
       worker.onmessage = ({data}) => {
         if (data.type === 'ready') {
@@ -300,7 +347,9 @@
             byId('explore').querySelector('h2').hidden = true;
           }
           request();
-        } else if (data.type === 'results') display(data);
+        } else if (data.type === 'revisions') revisionsFinished(true);
+        else if (data.type === 'revisions-error') revisionsFinished(false);
+        else if (data.type === 'results') display(data);
         else fail();
       };
       fetch('search-index.json', {signal: controller.signal, cache: 'no-cache'})
@@ -347,7 +396,12 @@
   };
   byId('prev').onclick = () => turn(-1);
   byId('next').onclick = () => turn(1);
-  byId('retry').onclick = load;
+  byId('retry').onclick = () => {
+    if (!ready) return load();
+    revisionState = 'idle';
+    focusResults = true;
+    request();
+  };
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey &&
         !event.target.matches('input,select,textarea')) {

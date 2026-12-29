@@ -58,6 +58,7 @@ body {border-top:4px solid var(--green)}
 .result-meta span {color:var(--secondary);font-weight:400;border-left:1px solid var(--accent);padding-left:7px}
 .search-result h2,.earlier h3 {font-size:24px;line-height:1.2;margin-right:44px}
 .search-result a {display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:6px 0}
+.search-result .revision-link {color:var(--green);font:600 14px/1.4 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .search-result a:hover,.search-result a:focus-visible,.search-masthead a:hover {text-decoration:underline;text-underline-offset:3px}
 .search-result p {margin:2px 0 0;font:16px/1.5 Georgia,serif}
 .search-result .save {position:absolute;right:0;top:8px;fill:none;border:none;background:none;padding:0}

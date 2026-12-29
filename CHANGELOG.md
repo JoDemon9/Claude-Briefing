@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-30
+
+- Preserve exact saved article links across corrections. A separate public
+  index covers previously published copies that are absent from ordinary
+  search. Load it only for unresolved bookmarks. Label earlier copies and
+  offer the corrected edition separately. Keep current bookmarks usable if
+  the additional index is unavailable.
+- Check retained article identities, original publication times and files
+  before release. Include revision inputs in build invalidation and verify
+  the saved index at deployment. Stage the search worker with reader assets.
+  Added synthetic build, browser, recovery and keyboard regressions.
+
 ## 2026-12-29
 
 - Restored the December 28 and 29 evening papers in Greek with the original
