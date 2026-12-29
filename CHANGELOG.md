@@ -2,6 +2,13 @@
 
 ## 2026-12-29
 
+- Restored the December 28 and 29 evening papers in Greek with the original
+  publication times. Cuba leads the first paper. The second keeps the Cyprus
+  foreign ministry report with its morning attribution. Labeled the historic
+  Cuba photograph and reviewed Greek image descriptions. The former manifests
+  and original articles remain available to verify earlier references.
+  Both corrected editions passed composition and 108 focused tests passed.
+
 - Normalize underscores in Markdown tags and ignore a redundant skip only
   for a non-priority item already covered with its exact reporting source.
   Keep unknown IDs, contradictory priority decisions and invalid tags blocked.
