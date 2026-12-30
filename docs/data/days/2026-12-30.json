@@ -10,12 +10,16 @@
       "type": "morning",
       "url": "morning/2026-12-30.html",
       "published_at": "2026-12-30T05:37:00.668227+00:00"
+    },
+    {
+      "id": "2026-12-30-evening",
+      "type": "evening",
+      "url": "evening/2026-12-30.html",
+      "published_at": "2026-12-30T17:30:52.492865+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
+  "missing_slots": [],
+  "lead_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
   "stories": [
     {
       "story_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
@@ -27,16 +31,70 @@
           "article_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
           "source_story_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
           "url": "articles/2026-12-30-morning/spain-africa-migration-route-deaths-2026-annual-estimate.html"
+        },
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
+          "source_story_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
+          "url": "articles/2026-12-30-evening/spain-africa-migration-route-deaths-2026-annual-estimate.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-30-morning",
+        "edition_id": "2026-12-30-evening",
         "article_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
         "source_story_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
-        "url": "articles/2026-12-30-morning/spain-africa-migration-route-deaths-2026-annual-estimate.html"
+        "url": "articles/2026-12-30-evening/spain-africa-migration-route-deaths-2026-annual-estimate.html"
       },
       "section": "world",
       "priority": 1
+    },
+    {
+      "story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+      "first_seen_at": "2026-12-30T05:37:00.668227+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-30-morning",
+          "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+          "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+          "url": "articles/2026-12-30-morning/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+        },
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+          "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+          "url": "articles/2026-12-30-evening/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+        "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+        "url": "articles/2026-12-30-evening/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
+    {
+      "story_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
+      "first_seen_at": "2026-12-30T17:30:52.492865+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
+          "source_story_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
+          "url": "articles/2026-12-30-evening/kashmir-srinagar-extreme-snowfall-2026-12-28.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
+        "source_story_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
+        "url": "articles/2026-12-30-evening/kashmir-srinagar-extreme-snowfall-2026-12-28.html"
+      },
+      "section": "world",
+      "priority": 2
     },
     {
       "story_id": "yemen-mocha-airstrike-houthi-death-toll-2026-12-29",
@@ -60,25 +118,46 @@
       "priority": 2
     },
     {
-      "story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
-      "first_seen_at": "2026-12-30T05:37:00.668227+00:00",
+      "story_id": "yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30",
+      "first_seen_at": "2026-12-30T17:30:52.492865+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-30-morning",
-          "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
-          "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
-          "url": "articles/2026-12-30-morning/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+          "edition_id": "2026-12-30-evening",
+          "article_id": "yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30",
+          "source_story_id": "yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30",
+          "url": "articles/2026-12-30-evening/yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-30-morning",
-        "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
-        "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
-        "url": "articles/2026-12-30-morning/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+        "edition_id": "2026-12-30-evening",
+        "article_id": "yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30",
+        "source_story_id": "yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30",
+        "url": "articles/2026-12-30-evening/yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30.html"
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "cyprus-bank-deposit-loan-flows-2026-11",
+      "first_seen_at": "2026-12-30T17:30:52.492865+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "cyprus-bank-deposit-loan-flows-2026-11",
+          "source_story_id": "cyprus-bank-deposit-loan-flows-2026-11",
+          "url": "articles/2026-12-30-evening/cyprus-bank-deposit-loan-flows-2026-11.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "cyprus-bank-deposit-loan-flows-2026-11",
+        "source_story_id": "cyprus-bank-deposit-loan-flows-2026-11",
+        "url": "articles/2026-12-30-evening/cyprus-bank-deposit-loan-flows-2026-11.html"
+      },
+      "section": "cyprus",
+      "priority": 4
     },
     {
       "story_id": "gaza-child-killed-northern-gaza-2026-12-29",
@@ -90,16 +169,43 @@
           "article_id": "gaza-child-killed-northern-gaza-2026-12-29",
           "source_story_id": "gaza-child-killed-northern-gaza-2026-12-29",
           "url": "articles/2026-12-30-morning/gaza-child-killed-northern-gaza-2026-12-29.html"
+        },
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "gaza-child-killed-northern-gaza-2026-12-29",
+          "source_story_id": "gaza-child-killed-northern-gaza-2026-12-29",
+          "url": "articles/2026-12-30-evening/gaza-child-killed-northern-gaza-2026-12-29.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-30-morning",
+        "edition_id": "2026-12-30-evening",
         "article_id": "gaza-child-killed-northern-gaza-2026-12-29",
         "source_story_id": "gaza-child-killed-northern-gaza-2026-12-29",
-        "url": "articles/2026-12-30-morning/gaza-child-killed-northern-gaza-2026-12-29.html"
+        "url": "articles/2026-12-30-evening/gaza-child-killed-northern-gaza-2026-12-29.html"
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-road-deaths-motorcyclists-2026-year-to-date",
+      "first_seen_at": "2026-12-30T17:30:52.492865+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "cyprus-road-deaths-motorcyclists-2026-year-to-date",
+          "source_story_id": "cyprus-road-deaths-motorcyclists-2026-year-to-date",
+          "url": "articles/2026-12-30-evening/cyprus-road-deaths-motorcyclists-2026-year-to-date.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "cyprus-road-deaths-motorcyclists-2026-year-to-date",
+        "source_story_id": "cyprus-road-deaths-motorcyclists-2026-year-to-date",
+        "url": "articles/2026-12-30-evening/cyprus-road-deaths-motorcyclists-2026-year-to-date.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "us-wyoming-cyberattacks-emergency-2026-12-28",
@@ -132,13 +238,19 @@
           "article_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
           "source_story_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
           "url": "articles/2026-12-30-morning/cyprus-koag-strovolos-affordable-rental-tender-2026-12.html"
+        },
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
+          "source_story_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
+          "url": "articles/2026-12-30-evening/cyprus-koag-strovolos-affordable-rental-tender-2026-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-30-morning",
+        "edition_id": "2026-12-30-evening",
         "article_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
         "source_story_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
-        "url": "articles/2026-12-30-morning/cyprus-koag-strovolos-affordable-rental-tender-2026-12.html"
+        "url": "articles/2026-12-30-evening/cyprus-koag-strovolos-affordable-rental-tender-2026-12.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -153,13 +265,19 @@
           "article_id": "cyprus-road-tax-renewal-2027-window",
           "source_story_id": "cyprus-road-tax-renewal-2027-window",
           "url": "articles/2026-12-30-morning/cyprus-road-tax-renewal-2027-window.html"
+        },
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "cyprus-road-tax-renewal-2027-window",
+          "source_story_id": "cyprus-road-tax-renewal-2027-window",
+          "url": "articles/2026-12-30-evening/cyprus-road-tax-renewal-2027-window.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-30-morning",
+        "edition_id": "2026-12-30-evening",
         "article_id": "cyprus-road-tax-renewal-2027-window",
         "source_story_id": "cyprus-road-tax-renewal-2027-window",
-        "url": "articles/2026-12-30-morning/cyprus-road-tax-renewal-2027-window.html"
+        "url": "articles/2026-12-30-evening/cyprus-road-tax-renewal-2027-window.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -174,13 +292,19 @@
           "article_id": "cyprus-tax-department-health-professional-audit-plan-2027",
           "source_story_id": "cyprus-tax-department-health-professional-audit-plan-2027",
           "url": "articles/2026-12-30-morning/cyprus-tax-department-health-professional-audit-plan-2027.html"
+        },
+        {
+          "edition_id": "2026-12-30-evening",
+          "article_id": "cyprus-tax-department-health-professional-audit-plan-2027",
+          "source_story_id": "cyprus-tax-department-health-professional-audit-plan-2027",
+          "url": "articles/2026-12-30-evening/cyprus-tax-department-health-professional-audit-plan-2027.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-30-morning",
+        "edition_id": "2026-12-30-evening",
         "article_id": "cyprus-tax-department-health-professional-audit-plan-2027",
         "source_story_id": "cyprus-tax-department-health-professional-audit-plan-2027",
-        "url": "articles/2026-12-30-morning/cyprus-tax-department-health-professional-audit-plan-2027.html"
+        "url": "articles/2026-12-30-evening/cyprus-tax-department-health-professional-audit-plan-2027.html"
       },
       "section": "cyprus",
       "priority": 8
@@ -332,6 +456,146 @@
         "article_id": "us-wyoming-cyberattacks-emergency-2026-12-28",
         "source_story_id": "us-wyoming-cyberattacks-emergency-2026-12-28",
         "url": "articles/2026-12-30-morning/us-wyoming-cyberattacks-emergency-2026-12-28.html"
+      }
+    },
+    {
+      "id": "03599f365977cccc3ad16d2338207886ce7ec0e0980fe44738ff03011deb8655",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-road-tax-renewal-2027-window",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "cyprus-road-tax-renewal-2027-window",
+        "source_story_id": "cyprus-road-tax-renewal-2027-window",
+        "url": "articles/2026-12-30-evening/cyprus-road-tax-renewal-2027-window.html"
+      }
+    },
+    {
+      "id": "2b68e9618623ce79fc368aabc5785cc4f7cc7aecd54bf1f8fc36473ab00f68f6",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30",
+        "source_story_id": "yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30",
+        "url": "articles/2026-12-30-evening/yemen-al-dalea-vehicle-airstrike-houthi-toll-2026-12-30.html"
+      }
+    },
+    {
+      "id": "4652b80e23e66fde6e88b970e3d9c57f3f1f084d2362f9f800f191da17906021",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
+        "source_story_id": "kashmir-srinagar-extreme-snowfall-2026-12-28",
+        "url": "articles/2026-12-30-evening/kashmir-srinagar-extreme-snowfall-2026-12-28.html"
+      }
+    },
+    {
+      "id": "a8b634046560d1d64a9a31296a840af191b80ad3cb652d0fc0a17df94ce1c9e5",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-bank-deposit-loan-flows-2026-11",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "cyprus-bank-deposit-loan-flows-2026-11",
+        "source_story_id": "cyprus-bank-deposit-loan-flows-2026-11",
+        "url": "articles/2026-12-30-evening/cyprus-bank-deposit-loan-flows-2026-11.html"
+      }
+    },
+    {
+      "id": "af4c98c5c17c81af6c194a9d540aabeada9e248afa644aeca3fa354c79100619",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
+        "source_story_id": "spain-africa-migration-route-deaths-2026-annual-estimate",
+        "url": "articles/2026-12-30-evening/spain-africa-migration-route-deaths-2026-annual-estimate.html"
+      }
+    },
+    {
+      "id": "b2f70c245f2242d400fa9848e77078a6d2fbed84c85b0e8c249ae2a7cb9a9e3c",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-tax-department-health-professional-audit-plan-2027",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "cyprus-tax-department-health-professional-audit-plan-2027",
+        "source_story_id": "cyprus-tax-department-health-professional-audit-plan-2027",
+        "url": "articles/2026-12-30-evening/cyprus-tax-department-health-professional-audit-plan-2027.html"
+      }
+    },
+    {
+      "id": "ba5b3ad3209a17376b80abae5a7d7569767949b0f03c1bdb930a0ed86a0edab7",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+        "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+        "url": "articles/2026-12-30-evening/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+      }
+    },
+    {
+      "id": "bb30567c3cdb27cd0bfab0c970249167041ad678a6e2cd4a0929d15ff1887b8b",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-road-deaths-motorcyclists-2026-year-to-date",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "cyprus-road-deaths-motorcyclists-2026-year-to-date",
+        "source_story_id": "cyprus-road-deaths-motorcyclists-2026-year-to-date",
+        "url": "articles/2026-12-30-evening/cyprus-road-deaths-motorcyclists-2026-year-to-date.html"
+      }
+    },
+    {
+      "id": "becaae2893322f44f9009efa7541eb92c0b062f1ac5b29e31e79c75c4affe2c6",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-child-killed-northern-gaza-2026-12-29",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "gaza-child-killed-northern-gaza-2026-12-29",
+        "source_story_id": "gaza-child-killed-northern-gaza-2026-12-29",
+        "url": "articles/2026-12-30-evening/gaza-child-killed-northern-gaza-2026-12-29.html"
+      }
+    },
+    {
+      "id": "e5721dd433a5dd9045ab7ca68425419a927a56a229ad86783deff5b761aca160",
+      "kind": "provenance",
+      "at": "2026-12-30T17:30:52.492865+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
+      "origin": {
+        "edition_id": "2026-12-30-evening",
+        "article_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
+        "source_story_id": "cyprus-koag-strovolos-affordable-rental-tender-2026-12",
+        "url": "articles/2026-12-30-evening/cyprus-koag-strovolos-affordable-rental-tender-2026-12.html"
       }
     }
   ],
@@ -541,17 +805,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Ισπανική ΜΚΟ εκτιμά ότι πάνω από 5.700 μετανάστες έχασαν τη ζωή τους το 2026 προσπαθώντας να φτάσουν στην Ισπανία από την Αφρική. Στη Μόκα, το υπουργείο Υγείας των Χούθι ανέβασε τον απολογισμό του πλήγματος στους 37 νεκρούς. Στον Στρόβολο, ο ΚΟΑΓ προκήρυξε διαγωνισμό για 54 διαμερίσματα προσιτού ενοικίου.",
+        "text": "Τα νεότερα ρεπορτάζ για τα ρωσικά πλήγματα καταγράφουν διακοπές ρεύματος στο Κίεβο και σε άλλες εννέα περιφέρειες, καθώς και εγκλωβισμό 223 εργαζομένων σε ορυχεία. Στην Κύπρο, τα δάνεια αυξήθηκαν καθαρά τον Νοέμβριο ενώ οι καταθέσεις μειώθηκαν.",
         "story_ids": [
-          "spain-africa-migration-route-deaths-2026-annual-estimate",
-          "yemen-mocha-airstrike-houthi-death-toll-2026-12-29",
-          "cyprus-koag-strovolos-affordable-rental-tender-2026-12"
+          "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+          "cyprus-bank-deposit-loan-flows-2026-11"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2026-12-30T05:38:55.533388+00:00",
-  "updated_at": "2026-12-30T05:38:55.533388+00:00",
-  "input_sha256": "38828725269510b4181fe68703fcff587964c6146ef173aed01bb859a564a3ef"
+  "updated_at": "2026-12-30T17:32:44.884819+00:00",
+  "input_sha256": "07627ec99b94fe561e321a3be46d7867136b61180fd6dde0eacfa06be29b7e39"
 }
