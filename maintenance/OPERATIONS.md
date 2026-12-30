@@ -12,6 +12,21 @@ from these public copies for local bookmark matching. A missing original
 page or a mismatched public record stops the build. Restore the verified
 public copy and keep the original URL.
 
+For a correction, add or update the published edition ID in
+`content/edition-notices.json`. Use the reviewed edition's `reporting_sha256`
+from `backend.reporting_fingerprint(edition, articles)` with the articles in
+manifest order. The staged edition contracts also contain this digest.
+Supply a short Greek `reason` describing the change in one line of up to
+160 characters. Include `corrected_at` only with evidence of the editorial
+correction time, in ISO 8601 with an offset. Omit the field when unknown.
+Do not use the Git, deployment or daily update time. Recheck the annotation
+when reporting changes. A stale digest blocks the build.
+
+The renderer recognizes the exact backup titles from the compiler. Keep
+private failure details in the job summary. Verify the affected edition,
+the dated daily page and the current snapshots when applicable. An earlier
+slot's notice belongs to that slot even after a later paper joins the day.
+
 Validation checks out the source read-only without storing credentials.
 Only a main push in the source repository stages the public candidate and
 grants the separate publisher contents and Pages write access. PRs and
