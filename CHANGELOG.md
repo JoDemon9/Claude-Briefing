@@ -2,6 +2,13 @@
 
 ## 2026-12-30
 
+- Show a short Greek notice for backup and corrected editions on the dated
+  paper, cumulative day and current newspaper, including the saved portal
+  copy. Preserve the affected slot and original publication time. The
+  December 28 and 29 evening corrections have no recorded correction time.
+  Bind reviewed notes to the reporting digest and show a separate correction
+  clock only when supplied. Added metadata and rendering tests.
+
 - Report per-edition delivery in the private job summary. Scheduled backup
   skips now check the exact published inputs and both live newspapers.
   Distinguish an archive entry from the current day. A later preparation

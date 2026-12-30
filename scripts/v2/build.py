@@ -588,7 +588,9 @@ def _render(root=ROOT, affected=None):
     article_count = write_search_index(ROOT/'docs/search-index.json', bundles)
     write_saved_revisions(ROOT, bundles)
     daily = load_module('daily')
-    reader = SimpleNamespace(**globals(), archive=reader_modules()[0].Archive(identity, bundles))
+    notices = load_module('edition_notices').collect(ROOT, bundles, backend)
+    reader = SimpleNamespace(**globals(), archive=reader_modules()[0].Archive(identity, bundles),
+                             edition_notices=notices)
     through_date = max((record['date'] for record in registry), default=None)
     for e, aa in bundles:
         if affected is not None and e['id'] not in affected:
@@ -686,7 +688,7 @@ def _render(root=ROOT, affected=None):
     write(ROOT/'docs/data/reader-routes.json',json.dumps(route_registry,ensure_ascii=False,indent=2)+'\n')
     # Stage reader assets with the HTML and receipt. Merging templates alone
     # must leave the previous version of the published newspaper complete.
-    for asset in ('newspaper.css','article.css','newspaper-ui.css','accessibility.css',
+    for asset in ('newspaper.css','article.css','newspaper-ui.css','edition-notices.css','accessibility.css',
                   'reader-context.css','reading.js','publication-status.js','search.js','search-worker.js','search.css'):
         write(ROOT/'docs/assets'/asset,(ROOT/'templates/v2'/asset).read_text(encoding='utf-8'))
     archive=head('Αρχείο εκδόσεων','index.html','newspaper')+f'<header class="masthead wrap"><div class="brand"><h1>THE ORACLE <em>SOVEREIGN.</em></h1><p>Αρχείο δημοσιευμένων εκδόσεων</p></div></header><main class="wrap" id="main"><div class="tools"><button data-theme-toggle aria-label="Εναλλαγή θέματος">◐</button><a href="search.html">Αναζήτηση άρθρων</a><a href="https://jodemon9.github.io/oracle-briefing/">🗞️ Κύρια εφημερίδα ημέρας ↗</a><a href="daily/index.html">Αρχείο ημερών</a></div>'

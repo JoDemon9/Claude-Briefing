@@ -1,0 +1,29 @@
+/* Only papers with an editorial notice load this sheet. */
+.edition-notice {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:3px 14px;
+  margin:8px 0 14px;
+  padding:10px 14px;
+  border-inline-start:3px solid var(--forest);
+  background:var(--card);
+  color:var(--ink);
+  font:13px/1.45 Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+.edition-notice[data-edition-status="backup"] {border-color:var(--amber)}
+.edition-notice strong {color:var(--forest);font-size:14px}
+.edition-notice time {font-variant-numeric:tabular-nums}
+.edition-notice p {flex-basis:100%;margin:0}
+@media (max-width:699px) {
+  .edition-notice {gap:2px 10px;padding:8px 10px;margin:6px 0 10px}
+  .edition-notice span {font-size:12px}
+}
+@media screen {
+  html[data-opening][data-reading-mode=executive] main:has(.opening-summary) > .edition-notice {display:flex}
+}
+@media print {
+  .edition-notice {break-inside:avoid;color:black;background:white;border-color:black}
+  .edition-notice strong {color:black}
+}

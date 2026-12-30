@@ -64,6 +64,50 @@ def mobile_publication(doc, edition, day):
     archive=doc.new_tag('a',href='../daily/index.html');archive.string='Αρχείο ημερών';panel.append(archive)
     menu.append(panel);bar.append(menu)
 
+def publication_notices(b, doc, edition, day):
+    """Keep the original slot with its notice even after another slot joins the day."""
+    notices = getattr(b, 'edition_notices', {})
+    if not notices:
+        return
+    refs = day['editions'] if day else [edition]
+    relevant = [ref for ref in refs if ref['id'] in notices]
+    if not relevant:
+        return
+    anchor = doc.select_one('.publication-bar')
+    if not anchor or doc.select_one('.edition-notice'):
+        return
+    timezone = (day or edition)['timezone']
+
+    def clock(value, kind):
+        stamp = b.stamp(value, timezone)
+        node = doc.new_tag('time', attrs={'class': 'notice-' + kind, 'datetime': value, 'title': stamp})
+        node.string = stamp if kind == 'corrected' else stamp.partition(' · ')[2]
+        return node
+
+    doc.head.append(doc.new_tag('link', rel='stylesheet', href='../assets/edition-notices.css'))
+    for ref in relevant:
+        notice = notices[ref['id']]
+        note = doc.new_tag('aside', attrs={'class': 'edition-notice', 'role': 'note',
+                           'data-edition-id': ref['id'], 'data-edition-status': notice['kind']})
+        label = doc.new_tag('strong')
+        label.string = 'Διορθωμένη έκδοση' if notice['kind'] == 'corrected' else 'Εφεδρική έκδοση'
+        note.append(label)
+        original = doc.new_tag('span')
+        original.append(b.TYPES[ref['type']] + ' · Δημοσίευση ')
+        original.append(clock(ref['published_at'], 'published'))
+        note.append(original)
+        if notice.get('corrected_at'):
+            revised = doc.new_tag('span')
+            revised.append('Διόρθωση ')
+            revised.append(clock(notice['corrected_at'], 'corrected'))
+            note.append(revised)
+        reason = doc.new_tag('p')
+        reason.string = notice['reason']
+        note.append(reason)
+        anchor.insert_after(note)
+        anchor = note
+
+
 def decorate(b, text, edition, day=None):
     doc=BeautifulSoup(text,'html.parser')
     main=doc.select_one('main.wrap')
@@ -186,6 +230,7 @@ def decorate(b, text, edition, day=None):
                 if about:about.append(note.extract())
             intro.append(status)
     mobile_publication(doc,edition,day)
+    publication_notices(b,doc,edition,day)
     for label in doc.select('.reading-layer,.reading-time'):label.decompose()
     # Reuse the existing sources disclosure for the edition references as well.
     for card in doc.select('[data-story-id]'):
