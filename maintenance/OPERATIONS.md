@@ -52,6 +52,23 @@ evidence. Only exact or reviewed source links can suggest a prior story.
 A related topic is a separate open question. Never assume a shared identity,
 confirmed prediction, fresh source read or new check time from memory.
 
+Profiled runs check submitted evidence from the prior 30 days and earlier
+reads in the same run before clustering, assigning required reviews or
+collecting photographs. The edition must occur in the eligible publication
+history. Check the private draft and digest against the validated pack seal,
+then use only displayed evidence aliases. This includes alternatives already
+shown to the writer. Missing or inconsistent archives do not block collection.
+Inspect private `metrics.repeat_filter` and per-URL rejection reasons in
+`discovery_inventory`. The current digest and backup share the filtered pool.
+
+Reject matching whole article hashes, substantial full-text reprints whose
+sentences all appeared in one prior report, and seven-day matching toll
+templates with the same place and otherwise unchanged full text. Preserve
+uncertain rewrites for review. Article repairs use the existing shared
+24-read budget including core sports lanes. After removing repeats start
+with at most the 660/440 character excerpt tier, preserving finance rules
+and targeted expansions. No extra collection pass or model call.
+
 In the existing private editorial checkpoint a dated `watch_review` may
 record a `prediction` edition ID, a later `report` edition ID, a directly
 read `source` URL and an `outcome` of `confirmed` or `contradicted`. Both

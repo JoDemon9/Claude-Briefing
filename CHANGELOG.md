@@ -2,6 +2,16 @@
 
 ## 2026-12-31
 
+- Filter repeats before preparing article evidence in all profiled desks.
+  Compare the current collection and 30 days of visible sources from
+  submitted, published editions. Keep changed facts available and skip
+  missing history without blocking preparation. Reuse existing repair
+  slots for fresh reporting, including same-club alternatives.
+- Prioritise corroboration over longer extracts when repeats are removed.
+  Added regressions for reprints, reversions, corrections, revised tolls,
+  archive isolation, sports repair and the sealed digest. No schedule,
+  publication history or saved task changes.
+
 - Compare recent casualty reports across outlets. Only a count change
   in an otherwise matching headline with a shared place can defer an
   ordinary world read. Preserve exceptional stories and keep deferred

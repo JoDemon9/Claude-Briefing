@@ -715,7 +715,7 @@ def _validate_policies(discovery_policy, ranking_policy):
         raise ValueError("ranking_policy='phase3-v1' requires discovery_policy='phase2-v1'")
 
 
-def _phase3_collection(scored_groups, client, at, *, policy, news_led, local_order=None):
+def _phase3_collection(scored_groups, client, at, *, policy, news_led, local_order=None, repeats=None):
     """Unified 24-request Phase 3 allocator across both news_led and non-news_led paths."""
     ranking = module('editorial_ranking')
     plan = ranking.plan_initial_allocation(scored_groups, news_led=news_led, max_requests=MAX_ARTICLE_REQUESTS,
@@ -727,12 +727,23 @@ def _phase3_collection(scored_groups, client, at, *, policy, news_led, local_ord
     finance_ids = plan['finance_ids']
     chosen = [p[0][0] for p in selected_pairs]
     pages = client.many(item['url'] for item in chosen) if chosen else {}
-    fetched = {item['url']: _read_evidence(item, pages[item['url']], policy) for item in chosen}
+    def read(item):
+        ev = _read_evidence(item, pages[item['url']], policy)
+        if (repeats is not None and ev.get('source') and
+                (not ev.get('published_at') or datetime.fromisoformat(ev['published_at']) <= at)):
+            reason = repeats.reason(ev)
+            if reason:
+                return dict(ev,repeat_reason=reason)
+            repeats.remember(ev)
+        return ev
+
+    fetched = {item['url']: read(item) for item in chosen}
     corroborations = {'attempted': 0, 'independent_confirmed': 0, 'wire_duplicates_detected': 0}
 
     def usable(item):
         ev = fetched.get(item['url'], {})
-        return ev.get('access') == 'article_excerpt' and (not ev.get('published_at') or datetime.fromisoformat(ev['published_at']) <= at)
+        return (not ev.get('repeat_reason') and ev.get('access') == 'article_excerpt'
+                and (not ev.get('published_at') or datetime.fromisoformat(ev['published_at']) <= at))
 
     def resolved_groups(group):
         return {
@@ -746,7 +757,7 @@ def _phase3_collection(scored_groups, client, at, *, policy, news_led, local_ord
         chosen.append(item)
         selection_reasons[canonical(item['url'])] = reason
         pages.update(client.many([item['url']]))
-        fetched[item['url']] = _read_evidence(item, pages[item['url']], policy)
+        fetched[item['url']] = read(item)
         return True
 
     # 1. Repair failed desks and core favourite lanes within the shared 24-request cap.
@@ -893,6 +904,7 @@ def collect(root,packet,client,at,private_folder,*,discovery_policy=None,ranking
     scored_groups=[]
     selection_reasons={}
     corroborations=None
+    repeats=None
     if ranking_mod is not None:
         tallies=module('tally_updates')
         recent=tallies.recent(packet.get('reader_history',{}),at)
@@ -908,11 +920,13 @@ def collect(root,packet,client,at,private_folder,*,discovery_policy=None,ranking
         local_order=None
         if packet.get('reader_profile'):
             reader=module('reader_memory')
+            repeats=module('repeat_filter').RepeatFilter(tallies)
+            repeats.restore(private_folder,packet.get('reader_history',{}),at,module('research_pack').load)
             def local_order(rows):
                 reader.order_local(rows,packet['reader_profile'],prior,ranking_mod.sort_key)
         groups=[p[0] for p in scored_groups]
         chosen,pages,fetched,selection_reasons,corroborations=_phase3_collection(
-            scored_groups,client,at,policy=policy,news_led=news_led,local_order=local_order)
+            scored_groups,client,at,policy=policy,news_led=news_led,local_order=local_order,repeats=repeats)
     else:
         groups.sort(key=lambda g:(g[0]['url'] not in prior,priority(g,packet.get('stories',[]),policy=policy)[0],g[0].get('published_at') or '',g[0]['url']),reverse=True)
         # Diversify before spending scarce article requests; soft cap never blocks a desk.
@@ -972,6 +986,9 @@ def collect(root,packet,client,at,private_folder,*,discovery_policy=None,ranking
     candidates=[]; unchanged=[];excluded=[]
     for item in chosen:
         ev=fetched[item['url']]; old=seen.get(item['url'],{})
+        if ev.get('repeat_reason'):
+            excluded.append(dict(url=item['url'],section=item['section'],reason=ev['repeat_reason']))
+            continue
         if ev.get('source'):
             baseline_dates=[datetime.fromisoformat(s['retrieved_at'].replace('Z','+00:00')) for story in packet.get('stories',[]) for s in story['sources'] if canonical(s['url'])==item['url'] and s.get('retrieved_at')]
             old_at=datetime.fromisoformat(old['retrieved_at'].replace('Z','+00:00')) if old.get('retrieved_at') else None
@@ -1056,6 +1073,9 @@ def collect(root,packet,client,at,private_folder,*,discovery_policy=None,ranking
         discovery_inventory_total=len(unique),discovery_inventory_truncated=len(unique)>len(inventory),
         financial_articles=sum(c['finance_candidate'] and any(e['access']=='article_excerpt' for e in c['evidence']) for c in clustered),
         article_requests=len(pages),unchanged_baseline_urls=len(unchanged),clusters=len(clustered))
+    if repeats is not None:
+        metrics_out['repeat_filter'] = dict(skipped_archives=repeats.skipped,
+            excluded=sum(bool(ev.get('repeat_reason')) for ev in fetched.values()))
     if policy!='legacy':
         metrics_out['discovery_policy']=policy
         metrics_out['feed_fallbacks_used']=fallbacks_used

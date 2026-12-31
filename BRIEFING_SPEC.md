@@ -14,6 +14,8 @@ Prefer major developments, including diplomatic responses, when filling the
 remaining evening places from same-day reporting. Explicit editorial choices,
 evidence checks and desk limits still apply.
 
+Across news, finance and sports, skip retellings even under a different title or publisher. Before authoring, compare readable articles with the last 30 days of submitted evidence and the current collection. Only suppress demonstrable repeats. Preserve independent reporting, corrections and changed facts for review. A shared topic, team, URL or headline alone cannot establish a repeat or a story identity.
+
 For an already reported incident, a revised toll alone does not justify a lead, another story, an exceptional slot or a fresh executive point. Compare with prior coverage across publishers. Prefer an independent development. If the event has changed materially, lead with the actual change and give the latest attributed figure once, including qualifications. Keep distinct incidents separate. A correction, new threat or important public safety decision merits review. Discovery comparisons never establish identity or evidence.
 
 Write in natural Greek for Limassol. The morning edition explains the day. Evening leads with material changes since morning and draws on the noon discoveries. The 13:30 slot only collects. Keep historical midday snapshots, independent readers, original timestamps and the cumulative day. Open both editions with the linked lead and supported developments. Keep the reviewed overview with its story links in one place. International news precedes Cyprus, followed by favourite sports, markets, weather and personal follow-ups.
