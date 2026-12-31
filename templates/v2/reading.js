@@ -60,9 +60,9 @@ if(utility || readerTitle){
    if(buttons.length){sizes.append(...buttons);readerTitle.append(sizes)}
  }
 }
-let fontSize=Math.max(16,Math.min(24,Number(get('oracle:reader-font-size'))||19));
+let fontSize=Math.max(14,Math.min(24,Number(get('oracle:reader-font-size'))||16));
 const applyFont=()=>doc.style.setProperty('--reader-font-size',fontSize+'px');applyFont();
-document.querySelectorAll('[data-font-step]').forEach(b=>b.addEventListener('click',()=>{fontSize=Math.max(16,Math.min(24,fontSize+Number(b.dataset.fontStep)));applyFont();set('oracle:reader-font-size',String(fontSize))}));
+document.querySelectorAll('[data-font-step]').forEach(b=>b.addEventListener('click',()=>{fontSize=Math.max(14,Math.min(24,fontSize+Number(b.dataset.fontStep)));applyFont();set('oracle:reader-font-size',String(fontSize))}));
 const links=[...document.querySelectorAll('.navs a[href^="#"]')];
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)links.forEach(a=>a.classList.toggle('is-active',a.hash==='#'+entry.target.id))},{rootMargin:'-15% 0px -65% 0px'});links.forEach(a=>{const target=document.querySelector(a.hash);if(target)observer.observe(target)})}
 const menus=[...document.querySelectorAll('.section-menu,.utility-menu,.edition-status,.intelligence-filters,.mobile-editions')];
@@ -101,8 +101,6 @@ if(controls){
  // Keep keyboard and visual order together. The original source and time
  // stay with their own story, below the report rather than in its first lines.
  if(doc.hasAttribute('data-opening')){
-   const phone=matchMedia('(max-width:699px)');
-   const rows=[];
    for(const story of stories){
      const body=story.querySelector('.lead-copy') || story.querySelector('.story-content');
      const facts=body?.querySelector(':scope > .story-findings');
@@ -114,36 +112,23 @@ if(controls){
        const note=body.querySelector(':scope > .'+name);
        if(note)actions.before(note);
      }
-     // Keep the entire report visible. Collect only secondary context on phones.
+     // Keep secondary notes and source details available in every card.
      const change=body.querySelector(':scope > .article-delta-callout');
      if(!change)continue;
      const row=document.createElement('div');
-     row.className='mobile-notes';
+     row.className='story-notes';
      const more=document.createElement('details');
-     more.className='mobile-change';
+     more.className='story-change';
      const label=document.createElement('summary');
      label.textContent=body.querySelector(':scope > .lead-impact')?'Τι άλλαξε και γιατί':'Τι άλλαξε';
      more.append(label);
      row.append(more);
-     // Move the existing nodes, retaining filter listeners and their desktop order.
-     const items=[...body.children].filter(n=>n.matches('.article-delta-callout,.lead-impact,.story-origin,.evidence-count,.driver-tags'));
-     const places=items.map(()=>document.createComment(''));
-     rows.push(mobile=>{
-       if(mobile){
-         items.forEach((node,i)=>{
-           node.replaceWith(places[i]);
-           (node.matches('.driver-tags')?row:more).append(node);
-         });
-         more.open=doc.dataset.readingMode==='full';
-         actions.before(row);
-       }else{
-         row.remove();
-         places.forEach((place,i)=>place.replaceWith(items[i]));
-       }
-     });
+     for(const node of body.querySelectorAll(':scope > :is(.article-delta-callout,.lead-impact,.story-origin,.evidence-count,.driver-tags)')){
+       (node.matches('.driver-tags')?row:more).append(node);
+     }
+     more.open=doc.dataset.readingMode==='full';
+     actions.before(row);
    }
-   if(phone.matches)rows.forEach(render=>render(true));
-   phone.addEventListener('change',e=>rows.forEach(render=>render(e.matches)));
  }
  const cards=[...document.querySelectorAll(':is(.hero,.newscard) .story-findings')];
  const compact=document.createElement('button');
@@ -152,9 +137,11 @@ if(controls){
  compact.setAttribute('aria-label','Μικρές κάρτες');
  compact.title='Μικρές κάρτες';
  compact.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 4h3m3 0h10M2 10h3m3 0h10M2 16h3m3 0h10"/></svg><span>Μικρές κάρτες</span>';
- let preferSmall=get('oracle:compact-cards')==='true';
+ // A desktop choice must not override a phone's compact default on resize.
+ const phone=matchMedia('(max-width:699px)');
+ const preferences=[get('oracle:compact-cards')==='true',get('oracle:compact-cards:phone')!=='false'];
  const density=value=>{
-   const small=value==='standard' && preferSmall;
+   const small=value==='standard' && preferences[Number(phone.matches)];
    doc.toggleAttribute('data-small-cards',small);
    compact.setAttribute('aria-pressed',String(small));
    if(value==='standard')cards.forEach(d=>d.open=!small);
@@ -162,6 +149,7 @@ if(controls){
  if(cards.length){
    controls.querySelector('.intelligence-filters').before(compact);
    density(doc.dataset.readingMode);
+   phone.addEventListener('change',()=>density(doc.dataset.readingMode));
    compact.addEventListener('click',()=>{
      // Keep the first visible card in view when preceding rows shrink.
      const edge=sticky?.getBoundingClientRect().bottom || 0;
@@ -170,8 +158,9 @@ if(controls){
        return rect.top<innerHeight && rect.bottom>edge;
      });
      const top=card?.getBoundingClientRect().top;
-     preferSmall=!doc.hasAttribute('data-small-cards');
-     set('oracle:compact-cards',String(preferSmall));
+     const preferSmall=!doc.hasAttribute('data-small-cards');
+     preferences[Number(phone.matches)]=preferSmall;
+     set(phone.matches?'oracle:compact-cards:phone':'oracle:compact-cards',String(preferSmall));
      if(doc.dataset.readingMode!=='standard')mode('standard');
      else density('standard');
      if(card && top<innerHeight){
@@ -187,7 +176,7 @@ if(controls){
    if(overview)overview.open=value==='executive';
    stories.forEach(story=>{
      story.querySelectorAll('.story-findings').forEach(d=>d.open=value!=='executive');
-     story.querySelectorAll('.card-analysis,.story-more,.mobile-change').forEach(d=>d.open=value==='full');
+     story.querySelectorAll('.card-analysis,.story-more,.story-change').forEach(d=>d.open=value==='full');
    });
    if(cards.length)density(value);
  };

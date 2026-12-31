@@ -39,12 +39,15 @@ class ReaderLayoutTests(unittest.TestCase):
                         const photo=box('figure.photo'), facts=box('.story-findings');
                         return photo.width>=75 && photo.height<=100 && photo.bottom<=facts.top+1 &&
                             facts.width>=n.clientWidth-32 && box('.article-actions').width>=facts.width-1 &&
-                            getComputedStyle(n.querySelector('h3')).fontSize==='23px';
+                            getComputedStyle(n.querySelector('h3')).fontSize===(document.documentElement.hasAttribute('data-small-cards')?'17px':'19px');
                     }"""))
                     change = card.locator('.article-delta-callout')
                     original = change.text_content()
                     if js:
-                        toggle = card.locator('.mobile-change > summary')
+                        toggle = card.locator('.story-change > summary')
+                        compact = page.locator('[data-compact-cards]')
+                        self.assertEqual(compact.get_attribute('aria-pressed'), 'true')
+                        self.assertFalse(card.locator('.abstract').is_visible())
                         self.assertFalse(change.is_visible())
                         self.assertGreaterEqual(toggle.bounding_box()['height'], 44)
                         toggle.focus()
@@ -52,10 +55,12 @@ class ReaderLayoutTests(unittest.TestCase):
                         self.assertTrue(change.is_visible())
                         self.assertTrue(card.locator('.story-origin time').is_visible())
                         page.set_viewport_size(dict(width=844, height=390))
-                        toggle.wait_for(state='detached')
+                        page.wait_for_selector('html:not([data-small-cards])')
+                        self.assertTrue(card.locator('.abstract').is_visible())
                         self.assertTrue(change.is_visible())
                         page.set_viewport_size(dict(width=390, height=844))
-                        toggle.wait_for(state='visible')
+                        page.wait_for_selector('html[data-small-cards]')
+                        self.assertFalse(card.locator('.abstract').is_visible())
                         page.locator('button[data-reading-mode=full]').click()
                         self.assertTrue(change.is_visible())
                         page.locator('button[data-reading-mode=standard]').click()
@@ -64,6 +69,11 @@ class ReaderLayoutTests(unittest.TestCase):
                         self.assertTrue(change.is_visible())
                         page.evaluate("window.dispatchEvent(new Event('afterprint'))")
                         self.assertFalse(change.is_visible())
+                        compact.click()
+                        page.reload()
+                        self.assertTrue(card.locator('.abstract').is_visible())
+                        self.assertEqual(compact.get_attribute('aria-pressed'), 'false')
+                        self.assertIsNone(page.evaluate("localStorage.getItem('oracle:compact-cards')"))
                     else:
                         self.assertTrue(change.is_visible())
                     self.assertEqual(change.text_content(), original)
@@ -78,11 +88,13 @@ class ReaderLayoutTests(unittest.TestCase):
                     page = browser.new_page(java_script_enabled=js,viewport=dict(width=390,height=844))
                     page.route('**/*',local)
                     page.goto(DAY)
+                    if js:
+                        page.locator('[data-compact-cards]').click()
                     groups = page.locator('.story-findings .abstract p:visible')
                     self.assertGreater(groups.count(),1)
                     self.assertTrue(groups.evaluate_all("""rows=>rows.every(p=>{
                         const style=getComputedStyle(p);
-                        return p.innerText===p.textContent && parseFloat(style.fontSize)>=19 &&
+                        return p.innerText===p.textContent && style.fontSize==='16px' &&
                           parseFloat(style.lineHeight)>=1.6*parseFloat(style.fontSize) &&
                           p.scrollWidth<=p.clientWidth+1;
                     })"""))
@@ -98,7 +110,10 @@ class ReaderLayoutTests(unittest.TestCase):
                             page.set_viewport_size(dict(width=width,height=920))
                             self.assertTrue(groups.evaluate_all("""rows=>rows.every(p=>
                                 getComputedStyle(p).fontSize==='24px' && p.scrollWidth<=p.clientWidth+1)"""))
-                        self.assertGreater(card.bounding_box()['width'],900)
+                        self.assertTrue(page.locator('#world .newscard').evaluate_all("""cards=>{
+                            const [a,b]=cards.map(c=>c.getBoundingClientRect());
+                            return a.width>550 && a.width<720 && a.right<b.left && a.top===b.top;
+                        }"""))
                         lead = page.locator('.hero .abstract p').first
                         screen_text = lead.inner_text()
                         page.emulate_media(media='print')
@@ -118,13 +133,17 @@ class ReaderLayoutTests(unittest.TestCase):
                     page.on('pageerror',lambda error:errors.append(str(error)))
                     page.goto(DAY)
                     first = page.locator('#world .newscard').first
+                    compact = page.locator('button[data-compact-cards]')
+                    self.assertEqual(compact.get_attribute('aria-pressed'), 'true' if width<700 else 'false')
+                    if width<700:
+                        compact.click()
                     initial = first.bounding_box()['height']
                     summary = first.locator('.story-findings summary')
                     facts = first.locator('.story-findings .abstract p').first
                     original = facts.inner_text()
                     size = 'n=>parseFloat(getComputedStyle(n).fontSize)'
                     normal = facts.evaluate(size)
-                    compact = page.locator('button[data-compact-cards]')
+                    self.assertEqual(normal,16)
                     self.assertGreaterEqual(compact.bounding_box()['height'],44)
                     self.assertLess(page.locator('.stickybar').bounding_box()['height'],130)
                     if width==320:
@@ -161,10 +180,10 @@ class ReaderLayoutTests(unittest.TestCase):
                     page.locator('a.lead-reader').first.click()
                     page.wait_for_url('**/articles/**')
                     self.assertEqual(page.locator('html').get_attribute('data-theme'),'dark')
-                    self.assertEqual(page.evaluate("localStorage.getItem('oracle:reader-font-size')"),'20')
+                    self.assertEqual(page.evaluate("localStorage.getItem('oracle:reader-font-size')"),'17')
                     lede = page.locator('.lede')
                     large = lede.evaluate(size)
-                    self.assertEqual(large,20)
+                    self.assertEqual(large,17)
                     self.assertEqual(lede.inner_text(),lede.text_content())
                     page.locator('[data-font-step="-1"]').click()
                     self.assertLess(lede.evaluate(size),large)

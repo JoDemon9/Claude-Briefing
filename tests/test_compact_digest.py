@@ -20,6 +20,20 @@ def excerpts(text):
 
 
 class CompactDigestTests(unittest.TestCase):
+    def test_richer_news_guidance_does_not_change_sealed_evidence(self):
+        body = current()
+        pack, digest = prepare.prepare_digest(body)
+        previous = dict(pack)
+        previous.pop('news_detail')
+        old = view.synthesis(packs.seal(previous))
+        self.assertIn('@Fact two factual sentences', old)
+        self.assertIn('50–70 words in 3–4 sentences', digest)
+        self.assertIn('≤75 fact words', digest)
+        self.assertIn('≤90 combined', digest)
+        self.assertEqual(excerpts(digest), excerpts(old))
+        self.assertEqual(digest, view.synthesis(pack))
+        self.assertLessEqual(len(digest.encode()), 48000)
+
     def test_filtered_pool_keeps_corroboration_without_expanding_primary_extract(self):
         body = current()
         first = body['candidates'][0]

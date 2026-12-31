@@ -2,6 +2,20 @@
 
 ## 2026-12-31
 
+- Made smaller cards the default below 700px and separated the phone
+  and desktop preferences. In `templates/v2/reading.js`, `newspaper-ui.css`
+  and `article.css`, use a shared 16px default, more compact headlines,
+  thumbnails and two columns for regular laptop news. The full report
+  remains available in place, in print and without scripting.
+- The previous two-sentence prompt left too little space for context.
+  `scripts/v2/prepare_run.py` marks new compact digests and
+  `scripts/v2/context_view.py` asks for 50–70 words when supported.
+  Keep the existing budgets, evidence allocation, old seals and carries.
+  Updated `BRIEFING_SPEC.md` and browser and digest regression tests.
+- 41 focused tests passed. Checked four browser cases on the morning
+  and cumulative pages with the candidate assets. The two news grids
+  together took 2,517px at 390px and 2,086px at 1366px in Chromium.
+
 - Shortened phone cards without reducing the reader's type size or
   cutting the report. In `templates/v2/newspaper-ui.css` and `reading.js`,
   float thumbnails beside headlines, keep the full width for facts and
