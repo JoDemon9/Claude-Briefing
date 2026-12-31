@@ -103,6 +103,69 @@ class Resilience(unittest.TestCase):
         self.assertEqual(first['driver_tags'], ['red-sea','power-outages'])
         self.assertIn('@Headline '+first['headline'], self.text)
 
+    def test_full_priority_set_survives_submission_and_backup(self):
+        candidates = self.pack['candidates']
+        lead = candidates[0]
+        for i, candidate in enumerate(candidates):
+            candidate.update(market_priority=0 if i == 0 else 7,
+                             ranking=dict(evidence_delta=0, post_fetch_score=10-i))
+        ranking = Mock()
+        ranking.world_priority.side_effect = lambda c: 3 if c is lead else 0
+        news = r.module('news_digest')
+        news.mark_priorities(candidates, ranking)
+        expected = {c['id'] for c in candidates[:3]}
+        self.assertEqual({c['id'] for c in candidates if c.get('priority_required')}, expected)
+        self.assertTrue(lead['world_review'])
+        self.pack = r.packs.seal(self.pack)
+        self.path.write_text(json.dumps(self.pack), encoding='utf-8')
+        text = r.deterministic(self.pack)
+        self.submission.write_text(text, encoding='utf-8')
+        self.assertEqual(self.submit(self.submission), 'chatgpt')
+        self.ask.assert_not_called()
+        review = read(self.target)['selection_review']['priority_candidates']
+        self.assertEqual(set(review), expected)
+        self.assertTrue(all(value.startswith('covered:') for value in review.values()))
+
+    def test_recomputing_priorities_clears_stale_flags_and_counts_overlap_once(self):
+        candidates = self.pack['candidates']
+        for i, candidate in enumerate(candidates):
+            candidate.update(market_priority=8-i, ranking=dict(evidence_delta=0, post_fetch_score=10-i))
+        candidates[-1].update(world_review=True, priority_required=True)
+        ranking = Mock()
+        ranking.world_priority.side_effect = lambda c: 3 if c is candidates[0] else 0
+        news = r.module('news_digest')
+        news.mark_priorities(candidates, ranking)
+        self.assertEqual([c for c in candidates if c.get('world_review')], candidates[:1])
+        self.assertEqual([c for c in candidates if c.get('priority_required')], candidates[:2])
+        news.mark_priorities(candidates, None)
+        self.assertFalse(any(c.get('world_review') for c in candidates))
+        self.assertEqual([c for c in candidates if c.get('priority_required')], candidates[:2])
+
+    def test_schema_rejection_tries_sealed_backup_once_without_model(self):
+        self.submission.write_text(self.text, encoding='utf-8')
+        compile_payload = r.compose.compile_payload
+        def reject_original(payload, root):
+            if 'Εφεδρική έκδοση' not in payload.get('title', ''):
+                raise r.ValidationError('private-canary')
+            return compile_payload(payload, root)
+        with patch.object(r.compose, 'compile_payload', side_effect=reject_original) as compile_mock:
+            self.assertEqual(self.submit(self.submission), 'deterministic-fallback')
+            self.assertEqual(compile_mock.call_count, 2)
+        self.assertEqual(self.events, [(ID, 'chatgpt', 'schema_rejection'),
+                                       (ID, 'deterministic-fallback', 'compiled')])
+        self.assertEqual(self.submission.read_text(encoding='utf-8'), self.text)
+        self.ask.assert_not_called()
+
+    def test_shared_schema_failure_stops_after_backup_without_writing(self):
+        self.submission.write_text(self.text, encoding='utf-8')
+        with patch.object(r.compose, 'compile_payload', side_effect=r.ValidationError('private-canary')) as compile_mock:
+            with self.assertRaises(r.ValidationError):
+                self.submit(self.submission)
+            self.assertEqual(compile_mock.call_count, 2)
+        self.assertFalse(self.target.exists())
+        self.assertEqual(self.events[-1], (ID, 'deterministic-fallback', 'compiler_failed'))
+        self.ask.assert_not_called()
+
     def test_backup_chooses_greek_and_protects_late_international_event(self):
         world = [c for c in self.pack['candidates'] if c['section'] == 'world']
         world[0]['evidence'][0]['title'] = 'An English headline about Cyprus'

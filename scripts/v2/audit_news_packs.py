@@ -154,7 +154,6 @@ def replay(pack, *, discovery_policy='legacy', ranking_policy='legacy'):
         if discovery_policy != 'legacy':
             c_title = candidate.get('title') or group[0].get('title') or ''
             base_topic = group[0].get('topic') if group[0].get('topic') in ('finance', 'technology') else None
-            candidate.pop('priority_required', None)
             if candidate['section'] != 'sports':
                 candidate['finance_candidate'] = financial.candidate(c_title, base_topic, markets, policy=discovery_policy) if news_led else False
                 candidate['topic'] = markets.topic(c_title, base_topic, policy=discovery_policy)
@@ -211,22 +210,7 @@ def replay(pack, *, discovery_policy='legacy', ranking_policy='legacy'):
                 reverse=True,
             )
             ranking_mod.order_sports(candidates)
-            required = sorted(
-                [c for c in candidates if c.get('section') != 'sports' and (c.get('market_priority') or 0) >= 6
-                 and (c.get('ranking') or {}).get('evidence_delta', 0) > -2
-                 and any(e.get('access') == 'article_excerpt' for e in (c.get('evidence') or []))],
-                key=lambda c: ((c.get('ranking') or {}).get('post_fetch_score', 0), c.get('market_priority', 0)),
-                reverse=True,
-            )[:2]
-        else:
-            required = sorted(
-                [c for c in candidates if c.get('section') != 'sports' and (c.get('market_priority') or 0) >= 6
-                 and any(e.get('access') == 'article_excerpt' for e in (c.get('evidence') or []))],
-                key=lambda c: c.get('market_priority', 0),
-                reverse=True,
-            )[:2]
-        for c in required:
-            c['priority_required'] = True
+        news.mark_priorities(candidates, ranking_mod)
 
     projected['candidates'] = candidates
     projected['evidence'] = {e['id']: e for e in items if e.get('id')}
