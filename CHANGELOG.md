@@ -13,6 +13,12 @@
   The 18 focused tests and four browser cases passed on the December 31
   preview. Checked light and dark themes, mobile and laptop views, and
   adjusted navigation for narrower laptops.
+- The first Linux run reported a dossier navigation failure. Reproduced
+  two calls to focus the destination for one keyboard activation. Use
+  hashchange for new fragments and handle repeated fragments directly.
+  Added regression coverage to `tests/test_reader_context.py`. The old
+  script failed the new assertion and all nine focused checks passed with
+  the fix.
 
 - Made smaller cards the default below 700px and separated the phone
   and desktop preferences. In `templates/v2/reading.js`, `newspaper-ui.css`

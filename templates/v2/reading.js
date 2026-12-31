@@ -178,7 +178,12 @@ if(controls){
    document.addEventListener('click',event=>{
      const link=event.target.closest('a[href^="#"]');
      if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-     requestAnimationFrame(()=>reveal(link.hash));
+     // Changed fragments already trigger hashchange. A second queued reveal
+     // can take focus back after the reader moves on with the keyboard.
+     if(link.hash===location.hash && document.getElementById(link.hash.slice(1))){
+       event.preventDefault();
+       reveal(link.hash);
+     }
    });
    if(location.hash)reveal(location.hash);
    window.addEventListener('hashchange',()=>reveal(location.hash));
