@@ -101,6 +101,8 @@ if(controls){
  // Keep keyboard and visual order together. The original source and time
  // stay with their own story, below the report rather than in its first lines.
  if(doc.hasAttribute('data-opening')){
+   const phone=matchMedia('(max-width:699px)');
+   const rows=[];
    for(const story of stories){
      const body=story.querySelector('.lead-copy') || story.querySelector('.story-content');
      const facts=body?.querySelector(':scope > .story-findings');
@@ -112,7 +114,36 @@ if(controls){
        const note=body.querySelector(':scope > .'+name);
        if(note)actions.before(note);
      }
+     // Keep the entire report visible. Collect only secondary context on phones.
+     const change=body.querySelector(':scope > .article-delta-callout');
+     if(!change)continue;
+     const row=document.createElement('div');
+     row.className='mobile-notes';
+     const more=document.createElement('details');
+     more.className='mobile-change';
+     const label=document.createElement('summary');
+     label.textContent=body.querySelector(':scope > .lead-impact')?'Τι άλλαξε και γιατί':'Τι άλλαξε';
+     more.append(label);
+     row.append(more);
+     // Move the existing nodes, retaining filter listeners and their desktop order.
+     const items=[...body.children].filter(n=>n.matches('.article-delta-callout,.lead-impact,.story-origin,.evidence-count,.driver-tags'));
+     const places=items.map(()=>document.createComment(''));
+     rows.push(mobile=>{
+       if(mobile){
+         items.forEach((node,i)=>{
+           node.replaceWith(places[i]);
+           (node.matches('.driver-tags')?row:more).append(node);
+         });
+         more.open=doc.dataset.readingMode==='full';
+         actions.before(row);
+       }else{
+         row.remove();
+         places.forEach((place,i)=>place.replaceWith(items[i]));
+       }
+     });
    }
+   if(phone.matches)rows.forEach(render=>render(true));
+   phone.addEventListener('change',e=>rows.forEach(render=>render(e.matches)));
  }
  const cards=[...document.querySelectorAll(':is(.hero,.newscard) .story-findings')];
  const compact=document.createElement('button');
@@ -156,7 +187,7 @@ if(controls){
    if(overview)overview.open=value==='executive';
    stories.forEach(story=>{
      story.querySelectorAll('.story-findings').forEach(d=>d.open=value!=='executive');
-     story.querySelectorAll('.card-analysis,.story-more').forEach(d=>d.open=value==='full');
+     story.querySelectorAll('.card-analysis,.story-more,.mobile-change').forEach(d=>d.open=value==='full');
    });
    if(cards.length)density(value);
  };
