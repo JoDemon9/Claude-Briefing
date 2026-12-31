@@ -138,16 +138,25 @@ def context(candidates, profile, stories, local_topics):
             followups.append(dict(story_id=sid, at=last['at'], watch=last['watch'],
                                   due=bool(last.get('due')), next_check_at=last.get('next_check_at')))
     followups.sort(key=lambda f:(f['due'],instant(f['at'])),reverse=True)
-    return dict(days=30, stories=len(stories), focus=focus, history=history, followups=followups[:1])
+    return dict(days=30, stories=len(stories), focus=focus, history=history, followups=followups[:1],
+                top_clubs=[key for key,weight in profile['sports'].items() if weight==3
+                           and key in ('omonoia','manutd','realmadrid','formula1')])
 
 
 def hint_lines(context, visible, budget):
     """Only private digest lines. Do not truncate facts, URLs or quotations."""
     def encode(data):
         return json.dumps(data,ensure_ascii=False,separators=(',',':'))
-    groups = {name:[cid for cid,n in context['focus'].items() if n==value and cid in visible]
+    checks = context.get('tally_checks',{})
+    groups = {name:[cid for cid,n in context['focus'].items() if n==value and cid in visible and cid not in checks]
               for name,value in [('first',3),('high',2),('selective',1)]}
     lines = []
+    if context.get('top_clubs'):
+        lines.append('Top sports priorities (equal): '+', '.join(context['top_clubs']))
+    for cid,check in checks.items():
+        if cid in visible:
+            lines.append('Compare '+cid+' (possible tally follow-up, no identity link): '+
+                         encode([check['date'],check['headline']]))
     if any(groups.values()):
         lines.append('Reader interests (ties only): '+' '.join(k+'='+','.join(v) for k,v in groups.items() if v))
     matches = [row for row in context['history'] if row['candidate'] in visible]

@@ -704,10 +704,13 @@ def plan_initial_allocation(scored_groups, *, news_led=True, max_requests=MAX_AR
     cyprus_exc = [p for p in cyprus if p[1]['exceptional']]
     cyprus_ordered = cyprus_exc + [p for p in cyprus if p not in cyprus_exc]
 
+    # Keep ordinary rolling totals available for spare reads and shortages.
+    followups = [p for p in world if p[1].get('tally_followup') and not p[1]['exceptional']]
+    world = [p for p in world if p not in followups]
     world_exc = [p for p in world if p[1]['exceptional']][:10]
     world_broad = [p for p in world if p not in world_exc and _lead_item(p[0]).get('topic') not in ('security', 'technology', 'markets-tech')]
     world_spec = [p for p in world if p not in world_exc and p not in world_broad]
-    world_ordered = world_exc + world_broad + world_spec
+    world_ordered = world_exc + world_broad + world_spec + followups
 
     world_target = min(10, max(5, len(world_exc))) if news_led else min(10, max(6, len(world_exc)))
     cyprus_target = 6

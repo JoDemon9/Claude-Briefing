@@ -26,6 +26,11 @@ def editorial_guide(pack):
     yield ('Natural Greek. Each directive on its own line. Lead with the change, who is affected, the verified figure and when it applies. '
            'Preserve dates, units, attribution and uncertainty. Distinguish allegations from confirmed facts. '
            'Explain a concrete consequence and what could change it. Cut generic advice and unsupported analysis.')
+    reader=pack.get('reader_context',{})
+    if 'tally_checks' in reader:
+        yield ('A revised toll alone warrants no article, lead or exception. Compare across URLs without merging. '
+               'Prefer other news. For a new incident, consequence, risk or correction, lead with that change '
+               'and cite the latest total once. Skip required repeats via @SkipPriority. Retire superseded carries via @Omit.')
     yield ('@Executive axis=geopolitics_macro|cyprus_institutions|markets_tech stories=id1,id2 | Greek synthesis '
            '(one axis per point, 1–3 points, 160 words total maximum).')
     yield ('## world|cyprus|sports (choose one, in order) then ### slug | story=stable-id identity=stable-id '
@@ -54,7 +59,8 @@ def editorial_guide(pack):
                       for c in required)
         yield ('Required decisions: '+ids+'. Use article evidence or @SkipPriority candidate=<exact ID> '
                'reason="specific reason, 20+ characters" for an uncovered required ID only.')
-    yield ('Omonoia first. @SportBrief interest=omonoia|manutd|realmadrid|formula1 evidence=e1 changed="..." '
+    priority='Follow the top sports priorities below. ' if reader.get('top_clubs') else 'Omonoia first. '
+    yield (priority+'@SportBrief interest=omonoia|manutd|realmadrid|formula1 evidence=e1 changed="..." '
            'meaning="..." watch="..." ≤70 words each using assigned articles only. No tactics from scores '
            'or venue from team order. Leave unsupported cards unavailable. Wider sports 0–3, interest=other, '
            'one per tag padel, football, other-sport. @Fact and @Effects ≤70 words combined plus @AnalysisSources. '

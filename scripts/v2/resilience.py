@@ -41,12 +41,17 @@ def deterministic(pack, root=compose.ROOT):
     exclusions = {}
     counts = dict(cyprus=0, world=0)
     ranking = module('editorial_ranking')
-    for candidate in sorted(pack['candidates'], key=ranking.world_priority, reverse=True):
+    checks = pack.get('reader_context',{}).get('tally_checks',{})
+    def priority(candidate):
+        return (candidate['id'] not in checks, ranking.world_priority(candidate))
+    for candidate in sorted(pack['candidates'], key=priority, reverse=True):
         desk = candidate['section']
         if desk not in counts:
             continue
         reason = 'Δεν βρέθηκε αυτοτελές απόσπασμα με διαθέσιμη φωτογραφία.'
-        if candidate.get('baseline_matches') or candidate.get('known_story_matches'):
+        if checks.get(candidate['id'],{}).get('same_wording'):
+            reason = 'Ο τίτλος αλλάζει μόνο τον απολογισμό και χρειάζεται έλεγχο για άλλη ουσιαστική εξέλιξη.'
+        elif candidate.get('baseline_matches') or candidate.get('known_story_matches'):
             reason = 'Η ταυτότητα του γεγονότος χρειάζεται σύγκριση με παλιότερη κάλυψη.'
         elif counts[desk] >= (4 if morning else 3):
             reason = 'Συμπληρώθηκε το όριο της ενότητας στην έκτακτη επιλογή.'
