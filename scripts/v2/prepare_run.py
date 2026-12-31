@@ -107,6 +107,9 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None,discovery_p
         topics=module('news_digest').local_topics
         pack_body['reader_context']=reader.context(news['candidates'],profile,packet['reader_history'],
                                                    lambda title:topics(title,policy=policy))
+        tallies=module('tally_updates')
+        recent=tallies.recent(packet['reader_history'],cutoff)
+        pack_body['reader_context']['tally_checks']=tallies.checks(news['candidates'],recent)
     pack,digest=prepare_digest(pack_body)
     run=packet_path.parent
     pack_path=run/'research_pack.json'; atomic.write_json(pack_path,pack)

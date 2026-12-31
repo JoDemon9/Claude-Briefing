@@ -2,6 +2,18 @@
 
 ## 2026-12-31
 
+- Compare recent casualty reports across outlets. Only a count change
+  in an otherwise matching headline with a shared place can defer an
+  ordinary world read. Preserve exceptional stories and keep deferred
+  reports available for shortages. Flag reworded reports for editorial
+  comparison only. Never assign a story ID from these signals. New
+  decisions, risks, rescues and corrections still merit coverage.
+- New profile-backed digests honour equal top sports preferences and
+  direct authors to lead with substantive changes. The deterministic
+  backup records its reason when skipping a repeated count template.
+  Regenerated the maintained task copies. Installed schedules unchanged.
+  Checked 81 focused tests and prompt generation.
+
 - Support an optional private reader profile for ranked morning and evening
   packs. Order comparable local alternatives within the existing diversity
   groups after reserving finance. Keep high-impact news, other desks and

@@ -894,8 +894,13 @@ def collect(root,packet,client,at,private_folder,*,discovery_policy=None,ranking
     selection_reasons={}
     corroborations=None
     if ranking_mod is not None:
+        tallies=module('tally_updates')
+        recent=tallies.recent(packet.get('reader_history',{}),at)
         for group in groups:
             sc=ranking_mod.score_discovery(group,packet.get('stories',[]),at)
+            check=tallies.agreed([(i,i.get('feed_excerpt') or '') for i in group],recent) if recent else None
+            if check and check['same_wording'] and not sc['exceptional'] and sc['dimensions']['urgency']<3:
+                sc['tally_followup']=True
             scored_groups.append((group,sc))
             for it in group:
                 pre_scores[it['url']]=sc
