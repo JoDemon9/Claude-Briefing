@@ -654,7 +654,7 @@ def sort_key(group, score, prior_urls):
     )
 
 
-def diversify_queue(scored_groups, max_per_group=2, max_per_topic=2):
+def diversify_queue(scored_groups, max_per_group=2, max_per_topic=2, *, order=None):
     """Soft-cap reporting_group and topic_key so one angle or outlet cannot monopolize reads."""
     group_counts = Counter()
     topic_counts = Counter()
@@ -671,6 +671,9 @@ def diversify_queue(scored_groups, max_per_group=2, max_per_topic=2):
             topic_counts[tk] += 1
         else:
             deferred.append((group, score))
+    if order:
+        order(first)
+        order(deferred)
     return first + deferred
 
 
@@ -679,7 +682,7 @@ def _lane_best(sports_scored, lane):
     return matches[0] if matches else None
 
 
-def plan_initial_allocation(scored_groups, *, news_led=True, max_requests=MAX_ARTICLE_REQUESTS):
+def plan_initial_allocation(scored_groups, *, news_led=True, max_requests=MAX_ARTICLE_REQUESTS, local_order=None):
     """Select initial pre-fetch queue and record deterministic reasons within max_requests."""
     def in_finance_lane(pair):
         lead, score = _lead_item(pair[0]), pair[1]
@@ -693,7 +696,8 @@ def plan_initial_allocation(scored_groups, *, news_led=True, max_requests=MAX_AR
 
     finance = diversify_queue([p for p in scored_groups if in_finance_lane(p)], max_per_group=1, max_per_topic=2)
     finance_ids = {id(p[0]) for p in finance}
-    cyprus = diversify_queue([p for p in scored_groups if _lead_item(p[0]).get('section') == 'cyprus' and id(p[0]) not in finance_ids])
+    cyprus = diversify_queue([p for p in scored_groups if _lead_item(p[0]).get('section') == 'cyprus'
+                              and id(p[0]) not in finance_ids], order=local_order)
     world = diversify_queue([p for p in scored_groups if _lead_item(p[0]).get('section') == 'world' and id(p[0]) not in finance_ids])
     sports = [p for p in scored_groups if _lead_item(p[0]).get('section') == 'sports']
 

@@ -715,10 +715,11 @@ def _validate_policies(discovery_policy, ranking_policy):
         raise ValueError("ranking_policy='phase3-v1' requires discovery_policy='phase2-v1'")
 
 
-def _phase3_collection(scored_groups, client, at, *, policy, news_led):
+def _phase3_collection(scored_groups, client, at, *, policy, news_led, local_order=None):
     """Unified 24-request Phase 3 allocator across both news_led and non-news_led paths."""
     ranking = module('editorial_ranking')
-    plan = ranking.plan_initial_allocation(scored_groups, news_led=news_led, max_requests=MAX_ARTICLE_REQUESTS)
+    plan = ranking.plan_initial_allocation(scored_groups, news_led=news_led, max_requests=MAX_ARTICLE_REQUESTS,
+                                           local_order=local_order)
     selected_pairs = plan['selected_pairs']
     selection_reasons = dict(plan['reasons'])
     queues = plan['queues']
@@ -899,8 +900,14 @@ def collect(root,packet,client,at,private_folder,*,discovery_policy=None,ranking
             for it in group:
                 pre_scores[it['url']]=sc
         scored_groups.sort(key=lambda p:ranking_mod.sort_key(p[0],p[1],prior),reverse=True)
+        local_order=None
+        if packet.get('reader_profile'):
+            reader=module('reader_memory')
+            def local_order(rows):
+                reader.order_local(rows,packet['reader_profile'],prior,ranking_mod.sort_key)
         groups=[p[0] for p in scored_groups]
-        chosen,pages,fetched,selection_reasons,corroborations=_phase3_collection(scored_groups,client,at,policy=policy,news_led=news_led)
+        chosen,pages,fetched,selection_reasons,corroborations=_phase3_collection(
+            scored_groups,client,at,policy=policy,news_led=news_led,local_order=local_order)
     else:
         groups.sort(key=lambda g:(g[0]['url'] not in prior,priority(g,packet.get('stories',[]),policy=policy)[0],g[0].get('published_at') or '',g[0]['url']),reverse=True)
         # Diversify before spending scarce article requests; soft cap never blocks a desk.

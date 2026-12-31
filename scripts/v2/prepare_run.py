@@ -42,7 +42,11 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None,discovery_p
     module('news_digest')._validate_policies(policy,rpolicy)
     research=module('research'); atomic=module('atomic'); transport=module('prefetch_http')
     folder=research.private_folder(root,private_root)
-    packet,packet_path=research.prepare(root,day,slot,at,private_root,wire_root)
+    reader=module('reader_memory')
+    active=(slot in ('morning','evening') and rpolicy=='phase3-v1'
+            and os.environ.get('ORACLE_EXCERPT_POLICY','facts-v1')=='facts-v1')
+    profile=reader.load_profile(folder) if active else None
+    packet,packet_path=research.prepare(root,day,slot,at,private_root,wire_root,reader_profile=profile)
     feeds=json.loads((root/'templates/v2/prefetch-feeds.json').read_text(encoding='utf-8'))
     sports_news=module('sports_news')
     grants=module('opportunities')
@@ -99,6 +103,10 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None,discovery_p
             raise ValueError('Unknown excerpt policy')
         if 'ranking_report' in news:
             pack_body['ranking_report']=news['ranking_report']
+    if profile:
+        topics=module('news_digest').local_topics
+        pack_body['reader_context']=reader.context(news['candidates'],profile,packet['reader_history'],
+                                                   lambda title:topics(title,policy=policy))
     pack,digest=prepare_digest(pack_body)
     run=packet_path.parent
     pack_path=run/'research_pack.json'; atomic.write_json(pack_path,pack)

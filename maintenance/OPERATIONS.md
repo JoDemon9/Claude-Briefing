@@ -38,6 +38,27 @@ Read only the relevant section. Active editorial rules are in [the spec](../BRIE
 
 ## Cloud preparation and submission
 
+An optional private `research/reader-profile.json` enables reader priorities
+and 30 days of context for ranked morning and evening facts-v1 packs. Version
+1 uses `cyprus` and `sports` maps keyed by existing topic labels and lane IDs
+plus `major_world` and `markets_technology` levels. Values range from 1
+(selective) to 3 (highest). Missing or invalid settings leave ordinary
+collection active. To roll back, remove the private profile for future runs.
+Keep existing sealed packs unchanged.
+
+The private preparation packet rebuilds history from published editions
+available at the cutoff. The digest shows a bounded selection after allocating
+evidence. Only exact or reviewed source links can suggest a prior story.
+A related topic is a separate open question. Never assume a shared identity,
+confirmed prediction, fresh source read or new check time from memory.
+
+In the existing private editorial checkpoint a dated `watch_review` may
+record a `prediction` edition ID, a later `report` edition ID, a directly
+read `source` URL and an `outcome` of `confirmed` or `contradicted`. Both
+reports must belong to the same story within the window. Without an explicit
+supported review, the outcome remains unknown. Review dates are reminders
+for editorial consideration only. No new scheduler or automatic follow-up.
+
 For new morning and evening facts-v1 packs, Python chooses the passages once
 using the full view's byte budget. It then removes duplicated inventory and
 ranking details and supplies only the applicable editorial instructions.
