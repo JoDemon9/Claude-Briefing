@@ -10,13 +10,38 @@
       "type": "morning",
       "url": "morning/2026-12-31.html",
       "published_at": "2026-12-31T05:33:37.968873+00:00"
+    },
+    {
+      "id": "2026-12-31-evening",
+      "type": "evening",
+      "url": "evening/2026-12-31.html",
+      "published_at": "2026-12-31T17:29:27.740417+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+  "missing_slots": [],
+  "lead_story_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
   "stories": [
+    {
+      "story_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+      "first_seen_at": "2026-12-31T17:29:27.740417+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+          "source_story_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+          "url": "articles/2026-12-31-evening/ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+        "source_story_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+        "url": "articles/2026-12-31-evening/ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
       "first_seen_at": "2026-12-31T05:33:37.968873+00:00",
@@ -27,13 +52,19 @@
           "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
           "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
           "url": "articles/2026-12-31-morning/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+        },
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+          "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+          "url": "articles/2026-12-31-evening/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-31-morning",
+        "edition_id": "2026-12-31-evening",
         "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
         "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
-        "url": "articles/2026-12-31-morning/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+        "url": "articles/2026-12-31-evening/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
       },
       "section": "world",
       "priority": 1
@@ -58,6 +89,48 @@
       },
       "section": "world",
       "priority": 2
+    },
+    {
+      "story_id": "turkey-georgia-bound-coach-crash-2026-12-31",
+      "first_seen_at": "2026-12-31T17:29:27.740417+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "turkey-georgia-bound-coach-crash-2026-12-31",
+          "source_story_id": "turkey-georgia-bound-coach-crash-2026-12-31",
+          "url": "articles/2026-12-31-evening/turkey-georgia-bound-coach-crash-2026-12-31.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "turkey-georgia-bound-coach-crash-2026-12-31",
+        "source_story_id": "turkey-georgia-bound-coach-crash-2026-12-31",
+        "url": "articles/2026-12-31-evening/turkey-georgia-bound-coach-crash-2026-12-31.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "kashmir-remote-village-avalanche-2026-12",
+      "first_seen_at": "2026-12-31T17:29:27.740417+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "kashmir-remote-village-avalanche-2026-12",
+          "source_story_id": "kashmir-remote-village-avalanche-2026-12",
+          "url": "articles/2026-12-31-evening/kashmir-remote-village-avalanche-2026-12.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "kashmir-remote-village-avalanche-2026-12",
+        "source_story_id": "kashmir-remote-village-avalanche-2026-12",
+        "url": "articles/2026-12-31-evening/kashmir-remote-village-avalanche-2026-12.html"
+      },
+      "section": "world",
+      "priority": 3
     },
     {
       "story_id": "sudan-gadarif-al-jazeera-cameraman-killed-2026-12",
@@ -102,6 +175,54 @@
       "priority": 4
     },
     {
+      "story_id": "zoho-employee-accounts-data-incident-2026-12",
+      "first_seen_at": "2026-12-31T17:29:27.740417+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "zoho-employee-accounts-data-incident-2026-12",
+          "source_story_id": "zoho-employee-accounts-data-incident-2026-12",
+          "url": "articles/2026-12-31-evening/zoho-employee-accounts-data-incident-2026-12.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "zoho-employee-accounts-data-incident-2026-12",
+        "source_story_id": "zoho-employee-accounts-data-incident-2026-12",
+        "url": "articles/2026-12-31-evening/zoho-employee-accounts-data-incident-2026-12.html"
+      },
+      "section": "world",
+      "priority": 4
+    },
+    {
+      "story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+      "first_seen_at": "2026-12-31T05:33:37.968873+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2026-12-31-morning",
+          "article_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+          "source_story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+          "url": "articles/2026-12-31-morning/cyprus-university-of-nicosia-unauthorized-access-2026-12.html"
+        },
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+          "source_story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+          "url": "articles/2026-12-31-evening/cyprus-university-of-nicosia-unauthorized-access-2026-12.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+        "source_story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+        "url": "articles/2026-12-31-evening/cyprus-university-of-nicosia-unauthorized-access-2026-12.html"
+      },
+      "section": "cyprus",
+      "priority": 5
+    },
+    {
       "story_id": "germany-leverkusen-building-collapse-eight-dead-2026-12",
       "first_seen_at": "2026-12-31T05:33:37.968873+00:00",
       "last_substantive_at": null,
@@ -123,22 +244,22 @@
       "priority": 5
     },
     {
-      "story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
-      "first_seen_at": "2026-12-31T05:33:37.968873+00:00",
+      "story_id": "cyprus-limassol-nicosia-power-cuts-2026-12-31",
+      "first_seen_at": "2026-12-31T17:29:27.740417+00:00",
       "last_substantive_at": null,
       "references": [
         {
-          "edition_id": "2026-12-31-morning",
-          "article_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
-          "source_story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
-          "url": "articles/2026-12-31-morning/cyprus-university-of-nicosia-unauthorized-access-2026-12.html"
+          "edition_id": "2026-12-31-evening",
+          "article_id": "cyprus-limassol-nicosia-power-cuts-2026-12-31",
+          "source_story_id": "cyprus-limassol-nicosia-power-cuts-2026-12-31",
+          "url": "articles/2026-12-31-evening/cyprus-limassol-nicosia-power-cuts-2026-12-31.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-31-morning",
-        "article_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
-        "source_story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
-        "url": "articles/2026-12-31-morning/cyprus-university-of-nicosia-unauthorized-access-2026-12.html"
+        "edition_id": "2026-12-31-evening",
+        "article_id": "cyprus-limassol-nicosia-power-cuts-2026-12-31",
+        "source_story_id": "cyprus-limassol-nicosia-power-cuts-2026-12-31",
+        "url": "articles/2026-12-31-evening/cyprus-limassol-nicosia-power-cuts-2026-12-31.html"
       },
       "section": "cyprus",
       "priority": 6
@@ -153,13 +274,19 @@
           "article_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
           "source_story_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
           "url": "articles/2026-12-31-morning/cyprus-respiratory-infections-hospitalisations-2026-12.html"
+        },
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
+          "source_story_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
+          "url": "articles/2026-12-31-evening/cyprus-respiratory-infections-hospitalisations-2026-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-31-morning",
+        "edition_id": "2026-12-31-evening",
         "article_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
         "source_story_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
-        "url": "articles/2026-12-31-morning/cyprus-respiratory-infections-hospitalisations-2026-12.html"
+        "url": "articles/2026-12-31-evening/cyprus-respiratory-infections-hospitalisations-2026-12.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -174,13 +301,19 @@
           "article_id": "cyprus-population-statistical-service-end-2025",
           "source_story_id": "cyprus-population-statistical-service-end-2025",
           "url": "articles/2026-12-31-morning/cyprus-population-statistical-service-end-2025.html"
+        },
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "cyprus-population-statistical-service-end-2025",
+          "source_story_id": "cyprus-population-statistical-service-end-2025",
+          "url": "articles/2026-12-31-evening/cyprus-population-statistical-service-end-2025.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-31-morning",
+        "edition_id": "2026-12-31-evening",
         "article_id": "cyprus-population-statistical-service-end-2025",
         "source_story_id": "cyprus-population-statistical-service-end-2025",
-        "url": "articles/2026-12-31-morning/cyprus-population-statistical-service-end-2025.html"
+        "url": "articles/2026-12-31-evening/cyprus-population-statistical-service-end-2025.html"
       },
       "section": "cyprus",
       "priority": 8
@@ -195,13 +328,19 @@
           "article_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
           "source_story_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
           "url": "articles/2026-12-31-morning/cyprus-ineia-village-core-upgrade-contract-2026-12.html"
+        },
+        {
+          "edition_id": "2026-12-31-evening",
+          "article_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
+          "source_story_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
+          "url": "articles/2026-12-31-evening/cyprus-ineia-village-core-upgrade-contract-2026-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2026-12-31-morning",
+        "edition_id": "2026-12-31-evening",
         "article_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
         "source_story_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
-        "url": "articles/2026-12-31-morning/cyprus-ineia-village-core-upgrade-contract-2026-12.html"
+        "url": "articles/2026-12-31-evening/cyprus-ineia-village-core-upgrade-contract-2026-12.html"
       },
       "section": "cyprus",
       "priority": 9
@@ -367,6 +506,146 @@
         "article_id": "russia-kursk-supermarket-strike-governor-toll-2026-12-30",
         "source_story_id": "russia-kursk-supermarket-strike-governor-toll-2026-12-30",
         "url": "articles/2026-12-31-morning/russia-kursk-supermarket-strike-governor-toll-2026-12-30.html"
+      }
+    },
+    {
+      "id": "3008c38ffa2a1782d2d75d3e272acd082a2a8b643aeb5e6670bce6b2a5b801f4",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-population-statistical-service-end-2025",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "cyprus-population-statistical-service-end-2025",
+        "source_story_id": "cyprus-population-statistical-service-end-2025",
+        "url": "articles/2026-12-31-evening/cyprus-population-statistical-service-end-2025.html"
+      }
+    },
+    {
+      "id": "578013640c233480eaf1f43a7996f0c0edcccc1b51b3757dcd84249f6563af74",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "zoho-employee-accounts-data-incident-2026-12",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "zoho-employee-accounts-data-incident-2026-12",
+        "source_story_id": "zoho-employee-accounts-data-incident-2026-12",
+        "url": "articles/2026-12-31-evening/zoho-employee-accounts-data-incident-2026-12.html"
+      }
+    },
+    {
+      "id": "6a7263a82fea4a8770b587fc98108d1773f5cf35f451f71a9c036dbf44a4197e",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "kashmir-remote-village-avalanche-2026-12",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "kashmir-remote-village-avalanche-2026-12",
+        "source_story_id": "kashmir-remote-village-avalanche-2026-12",
+        "url": "articles/2026-12-31-evening/kashmir-remote-village-avalanche-2026-12.html"
+      }
+    },
+    {
+      "id": "7e84432bec4940ede4012f74453b5c252d7054bbd24edbc5b57f0dd031ab5ff2",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+        "source_story_id": "cyprus-university-of-nicosia-unauthorized-access-2026-12",
+        "url": "articles/2026-12-31-evening/cyprus-university-of-nicosia-unauthorized-access-2026-12.html"
+      }
+    },
+    {
+      "id": "ccade746dad8e1bf667213377e5e8443d6be9188c43330b64d9e300a35998cbb",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
+        "source_story_id": "cyprus-respiratory-infections-hospitalisations-2026-12",
+        "url": "articles/2026-12-31-evening/cyprus-respiratory-infections-hospitalisations-2026-12.html"
+      }
+    },
+    {
+      "id": "d56aad75251b4b4dbd3c272f769004800a187f8d43fa0a8abd24ee0ae7c3df31",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+        "source_story_id": "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+        "url": "articles/2026-12-31-evening/ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29.html"
+      }
+    },
+    {
+      "id": "ebebaecb5164edac7d85896200a9df5e81b16b095ff1bd678dec2cc5deb1eed0",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
+        "source_story_id": "cyprus-ineia-village-core-upgrade-contract-2026-12",
+        "url": "articles/2026-12-31-evening/cyprus-ineia-village-core-upgrade-contract-2026-12.html"
+      }
+    },
+    {
+      "id": "f2a06c8a811c352c03286b93eed158fee2a2610305bfa35e8c219dd1f7d0cc5e",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+        "source_story_id": "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+        "url": "articles/2026-12-31-evening/ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31.html"
+      }
+    },
+    {
+      "id": "f5f57e5714f119c97a80042a9959ceeef107e9fe1027c1fbd129a2081807a9fa",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "turkey-georgia-bound-coach-crash-2026-12-31",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "turkey-georgia-bound-coach-crash-2026-12-31",
+        "source_story_id": "turkey-georgia-bound-coach-crash-2026-12-31",
+        "url": "articles/2026-12-31-evening/turkey-georgia-bound-coach-crash-2026-12-31.html"
+      }
+    },
+    {
+      "id": "f7552ec432c57554c121e935cbbc95f8458a560cc7eb16dd34454d04fdae3d26",
+      "kind": "provenance",
+      "at": "2026-12-31T17:29:27.740417+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-limassol-nicosia-power-cuts-2026-12-31",
+      "origin": {
+        "edition_id": "2026-12-31-evening",
+        "article_id": "cyprus-limassol-nicosia-power-cuts-2026-12-31",
+        "source_story_id": "cyprus-limassol-nicosia-power-cuts-2026-12-31",
+        "url": "articles/2026-12-31-evening/cyprus-limassol-nicosia-power-cuts-2026-12-31.html"
       }
     }
   ],
@@ -576,9 +855,10 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Ουκρανοί αξιωματούχοι ανέφεραν ότι το μεγαλύτερο μέρος του Κιέβου έμεινε χωρίς ρεύμα πριν από την προγραμματισμένη εκεχειρία. Στην Κύπρο, το ρεπορτάζ για το Πανεπιστήμιο Λευκωσίας αναφέρει μη εξουσιοδοτημένη πρόσβαση σε δεδομένα, ανάμεσά τους ψηφιακά αποτυπώματα κωδικών φοιτητών.",
+        "text": "Ο δήμαρχος του Χαρκόβου ανέφερε φονικό πλήγμα ενώ ίσχυε η εκεχειρία της Πρωτοχρονιάς. Στην ανατολική Τουρκία σκοτώθηκαν 23 άνθρωποι σε δυστύχημα λεωφορείου με προορισμό τη Γεωργία. Στην Κύπρο, η Αρχή Ψηφιακής Ασφάλειας συγκρότησε ομάδα για να βοηθήσει το Πανεπιστήμιο Λευκωσίας.",
         "story_ids": [
-          "ukraine-zaporizhzhia-drone-rocket-strikes-2026-12-29",
+          "ukraine-kharkiv-new-year-truce-drone-strikes-2026-12-31",
+          "turkey-georgia-bound-coach-crash-2026-12-31",
           "cyprus-university-of-nicosia-unauthorized-access-2026-12"
         ]
       }
@@ -586,6 +866,6 @@
   },
   "follow_ups": [],
   "created_at": "2026-12-31T09:25:49.398184+00:00",
-  "updated_at": "2026-12-31T09:25:49.398184+00:00",
-  "input_sha256": "4ce23bf850298e2c89848249f3343983a0cbd3cee879fcddcedcfd8a8229f9d4"
+  "updated_at": "2026-12-31T17:31:27.060949+00:00",
+  "input_sha256": "470e468ece14940f5ad5207f5b98d13e7c273366cdda970c88cb55df4eceec8b"
 }
