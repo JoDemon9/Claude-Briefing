@@ -58,7 +58,7 @@ html, body { overflow-x: clip; max-width: 100%; }
   :root {
     --paper:#f5f7f8; --card:#fff; --ink:#102839; --secondary:#526572;
     --border:#d6dfe2; --green:#006459; --accent:#985224;
-    --copy-face:Cambria,Georgia,"Times New Roman",serif;
+    --copy-face:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
     --ui-face:"Segoe UI",Arial,sans-serif;
   }
   html[data-theme=dark] {
@@ -72,7 +72,7 @@ html, body { overflow-x: clip; max-width: 100%; }
   .top .navlinks a {display:inline-flex;align-items:center;min-height:44px;color:#f6fafb}
   .top .navlinks a:hover {text-decoration:underline;text-underline-offset:4px}
   .top button {background:#183c4d;border:1px solid #53707c;color:white;min-width:44px}
-  main.shell {padding-top:24px;padding-bottom:60px}
+  main.shell {padding-top:24px;padding-bottom:60px;font-family:var(--copy-face)}
   main.shell>.kicker {
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     font:700 12px/1.4 var(--ui-face);letter-spacing:.07em;color:var(--green);
@@ -84,17 +84,27 @@ html, body { overflow-x: clip; max-width: 100%; }
     color:var(--ink);font:600 15px var(--ui-face);
   }
   .type-sizes button:hover {border-color:var(--green)}
-  main.shell h1 {font:700 clamp(29px,3.3vw,46px)/1.14 var(--copy-face);max-width:38ch;letter-spacing:-.02em;text-wrap:pretty;margin:10px 0 18px}
-  main.shell>.eyebrow {color:var(--secondary);font:650 11px/1.5 var(--ui-face);letter-spacing:.08em;margin-bottom:6px}
-  main.shell>.lede {font:400 calc(var(--reader-font-size,19px) + 1px)/1.55 var(--copy-face);max-width:72ch;margin-bottom:16px}
+  main.shell h1 {font:700 clamp(29px,3.1vw,42px)/1.23 var(--copy-face);max-width:38ch;letter-spacing:-.015em;text-wrap:pretty;margin:10px 0 22px}
+  main.shell>.eyebrow {color:var(--secondary);font:600 14px/1.5 var(--ui-face);letter-spacing:normal;text-transform:none;margin-bottom:8px}
+  main.shell>.lede {font:400 var(--reader-font-size,19px)/1.68 var(--copy-face);max-width:65ch;margin:0 0 22px;text-wrap:pretty}
+  .lede:has(.sentence-gap) {white-space:pre-wrap}
+  .sentence-gap::before {content:"";display:block;height:.75em}
   main.shell>.meta {font:500 13px/1.45 var(--ui-face);gap:4px 16px;margin:12px 0 18px;padding-top:12px;border-top:1px solid var(--border)}
   main.shell>figure.photo {border-radius:9px}
   main.shell>figure.photo img {max-height:430px;object-position:50% 40%}
-  .prose {font-family:var(--copy-face);line-height:1.68}
+  main.shell[data-article-key] {background:var(--card);padding-inline:clamp(20px,4vw,48px)}
+  .prose {font-family:var(--copy-face);line-height:1.68;min-width:0}
+  .prose>p:first-child:first-letter {float:none;font-size:inherit;color:inherit;padding:0;line-height:inherit}
+  .prose p,.prose li,.article-layer p,.article-delta-callout,.scenario-card p {
+    font:400 var(--reader-font-size,19px)/1.68 var(--copy-face);max-width:65ch;
+    text-wrap:pretty;
+  }
+  .prose :is(h2,h3),.article-layer h3 {font-family:var(--copy-face);line-height:1.32}
   .article-layer {margin-block:20px;padding:18px;border-radius:8px}
-  .article-layer p,.article-delta-callout {font-size:calc(var(--reader-font-size,19px) - 1px);line-height:1.58}
-  .scenario-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-  .scenario-card p {font-size:calc(var(--reader-font-size,19px) - 2px)}
+  .scenario-grid {grid-template-columns:1fr}
+  .article-delta-callout {background:transparent;padding:0 0 0 16px}
+  .article-delta-callout strong,.scenario-card strong {font:650 16px/1.45 var(--copy-face);letter-spacing:normal;text-transform:none}
+  .scenario-card.tail strong,.scenario-card.watch strong {color:var(--accent)}
   .sidebox,.actions button,.scenario-card {border-radius:7px}
   .actions button {font:600 14px var(--ui-face)}
   .side {top:calc(var(--sticky-height,70px) + 15px)}
@@ -104,9 +114,12 @@ html, body { overflow-x: clip; max-width: 100%; }
   .top .shell {justify-content:center;padding-block:9px 3px}
   .top .logo {font-size:17px}
   .top .navlinks {gap:12px;justify-content:center}
-  main.shell {padding:10px 17px 48px}
-  main.shell h1 {font-size:clamp(26px,7vw,32px);margin:6px 0 13px}
-  main.shell>.lede {font-size:var(--reader-font-size,19px)}
-  main.shell>.meta {font-size:12px;gap:4px 10px}
-  .article-layer {padding:14px}
+  main.shell {padding:12px 18px 48px}
+  main.shell h1 {font-size:clamp(26px,7vw,32px);margin:8px 0 18px}
+  main.shell>.meta {font-size:14px;gap:4px 10px}
+  .article-layer,.lens {padding:16px 0;border:0;border-top:1px solid var(--border);border-radius:0}
+  .scenario-card {padding:12px}
+}
+@media screen and (max-width:1099px) {
+  html[data-reader-ready] .back-top {position:static;margin:18px}
 }

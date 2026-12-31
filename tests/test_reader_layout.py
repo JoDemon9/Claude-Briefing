@@ -24,6 +24,43 @@ def local(route):
 
 
 class ReaderLayoutTests(unittest.TestCase):
+    def test_readable_text_and_unobstructed_mobile_page(self):
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            for js in (False, True):
+                with self.subTest(javascript=js):
+                    page = browser.new_page(java_script_enabled=js,viewport=dict(width=390,height=844))
+                    page.route('**/*',local)
+                    page.goto(DAY)
+                    groups = page.locator('.story-findings .abstract p:visible')
+                    self.assertGreater(groups.count(),1)
+                    self.assertTrue(groups.evaluate_all("""rows=>rows.every(p=>{
+                        const style=getComputedStyle(p);
+                        return p.innerText===p.textContent && parseFloat(style.fontSize)>=19 &&
+                          parseFloat(style.lineHeight)>=1.6*parseFloat(style.fontSize) &&
+                          p.scrollWidth<=p.clientWidth+1;
+                    })"""))
+                    if js:
+                        self.assertGreater(page.locator('.hero .sentence-gap').count(),0)
+                        self.assertNotEqual(page.locator('.back-top').evaluate('n=>getComputedStyle(n).position'),'fixed')
+                        card=page.locator('#world .newscard').first
+                        self.assertTrue(card.evaluate("""n=>{
+                            const top=s=>n.querySelector(s).getBoundingClientRect().top;
+                            return top('h3')<top('.abstract') && top('.abstract')<top('.driver-tags');
+                        }"""))
+                        page.evaluate("document.documentElement.style.setProperty('--reader-font-size','24px')")
+                        for width in (320,768,1440):
+                            page.set_viewport_size(dict(width=width,height=920))
+                            self.assertTrue(groups.evaluate_all("""rows=>rows.every(p=>
+                                getComputedStyle(p).fontSize==='24px' && p.scrollWidth<=p.clientWidth+1)"""))
+                        self.assertGreater(card.bounding_box()['width'],900)
+                        lead = page.locator('.hero .abstract p').first
+                        screen_text = lead.inner_text()
+                        page.emulate_media(media='print')
+                        self.assertEqual(lead.inner_text(),screen_text)
+                    page.close()
+            browser.close()
+
     def test_sizes_and_density(self):
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
@@ -82,6 +119,8 @@ class ReaderLayoutTests(unittest.TestCase):
                     self.assertEqual(page.evaluate("localStorage.getItem('oracle:reader-font-size')"),'20')
                     lede = page.locator('.lede')
                     large = lede.evaluate(size)
+                    self.assertEqual(large,20)
+                    self.assertEqual(lede.inner_text(),lede.text_content())
                     page.locator('[data-font-step="-1"]').click()
                     self.assertLess(lede.evaluate(size),large)
                     self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
