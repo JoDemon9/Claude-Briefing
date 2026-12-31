@@ -16,6 +16,24 @@ def module(name):
     value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 
 
+def prepare_digest(body):
+    """Seal the exact candidate list selected for a single model read."""
+    packs=module('research_pack')
+    view=module('context_view')
+    if body.get('excerpt_policy')!='facts-v1' or body['edition_id'].endswith('-midday'):
+        pack=packs.seal(body)
+        return pack,view.synthesis(pack)
+
+    # Reserve the fixed-width seal before budgeting. Bind only the header
+    # once the selected IDs are known. Never edit source excerpts.
+    placeholder='0'*64
+    body=dict(body,digest_policy='compact-v1')
+    text,visible=view.projection(dict(body,sha256=placeholder))
+    pack=packs.seal(dict(body,visible_candidate_ids=visible))
+    packs.visible_candidates(pack)
+    return pack,text.replace('@Pack sha256='+placeholder,'@Pack sha256='+pack['sha256'],1)
+
+
 def prepare(root,day,slot,at,private_root,wire_root=None,client=None,discovery_policy=None,ranking_policy=None):
     """Run outside the model task. Persist one sealed pack and one bounded digest."""
     root=Path(root).resolve()
@@ -81,11 +99,11 @@ def prepare(root,day,slot,at,private_root,wire_root=None,client=None,discovery_p
             raise ValueError('Unknown excerpt policy')
         if 'ranking_report' in news:
             pack_body['ranking_report']=news['ranking_report']
-    pack=module('research_pack').seal(pack_body)
+    pack,digest=prepare_digest(pack_body)
     run=packet_path.parent
     pack_path=run/'research_pack.json'; atomic.write_json(pack_path,pack)
     digest_path=run/'digest.md'
-    digest_path.write_text(module('context_view').synthesis(pack),encoding='utf-8')
+    digest_path.write_text(digest,encoding='utf-8')
     handoff=dict(version=2,edition_id=pack['edition_id'],prepared_at=pack['prepared_at'],sha256=pack['sha256'],
         paths=dict(research_pack=str(pack_path),digest=str(digest_path)),inventory=pack['metrics'],
         scope='Pre-run collection only. Read the digest once; write one synthesis, not routine data. No publication or editorial source-review claim.')

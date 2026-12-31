@@ -161,7 +161,7 @@ class SubmissionTests(unittest.TestCase):
             sealed.write_text(json.dumps(pack),encoding='utf8')
             original=compose.module
             view=mock.Mock()
-            view.synthesis.return_value='{"id":"c3","section":"world"}'
+            view.projection.return_value=('', ['c3'])
             loader=packmod.module
             with mock.patch.object(compose,'module',side_effect=lambda n: packmod if n=='research_pack' else original(n)), \
                  mock.patch.object(packmod,'module',side_effect=lambda n: view if n=='context_view' else loader(n)), \

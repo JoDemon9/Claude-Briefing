@@ -186,6 +186,25 @@ def submission_errors(payload,old_records):
         yield from selection.coverage_errors(counts,payload.get('selection_review',{}),payload.get('editorial_profile')=='oracle-v3')
 
 
+def visible_candidates(pack):
+    """Validate the same selection before handoff and during submission."""
+    if 'digest_policy' not in pack:
+        # Older sealed packs predate the visibility list.
+        _,ids=module('context_view').projection(pack)
+        return set(ids)
+    if pack['digest_policy']!='compact-v1':
+        raise ValueError('Unknown digest policy')
+    ids=pack.get('visible_candidate_ids')
+    known={c['id'] for c in pack['candidates']}
+    required={c['id'] for c in pack['candidates'] if c.get('priority_required')}
+    if not isinstance(ids,list) or any(not isinstance(cid,str) for cid in ids):
+        raise ValueError('Invalid sealed candidate visibility')
+    visible=set(ids)
+    if len(visible)!=len(ids) or not required <= visible <= known:
+        raise ValueError('Invalid sealed candidate visibility')
+    return visible
+
+
 def review_candidates(payload,pack,old_records):
     """Account for every visible alternative at a shortage, without new research."""
     reasons=payload.pop('candidate_exclusions',{})
@@ -207,8 +226,7 @@ def review_candidates(payload,pack,old_records):
     fresh_urls={a['story_id']:{news.canonical(s['url']) for s in a.get('sources',[])} for a in payload['articles']}
     carried_times={sid:{news.canonical(s['url']):_aware(s.get('retrieved_at')) for s in old_records[sid].get('sources',[])}
                    for sid in payload.get('carry_story_ids',[]) if sid in old_records}
-    digest=module('context_view').synthesis(pack)
-    visible={json.loads(line)['id'] for line in digest.splitlines() if line.startswith('{"id":') and '"section":' in line}
+    visible=visible_candidates(pack)
     audit={}
     errors=[]
     for cid,candidate in candidates.items():
