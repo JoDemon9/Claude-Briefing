@@ -27,7 +27,7 @@ def prepare_digest(body):
     # Reserve the fixed-width seal before budgeting. Bind only the header
     # once the selected IDs are known. Never edit source excerpts.
     placeholder='0'*64
-    body=dict(body,digest_policy='compact-v1')
+    body=dict(body,digest_policy='compact-v1',news_detail='context-v1')
     text,visible=view.projection(dict(body,sha256=placeholder))
     pack=packs.seal(dict(body,visible_candidate_ids=visible))
     packs.visible_candidates(pack)

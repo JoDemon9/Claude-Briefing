@@ -45,12 +45,14 @@ class IntelligenceBrowserTests(unittest.TestCase):
                         path=request.request.url.removeprefix('http://oracle.test/')
                         if path=='preview':return request.fulfill(body=text,content_type='text/html; charset=utf-8')
                         asset=ROOT/'docs'/path
+                        if path in ('assets/reading.js','assets/newspaper-ui.css'):
+                            asset=ROOT/'templates/v2'/Path(path).name
                         if path.startswith('assets/') and asset.is_file():return request.fulfill(path=str(asset))
                         return request.abort()
                     context.route('**/*',route)
                     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
                     page.goto('http://oracle.test/preview',wait_until='load')
-                    self.assertTrue(page.locator('.hero .abstract').is_visible())
+                    self.assertEqual(page.locator('.hero .abstract').is_visible(),not (js and width<700))
                     if js:
                         self.assertTrue(page.locator('[data-intelligence-controls]').is_visible())
                         page.locator('button[data-reading-mode="full"]').click()

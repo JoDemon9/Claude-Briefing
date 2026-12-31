@@ -38,7 +38,11 @@ def editorial_guide(pack):
            '(one axis per point, 1–3 points, 160 words total maximum).')
     yield ('## world|cyprus|sports (choose one, in order) then ### slug | story=stable-id identity=stable-id '
            'status=NEW|UPDATED|REVERSAL|CORRECTION lead=true|false [interest=other]. One lead=true overall.')
-    yield ('@Headline Greek. @Fact two factual sentences [e1]. @Evidence e1,e2. @Delta material change. '
+    # Keep sealed digests reproducible. This text is applied after source allocation.
+    fact=('News @Fact aim for 50–70 words in 3–4 sentences [e1] when supported and within budget. '
+          'Add specific context or practical impact beyond the headline. Shorter if evidence is thin.'
+          if pack.get('news_detail')=='context-v1' else '@Fact two factual sentences [e1].')
+    yield (f'@Headline Greek. {fact} @Evidence e1,e2. @Delta material change. '
            '@Tags lowercase-ascii,hyphenated. Secondary news ≤75 fact words, optional @Meaning ≤25 with '
            '@AnalysisSources e1, ≤90 combined. First changed story per desk and major movers: '
            '@AnalysisSources e1,e2, @Mechanism, @Effects, @Scenarios base="conditional path" '

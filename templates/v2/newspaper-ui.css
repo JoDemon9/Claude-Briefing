@@ -399,7 +399,7 @@ html[data-opening] [id]{scroll-margin-top:8px}
     --paper:#f4f6f7; --card:#fff; --card2:#e9eff1; --line:#d6dfe2;
     --ink:#102839; --muted:#526572; --forest:#006459; --forest2:#005047;
     --deep:#0b2836; --amber:#ab5520; --action-ink:#fff;
-    --body-size:var(--reader-font-size,19px);
+    --body-size:var(--reader-font-size,16px);
     --copy-face:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
     --ui-face:"Segoe UI",Arial,sans-serif;
     --measure:66ch;
@@ -448,25 +448,25 @@ html[data-opening] [id]{scroll-margin-top:8px}
     box-shadow:0 4px 16px #0f304005;
   }
   .front-lead .hero .story-content {padding:0}
-  .front-lead .hero .lead-overview {grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:0}
-  .front-lead .lead-copy {padding:clamp(20px,2vw,32px);min-width:0}
+  .front-lead .hero .lead-overview {grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:0}
+  .front-lead .lead-copy {padding:clamp(16px,1.5vw,22px);min-width:0}
   .front-lead .lead-copy>.eyebrow {color:var(--forest);letter-spacing:.08em}
   .front-lead .lead-copy>.eyebrow::before,.newscard .eyebrow::before {
     content:"";width:6px;height:6px;display:inline-block;background:var(--amber);border-radius:100%;
   }
-  .front-lead .hero .story-content h2 {font:700 clamp(28px,2.4vw,36px)/1.23 var(--copy-face);margin:12px 0;letter-spacing:-.015em}
+  .front-lead .hero .story-content h2 {font:700 clamp(23px,2vw,28px)/1.23 var(--copy-face);margin:12px 0;letter-spacing:-.015em}
   .lead-reader::after {content:none}
   .front-lead .hero .lead-overview figure.photo {border-radius:9px 0 0 9px;margin:0;background:var(--card2)}
   .front-lead .lead-copy>.lead-impact,.front-lead .lead-copy>.article-delta-callout,.newscard .story-content>.article-delta-callout,
-  .mobile-change>:is(.article-delta-callout,.lead-impact) {
-    font:400 max(17px,calc(var(--body-size) - 1px))/1.55 var(--copy-face);
+  .story-change>:is(.article-delta-callout,.lead-impact) {
+    font:400 var(--body-size)/1.55 var(--copy-face);
     color:var(--ink);margin:0 0 12px;padding:0 0 0 14px;border-left:3px solid var(--line);max-width:var(--measure);
   }
   .front-lead .lead-copy>.lead-impact {order:5;border-color:var(--forest)}
   .front-lead .lead-copy>.article-delta-callout {order:5}
   .front-lead .lead-copy>.story-findings {order:4}
   .lead-impact strong,.article-delta-callout strong {color:var(--forest);font-size:inherit;font-weight:650}
-  .front-lead .lead-copy>.muted.evidence-count,.newscard .story-content>.muted.evidence-count,.mobile-change>.muted.evidence-count {
+  .front-lead .lead-copy>.muted.evidence-count,.newscard .story-content>.muted.evidence-count,.story-change>.muted.evidence-count {
     font:500 14px/1.5 var(--ui-face);margin:0;color:var(--muted);
   }
   .hero .story-findings,.newscard .story-findings {margin:0;width:100%;border:0}
@@ -474,7 +474,7 @@ html[data-opening] [id]{scroll-margin-top:8px}
   .story-findings p:has(.sentence-gap) {white-space:pre-wrap}
   .sentence-gap::before {content:"";display:block;height:.75em}
   .hero .story-findings .abstract p,.newscard .story-findings .abstract p {
-    font:400 var(--body-size)/1.65 var(--copy-face);margin:0 0 18px;color:var(--ink);
+    font:400 var(--body-size)/1.6 var(--copy-face);margin:0 0 18px;color:var(--ink);
     max-width:var(--measure);text-wrap:pretty;letter-spacing:normal;
   }
   .story-findings>summary {color:var(--forest);font:600 15px var(--ui-face);margin:0 0 3px}
@@ -487,7 +487,7 @@ html[data-opening] [id]{scroll-margin-top:8px}
   .driver-tags {margin:0;gap:0 10px}
   .driver-tags a {font:600 14px var(--ui-face);text-decoration:none}
   .driver-tags a:is(:hover,[aria-pressed=true]) {text-decoration:underline;text-underline-offset:3px}
-  .sectionhead h2,.opening-updates h2 {font:700 clamp(24px,2vw,30px)/1.2 var(--copy-face);letter-spacing:-.02em}
+  .sectionhead h2,.opening-updates h2 {font:700 clamp(21px,1.8vw,25px)/1.2 var(--copy-face);letter-spacing:-.02em}
   .opening-updates {margin-block:16px}
   .opening-list .opening-link {font:600 18px/1.35 var(--copy-face)}
   .g3>.newscard {border-radius:9px}
@@ -507,11 +507,11 @@ html[data-opening] [id]{scroll-margin-top:8px}
   .newscard .story-origin time,.newscard .story-status,.newscard .intelligence-status {font:500 14px/1.5 var(--ui-face)}
   .newscard .story-status {background:none;border:0;padding:0;color:var(--muted)}
   .newscard .intelligence-status {margin:0;color:var(--forest);font-weight:650}
-  .newscard .story-content h3 {font:700 clamp(23px,2vw,29px)/1.28 var(--copy-face);letter-spacing:-.01em;margin:8px 0 2px;text-wrap:pretty}
+  .newscard .story-content h3 {font:700 clamp(18px,1.5vw,21px)/1.28 var(--copy-face);letter-spacing:-.01em;margin:8px 0 2px;text-wrap:pretty}
   .newscard .story-content>.muted.evidence-count {margin-left:auto}
   .newscard .story-content>.article-actions {margin-top:0}
   html[data-small-cards] .newscard figure.photo img {height:128px}
-  html[data-small-cards] .newscard .story-content h3 {font-size:20px}
+  html[data-small-cards] .newscard .story-content h3 {font-size:18px}
   .front-lead .lead-copy {flex-flow:row wrap;align-items:center;gap:0 12px}
   .front-lead .lead-copy>:not(.driver-tags,.intelligence-status,.evidence-count) {flex-basis:100%;min-width:0}
   .front-lead .lead-copy>.muted.evidence-count {margin:0 0 0 auto}
@@ -521,7 +521,7 @@ html[data-opening] [id]{scroll-margin-top:8px}
   .section .sport-intelligence p,.section .financial-insight>p:not(.muted),.dossier-topic-list li {
     font:400 var(--body-size)/1.6 var(--copy-face);max-width:var(--measure);
   }
-  .sports-compact .sports.sports-links h3 {font:700 21px/1.3 var(--copy-face)}
+  .sports-compact .sports.sports-links h3 {font:700 18px/1.3 var(--copy-face)}
   .sport-intelligence strong,.financial-insight strong {color:var(--forest)}
   .compact-markets .financial-insights {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:16px}
   .financial-insights>h3 {grid-column:1/-1;margin:0;font:700 22px/1.25 var(--copy-face)}
@@ -529,18 +529,15 @@ html[data-opening] [id]{scroll-margin-top:8px}
     min-width:0;margin:0;padding:16px 18px;border:1px solid var(--line);
     border-radius:9px;background:var(--card);overflow-wrap:anywhere;
   }
-  .financial-insight>h4 {font:700 21px/1.2 var(--copy-face);margin:0 0 8px}
+  .financial-insight>h4 {font:700 18px/1.2 var(--copy-face);margin:0 0 8px}
   .newscard .article-layer h3 {font-size:19px;margin:6px 0}
   :is(.newscard,.hero) :is(.article-layer,.scenario-panel,.card-context) p,
   .dossier-weather,.sport-brief p,.opening-summary .summary-point p {
-    font:400 var(--body-size)/1.65 var(--copy-face);max-width:var(--measure);
+    font:400 var(--body-size)/1.6 var(--copy-face);max-width:var(--measure);
   }
   .back-top {background:#0b3542;box-shadow:0 2px 8px #081e3329}
-  /* The report reads straight through. Compact mode keeps the multi-column grid. */
-  html[data-opening]:not([data-small-cards]) :is(#world,#cyprus) .newscard {
-    grid-column:1/-1;
-    max-width:1100px;width:100%;margin-inline:auto;
-  }
+  /* Two reports per laptop row, three for the optional headline view. */
+  html[data-opening] :is(#world,#cyprus) .g3 {gap:14px;align-items:start}
   [data-opening] .newscard .eyebrow,.front-lead .lead-copy>.eyebrow {font-size:13px;letter-spacing:.045em}
   [data-opening] .newscard .story-content>.article-actions {margin-top:8px}
   [data-opening] .story-content>.article-actions>.card-analysis {padding-inline:0}
@@ -558,34 +555,21 @@ html[data-opening] [id]{scroll-margin-top:8px}
   [data-opening] .front-lead .lead-copy>.driver-tags {order:7}
   .article-actions>details>summary::after {margin:0}
 }
-@media screen and (min-width:900px) {
-  html[data-opening]:not([data-small-cards]) :is(#world,#cyprus) .newscard:has(>figure.photo):not([hidden]) {
-    display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);
-    gap:clamp(20px,2.4vw,36px);align-items:start;padding:clamp(20px,2.3vw,34px);
-  }
-  html[data-opening]:not([data-small-cards]) :is(#world,#cyprus) .newscard:has(>figure.photo)>.story-content {padding:0}
-  html[data-opening]:not([data-small-cards]) :is(#world,#cyprus) .newscard>figure.photo {
-    width:100%;border-radius:8px;align-self:start;position:relative;
-  }
-  html[data-opening]:not([data-small-cards]) :is(#world,#cyprus) .newscard>figure.photo img {
-    height:auto;aspect-ratio:auto;object-fit:contain;
-  }
-}
-@media screen and (min-width:700px) and (max-width:899px) {
-  html[data-opening]:not([data-small-cards]) :is(#world,#cyprus) .newscard {max-width:710px}
-  html[data-opening]:not([data-small-cards]) :is(#world,#cyprus) .newscard>figure.photo img {height:clamp(140px,40vw,260px)}
-}
 @media screen and (min-width:700px) {
+  html[data-opening]:not([data-small-cards]) :is(#world,#cyprus) .g3 {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
   .front-lead .hero .lead-overview figure.photo {
     order:-1;position:sticky;top:calc(var(--sticky-height,100px) + 10px);
-    align-self:stretch;max-height:clamp(395px,47vw,690px);
+    align-self:stretch;max-height:clamp(300px,34vw,480px);
   }
   .front-lead .hero .lead-overview figure.photo img {position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
-  html[data-small-cards] .g3>.newscard .story-content:has(>.article-actions:last-child):not(:has(.article-actions details[open])) {
-    position:relative;padding-bottom:70px;
+  /* Keep the actions level until a reader opens a longer panel. */
+  html[data-opening] :is(#world,#cyprus) .g3:not(:has(.story-change[open],.article-actions details[open]))>.newscard:not([hidden]):has(.article-actions:last-child) {
+    position:relative;align-self:stretch;padding-bottom:63px;
   }
-  html[data-small-cards] .g3>.newscard .story-content>.article-actions:last-child:not(:has(details[open])) {
-    position:absolute;bottom:15px;left:17px;width:calc(100% - 34px);
+  html[data-opening] :is(#world,#cyprus) .g3:not(:has(.story-change[open],.article-actions details[open]))>.newscard .article-actions:last-child {
+    position:absolute;bottom:12px;left:14px;width:calc(100% - 28px);
   }
 }
 @media screen and (min-width:700px) and (max-width:999px) {
@@ -614,7 +598,7 @@ html[data-opening] [id]{scroll-margin-top:8px}
   }
   .front-lead .hero .story-content {padding:12px 15px}
   .front-lead .hero .lead-overview {gap:6px}
-  .front-lead .hero .story-content h2 {font-size:clamp(24px,6.5vw,30px);margin:0}
+  .front-lead .hero .story-content h2 {font-size:clamp(21px,5.6vw,24px);margin:0}
   .front-lead .hero .lead-overview figure.photo {border-radius:6px}
   .front-lead .hero .lead-overview figure.photo img {height:auto;max-height:clamp(112px,32vw,200px);object-fit:cover}
   .front-lead .lead-copy>.lead-impact {margin:0}
@@ -623,10 +607,13 @@ html[data-opening] [id]{scroll-margin-top:8px}
   .front-lead .lead-copy>.intelligence-status {margin:0}
   .newscard .story-content {padding:16px 18px 18px}
   .newscard figure.photo img {height:clamp(145px,41vw,200px)}
-  .newscard .story-content h3 {font-size:23px}
+  .newscard .story-content h3 {font-size:19px}
+  html[data-small-cards] .newscard .story-content>h3 {font-size:17px}
+}
+@media screen {
   /* Let long titles use the full line again below the thumbnail. */
   html[data-opening]:not([data-reading-mode=executive]) :is(#world,#cyprus) .newscard:not([hidden]) {
-    display:flow-root;--thumb:clamp(80px,22vw,116px);padding:12px 14px;
+    display:flow-root;--thumb:clamp(80px,6.5vw,94px);padding:12px 14px;
   }
   html[data-opening] :is(#world,#cyprus) .newscard>figure.photo:has(img:not([hidden])) {
     float:right;width:var(--thumb);margin:0 0 4px 12px;border-radius:6px;
@@ -644,25 +631,23 @@ html[data-opening] [id]{scroll-margin-top:8px}
   html[data-opening]:not([data-reader-ready]) .newscard .story-content>* {grid-column:1/-1}
   html[data-opening]:not([data-reader-ready]) .newscard .story-content>:is(.eyebrow,.intelligence-status) {grid-column:1}
   html[data-opening] .newscard .story-content>.intelligence-status {margin-left:10px}
-  html[data-opening] .newscard .story-content>h3 {margin:5px 0 0}
-  html[data-small-cards] .newscard:has(>figure.photo img:not([hidden])) .story-content>h3 {font-size:19px}
+  html[data-opening] .newscard .story-content>h3 {margin:5px 0 0;line-height:1.26}
   html[data-opening] .newscard .story-findings {clear:both}
   html[data-opening] :is(.hero,.newscard) .story-findings .abstract p:last-child {margin-bottom:5px}
   html[data-opening] :is(.hero,.newscard) .story-content .article-actions {margin-top:0;padding-top:50px}
   html[data-opening] .article-actions>details>summary,html[data-opening] .article-actions>.story-actions>.read-link {top:6px}
-  html[data-opening] :is(#world,#cyprus) .g3 {row-gap:10px}
-  .mobile-notes {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px;order:6;width:100%}
-  .mobile-notes>.driver-tags {margin:0;min-width:0;overflow-wrap:anywhere}
-  .mobile-change {min-width:0}
-  .mobile-change[open] {width:100%}
-  .mobile-change>summary {display:flex;align-items:center;gap:8px;min-height:44px;list-style:none;color:var(--forest);font:600 15px var(--ui-face);cursor:pointer}
-  .mobile-change>summary::-webkit-details-marker {display:none}
-  .mobile-change>summary::after {content:'+';font-size:18px}
-  .mobile-change[open]>summary::after {content:'−'}
-  .newscard .mobile-change>.article-delta-callout>strong:first-child {display:none}
-  .mobile-change>.story-origin {margin:0!important}
+  .story-notes {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px;order:6;width:100%}
+  .story-notes>.driver-tags {margin:0;min-width:0;overflow-wrap:anywhere}
+  .story-change {min-width:0}
+  .story-change[open] {width:100%}
+  .story-change>summary {display:flex;align-items:center;gap:8px;min-height:44px;list-style:none;color:var(--forest);font:600 15px var(--ui-face);cursor:pointer}
+  .story-change>summary::-webkit-details-marker {display:none}
+  .story-change>summary::after {content:'+';font-size:18px}
+  .story-change[open]>summary::after {content:'−'}
+  .newscard .story-change>.article-delta-callout>strong:first-child {display:none}
+  .story-change>.story-origin {margin:0!important}
 }
-@media screen and (max-width:1099px) {
+@media screen {
   html[data-reader-ready] .back-top {position:static;margin:18px}
   html[data-opening]:not([data-reader-ready]) body {position:relative;padding-bottom:80px}
   html[data-opening]:not([data-reader-ready]) .back-top {position:absolute;bottom:16px}
