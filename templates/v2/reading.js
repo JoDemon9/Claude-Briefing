@@ -98,36 +98,13 @@ if(controls){
     : selectedTag?'Κανένα θέμα με αυτά τα φίλτρα.':delta.checked?'Καμία μεταβολή μετά την επιλεγμένη έκδοση.':'Δεν υπάρχουν θέματα.';
  status.textContent=result+(unclassified?' · '+unclassified+' χωρίς ταξινόμηση μεταβολής':'');const archive=controls.querySelector('[data-tag-archive]');archive.hidden=!selectedTag;if(selectedTag){archive.href='https://jodemon9.github.io/Claude-Briefing/search.html?tag='+encodeURIComponent(selectedTag);archive.textContent='#'+selectedTag+' στο αρχείο ↗'}};
  const overview=document.querySelector('.opening-summary');
- // Keep keyboard and visual order together. The original source and time
- // stay with their own story, below the report rather than in its first lines.
+ // Preserve the print lead and its visible impact and change notes.
+ // Group only the secondary links below each report, in keyboard order.
  if(doc.hasAttribute('data-opening')){
-   for(const story of stories){
-     const body=story.querySelector('.lead-copy') || story.querySelector('.story-content');
-     const facts=body?.querySelector(':scope > .story-findings');
-     const actions=body?.querySelector(':scope > .article-actions');
-     if(!facts || !actions)continue;
-     const heading=body.querySelector(':scope > h2, :scope > h3');
-     if(heading)heading.after(facts);
-     for(const name of ['story-origin','driver-tags','evidence-count']){
-       const note=body.querySelector(':scope > .'+name);
-       if(note)actions.before(note);
-     }
-     // Keep secondary notes and source details available in every card.
-     const change=body.querySelector(':scope > .article-delta-callout');
-     if(!change)continue;
-     const row=document.createElement('div');
-     row.className='story-notes';
-     const more=document.createElement('details');
-     more.className='story-change';
-     const label=document.createElement('summary');
-     label.textContent=body.querySelector(':scope > .lead-impact')?'Τι άλλαξε και γιατί':'Τι άλλαξε';
-     more.append(label);
-     row.append(more);
-     for(const node of body.querySelectorAll(':scope > :is(.article-delta-callout,.lead-impact,.story-origin,.evidence-count,.driver-tags)')){
-       (node.matches('.driver-tags')?row:more).append(node);
-     }
-     more.open=doc.dataset.readingMode==='full';
-     actions.before(row);
+   for(const body of document.querySelectorAll('.newscard>.story-content')){
+     const actions=body.querySelector(':scope > .article-actions');
+     if(!actions)continue;
+     for(const note of body.querySelectorAll(':scope > :is(.driver-tags,.evidence-count)'))actions.before(note);
    }
  }
  const cards=[...document.querySelectorAll(':is(.hero,.newscard) .story-findings')];
@@ -137,9 +114,9 @@ if(controls){
  compact.setAttribute('aria-label','Μικρές κάρτες');
  compact.title='Μικρές κάρτες';
  compact.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 4h3m3 0h10M2 10h3m3 0h10M2 16h3m3 0h10"/></svg><span>Μικρές κάρτες</span>';
- // A desktop choice must not override a phone's compact default on resize.
+ // Standard opens the report. Keep explicit density choices per viewport.
  const phone=matchMedia('(max-width:699px)');
- const preferences=[get('oracle:compact-cards')==='true',get('oracle:compact-cards:phone')!=='false'];
+ const preferences=[get('oracle:compact-cards')==='true',get('oracle:compact-cards:phone')==='true'];
  const density=value=>{
    const small=value==='standard' && preferences[Number(phone.matches)];
    doc.toggleAttribute('data-small-cards',small);
@@ -147,10 +124,13 @@ if(controls){
    if(value==='standard')cards.forEach(d=>d.open=!small);
  };
  if(cards.length){
-   controls.querySelector('.intelligence-filters').before(compact);
+   if(utility)utility.append(compact);
+   else controls.querySelector('.intelligence-filters').before(compact);
    density(doc.dataset.readingMode);
    phone.addEventListener('change',()=>density(doc.dataset.readingMode));
    compact.addEventListener('click',()=>{
+     const menu=compact.closest('details');
+     if(menu){menu.open=false;menu.querySelector('summary').focus({preventScroll:true})}
      // Keep the first visible card in view when preceding rows shrink.
      const edge=sticky?.getBoundingClientRect().bottom || 0;
      const card=cards.map(d=>d.closest('.newscard,.hero')).find(node=>{
@@ -176,7 +156,7 @@ if(controls){
    if(overview)overview.open=value==='executive';
    stories.forEach(story=>{
      story.querySelectorAll('.story-findings').forEach(d=>d.open=value!=='executive');
-     story.querySelectorAll('.card-analysis,.story-more,.story-change').forEach(d=>d.open=value==='full');
+     story.querySelectorAll('.card-analysis,.story-more').forEach(d=>d.open=value==='full');
    });
    if(cards.length)density(value);
  };
@@ -198,7 +178,12 @@ if(controls){
    document.addEventListener('click',event=>{
      const link=event.target.closest('a[href^="#"]');
      if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-     requestAnimationFrame(()=>reveal(link.hash));
+     // Changed fragments already trigger hashchange. A second queued reveal
+     // can take focus back after the reader moves on with the keyboard.
+     if(link.hash===location.hash && document.getElementById(link.hash.slice(1))){
+       event.preventDefault();
+       reveal(link.hash);
+     }
    });
    if(location.hash)reveal(location.hash);
    window.addEventListener('hashchange',()=>reveal(location.hash));

@@ -108,6 +108,8 @@ class ContextTests(unittest.TestCase):
             if path == model['url']:
                 return r.fulfill(body=html, content_type='text/html; charset=utf-8')
             asset = ROOT/'docs'/path
+            if path in ('assets/reading.js','assets/newspaper-ui.css'):
+                asset = ROOT/'templates/v2'/Path(path).name
             if path.startswith('assets/') and asset.is_file():
                 return r.fulfill(path=str(asset))
             return r.abort()
@@ -134,8 +136,20 @@ class ContextTests(unittest.TestCase):
             self.assertEqual(panel.locator('[data-follow-list] li span').all_text_contents()[:3],
                              ['Νέο','Νέο','Στην έκδοση'])
             self.assertTrue(matches.last.get_attribute('href').startswith('#opportunity-'))
+            # One focus handoff per activation, including the same fragment twice.
+            matches.last.evaluate("""a=>{
+                const target=document.getElementById(a.hash.slice(1));
+                const focus=target.focus.bind(target);
+                window.focusCalls=0;
+                target.focus=(...args)=>{window.focusCalls++;return focus(...args)};
+            }""")
             matches.last.press('Enter')
             page.wait_for_selector('.opportunity-watch[open] [data-follow-program]:focus')
+            page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+            self.assertEqual(page.evaluate('window.focusCalls'), 1)
+            matches.last.press('Enter')
+            page.wait_for_selector('.opportunity-watch[open] [data-follow-program]:focus')
+            self.assertEqual(page.evaluate('window.focusCalls'), 2)
             panel.locator('summary').press('Enter')
             panel.locator('[data-follow-clear]').press('Enter')
             self.assertIsNone(page.evaluate("localStorage.getItem('oracle:follows:v1')"))
