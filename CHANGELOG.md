@@ -2,6 +2,17 @@
 
 ## 2026-12-31
 
+- Made the Greek reports easier to read in the newspaper and article reader
+  (`templates/v2/newspaper-ui.css`, `article.css` and `reading.js`). Use
+  19px body type by default, more space between lines and shorter lines.
+  Separate long summaries visually at sentence boundaries while preserving
+  the original text. Show facts before tags and source details. Give World
+  and Cyprus one story per row, retaining the grid for smaller cards.
+- Updated the reading contract in `BRIEFING_SPEC.md` and added browser
+  coverage in `tests/test_reader_layout.py` for text integrity, print,
+  large type, mobile controls and reading without JavaScript. All 17
+  focused reader, intelligence, UI content and opening tests passed.
+
 - Restyled the shared daily newspaper, editions and article pages for
   faster scanning. Reduce space taken by oversized headings, duplicate
   spacing and stacked metadata. Adapt the lead photo and copy to wide,
