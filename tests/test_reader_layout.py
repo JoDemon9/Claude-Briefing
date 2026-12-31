@@ -24,6 +24,52 @@ def local(route):
 
 
 class ReaderLayoutTests(unittest.TestCase):
+    def test_mobile_thumbnail_and_context(self):
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            for js in (False, True):
+                with self.subTest(javascript=js):
+                    page = browser.new_page(java_script_enabled=js, viewport=dict(width=390, height=844))
+                    page.route('**/*', local)
+                    page.goto(DAY)
+                    card = page.locator('#world .newscard').first
+                    self.assertNotEqual(page.locator('.back-top').evaluate('n=>getComputedStyle(n).position'), 'fixed')
+                    self.assertTrue(card.evaluate("""n=>{
+                        const box=s=>n.querySelector(s).getBoundingClientRect();
+                        const photo=box('figure.photo'), facts=box('.story-findings');
+                        return photo.width>=75 && photo.height<=100 && photo.bottom<=facts.top+1 &&
+                            facts.width>=n.clientWidth-32 && box('.article-actions').width>=facts.width-1 &&
+                            getComputedStyle(n.querySelector('h3')).fontSize==='23px';
+                    }"""))
+                    change = card.locator('.article-delta-callout')
+                    original = change.text_content()
+                    if js:
+                        toggle = card.locator('.mobile-change > summary')
+                        self.assertFalse(change.is_visible())
+                        self.assertGreaterEqual(toggle.bounding_box()['height'], 44)
+                        toggle.focus()
+                        page.keyboard.press('Enter')
+                        self.assertTrue(change.is_visible())
+                        self.assertTrue(card.locator('.story-origin time').is_visible())
+                        page.set_viewport_size(dict(width=844, height=390))
+                        toggle.wait_for(state='detached')
+                        self.assertTrue(change.is_visible())
+                        page.set_viewport_size(dict(width=390, height=844))
+                        toggle.wait_for(state='visible')
+                        page.locator('button[data-reading-mode=full]').click()
+                        self.assertTrue(change.is_visible())
+                        page.locator('button[data-reading-mode=standard]').click()
+                        self.assertFalse(change.is_visible())
+                        page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+                        self.assertTrue(change.is_visible())
+                        page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+                        self.assertFalse(change.is_visible())
+                    else:
+                        self.assertTrue(change.is_visible())
+                    self.assertEqual(change.text_content(), original)
+                    page.close()
+            browser.close()
+
     def test_readable_text_and_unobstructed_mobile_page(self):
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
@@ -42,7 +88,6 @@ class ReaderLayoutTests(unittest.TestCase):
                     })"""))
                     if js:
                         self.assertGreater(page.locator('.hero .sentence-gap').count(),0)
-                        self.assertNotEqual(page.locator('.back-top').evaluate('n=>getComputedStyle(n).position'),'fixed')
                         card=page.locator('#world .newscard').first
                         self.assertTrue(card.evaluate("""n=>{
                             const top=s=>n.querySelector(s).getBoundingClientRect().top;

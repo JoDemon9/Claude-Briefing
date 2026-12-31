@@ -2,6 +2,17 @@
 
 ## 2026-12-31
 
+- Shortened phone cards without reducing the reader's type size or
+  cutting the report. In `templates/v2/newspaper-ui.css` and `reading.js`,
+  float thumbnails beside headlines, keep the full width for facts and
+  place change notes and provenance in a disclosure. Full mode and print
+  expand those notes. Without scripts they stay in the document and the
+  return link stays clear of the controls. Desktop keeps the original layout.
+- Updated `BRIEFING_SPEC.md` and `tests/test_reader_layout.py` to cover
+  mobile geometry, keyboard disclosure, resizing, print and no-JS reading.
+  At 390px the nine regular cards in the 31 December Chromium preview
+  averaged 579px high, down from 878px. The focused set of 18 tests passed.
+
 - Made the Greek reports easier to read in the newspaper and article reader
   (`templates/v2/newspaper-ui.css`, `article.css` and `reading.js`). Use
   19px body type by default, more space between lines and shorter lines.
