@@ -2,6 +2,21 @@
 
 ## 2026-12-31
 
+- Restyled the shared daily newspaper, editions and article pages for
+  faster scanning. Reduce space taken by oversized headings, duplicate
+  spacing and stacked metadata. Adapt the lead photo and copy to wide,
+  tablet and phone layouts. Align article controls and group market reports.
+- Added optional compact cards with native, individually expandable facts.
+  Keep standard facts open by default and always reveal them in full mode.
+  Expose the local text size preference in the newspaper menu and at the
+  top of each article. No reporting, storage service or scheduler changes.
+  Checked 16 local tests including Playwright coverage of both preferences,
+  themes, reading modes and article navigation at 320, 390, 768 and 1440px.
+  The first Linux run flagged a layout assertion. Reproduced toolbar
+  wrapping with wider fallback fonts at 320px. Reserve space for the
+  section label, the 30-second control and the disclosure markers.
+  Added a wider-label browser case while retaining all existing checks.
+
 - Filter repeats before preparing article evidence in all profiled desks.
   Compare the current collection and 30 days of visible sources from
   submitted, published editions. Keep changed facts available and skip
