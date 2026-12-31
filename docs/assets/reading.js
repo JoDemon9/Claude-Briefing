@@ -6,6 +6,30 @@ document.querySelectorAll('[data-editorial-image] img').forEach(img=>{if(img.com
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
 doc.dataset.theme=get('oracle-black-label-theme')||'light';
+// Add visual breathing room only at sentence boundaries in long plain text.
+// Leave link markup, short extracts and the original text untouched.
+if(typeof Intl.Segmenter==='function'){
+ const sentences=new Intl.Segmenter('el',{granularity:'sentence'});
+ for(const p of document.querySelectorAll('.story-findings .abstract p,main.shell>.lede')){
+   const text=p.textContent;
+   if(text.length<240 || p.childElementCount || p.childNodes.length!==1)continue;
+   let start=0;
+   const fragment=document.createDocumentFragment();
+   for(const {index} of sentences.segment(text)){
+     if(index-start<100 || text.length-index<70)continue;
+     fragment.append(text.slice(start,index));
+     const gap=document.createElement('span');
+     gap.className='sentence-gap';
+     gap.setAttribute('aria-hidden','true');
+     fragment.append(gap);
+     start=index;
+   }
+   if(start){
+     fragment.append(text.slice(start));
+     p.replaceChildren(fragment);
+   }
+ }
+}
 const sticky=document.querySelector('.stickybar,.top');if(sticky){const resize=()=>doc.style.setProperty('--sticky-height',sticky.getBoundingClientRect().height+'px');resize();if('ResizeObserver' in window)new ResizeObserver(resize).observe(sticky)}
 document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{doc.dataset.theme=doc.dataset.theme==='dark'?'light':'dark';set('oracle-black-label-theme',doc.dataset.theme)}));
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>print()));
@@ -74,6 +98,22 @@ if(controls){
     : selectedTag?'Κανένα θέμα με αυτά τα φίλτρα.':delta.checked?'Καμία μεταβολή μετά την επιλεγμένη έκδοση.':'Δεν υπάρχουν θέματα.';
  status.textContent=result+(unclassified?' · '+unclassified+' χωρίς ταξινόμηση μεταβολής':'');const archive=controls.querySelector('[data-tag-archive]');archive.hidden=!selectedTag;if(selectedTag){archive.href='https://jodemon9.github.io/Claude-Briefing/search.html?tag='+encodeURIComponent(selectedTag);archive.textContent='#'+selectedTag+' στο αρχείο ↗'}};
  const overview=document.querySelector('.opening-summary');
+ // Keep keyboard and visual order together. The original source and time
+ // stay with their own story, below the report rather than in its first lines.
+ if(doc.hasAttribute('data-opening')){
+   for(const story of stories){
+     const body=story.querySelector('.lead-copy') || story.querySelector('.story-content');
+     const facts=body?.querySelector(':scope > .story-findings');
+     const actions=body?.querySelector(':scope > .article-actions');
+     if(!facts || !actions)continue;
+     const heading=body.querySelector(':scope > h2, :scope > h3');
+     if(heading)heading.after(facts);
+     for(const name of ['story-origin','driver-tags','evidence-count']){
+       const note=body.querySelector(':scope > .'+name);
+       if(note)actions.before(note);
+     }
+   }
+ }
  const cards=[...document.querySelectorAll(':is(.hero,.newscard) .story-findings')];
  const compact=document.createElement('button');
  compact.type='button';
