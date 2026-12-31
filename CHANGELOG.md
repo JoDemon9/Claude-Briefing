@@ -12,6 +12,10 @@
   top of each article. No reporting, storage service or scheduler changes.
   Checked 16 local tests including Playwright coverage of both preferences,
   themes, reading modes and article navigation at 320, 390, 768 and 1440px.
+  The first Linux run flagged a layout assertion. Reproduced toolbar
+  wrapping with wider fallback fonts at 320px. Reserve space for the
+  section label, the 30-second control and the disclosure markers.
+  Added a wider-label browser case while retaining all existing checks.
 
 - Filter repeats before preparing article evidence in all profiled desks.
   Compare the current collection and 30 days of visible sources from

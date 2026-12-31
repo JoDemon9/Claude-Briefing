@@ -45,6 +45,11 @@ class ReaderLayoutTests(unittest.TestCase):
                     compact = page.locator('button[data-compact-cards]')
                     self.assertGreaterEqual(compact.bounding_box()['height'],44)
                     self.assertLess(page.locator('.stickybar').bounding_box()['height'],130)
+                    if width==320:
+                        # Exercise the extra space required by wide fallback fonts.
+                        page.add_style_tag(content='.section-menu>summary {letter-spacing:1.2px}')
+                        self.assertLess(page.locator('.stickybar').bounding_box()['height'],130)
+                        self.assertGreaterEqual(page.locator('button[data-reading-mode=executive]').bounding_box()['width'],44)
                     self.assertGreater(page.locator('.hero figure.photo img').first.bounding_box()['height'],100)
                     compact.click()
                     self.assertLess(first.bounding_box()['height'],initial)

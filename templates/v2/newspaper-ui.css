@@ -423,7 +423,7 @@ html[data-opening] [id]{scroll-margin-top:8px}
   .navs a.is-active {color:var(--forest);border-color:var(--forest)}
   .intelligence-controls {border-top:1px solid var(--line);padding-block:3px;gap:6px}
   .intelligence-controls [role=group] {gap:0;flex:0 1 auto}
-  .intelligence-controls [role=group] button {border:0;border-radius:0;font:600 13px var(--ui-face);padding-inline:15px}
+  .intelligence-controls [role=group] button {border:0;border-radius:0;min-width:44px;font:600 13px var(--ui-face);padding-inline:15px}
   .intelligence-controls [role=group] button:first-child {border-radius:7px 0 0 7px}
   .intelligence-controls [role=group] button:last-child {border-radius:0 7px 7px 0}
   .intelligence-controls [role=group] button[aria-pressed=false] {background:var(--paper);color:var(--muted)}
@@ -592,6 +592,12 @@ html[data-opening] [id]{scroll-margin-top:8px}
   html[data-small-cards] .newscard figure.photo .photo-archive {left:0;bottom:0;font:10px/1.1 Arial,sans-serif;max-width:100%}
 }
 @media screen and (max-width:359px) {
-  .intelligence-controls [role=group] button {padding-inline:5px}
+  /* Keep the section label and both rows of controls at narrow font fallbacks. */
+  .stickybar>.wrap {column-gap:2px}
+  .section-menu>summary .ui-icon {display:none}
+  .intelligence-controls [role=group] button {padding-inline:3px}
+  .intelligence-filters>summary {padding-inline:5px}
+  .article-actions>details>summary {gap:1px}
+  .article-actions>details>summary::after {margin:0;font-size:14px}
   .article-actions>details>summary,.article-actions>.story-actions>.read-link {font-size:11.5px}
 }
