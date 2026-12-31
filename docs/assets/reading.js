@@ -10,7 +10,33 @@ const sticky=document.querySelector('.stickybar,.top');if(sticky){const resize=(
 document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{doc.dataset.theme=doc.dataset.theme==='dark'?'light':'dark';set('oracle-black-label-theme',doc.dataset.theme)}));
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>print()));
 const calc=document.querySelector('[data-calculator]');if(calc){const update=()=>{const p=Number(document.querySelector('#principal').value),years=Number(document.querySelector('#years').value),rate=Number(document.querySelector('#interest').value),out=document.querySelector('#payment');if(p<=0||years<1||years>40||rate<0||rate>30){out.textContent='Συμπλήρωσε έγκυρα στοιχεία.';return}const months=years*12,r=rate/1200,v=r?p*r/(1-(1+r)**(-months)):p/months;out.textContent=new Intl.NumberFormat('el-CY',{style:'currency',currency:'EUR'}).format(v)+' / μήνα'};calc.addEventListener('input',update);update()}
-let fontSize=Number(get('oracle:reader-font-size'))||19;
+// Share the reader's existing type preference with the newspaper.
+const utility=document.querySelector('.utility-list');
+const readerTitle=document.querySelector('main[data-article-key] > .kicker');
+if(utility || readerTitle){
+ const sizes=document.createElement('div');
+ sizes.className='type-sizes';
+ sizes.setAttribute('role','group');
+ sizes.setAttribute('aria-label','Μέγεθος κειμένου');
+ if(utility){
+   const label=document.createElement('span');
+   label.textContent='Κείμενο';
+   sizes.append(label);
+   for(const step of [-1,1]){
+     const button=document.createElement('button');
+     button.type='button';
+     button.dataset.fontStep=step;
+     button.textContent=step===1?'Α+':'Α−';
+     button.setAttribute('aria-label',step===1?'Μεγαλύτερο κείμενο':'Μικρότερο κείμενο');
+     sizes.append(button);
+   }
+   utility.prepend(sizes);
+ }else{
+   const buttons=document.querySelectorAll('.actions [data-font-step]');
+   if(buttons.length){sizes.append(...buttons);readerTitle.append(sizes)}
+ }
+}
+let fontSize=Math.max(16,Math.min(24,Number(get('oracle:reader-font-size'))||19));
 const applyFont=()=>doc.style.setProperty('--reader-font-size',fontSize+'px');applyFont();
 document.querySelectorAll('[data-font-step]').forEach(b=>b.addEventListener('click',()=>{fontSize=Math.max(16,Math.min(24,fontSize+Number(b.dataset.fontStep)));applyFont();set('oracle:reader-font-size',String(fontSize))}));
 const links=[...document.querySelectorAll('.navs a[href^="#"]')];
@@ -48,6 +74,42 @@ if(controls){
     : selectedTag?'Κανένα θέμα με αυτά τα φίλτρα.':delta.checked?'Καμία μεταβολή μετά την επιλεγμένη έκδοση.':'Δεν υπάρχουν θέματα.';
  status.textContent=result+(unclassified?' · '+unclassified+' χωρίς ταξινόμηση μεταβολής':'');const archive=controls.querySelector('[data-tag-archive]');archive.hidden=!selectedTag;if(selectedTag){archive.href='https://jodemon9.github.io/Claude-Briefing/search.html?tag='+encodeURIComponent(selectedTag);archive.textContent='#'+selectedTag+' στο αρχείο ↗'}};
  const overview=document.querySelector('.opening-summary');
+ const cards=[...document.querySelectorAll(':is(.hero,.newscard) .story-findings')];
+ const compact=document.createElement('button');
+ compact.type='button';
+ compact.dataset.compactCards='';
+ compact.setAttribute('aria-label','Μικρές κάρτες');
+ compact.title='Μικρές κάρτες';
+ compact.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 4h3m3 0h10M2 10h3m3 0h10M2 16h3m3 0h10"/></svg><span>Μικρές κάρτες</span>';
+ let preferSmall=get('oracle:compact-cards')==='true';
+ const density=value=>{
+   const small=value==='standard' && preferSmall;
+   doc.toggleAttribute('data-small-cards',small);
+   compact.setAttribute('aria-pressed',String(small));
+   if(value==='standard')cards.forEach(d=>d.open=!small);
+ };
+ if(cards.length){
+   controls.querySelector('.intelligence-filters').before(compact);
+   density(doc.dataset.readingMode);
+   compact.addEventListener('click',()=>{
+     // Keep the first visible card in view when preceding rows shrink.
+     const edge=sticky?.getBoundingClientRect().bottom || 0;
+     const card=cards.map(d=>d.closest('.newscard,.hero')).find(node=>{
+       const rect=node.getBoundingClientRect();
+       return rect.top<innerHeight && rect.bottom>edge;
+     });
+     const top=card?.getBoundingClientRect().top;
+     preferSmall=!doc.hasAttribute('data-small-cards');
+     set('oracle:compact-cards',String(preferSmall));
+     if(doc.dataset.readingMode!=='standard')mode('standard');
+     else density('standard');
+     if(card && top<innerHeight){
+       const rect=card.getBoundingClientRect();
+       const destination=rect.height<=innerHeight-edge && top<edge ? edge+6 : Math.max(top,edge+60-rect.height);
+       window.scrollBy({top:rect.top-destination,behavior:'instant'});
+     }
+   });
+ }
  const mode=value=>{
    doc.dataset.readingMode=value;
    controls.querySelectorAll('button[data-reading-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readingMode===value)));
@@ -56,6 +118,7 @@ if(controls){
      story.querySelectorAll('.story-findings').forEach(d=>d.open=value!=='executive');
      story.querySelectorAll('.card-analysis,.story-more').forEach(d=>d.open=value==='full');
    });
+   if(cards.length)density(value);
  };
  if(overview){
    const reveal=hash=>{
