@@ -38,6 +38,19 @@ Read only the relevant section. Active editorial rules are in [the spec](../BRIE
 
 ## Cloud preparation and submission
 
+For new morning and evening facts-v1 packs, Python chooses the passages once
+using the full view's byte budget. It then removes duplicated inventory and
+ranking details and supplies only the applicable editorial instructions.
+The sealed `visible_candidate_ids` list drives the shortfall check for
+`compact-v1`. It records candidate visibility only. Source eligibility,
+timestamps, identity and priority review still come from the original evidence.
+
+To check a change, compare the ordered evidence rows and additional publishers
+against the full view on the same input. Run `test_compact_digest` along with
+the synthesis and submission regressions. For a rollback of future preparation,
+restore the original seal and synthesis calls in `prepare_digest`. Keep the
+reader for already sealed compact packs. Never change a submitted pack.
+
 Private preparation uses the maintained public main branch. Schedule publication at 07:30 and 19:30 Europe/Athens. Keep the 13:30 task paused. Its pre-run collects a sealed research pack for evening discovery. The private selector excludes midday from late retries and backup generation. Existing GitHub preparation ticks run 70 to more than 10 minutes before each slot. Retain the Cloudflare watchdog and two-hour late recovery window for active publications. Submitted packs remain immutable. A scheduled tick may arrive late or be missed.
 
 `PUBLIC_BRIEFING_TOKEN` in the private repository needs Contents read/write for Claude-Briefing to submit source candidates; the private GITHUB_TOKEN only saves private packs. The existing watchdog uses its restricted private Actions-write/Contents-read credential. Never log secrets or export private caches as public artifacts. Check actual workflow/credential state separately from reference files.

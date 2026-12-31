@@ -2,6 +2,15 @@
 
 ## 2026-12-31
 
+- Prepare one compact author view for new morning and evening facts-v1
+  packs. Preserve the full allocation of source passages before shortening
+  instructions and removing duplicated inventory and internal ranking fields.
+  Show required decisions by ID and explain automatic evening carries.
+- Seal the actual visible candidate IDs with the research pack. Use those
+  IDs for submission review without rebuilding or parsing the author view.
+  Keep earlier packs and midday collection compatible. Added six tests for
+  replay, visibility, slot rules and byte pressure. 91 focused tests passed.
+
 - Accept the two market decisions plus one distinct urgent world decision
   in the edition schema. Use the same priority selector during collection
   and offline replay. Test the maximum set, overlap and stale flags.
