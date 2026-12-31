@@ -52,7 +52,7 @@ class IntelligenceBrowserTests(unittest.TestCase):
                     context.route('**/*',route)
                     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
                     page.goto('http://oracle.test/preview',wait_until='load')
-                    self.assertEqual(page.locator('.hero .abstract').is_visible(),not (js and width<700))
+                    self.assertTrue(page.locator('.hero .abstract').is_visible())
                     if js:
                         self.assertTrue(page.locator('[data-intelligence-controls]').is_visible())
                         page.locator('button[data-reading-mode="full"]').click()

@@ -2,6 +2,18 @@
 
 ## 2026-12-31
 
+- Restored the newspaper design from `754330a7` before the recent UI
+  redesigns. The warm page, double rule, serif headlines, right-hand
+  lead photograph and photo-led 3/2/1 grid return. Kept the lead impact
+  and change notes in view. Tightened the masthead area, grouped story
+  metadata and aligned actions. Small cards remain an opt-in setting
+  under More. Existing explicit reader preferences are preserved.
+- Changed `templates/v2/newspaper-ui.css`, `article.css`, `reading.js`,
+  the reading contract and browser tests. No editorial or pipeline edits.
+  The 18 focused tests and four browser cases passed on the December 31
+  preview. Checked light and dark themes, mobile and laptop views, and
+  adjusted navigation for narrower laptops.
+
 - Made smaller cards the default below 700px and separated the phone
   and desktop preferences. In `templates/v2/reading.js`, `newspaper-ui.css`
   and `article.css`, use a shared 16px default, more compact headlines,

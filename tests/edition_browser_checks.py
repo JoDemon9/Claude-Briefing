@@ -158,10 +158,9 @@ def run(root,edition_ids=(),output=None):
                         assert page.locator('.front-lead .eyebrow time').is_visible()
                     findings=page.locator('.hero .story-findings')
                     if findings.count():
-                        interactive=bool(page.locator('html[data-intelligence="1"]').count())
-                        initially_open=interactive and not (js and width<700)
-                        if interactive and js:
-                            assert page.locator('[data-compact-cards]').get_attribute('aria-pressed')==('true' if width<700 else 'false')
+                        initially_open=bool(page.locator('html[data-intelligence="1"]').count())
+                        if initially_open and js:
+                            assert page.locator('[data-compact-cards]').get_attribute('aria-pressed')=='false'
                         assert findings.evaluate('(x)=>x.open')==initially_open
                         toggle=findings.locator('summary');toggle.focus();page.keyboard.press('Enter')
                         if initially_open:page.keyboard.press('Enter')
