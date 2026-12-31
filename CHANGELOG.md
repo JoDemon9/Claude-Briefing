@@ -2,6 +2,16 @@
 
 ## 2026-12-31
 
+- Fixed the photo and change-note browser fixture in
+  `tests/test_reader_layout.py`. The evening update moved an unchanged
+  article to the first position after PR 95 passed. Select the same
+  original report by its story ID and require exactly one visible,
+  nonempty change note before checking its placement. No changes to
+  published copy, templates or workflow. Reproduced both errors on the
+  combined day. All 23 focused tests and six browser cases passed with
+  the fix. The morning-only day also passed, and removing the expected
+  note from an in-memory copy failed both script settings as intended.
+
 - Restored the newspaper design from `754330a7` before the recent UI
   redesigns. The warm page, double rule, serif headlines, right-hand
   lead photograph and photo-led 3/2/1 grid return. Kept the lead impact

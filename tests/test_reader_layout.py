@@ -32,7 +32,15 @@ class ReaderLayoutTests(unittest.TestCase):
                     page = browser.new_page(java_script_enabled=js, viewport=dict(width=390, height=844))
                     page.route('**/*', local)
                     page.goto(DAY)
-                    card = page.locator('#world .newscard').first
+                    # The evening edition can reorder the day or lead with an
+                    # unchanged report. Check the original story and its delta.
+                    card = page.locator(
+                        '#world .newscard[data-story-id="russia-kursk-supermarket-strike-governor-toll-2026-12-30"]'
+                    )
+                    self.assertEqual(card.count(), 1)
+                    change = card.locator('.article-delta-callout')
+                    self.assertEqual(change.count(), 1)
+                    self.assertTrue(change.is_visible())
                     self.assertNotEqual(page.locator('.back-top').evaluate('n=>getComputedStyle(n).position'), 'fixed')
                     self.assertTrue(card.evaluate("""n=>{
                         const box=s=>n.querySelector(s).getBoundingClientRect();
@@ -43,9 +51,8 @@ class ReaderLayoutTests(unittest.TestCase):
                             box('.article-actions').width>=facts.width-1 &&
                             getComputedStyle(n.querySelector('h3')).fontFamily.includes('Georgia');
                     }"""))
-                    change = card.locator('.article-delta-callout')
                     original = change.text_content()
-                    self.assertTrue(change.is_visible())
+                    self.assertTrue(original.strip())
                     self.assertTrue(card.locator('.story-origin time').is_visible())
                     self.assertTrue(card.locator('.abstract').is_visible())
                     self.assertTrue(page.locator('.hero .lead-impact').is_visible())
