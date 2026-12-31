@@ -20,6 +20,23 @@ def excerpts(text):
 
 
 class CompactDigestTests(unittest.TestCase):
+    def test_filtered_pool_keeps_corroboration_without_expanding_primary_extract(self):
+        body = current()
+        first = body['candidates'][0]
+        first['evidence'][0]['excerpt'] = ' '.join(
+            f'Residents submitted their papers on day {i} before the committee closed.' for i in range(50))
+        first['evidence'].append(_cand('extra','cyprus','Report','Independent account.')['evidence'][0])
+        body['evidence']['e-extra'] = first['evidence'][-1]
+        body['metrics'] = {'repeat_filter':dict(excluded=2,skipped_archives=1)}
+        pack, digest = prepare.prepare_digest(body)
+        self.assertIn('skip retellings',digest)
+        self.assertIn('Independent account.',digest)
+        self.assertNotIn('skipped_archives',digest)
+        self.assertEqual(view.synthesis(pack),digest)
+        evidence = {r['id']:r['excerpt'] for r in map(json.loads,
+                    (line for line in excerpts(digest) if line.startswith('{')))}
+        self.assertLessEqual(len(evidence[first['evidence'][0]['id']]),660)
+
     def test_exact_published_evidence_and_one_sealed_visibility_list(self):
         body = current()
         first = body['candidates'][0]

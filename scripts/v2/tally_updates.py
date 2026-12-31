@@ -56,6 +56,19 @@ def places(title):
     return result
 
 
+def total_key(ev):
+    """Match only when the headline and complete report differ by a toll alone."""
+    title = ev['title']
+    if not _TOLL.search(normal(title)) or not places(title):
+        return None
+    headline = signature(normal(title))
+    body = normal(' '.join(ev['excerpt'].split()))
+    if not headline or _ACTION.search(normal(title)+' '+body):
+        return None
+    masked = signature(body)
+    return (headline,masked) if masked else None
+
+
 def recent(stories, at):
     result = []
     for sid, changes in stories.items():

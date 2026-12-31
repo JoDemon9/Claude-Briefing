@@ -27,6 +27,9 @@ def editorial_guide(pack):
            'Preserve dates, units, attribution and uncertainty. Distinguish allegations from confirmed facts. '
            'Explain a concrete consequence and what could change it. Cut generic advice and unsupported analysis.')
     reader=pack.get('reader_context',{})
+    if 'repeat_filter' in pack.get('metrics',{}):
+        yield ('Unchanged reports were filtered. Across desks, skip retellings even from a new outlet. '
+               'Require a concrete new fact, decision, consequence or correction. No padding.')
     if 'tally_checks' in reader:
         yield ('A revised toll alone warrants no article, lead or exception. Compare across URLs without merging. '
                'Prefer other news. For a new incident, consequence, risk or correction, lead with that change '
@@ -419,17 +422,30 @@ def projection(pack,max_bytes=48000):
     sizes=((2400,1600),(1800,1200),(1400,1000),(1000,700))
     if modern:sizes+=((800,600),)
     if v3 or phase3:sizes+=((660,440),(540,320))
+    filtered=facts and pack.get('metrics',{}).get('repeat_filter',{}).get('excluded')
+    if filtered:
+        # A smaller pool should not spend the savings on longer first excerpts.
+        sizes=((660,440),(540,320))
     base_sizes=sizes
     if phase3:sizes+=((440,260),)
-    def choose_blocks(required,pool=None):
+    def additional(c,limit):
+        for e in usable(c)[1:]:
+            yield [f'Additional evidence for {c["id"]}:',evidence_line(e,limit)]
+
+    def choose_blocks(required,pool=None,*,corroboration=False):
         for lead_limit,secondary_limit in (pool if pool is not None else sizes):
             blocks=primary_blocks(lead_limit,secondary_limit)
-            if fits([line for candidate,block in zip(ordered,blocks) if candidate['id'] in required for line in block]):
+            planned=[line for candidate,block in zip(ordered,blocks) if candidate['id'] in required for line in block]
+            if corroboration:
+                planned.extend(line for c in ordered for extra in additional(c,secondary_limit) for line in extra)
+            if fits(planned):
                 return blocks,secondary_limit
         return None
 
     all_ids={c['id'] for c in ordered}
-    plan=choose_blocks(all_ids,base_sizes if phase3 else sizes)
+    plan=choose_blocks(all_ids,base_sizes,corroboration=True) if filtered else None
+    if plan is None:
+        plan=choose_blocks(all_ids,base_sizes if phase3 else sizes)
     if plan is None and modern and not phase3:
         protected_ids={c['id'] for c in protected}
         if not evidence_first:
@@ -484,8 +500,7 @@ def projection(pack,max_bytes=48000):
             positions.append(len(lines)-1)
     # Only now spend spare space on additional publishers for an included story.
     for c in included:
-        for e in usable(c)[1:]:
-            extra=[f'Additional evidence for {c["id"]}:',evidence_line(e,secondary_limit)]
+        for extra in additional(c,secondary_limit):
             if fits(extra):lines.extend(extra)
     coverage={desk:sum(c['section']==desk for c in included) for desk in ('cyprus','world','sports')}
     lines.append('Visible article-backed candidates by desk: '+encoded(coverage)+'. Review every visible news candidate; these counts describe evidence, not an editorial verdict. A shortfall must reflect weak/redundant evidence, never a hidden input truncation. No padding or extra research loop.')
