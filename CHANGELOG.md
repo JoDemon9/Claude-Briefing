@@ -2,6 +2,17 @@
 
 ## 2026-12-31
 
+- Support an optional private reader profile for ranked morning and evening
+  packs. Order comparable local alternatives within the existing diversity
+  groups after reserving finance. Keep high-impact news, other desks and
+  the 24-request ceiling intact.
+- Reconstruct 30 days of published changes at the preparation cutoff.
+  Ignore unchanged carries. Separate exact or reviewed source matches from
+  topical follow-ups and require an explicit supported review for outcomes.
+  Private context is bounded to 1,200 bytes after evidence allocation.
+  Added regressions for isolation, time boundaries, reviews, selection and
+  the public prompt filter. See maintenance notes for rollback.
+
 - Prepare one compact author view for new morning and evening facts-v1
   packs. Preserve the full allocation of source passages before shortening
   instructions and removing duplicated inventory and internal ranking fields.

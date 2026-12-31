@@ -51,7 +51,7 @@ def bundles(root):
     return result
 
 
-def index(root=ROOT):
+def index(root=ROOT, *, include_changes=False):
     root=Path(root)
     editions=[];stories=[]
     for edition,articles in bundles(root):
@@ -70,6 +70,10 @@ def index(root=ROOT):
                 'article_path':f'articles/{edition["id"]}/{article["id"]}.json',
                 'reader_url':article['url'],'sources':[{k:s.get(k) for k in ('url','publisher','reporting_group','published_at','retrieved_at','kind')} for s in sources],
                 'freshness':article.get('freshness',[]),'image_asset':article.get('image',{}).get('url') if article.get('image') else None})
+            if include_changes:
+                stories[-1].update(change_status=article.get('change_status'), updated_at=article.get('updated_at'),
+                                   delta_update=article.get('delta_update'),
+                                   watch_next=(article.get('scenarios') or {}).get('watch_next'))
     return {'schema_version':1,'protocol':'oracle-editorial/1','editions':editions,'stories':stories,
             'scope':'Published context with original times; never a claim of fresh verification.'}
 
@@ -145,6 +149,15 @@ def remember(root,edition_id,at,private_root,notes=None):
             raise ValueError('Editorial notes need known stable IDs and explicit unresolved questions')
         if note.get('next_check_at') and instant(note['next_check_at'])<moment:raise ValueError('Next review cannot precede this checkpoint')
         memory['stories'][sid]={'reviewed_at':at,'unresolved':note.get('unresolved',[]),'next_check_at':note.get('next_check_at')}
+        if 'watch_review' in note:
+            review=note['watch_review']
+            if (not isinstance(review,dict) or review.get('report')!=edition_id
+                    or review.get('outcome') not in ('confirmed','contradicted')
+                    or not isinstance(review.get('prediction'),str)
+                    or review.get('source') not in {s['url'] for a in articles if a['story_id']==sid
+                                                   for s in a['sources'] if s.get('access')=='read' and s.get('used_for_claims')}):
+                raise ValueError('Watch review requires a dated report and directly supporting source')
+            memory['stories'][sid]['watch_review']={k:review[k] for k in ('prediction','report','outcome','source')}
     snapshot={'edition':edition,'articles':articles,'snapshot_at':at,'source_sha256':digest([edition,articles]),
               'status':'research_checkpoint; publication/claim verification remains separate'}
     target=folder/'drafts'/(edition_id+'.json');module('atomic').write_json(target,snapshot)
@@ -185,12 +198,12 @@ def scaffold(root,packet_path,title,article_paths):
             'carried_opportunities':len(edition['opportunities']),'path':str(target)}
 
 
-def prepare(root,day,slot,at,private_root=None,wire_root=None):
+def prepare(root,day,slot,at,private_root=None,wire_root=None,*,reader_profile=None):
     root=Path(root).resolve();at=instant(at)
     if slot not in SLOTS or date.fromisoformat(day)!=at.astimezone(ZoneInfo('Europe/Athens')).date():
         raise ValueError('Packet date/slot must match its explicit local research time')
     edition_id=day+'-'+slot;policy=read(root/'templates/v2/research-policy.json')
-    public=index(root)
+    public=index(root,include_changes=bool(reader_profile))
     eligible=[r for r in public['stories'] if r['edition_id']!=edition_id and r['date']<=day and instant(r['available_at'])<=at
               and (r['date']<day or SLOTS.index(r['slot'])<SLOTS.index(slot))]
     selected_day=max((r['date'] for r in eligible),default=None)
@@ -252,6 +265,9 @@ def prepare(root,day,slot,at,private_root=None,wire_root=None):
         packet['discovery']={'status':'recent' if fresh else 'stale_use_direct_scan','last_success_at':last,
             'evidence':'Discovery only; open sources before supporting any claim.',
             'items':[{k:r.get(k) for k in ('title','link','source','category','published_at')} for r in timely[:40]] if fresh else []}
+    if reader_profile:
+        packet['reader_profile']=reader_profile
+        packet['reader_history']=module('reader_memory').window(eligible,aliases,notes,at)
     packet['input_sha256']=digest(packet)
     target=folder/'runs'/edition_id/'packet.json';module('atomic').write_json(target,packet)
     return packet,target

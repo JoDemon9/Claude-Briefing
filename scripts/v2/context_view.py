@@ -521,6 +521,11 @@ def projection(pack,max_bytes=48000):
         unavailable=[item for item in inventory if not item['usable_evidence']]
         lines[inventory_start:inventory_start+2]=(['Feed only (no claims): '+encoded(unavailable)] if unavailable else [])
         lines[guide_start:guide_end]=editorial_guide(pack)
+        if pack.get('reader_context'):
+            # Private hints follow allocation and never displace a source.
+            remaining=max_bytes-len(('\n'.join(lines)+'\n').encode())
+            visible={c['id'] for c in included}
+            lines.extend(news.module('reader_memory').hint_lines(pack['reader_context'],visible,remaining))
     text='\n'.join(lines)+'\n'
     if len(text.encode('utf-8'))>max_bytes:
         raise ValueError('Baseline/routine digest exceeds single-read budget')
