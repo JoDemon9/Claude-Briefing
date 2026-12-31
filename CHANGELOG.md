@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-31
+
+- Accept the two market decisions plus one distinct urgent world decision
+  in the edition schema. Use the same priority selector during collection
+  and offline replay. Test the maximum set, overlap and stale flags.
+- On a JSON Schema rejection, try the existing sealed backup once without
+  requesting a model repair. Keep the submitted copy and apply the same
+  checks to the backup. A second rejection leaves the last edition intact.
+- Reproduced the morning rejection and validated the original ten articles
+  with all three decisions and the archive registry. Replayed at the
+  original compile step time. The later deployment is separate.
+  All 80 focused tests passed, including a browser rerun with the
+  installed Chromium path.
+
 ## 2026-12-30
 
 - Show a short Greek notice for backup and corrected editions on the dated

@@ -240,6 +240,24 @@ def local_topics(title, *, policy='legacy'):
     return matched
 
 
+def mark_priorities(candidates, ranking):
+    """Apply the same required reviews in live collection and offline replay."""
+    for candidate in candidates:
+        candidate.pop('priority_required', None)
+        candidate.pop('world_review', None)
+    eligible = [c for c in candidates if c['section'] != 'sports'
+                and c['market_priority'] >= 6
+                and (ranking is None or c['ranking']['evidence_delta'] > -2)
+                and any(e['access'] == 'article_excerpt' for e in c['evidence'])]
+    def priority(c):
+        return (c['ranking']['post_fetch_score'] if ranking is not None else 0,
+                c['market_priority'])
+    for candidate in sorted(eligible, key=priority, reverse=True)[:2]:
+        candidate['priority_required'] = True
+    if ranking is not None:
+        protect_world_event(candidates, ranking)
+
+
 def protect_world_event(candidates, ranking):
     """Require one explicit decision in addition to the market priorities."""
     urgent = [c for c in candidates if ranking.world_priority(c) >= 2]
@@ -1006,17 +1024,7 @@ def collect(root,packet,client,at,private_folder,*,discovery_policy=None,ranking
             candidate['impact_hint']=impact(candidate['title'])
         elif candidate['section']=='cyprus':
             candidate['local_topics']=local_topics(candidate['title'],policy=policy)
-    if ranking_mod is not None:
-        required=sorted([c for c in clustered if c['section']!='sports' and c['market_priority']>=6
-                         and c['ranking']['evidence_delta']>-2
-                         and any(e['access']=='article_excerpt' for e in c['evidence'])],
-                        key=lambda c:(c['ranking']['post_fetch_score'],c['market_priority']),reverse=True)[:2]
-    else:
-        required=sorted([c for c in clustered if c['section']!='sports' and c['market_priority']>=6
-                         and any(e['access']=='article_excerpt' for e in c['evidence'])],key=lambda c:c['market_priority'],reverse=True)[:2]
-    for c in required:c['priority_required']=True
-    if ranking_mod is not None:
-        protect_world_event(clustered, ranking_mod)
+    mark_priorities(clustered, ranking_mod)
     grouped_urls={i['url'] for g in groups for i in g}
     for item in unique.values():
         if item['url'] not in pages:

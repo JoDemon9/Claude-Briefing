@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import tempfile
 
+from jsonschema.exceptions import ValidationError
+
 
 def module(name):
     spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(name+'.py'))
@@ -332,6 +334,11 @@ def compile_slot(root, private, edition, submission=None, *, ask=gemini, report=
                         route = 'chatgpt+gemini-repair'
                     text = repair(text,error,pack,ask)
                     compiled = compile_text(text,route)
+            except ValidationError:
+                # Schema errors cannot be fixed by the bounded edit menu.
+                # Try the sealed backup once under the same validation rules.
+                report(edition,route,'schema_rejection')
+                break
             except Exception as error:
                 report(edition,route,str(error) if isinstance(error,Unavailable) else 'candidate_failed')
                 if authored and (route == 'chatgpt' or not isinstance(error,(Unavailable,ValueError))
