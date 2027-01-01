@@ -1553,6 +1553,14 @@
       "published_at": "2026-12-31T05:33:37.968873+00:00",
       "url": "morning/2026-12-31.html",
       "fingerprint": "2571aaee92f5ab3c060f7d39c4214531a5a40f85736c4e8b54c42190b569e8f4"
+    },
+    {
+      "id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "type": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "url": "morning/2027-01-01.html",
+      "fingerprint": "a77c69ec7453f306a0c6de0df7afd457bc27825494666f8d10d72a0df9cf81db"
     }
   ],
   "stories": [
@@ -61280,6 +61288,311 @@
       ],
       "freshness": [],
       "image_asset": "assets/editorial/source/25573849ec45652f0036adcda0644700dedb6ff328937489221891c7001948db.webp"
+    },
+    {
+      "story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+      "identity": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Οι ΗΠΑ ανεβάζουν στο 35% τους δασμούς για καναδικά αυτοκίνητα και βασικά εξαρτήματα",
+      "finding": "Ο Ντόναλντ Τραμπ υπέγραψε την Πέμπτη πράξη που αυξάνει από 25% σε 35% τους αμερικανικούς δασμούς στα εισαγόμενα καναδικά αυτοκίνητα. Στο 35% ορίζεται και η επιβάρυνση σε βασικά καναδικά εξαρτήματα. Ο νέος συντελεστής παραμένει χαμηλότερος από το 50% που είχε απειλήσει να επιβάλει ο Τραμπ μετά το αδιέξοδο στις εμπορικές συνομιλίες τον Αύγουστο.",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2027-01-01-morning/us-canada-vehicle-parts-tariff-increase-2026-12-31.json",
+      "reader_url": "articles/2027-01-01-morning/us-canada-vehicle-parts-tariff-increase-2026-12-31.html",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "reporting_group": "BBC",
+          "published_at": "2027-01-01T04:10:27+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.698411+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2026-12-31T23:20:27+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.306474+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/94315ae9935c7ab4bba7c688757c2e8ed5773551ae5ff93c85bd82118c34dbef.webp"
+    },
+    {
+      "story_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+      "identity": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Ρωσία και Ουκρανία αντάλλαξαν από 350 αιχμαλώτους πολέμου",
+      "finding": "Η Ρωσία και η Ουκρανία αντάλλαξαν την Πέμπτη 350 αιχμαλώτους πολέμου η καθεμία, ολοκληρώνοντας, σύμφωνα με το France 24, το πιο πρόσφατο στάδιο της μεγαλύτερης ανταλλαγής από την έναρξη του πολέμου. Η ανταλλαγή έγινε ενώ οι δύο πλευρές αλληλοκατηγορούνταν για παραβιάσεις της 48ωρης εκεχειρίας της Πρωτοχρονιάς.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2027-01-01-morning/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.json",
+      "reader_url": "articles/2027-01-01-morning/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.html",
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/europe/20261231-russia-and-ukraine-swap-hundreds-more-prisoners-on-first-day-of-new-year-ceasefire",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-31T21:51:20+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.766733+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/3c01f62b5ee54a3693389ebfac120c09415cb4aacb5607bdf4b5f449df814841.webp"
+    },
+    {
+      "story_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+      "identity": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Ο πακιστανικός στρατός αναφέρει 23 νεκρούς στρατιώτες και 45 νεκρούς μαχητές",
+      "finding": "Ο στρατός του Πακιστάν ανακοίνωσε ότι 23 στρατιώτες και 45 μαχητές σκοτώθηκαν σε συγκρούσεις στις επαρχίες Μπαλουχιστάν και Χιμπέρ Παχτούνκβα, σύμφωνα με το AFP. Η κρατική τηλεόραση ανέφερε επίσης ότι τρεις απαχθέντες άμαχοι απελευθερώθηκαν στο Χουζντάρ του Μπαλουχιστάν.",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2027-01-01-morning/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.json",
+      "reader_url": "articles/2027-01-01-morning/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.html",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "AFP",
+          "published_at": "2026-12-31T20:46:16+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.605914+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/875865952631aea13ed9d7abe9d4abf33c0c0ddbfc24386c3a79afd7a73e9c7c.webp"
+    },
+    {
+      "story_id": "great-britain-ofgem-variable-energy-cap-january-2027",
+      "identity": "great-britain-ofgem-variable-energy-cap-january-2027",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Νέο πλαφόν αυξάνει το κόστος ενέργειας για νοικοκυριά με κυμαινόμενο τιμολόγιο στη Βρετανία",
+      "finding": "Το νέο πλαφόν της Ofgem τέθηκε σε ισχύ την 1η Ιανουαρίου. Σύμφωνα με το BBC, αυξάνει κατά 26% το κόστος οικιακής ενέργειας για όσους έχουν κυμαινόμενο τιμολόγιο στην Αγγλία, τη Σκωτία και την Ουαλία. Το ίδιο ρεπορτάζ αναφέρει εκτίμηση της Cornwall Insight για μείωση του πλαφόν μικρότερη από 1% τον Απρίλιο.",
+      "section": "world",
+      "priority": 4,
+      "article_path": "articles/2027-01-01-morning/great-britain-ofgem-variable-energy-cap-january-2027.json",
+      "reader_url": "articles/2027-01-01-morning/great-britain-ofgem-variable-energy-cap-january-2027.html",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "reporting_group": "BBC",
+          "published_at": "2027-01-01T00:03:35+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.702236+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/9c032a0e3ff1d9591bfc156c8033e931e9f2c8fca61c7445f9c6e1357b85d511.webp"
+    },
+    {
+      "story_id": "virginia-state-agency-cyber-emergency-2026-12-31",
+      "identity": "virginia-state-agency-cyber-emergency-2026-12-31",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Κατάσταση έκτακτης ανάγκης στη Βιρτζίνια λόγω κυβερνοεπιθέσεων σε πολιτειακές υπηρεσίες",
+      "finding": "Η κυβερνήτρια Άμπιγκεϊλ Σπάνμπεργκερ κήρυξε την Πέμπτη κατάσταση έκτακτης ανάγκης στη Βιρτζίνια, σύμφωνα με το BleepingComputer. Η απόφαση επιτρέπει έκτακτη χρηματοδότηση έως 12 εκατ. δολάρια και ενεργοποιεί την Εθνοφρουρά της πολιτείας για υποστήριξη της κυβερνοάμυνας. Το ρεπορτάζ συνδέει την κλιμάκωση με την τεχνητή νοημοσύνη, χωρίς το διαθέσιμο απόσπασμα να προσδιορίζει πώς χρησιμοποιήθηκε.",
+      "section": "world",
+      "priority": 5,
+      "article_path": "articles/2027-01-01-morning/virginia-state-agency-cyber-emergency-2026-12-31.json",
+      "reader_url": "articles/2027-01-01-morning/virginia-state-agency-cyber-emergency-2026-12-31.html",
+      "sources": [
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks",
+          "publisher": "BleepingComputer",
+          "reporting_group": "BleepingComputer",
+          "published_at": "2026-12-31T20:56:54+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.879758+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/ebf3e63bc3ed87ba651ae7d3b360106d46c76b12cb7ba8bcac45a35e13192a25.webp"
+    },
+    {
+      "story_id": "us-refined-copper-import-tariff-2027-01-01",
+      "identity": "us-refined-copper-import-tariff-2027-01-01",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Οι ΗΠΑ επιβάλλουν από σήμερα δασμό 15% στις εισαγωγές εξευγενισμένου χαλκού",
+      "finding": "Οι ΗΠΑ επιβάλλουν δασμό 15% στις εισαγωγές εξευγενισμένου χαλκού από την 1η Ιανουαρίου 2027, σύμφωνα με το Reuters. Ο Λευκός Οίκος ανακοίνωσε ότι ο συντελεστής προβλέπεται να διπλασιαστεί στο 30% τον Ιανουάριο του 2028. Το Reuters ανέφερε άνοδο των τιμών του χαλκού μετά την ανακοίνωση.",
+      "section": "world",
+      "priority": 6,
+      "article_path": "articles/2027-01-01-morning/us-refined-copper-import-tariff-2027-01-01.json",
+      "reader_url": "articles/2027-01-01-morning/us-refined-copper-import-tariff-2027-01-01.html",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "Reuters",
+          "published_at": "2027-01-01T01:41:26+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.601579+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/74e3860753491b432d3d7c6192fafc871e3143419d4d48679d31da6bcd6ea6d4.webp"
+    },
+    {
+      "story_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+      "identity": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Επανήλθε το ηλεκτρονικό κατάστημα της Electroline μετά την κυβερνοεπίθεση",
+      "finding": "Η Electroline ανακοίνωσε ότι στις 30 Δεκεμβρίου εντόπισε μη εξουσιοδοτημένη πρόσβαση στα συστήματα της ιστοσελίδας της, η οποία επηρέασε το ηλεκτρονικό κατάστημα για εκείνη την ημέρα. Το ηλεκτρονικό κατάστημα επανήλθε, ενώ τα φυσικά καταστήματα λειτούργησαν κανονικά. Η εταιρεία δήλωσε ότι δεν επηρεάστηκαν κάρτες ή κωδικοί και προειδοποίησε για πιθανές απόπειρες εξαπάτησης με email ή SMS.",
+      "section": "cyprus",
+      "priority": 7,
+      "article_path": "articles/2027-01-01-morning/cyprus-electroline-online-store-cyber-incident-2026-12-30.json",
+      "reader_url": "articles/2027-01-01-morning/cyprus-electroline-online-store-cyber-incident-2026-12-30.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/local/1343946/kivernoepithesi-stin-electroline-prosokhi-se-minymata-phishing-kai-sms",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2026-12-31T18:40:47+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.280112+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/2eb066932f53a1b3426969ba392ba249161d090b66110109af2c6f9a7da027d1.webp"
+    },
+    {
+      "story_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+      "identity": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Εργασίες προς Πάφο κοντά στην έξοδο Γεροσκήπου από τις 4 Ιανουαρίου",
+      "finding": "Το Τμήμα Δημοσίων Έργων ανακοίνωσε εργασίες οριζόντιας σήμανσης στον αυτοκινητόδρομο Λεμεσού–Πάφου, κοντά στην έξοδο Γεροσκήπου προς Πάφο. Θα γίνουν από τις 4 έως τις 8 Ιανουαρίου, 08:00–16:00, με εξαίρεση την αργία των Θεοφανίων στις 6 Ιανουαρίου.",
+      "section": "cyprus",
+      "priority": 8,
+      "article_path": "articles/2027-01-01-morning/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.json",
+      "reader_url": "articles/2027-01-01-morning/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/local/1343962/erghasies-ston-autokinitodromo-pafoy-lemesou-apo-tin-deftera",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΚΥΠΕ",
+          "published_at": "2026-12-31T21:14:11+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.391541+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/6f2144ca2dcdeb57437419954884c802eafc175f295f95cea4e6103554e08d96.webp"
+    },
+    {
+      "story_id": "cyprus-eu-its-directive-court-referral-2026-12-16",
+      "identity": "cyprus-eu-its-directive-court-referral-2026-12-16",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Η Κομισιόν παραπέμπει την Κύπρο στο ΔΕΕ για την οδηγία ευφυών μεταφορών",
+      "finding": "Η Ευρωπαϊκή Επιτροπή αποφάσισε στις 16 Δεκεμβρίου 2026 να παραπέμψει την Κύπρο στο Δικαστήριο της ΕΕ επειδή δεν ενσωμάτωσε εγκαίρως την αναθεωρημένη οδηγία 2023/2661 για τα Ευφυή Συστήματα Μεταφορών, σύμφωνα με τον Φιλελεύθερο. Η Επιτροπή ζητά οικονομικές κυρώσεις· το ρεπορτάζ δεν αναφέρει ότι έχουν επιβληθεί.",
+      "section": "cyprus",
+      "priority": 9,
+      "article_path": "articles/2027-01-01-morning/cyprus-eu-its-directive-court-referral-2026-12-16.json",
+      "reader_url": "articles/2027-01-01-morning/cyprus-eu-its-directive-court-referral-2026-12-16.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/kipros/koinonia/article/1815332/gpsaftokiniton-i-kipros-sto-evropaiko-dikastirio-gia-tis-allages-pou-den-eginan",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2027-01-01T04:00:00+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.133730+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/5de88d06c8c088d1721ed0643a10403efad2f94b1c9168df3ecdc88417d170e8.webp"
+    },
+    {
+      "story_id": "cyprus-xylofagou-workshop-fire-2026-12-31",
+      "identity": "cyprus-xylofagou-workshop-fire-2026-12-31",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Κινητοποίηση της Πυροσβεστικής για φωτιά σε μηχανουργείο στην Ξυλοφάγου",
+      "finding": "Φωτιά ξέσπασε σε αποθήκη που λειτουργεί ως μηχανουργείο στην Ξυλοφάγου. Ο εκπρόσωπος της Πυροσβεστικής Ανδρέας Κεττής ανέφερε ότι, κατά την πρώτη ενημέρωση, η φωτιά είχε επεκταθεί και ότι οι Βρετανικές Βάσεις έστελναν δύο στελεχωμένα πυροσβεστικά οχήματα για ενίσχυση.",
+      "section": "cyprus",
+      "priority": 10,
+      "article_path": "articles/2027-01-01-morning/cyprus-xylofagou-workshop-fire-2026-12-31.json",
+      "reader_url": "articles/2027-01-01-morning/cyprus-xylofagou-workshop-fire-2026-12-31.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/local/1343955/pirkaghia-se-mikhanoyrghio-stin-ksilofaghoy",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΚΥΠΕ",
+          "published_at": "2026-12-31T20:15:56+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.404941+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/2a9dbb1aa5ddb0d0aeb8bc7ae2c3148fefed75e9f89722f31bafbfacd1f166d1.webp"
+    },
+    {
+      "story_id": "cyprus-company-civil-sanctions-allegations-russian-oil-2026-12",
+      "identity": "cyprus-company-civil-sanctions-allegations-russian-oil-2026-12",
+      "edition_id": "2027-01-01-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T05:28:53.416579+00:00",
+      "headline": "Σε αστική διαδικασία καταγγελίες για παράκαμψη κυρώσεων από συνιδιοκτήτη κυπριακής εταιρείας",
+      "finding": "Το Cyprus Mail αναφέρει ότι σε αστική δικαστική διαδικασία διατυπώθηκαν ισχυρισμοί ότι συνιδιοκτήτης εταιρείας με έδρα στην Κύπρο παρέκαμψε κυρώσεις της ΕΕ μέσω του λεγόμενου ρωσικού σκιώδους στόλου. Το διαθέσιμο απόσπασμα καταγράφει τις καταγγελίες χωρίς να αναφέρει διαπίστωση παραβίασης από δικαστήριο ή αρχή.",
+      "section": "cyprus",
+      "priority": 11,
+      "article_path": "articles/2027-01-01-morning/cyprus-company-civil-sanctions-allegations-russian-oil-2026-12.json",
+      "reader_url": "articles/2027-01-01-morning/cyprus-company-civil-sanctions-allegations-russian-oil-2026-12.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2026/12/31/cyprus-firm-at-centre-of-russian-sanctions-busting-allegations",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2026-12-31T13:57:27+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.261646+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/41e6128c0609b0f7fd4215041d5d120307bc5cdd32a2e5400ace0daf88b29688.webp"
     }
   ],
   "scope": "Published context with original times; never a claim of fresh verification."
