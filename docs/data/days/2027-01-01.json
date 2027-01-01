@@ -10,13 +10,38 @@
       "type": "morning",
       "url": "morning/2027-01-01.html",
       "published_at": "2027-01-01T05:28:53.416579+00:00"
+    },
+    {
+      "id": "2027-01-01-evening",
+      "type": "evening",
+      "url": "evening/2027-01-01.html",
+      "published_at": "2027-01-01T17:28:33.103168+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+  "missing_slots": [],
+  "lead_story_id": "gaza-israeli-strikes-2027-01-01",
   "stories": [
+    {
+      "story_id": "gaza-israeli-strikes-2027-01-01",
+      "first_seen_at": "2027-01-01T17:28:33.103168+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "gaza-israeli-strikes-2027-01-01",
+          "source_story_id": "gaza-israeli-strikes-2027-01-01",
+          "url": "articles/2027-01-01-evening/gaza-israeli-strikes-2027-01-01.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "gaza-israeli-strikes-2027-01-01",
+        "source_story_id": "gaza-israeli-strikes-2027-01-01",
+        "url": "articles/2027-01-01-evening/gaza-israeli-strikes-2027-01-01.html"
+      },
+      "section": "world",
+      "priority": 1
+    },
     {
       "story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
       "first_seen_at": "2027-01-01T05:28:53.416579+00:00",
@@ -27,16 +52,43 @@
           "article_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
           "source_story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
           "url": "articles/2027-01-01-morning/us-canada-vehicle-parts-tariff-increase-2026-12-31.html"
+        },
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+          "source_story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+          "url": "articles/2027-01-01-evening/us-canada-vehicle-parts-tariff-increase-2026-12-31.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-01-morning",
+        "edition_id": "2027-01-01-evening",
         "article_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
         "source_story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
-        "url": "articles/2027-01-01-morning/us-canada-vehicle-parts-tariff-increase-2026-12-31.html"
+        "url": "articles/2027-01-01-evening/us-canada-vehicle-parts-tariff-increase-2026-12-31.html"
       },
       "section": "world",
       "priority": 1
+    },
+    {
+      "story_id": "kashmir-remote-village-avalanche-2026-12",
+      "first_seen_at": "2027-01-01T17:28:33.103168+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "kashmir-remote-village-avalanche-2026-12",
+          "source_story_id": "kashmir-remote-village-avalanche-2026-12",
+          "url": "articles/2027-01-01-evening/kashmir-remote-village-avalanche-2026-12.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "kashmir-remote-village-avalanche-2026-12",
+        "source_story_id": "kashmir-remote-village-avalanche-2026-12",
+        "url": "articles/2027-01-01-evening/kashmir-remote-village-avalanche-2026-12.html"
+      },
+      "section": "world",
+      "priority": 2
     },
     {
       "story_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
@@ -48,16 +100,43 @@
           "article_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
           "source_story_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
           "url": "articles/2027-01-01-morning/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.html"
+        },
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+          "source_story_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+          "url": "articles/2027-01-01-evening/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-01-morning",
+        "edition_id": "2027-01-01-evening",
         "article_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
         "source_story_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
-        "url": "articles/2027-01-01-morning/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.html"
+        "url": "articles/2027-01-01-evening/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.html"
       },
       "section": "world",
       "priority": 2
+    },
+    {
+      "story_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+      "first_seen_at": "2027-01-01T17:28:33.103168+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+          "source_story_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+          "url": "articles/2027-01-01-evening/cyprus-central-bank-cyberattack-warning-2027-01-01.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+        "source_story_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+        "url": "articles/2027-01-01-evening/cyprus-central-bank-cyberattack-warning-2027-01-01.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
@@ -69,16 +148,43 @@
           "article_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
           "source_story_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
           "url": "articles/2027-01-01-morning/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.html"
+        },
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+          "source_story_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+          "url": "articles/2027-01-01-evening/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-01-morning",
+        "edition_id": "2027-01-01-evening",
         "article_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
         "source_story_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
-        "url": "articles/2027-01-01-morning/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.html"
+        "url": "articles/2027-01-01-evening/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.html"
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+      "first_seen_at": "2027-01-01T17:28:33.103168+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+          "source_story_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+          "url": "articles/2027-01-01-evening/cyprus-cysec-delayed-disclosure-eu-guidance-2027-01.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+        "source_story_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+        "url": "articles/2027-01-01-evening/cyprus-cysec-delayed-disclosure-eu-guidance-2027-01.html"
+      },
+      "section": "cyprus",
+      "priority": 4
     },
     {
       "story_id": "great-britain-ofgem-variable-energy-cap-january-2027",
@@ -100,6 +206,27 @@
       },
       "section": "world",
       "priority": 4
+    },
+    {
+      "story_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+      "first_seen_at": "2027-01-01T17:28:33.103168+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+          "source_story_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+          "url": "articles/2027-01-01-evening/cyprus-fire-service-new-year-incidents-2027-01-01.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+        "source_story_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+        "url": "articles/2027-01-01-evening/cyprus-fire-service-new-year-incidents-2027-01-01.html"
+      },
+      "section": "cyprus",
+      "priority": 5
     },
     {
       "story_id": "virginia-state-agency-cyber-emergency-2026-12-31",
@@ -153,13 +280,19 @@
           "article_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
           "source_story_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
           "url": "articles/2027-01-01-morning/cyprus-electroline-online-store-cyber-incident-2026-12-30.html"
+        },
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+          "source_story_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+          "url": "articles/2027-01-01-evening/cyprus-electroline-online-store-cyber-incident-2026-12-30.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-01-morning",
+        "edition_id": "2027-01-01-evening",
         "article_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
         "source_story_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
-        "url": "articles/2027-01-01-morning/cyprus-electroline-online-store-cyber-incident-2026-12-30.html"
+        "url": "articles/2027-01-01-evening/cyprus-electroline-online-store-cyber-incident-2026-12-30.html"
       },
       "section": "cyprus",
       "priority": 7
@@ -174,13 +307,19 @@
           "article_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
           "source_story_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
           "url": "articles/2027-01-01-morning/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.html"
+        },
+        {
+          "edition_id": "2027-01-01-evening",
+          "article_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+          "source_story_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+          "url": "articles/2027-01-01-evening/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-01-morning",
+        "edition_id": "2027-01-01-evening",
         "article_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
         "source_story_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
-        "url": "articles/2027-01-01-morning/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.html"
+        "url": "articles/2027-01-01-evening/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.html"
       },
       "section": "cyprus",
       "priority": 8
@@ -403,6 +542,146 @@
         "source_story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
         "url": "articles/2027-01-01-morning/us-canada-vehicle-parts-tariff-increase-2026-12-31.html"
       }
+    },
+    {
+      "id": "3e935ea984ec663f56c8f75524abbb1cb9afcb98360e4f94377100f99bf31aeb",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+        "source_story_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+        "url": "articles/2027-01-01-evening/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.html"
+      }
+    },
+    {
+      "id": "4f31d186f8d8cd1240b7976d7292cf424fc5e399c4f26899a5f44829f573016b",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "kashmir-remote-village-avalanche-2026-12",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "kashmir-remote-village-avalanche-2026-12",
+        "source_story_id": "kashmir-remote-village-avalanche-2026-12",
+        "url": "articles/2027-01-01-evening/kashmir-remote-village-avalanche-2026-12.html"
+      }
+    },
+    {
+      "id": "545eaa2f5cc892125c0a4d8c0ae6bca1cbeaa18f3b14ed761af0dd5437cf9928",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+        "source_story_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+        "url": "articles/2027-01-01-evening/cyprus-cysec-delayed-disclosure-eu-guidance-2027-01.html"
+      }
+    },
+    {
+      "id": "6ef4210c6c68aa49a4537e07c8a9beb9accc0a5749fffff5d699d6797be54462",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+        "source_story_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+        "url": "articles/2027-01-01-evening/cyprus-fire-service-new-year-incidents-2027-01-01.html"
+      }
+    },
+    {
+      "id": "73fad40a0853b12d4efd856b5bc9980fbf49d65629f14c05c9bc4148f1a9c765",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+        "source_story_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+        "url": "articles/2027-01-01-evening/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.html"
+      }
+    },
+    {
+      "id": "8f704c9800110d599ffd2e296e51f5355ed4e7dd5df554a9fe90a701a88ebc8c",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+        "source_story_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+        "url": "articles/2027-01-01-evening/cyprus-electroline-online-store-cyber-incident-2026-12-30.html"
+      }
+    },
+    {
+      "id": "95726a45ecb0b79d164bd4f25b7ab56eae40fbd4cc767bcb8f32132e631d8dce",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+        "source_story_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+        "url": "articles/2027-01-01-evening/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.html"
+      }
+    },
+    {
+      "id": "9aef63dc7d68a7e96473defa0f28fe216df9aa8cddba08e900a8c87987ff2a36",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+        "source_story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+        "url": "articles/2027-01-01-evening/us-canada-vehicle-parts-tariff-increase-2026-12-31.html"
+      }
+    },
+    {
+      "id": "a75a210ed9f97c2550eba415f34b9ac30e56479ad2458409e400dd9befca3ce9",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-israeli-strikes-2027-01-01",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "gaza-israeli-strikes-2027-01-01",
+        "source_story_id": "gaza-israeli-strikes-2027-01-01",
+        "url": "articles/2027-01-01-evening/gaza-israeli-strikes-2027-01-01.html"
+      }
+    },
+    {
+      "id": "b1b380f018d6f14b10bc57900cfb57d136987e72a2b2a824d23b714afbf005b3",
+      "kind": "provenance",
+      "at": "2027-01-01T17:28:33.103168+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+      "origin": {
+        "edition_id": "2027-01-01-evening",
+        "article_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+        "source_story_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+        "url": "articles/2027-01-01-evening/cyprus-central-bank-cyberattack-warning-2027-01-01.html"
+      }
     }
   ],
   "opportunities": [
@@ -611,17 +890,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "Οι ΗΠΑ ανακοίνωσαν αύξηση από 25% σε 35% στους δασμούς για καναδικά οχήματα και βασικά εξαρτήματα. Ρωσία και Ουκρανία αντάλλαξαν 350 αιχμαλώτους η καθεμία. Στην Κύπρο, η Electroline ανακοίνωσε ότι επανέφερε το ηλεκτρονικό κατάστημά της μετά την κυβερνοεπίθεση.",
+        "text": "Παλαιστίνιοι αξιωματούχοι ανέφεραν τουλάχιστον 18 νεκρούς από ισραηλινά πλήγματα στη Γάζα. Στην Κύπρο, η Κεντρική Τράπεζα κάλεσε τράπεζες και παρόχους πληρωμών να ενισχύσουν την κυβερνοάμυνά τους και έδωσε οδηγία στους πελάτες για τυχόν διακοπή υπηρεσιών.",
         "story_ids": [
-          "us-canada-vehicle-parts-tariff-increase-2026-12-31",
-          "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
-          "cyprus-electroline-online-store-cyber-incident-2026-12-30"
+          "gaza-israeli-strikes-2027-01-01",
+          "cyprus-central-bank-cyberattack-warning-2027-01-01"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2027-01-01T05:30:24.763778+00:00",
-  "updated_at": "2027-01-01T05:30:24.763778+00:00",
-  "input_sha256": "d403a34fd4fdebb9e9c096f2bfc8a3d226ec5226176ef8b677eb64c8621fd0d2"
+  "updated_at": "2027-01-01T17:30:26.117254+00:00",
+  "input_sha256": "d8397a28e4108d3a16589ded2913e640fd6c980946f5784121fdeb2fbc671d6b"
 }

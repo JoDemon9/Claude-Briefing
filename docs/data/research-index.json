@@ -1555,6 +1555,14 @@
       "fingerprint": "2571aaee92f5ab3c060f7d39c4214531a5a40f85736c4e8b54c42190b569e8f4"
     },
     {
+      "id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "type": "evening",
+      "published_at": "2027-01-01T17:28:33.103168+00:00",
+      "url": "evening/2027-01-01.html",
+      "fingerprint": "a9531cf195be20045545fe9f8d40a74539180932bf9fb167bafca1a6757ea77b"
+    },
+    {
       "id": "2027-01-01-morning",
       "date": "2027-01-01",
       "type": "morning",
@@ -61288,6 +61296,292 @@
       ],
       "freshness": [],
       "image_asset": "assets/editorial/source/25573849ec45652f0036adcda0644700dedb6ff328937489221891c7001948db.webp"
+    },
+    {
+      "story_id": "gaza-israeli-strikes-2027-01-01",
+      "identity": "gaza-israeli-strikes-2027-01-01",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T17:28:33.103168+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Αξιωματούχοι στη Γάζα αναφέρουν τουλάχιστον 18 νεκρούς από ισραηλινά πλήγματα",
+      "finding": "Παλαιστίνιοι αξιωματούχοι ανέφεραν τουλάχιστον 18 νεκρούς από ισραηλινά πλήγματα στη Λωρίδα της Γάζας την Παρασκευή. Μεταξύ των νεκρών ήταν ο διασώστης Ουαλίντ Αλ Χαλίλι και μέλη της οικογένειάς του, σύμφωνα με το ΑΠΕ-ΜΠΕ. Ο ισραηλινός στρατός ανέφερε ότι έπληξε στόχους στην Ντέιρ αλ Μπάλαχ και στην πόλη της Γάζας, χωρίς να δώσει λεπτομέρειες.",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2027-01-01-evening/gaza-israeli-strikes-2027-01-01.json",
+      "reader_url": "articles/2027-01-01-evening/gaza-israeli-strikes-2027-01-01.html",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2027-01-01T15:56:35+00:00",
+          "retrieved_at": "2027-01-01T16:22:11.720201+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://www.sigmalive.com/news/international/1344005/gaza-o-varyteros-apologhismos-epi-thitias-aizenkot-18-nekri",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΑΠΕ-ΜΠΕ",
+          "published_at": "2027-01-01T14:40:10+00:00",
+          "retrieved_at": "2027-01-01T16:22:11.458662+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/4df47222f1e75cf0c28317cb21983ce90daa951e517e4336f37595395bc14718.webp"
+    },
+    {
+      "story_id": "kashmir-remote-village-avalanche-2026-12",
+      "identity": "kashmir-remote-village-avalanche-2026-12",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T17:28:33.103168+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Συνεχίζονται οι έρευνες στο χωριό που έθαψε χιονοστιβάδα στο Κασμίρ",
+      "finding": "Διασώστες συνέχιζαν την Παρασκευή να αναζητούν επιζώντες και σορούς στο απομακρυσμένο χωριό που έθαψε χιονοστιβάδα στο υπό ινδική διοίκηση Κασμίρ. Το SigmaLive μεταφέρει τη δήλωση Ινδού υπουργού την Πέμπτη ότι εκφράζονταν φόβοι για τουλάχιστον 65 νεκρούς.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2027-01-01-evening/kashmir-remote-village-avalanche-2026-12.json",
+      "reader_url": "articles/2027-01-01-evening/kashmir-remote-village-avalanche-2026-12.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/international/1344002/kasmir-fovoi-pano-apo-65-nekrous-apo-khionostivada-thaftike-khorio-sta-imalaia",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2027-01-01T15:51:58+00:00",
+          "retrieved_at": "2027-01-01T16:22:11.383601+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/9ffba2a232160044651aa5605ab86c1232f4a2ed0396c1b45fbb85512407d78c.webp"
+    },
+    {
+      "story_id": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+      "identity": "cyprus-central-bank-cyberattack-warning-2027-01-01",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T17:28:33.103168+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "ΚΤΚ: Ενημέρωση μόνο από επίσημα κανάλια σε περίπτωση διακοπής πληρωμών",
+      "finding": "Η Κεντρική Τράπεζα της Κύπρου προειδοποίησε για αύξηση κυβερνοεπιθέσεων στην Κύπρο και στο εξωτερικό και κάλεσε τράπεζες και παρόχους πληρωμών να ενισχύσουν την άμυνά τους. Σε περίπτωση προσωρινής διακοπής τραπεζικής υπηρεσίας ή υπηρεσίας πληρωμών, συνιστά στους πελάτες να ενημερώνονται αποκλειστικά από τα επίσημα κανάλια του παρόχου τους. Το ρεπορτάζ δεν επιβεβαιώνει γενικευμένη διακοπή.",
+      "section": "cyprus",
+      "priority": 3,
+      "article_path": "articles/2027-01-01-evening/cyprus-central-bank-cyberattack-warning-2027-01-01.json",
+      "reader_url": "articles/2027-01-01-evening/cyprus-central-bank-cyberattack-warning-2027-01-01.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2027/01/01/cyberattack-wave-hits-cyprus-and-abroad-as-central-bank-warns-of-frozen-banking-services",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2027-01-01T12:49:12+00:00",
+          "retrieved_at": "2027-01-01T16:22:11.192494+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/b22e348ac4095ce97286c062820cfe9ccac7fbd8c0b94b1c588fd988b6342088.webp"
+    },
+    {
+      "story_id": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+      "identity": "cyprus-cysec-delayed-disclosure-eu-guidance-2027-01",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T17:28:33.103168+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Η ΕΚΚ υιοθέτησε ευρωπαϊκή καθοδήγηση για την καθυστέρηση εταιρικών ανακοινώσεων",
+      "finding": "Η Επιτροπή Κεφαλαιαγοράς Κύπρου υιοθέτησε ευρωπαϊκή καθοδήγηση για τις εισηγμένες εταιρείες που εξετάζουν αν μπορούν να καθυστερήσουν τη δημοσιοποίηση ευαίσθητων οικονομικών πληροφοριών. Σύμφωνα με το Cyprus Mail, η καθοδήγηση δίνει παραδείγματα περιστάσεων όπου η άμεση δημοσίευση θα μπορούσε να βλάψει τα συμφέροντα της εταιρείας.",
+      "section": "cyprus",
+      "priority": 4,
+      "article_path": "articles/2027-01-01-evening/cyprus-cysec-delayed-disclosure-eu-guidance-2027-01.json",
+      "reader_url": "articles/2027-01-01-evening/cyprus-cysec-delayed-disclosure-eu-guidance-2027-01.html",
+      "sources": [
+        {
+          "url": "https://cyprus-mail.com/2027/01/01/cysec-adopts-new-eu-guidance-on-delaying-disclosure-of-sensitive-market-information",
+          "publisher": "Cyprus Mail",
+          "reporting_group": "Cyprus Mail",
+          "published_at": "2027-01-01T07:00:00+00:00",
+          "retrieved_at": "2027-01-01T16:22:11.880708+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/dafc11ea73586fad53c21ce3b5d89f39c35cbf38e512f4ac9e0c4280440b3dea.webp"
+    },
+    {
+      "story_id": "cyprus-fire-service-new-year-incidents-2027-01-01",
+      "identity": "cyprus-fire-service-new-year-incidents-2027-01-01",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T17:28:33.103168+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Η Πυροσβεστική ανταποκρίθηκε σε 20 πυρκαγιές μέσα σε ένα 24ωρο",
+      "finding": "Η Πυροσβεστική ανταποκρίθηκε σε 32 περιστατικά στο 24ωρο που ανέφερε ο Φιλελεύθερος το πρωί της Πρωτοχρονιάς. Από αυτά, 20 ήταν πυρκαγιές, επτά ειδικές εξυπηρετήσεις και πέντε ψευδείς κλήσεις. Στις πρώτες ώρες του έτους καταγράφηκαν πυρκαγιές σε δρόμους της επαρχίας Αμμοχώστου.",
+      "section": "cyprus",
+      "priority": 5,
+      "article_path": "articles/2027-01-01-evening/cyprus-fire-service-new-year-incidents-2027-01-01.json",
+      "reader_url": "articles/2027-01-01-evening/cyprus-fire-service-new-year-incidents-2027-01-01.html",
+      "sources": [
+        {
+          "url": "https://www.philenews.com/kipros/koinonia/article/1815505/protochronia-me-20-pirkagies-stis-floges-dikikla-ke-kadi-aporrimmaton-stin-eparchia-ammochostou-olonichtia-epifilaki-stin-xilofagou",
+          "publisher": "Philenews",
+          "reporting_group": "Philenews",
+          "published_at": "2027-01-01T09:02:23+00:00",
+          "retrieved_at": "2027-01-01T16:22:11.488012+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/4f0afdbf71fc7f95e0517d8c5beee8399b49ca0ba67ab29a29fd45bd485db2f9.webp"
+    },
+    {
+      "story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+      "identity": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Οι ΗΠΑ ανεβάζουν στο 35% τους δασμούς για καναδικά αυτοκίνητα και βασικά εξαρτήματα",
+      "finding": "Ο Ντόναλντ Τραμπ υπέγραψε την Πέμπτη πράξη που αυξάνει από 25% σε 35% τους αμερικανικούς δασμούς στα εισαγόμενα καναδικά αυτοκίνητα. Στο 35% ορίζεται και η επιβάρυνση σε βασικά καναδικά εξαρτήματα. Ο νέος συντελεστής παραμένει χαμηλότερος από το 50% που είχε απειλήσει να επιβάλει ο Τραμπ μετά το αδιέξοδο στις εμπορικές συνομιλίες τον Αύγουστο.",
+      "section": "world",
+      "priority": 1,
+      "article_path": "articles/2027-01-01-evening/us-canada-vehicle-parts-tariff-increase-2026-12-31.json",
+      "reader_url": "articles/2027-01-01-evening/us-canada-vehicle-parts-tariff-increase-2026-12-31.html",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "reporting_group": "BBC",
+          "published_at": "2027-01-01T04:10:27+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.698411+00:00",
+          "kind": "reporting"
+        },
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+          "publisher": "The Guardian",
+          "reporting_group": "The Guardian",
+          "published_at": "2026-12-31T23:20:27+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.306474+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/94315ae9935c7ab4bba7c688757c2e8ed5773551ae5ff93c85bd82118c34dbef.webp"
+    },
+    {
+      "story_id": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+      "identity": "ukraine-russia-new-year-truce-prisoner-swap-2026-12-31",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Ρωσία και Ουκρανία αντάλλαξαν από 350 αιχμαλώτους πολέμου",
+      "finding": "Η Ρωσία και η Ουκρανία αντάλλαξαν την Πέμπτη 350 αιχμαλώτους πολέμου η καθεμία, ολοκληρώνοντας, σύμφωνα με το France 24, το πιο πρόσφατο στάδιο της μεγαλύτερης ανταλλαγής από την έναρξη του πολέμου. Η ανταλλαγή έγινε ενώ οι δύο πλευρές αλληλοκατηγορούνταν για παραβιάσεις της 48ωρης εκεχειρίας της Πρωτοχρονιάς.",
+      "section": "world",
+      "priority": 2,
+      "article_path": "articles/2027-01-01-evening/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.json",
+      "reader_url": "articles/2027-01-01-evening/ukraine-russia-new-year-truce-prisoner-swap-2026-12-31.html",
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/europe/20261231-russia-and-ukraine-swap-hundreds-more-prisoners-on-first-day-of-new-year-ceasefire",
+          "publisher": "France 24",
+          "reporting_group": "France 24",
+          "published_at": "2026-12-31T21:51:20+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.766733+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/3c01f62b5ee54a3693389ebfac120c09415cb4aacb5607bdf4b5f449df814841.webp"
+    },
+    {
+      "story_id": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+      "identity": "pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Ο πακιστανικός στρατός αναφέρει 23 νεκρούς στρατιώτες και 45 νεκρούς μαχητές",
+      "finding": "Ο στρατός του Πακιστάν ανακοίνωσε ότι 23 στρατιώτες και 45 μαχητές σκοτώθηκαν σε συγκρούσεις στις επαρχίες Μπαλουχιστάν και Χιμπέρ Παχτούνκβα, σύμφωνα με το AFP. Η κρατική τηλεόραση ανέφερε επίσης ότι τρεις απαχθέντες άμαχοι απελευθερώθηκαν στο Χουζντάρ του Μπαλουχιστάν.",
+      "section": "world",
+      "priority": 3,
+      "article_path": "articles/2027-01-01-evening/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.json",
+      "reader_url": "articles/2027-01-01-evening/pakistan-balochistan-khyber-pakhtunkhwa-clashes-2026-12.html",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss",
+          "publisher": "Al Jazeera",
+          "reporting_group": "AFP",
+          "published_at": "2026-12-31T20:46:16+00:00",
+          "retrieved_at": "2027-01-01T04:21:54.605914+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/875865952631aea13ed9d7abe9d4abf33c0c0ddbfc24386c3a79afd7a73e9c7c.webp"
+    },
+    {
+      "story_id": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+      "identity": "cyprus-electroline-online-store-cyber-incident-2026-12-30",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Επανήλθε το ηλεκτρονικό κατάστημα της Electroline μετά την κυβερνοεπίθεση",
+      "finding": "Η Electroline ανακοίνωσε ότι στις 30 Δεκεμβρίου εντόπισε μη εξουσιοδοτημένη πρόσβαση στα συστήματα της ιστοσελίδας της, η οποία επηρέασε το ηλεκτρονικό κατάστημα για εκείνη την ημέρα. Το ηλεκτρονικό κατάστημα επανήλθε, ενώ τα φυσικά καταστήματα λειτούργησαν κανονικά. Η εταιρεία δήλωσε ότι δεν επηρεάστηκαν κάρτες ή κωδικοί και προειδοποίησε για πιθανές απόπειρες εξαπάτησης με email ή SMS.",
+      "section": "cyprus",
+      "priority": 7,
+      "article_path": "articles/2027-01-01-evening/cyprus-electroline-online-store-cyber-incident-2026-12-30.json",
+      "reader_url": "articles/2027-01-01-evening/cyprus-electroline-online-store-cyber-incident-2026-12-30.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/local/1343946/kivernoepithesi-stin-electroline-prosokhi-se-minymata-phishing-kai-sms",
+          "publisher": "Sigmalive",
+          "reporting_group": "Sigmalive",
+          "published_at": "2026-12-31T18:40:47+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.280112+00:00",
+          "kind": "reporting"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/2eb066932f53a1b3426969ba392ba249161d090b66110109af2c6f9a7da027d1.webp"
+    },
+    {
+      "story_id": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+      "identity": "cyprus-limassol-paphos-geroskipou-road-marking-2027-01",
+      "edition_id": "2027-01-01-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "published_at": "2027-01-01T05:28:53.416579+00:00",
+      "available_at": "2027-01-01T17:28:33.103168+00:00",
+      "headline": "Εργασίες προς Πάφο κοντά στην έξοδο Γεροσκήπου από τις 4 Ιανουαρίου",
+      "finding": "Το Τμήμα Δημοσίων Έργων ανακοίνωσε εργασίες οριζόντιας σήμανσης στον αυτοκινητόδρομο Λεμεσού–Πάφου, κοντά στην έξοδο Γεροσκήπου προς Πάφο. Θα γίνουν από τις 4 έως τις 8 Ιανουαρίου, 08:00–16:00, με εξαίρεση την αργία των Θεοφανίων στις 6 Ιανουαρίου.",
+      "section": "cyprus",
+      "priority": 8,
+      "article_path": "articles/2027-01-01-evening/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.json",
+      "reader_url": "articles/2027-01-01-evening/cyprus-limassol-paphos-geroskipou-road-marking-2027-01.html",
+      "sources": [
+        {
+          "url": "https://www.sigmalive.com/news/local/1343962/erghasies-ston-autokinitodromo-pafoy-lemesou-apo-tin-deftera",
+          "publisher": "Sigmalive",
+          "reporting_group": "ΚΥΠΕ",
+          "published_at": "2026-12-31T21:14:11+00:00",
+          "retrieved_at": "2027-01-01T04:21:55.391541+00:00",
+          "kind": "wire"
+        }
+      ],
+      "freshness": [],
+      "image_asset": "assets/editorial/source/6f2144ca2dcdeb57437419954884c802eafc175f295f95cea4e6103554e08d96.webp"
     },
     {
       "story_id": "us-canada-vehicle-parts-tariff-increase-2026-12-31",
