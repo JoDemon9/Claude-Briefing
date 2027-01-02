@@ -10,12 +10,16 @@
       "type": "morning",
       "url": "morning/2027-01-02.html",
       "published_at": "2027-01-02T05:37:45.787592+00:00"
+    },
+    {
+      "id": "2027-01-02-evening",
+      "type": "evening",
+      "url": "evening/2027-01-02.html",
+      "published_at": "2027-01-02T17:29:51.452471+00:00"
     }
   ],
-  "missing_slots": [
-    "evening"
-  ],
-  "lead_story_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
+  "missing_slots": [],
+  "lead_story_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
   "stories": [
     {
       "story_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
@@ -27,13 +31,19 @@
           "article_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
           "source_story_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
           "url": "articles/2027-01-02-morning/us-israel-iran-renewed-airstrikes-2027-01-02.html"
+        },
+        {
+          "edition_id": "2027-01-02-evening",
+          "article_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
+          "source_story_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
+          "url": "articles/2027-01-02-evening/us-israel-iran-renewed-airstrikes-2027-01-02.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-02-morning",
+        "edition_id": "2027-01-02-evening",
         "article_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
         "source_story_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
-        "url": "articles/2027-01-02-morning/us-israel-iran-renewed-airstrikes-2027-01-02.html"
+        "url": "articles/2027-01-02-evening/us-israel-iran-renewed-airstrikes-2027-01-02.html"
       },
       "section": "world",
       "priority": 1
@@ -48,16 +58,64 @@
           "article_id": "gaza-israeli-strikes-2027-01-01",
           "source_story_id": "gaza-israeli-strikes-2027-01-01",
           "url": "articles/2027-01-02-morning/gaza-israeli-strikes-2027-01-01.html"
+        },
+        {
+          "edition_id": "2027-01-02-evening",
+          "article_id": "gaza-israeli-strikes-2027-01-01",
+          "source_story_id": "gaza-israeli-strikes-2027-01-01",
+          "url": "articles/2027-01-02-evening/gaza-israeli-strikes-2027-01-01.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-02-morning",
+        "edition_id": "2027-01-02-evening",
         "article_id": "gaza-israeli-strikes-2027-01-01",
         "source_story_id": "gaza-israeli-strikes-2027-01-01",
-        "url": "articles/2027-01-02-morning/gaza-israeli-strikes-2027-01-01.html"
+        "url": "articles/2027-01-02-evening/gaza-israeli-strikes-2027-01-01.html"
       },
       "section": "world",
       "priority": 2
+    },
+    {
+      "story_id": "uae-dubai-interception-debris-civilian-death-2027-01-02",
+      "first_seen_at": "2027-01-02T17:29:51.452471+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2027-01-02-evening",
+          "article_id": "uae-dubai-interception-debris-civilian-death-2027-01-02",
+          "source_story_id": "uae-dubai-interception-debris-civilian-death-2027-01-02",
+          "url": "articles/2027-01-02-evening/uae-dubai-interception-debris-civilian-death-2027-01-02.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "uae-dubai-interception-debris-civilian-death-2027-01-02",
+        "source_story_id": "uae-dubai-interception-debris-civilian-death-2027-01-02",
+        "url": "articles/2027-01-02-evening/uae-dubai-interception-debris-civilian-death-2027-01-02.html"
+      },
+      "section": "world",
+      "priority": 2
+    },
+    {
+      "story_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
+      "first_seen_at": "2027-01-02T17:29:51.452471+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2027-01-02-evening",
+          "article_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
+          "source_story_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
+          "url": "articles/2027-01-02-evening/cyprus-akrotiri-village-evacuation-2027-01-02.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
+        "source_story_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
+        "url": "articles/2027-01-02-evening/cyprus-akrotiri-village-evacuation-2027-01-02.html"
+      },
+      "section": "cyprus",
+      "priority": 3
     },
     {
       "story_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
@@ -69,16 +127,43 @@
           "article_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
           "source_story_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
           "url": "articles/2027-01-02-morning/eu-council-lithuania-presidency-budget-handover-2027-01-01.html"
+        },
+        {
+          "edition_id": "2027-01-02-evening",
+          "article_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
+          "source_story_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
+          "url": "articles/2027-01-02-evening/eu-council-lithuania-presidency-budget-handover-2027-01-01.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-02-morning",
+        "edition_id": "2027-01-02-evening",
         "article_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
         "source_story_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
-        "url": "articles/2027-01-02-morning/eu-council-lithuania-presidency-budget-handover-2027-01-01.html"
+        "url": "articles/2027-01-02-evening/eu-council-lithuania-presidency-budget-handover-2027-01-01.html"
       },
       "section": "world",
       "priority": 3
+    },
+    {
+      "story_id": "cyprus-cysec-crypto-staff-qualifications-guidance-2027-01",
+      "first_seen_at": "2027-01-02T17:29:51.452471+00:00",
+      "last_substantive_at": null,
+      "references": [
+        {
+          "edition_id": "2027-01-02-evening",
+          "article_id": "cyprus-cysec-crypto-staff-qualifications-guidance-2027-01",
+          "source_story_id": "cyprus-cysec-crypto-staff-qualifications-guidance-2027-01",
+          "url": "articles/2027-01-02-evening/cyprus-cysec-crypto-staff-qualifications-guidance-2027-01.html"
+        }
+      ],
+      "selected": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "cyprus-cysec-crypto-staff-qualifications-guidance-2027-01",
+        "source_story_id": "cyprus-cysec-crypto-staff-qualifications-guidance-2027-01",
+        "url": "articles/2027-01-02-evening/cyprus-cysec-crypto-staff-qualifications-guidance-2027-01.html"
+      },
+      "section": "cyprus",
+      "priority": 4
     },
     {
       "story_id": "cyprus-poison-centre-1401-public-advice-2027-01",
@@ -90,13 +175,19 @@
           "article_id": "cyprus-poison-centre-1401-public-advice-2027-01",
           "source_story_id": "cyprus-poison-centre-1401-public-advice-2027-01",
           "url": "articles/2027-01-02-morning/cyprus-poison-centre-1401-public-advice-2027-01.html"
+        },
+        {
+          "edition_id": "2027-01-02-evening",
+          "article_id": "cyprus-poison-centre-1401-public-advice-2027-01",
+          "source_story_id": "cyprus-poison-centre-1401-public-advice-2027-01",
+          "url": "articles/2027-01-02-evening/cyprus-poison-centre-1401-public-advice-2027-01.html"
         }
       ],
       "selected": {
-        "edition_id": "2027-01-02-morning",
+        "edition_id": "2027-01-02-evening",
         "article_id": "cyprus-poison-centre-1401-public-advice-2027-01",
         "source_story_id": "cyprus-poison-centre-1401-public-advice-2027-01",
-        "url": "articles/2027-01-02-morning/cyprus-poison-centre-1401-public-advice-2027-01.html"
+        "url": "articles/2027-01-02-evening/cyprus-poison-centre-1401-public-advice-2027-01.html"
       },
       "section": "cyprus",
       "priority": 4
@@ -157,6 +248,104 @@
         "article_id": "cyprus-poison-centre-1401-public-advice-2027-01",
         "source_story_id": "cyprus-poison-centre-1401-public-advice-2027-01",
         "url": "articles/2027-01-02-morning/cyprus-poison-centre-1401-public-advice-2027-01.html"
+      }
+    },
+    {
+      "id": "294f9826c87f6e59ab85b87ab8aea1752247abd4e6e41d194e6a0295fc9e43d8",
+      "kind": "provenance",
+      "at": "2027-01-02T17:29:51.452471+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "uae-dubai-interception-debris-civilian-death-2027-01-02",
+      "origin": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "uae-dubai-interception-debris-civilian-death-2027-01-02",
+        "source_story_id": "uae-dubai-interception-debris-civilian-death-2027-01-02",
+        "url": "articles/2027-01-02-evening/uae-dubai-interception-debris-civilian-death-2027-01-02.html"
+      }
+    },
+    {
+      "id": "374d735745d699c6ed292234ac8e3992cfaaeccce53d560177c12f2f98ecdf3c",
+      "kind": "provenance",
+      "at": "2027-01-02T17:29:51.452471+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "gaza-israeli-strikes-2027-01-01",
+      "origin": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "gaza-israeli-strikes-2027-01-01",
+        "source_story_id": "gaza-israeli-strikes-2027-01-01",
+        "url": "articles/2027-01-02-evening/gaza-israeli-strikes-2027-01-01.html"
+      }
+    },
+    {
+      "id": "41a5423b50f9f5ed5af1d1919efa1e30effe2d48080c4dd80dd6164c923e3cb0",
+      "kind": "provenance",
+      "at": "2027-01-02T17:29:51.452471+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-cysec-crypto-staff-qualifications-guidance-2027-01",
+      "origin": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "cyprus-cysec-crypto-staff-qualifications-guidance-2027-01",
+        "source_story_id": "cyprus-cysec-crypto-staff-qualifications-guidance-2027-01",
+        "url": "articles/2027-01-02-evening/cyprus-cysec-crypto-staff-qualifications-guidance-2027-01.html"
+      }
+    },
+    {
+      "id": "44dbea89c076da21cc87d5499a630cf28d4636b6d32c456e653dfe2ccb8759d2",
+      "kind": "provenance",
+      "at": "2027-01-02T17:29:51.452471+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
+      "origin": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
+        "source_story_id": "eu-council-lithuania-presidency-budget-handover-2027-01-01",
+        "url": "articles/2027-01-02-evening/eu-council-lithuania-presidency-budget-handover-2027-01-01.html"
+      }
+    },
+    {
+      "id": "9dc8e9228bf683db72b711b753bb50a7d5dd9fc1b49c9ea6dc0f58b3a79e3ae2",
+      "kind": "provenance",
+      "at": "2027-01-02T17:29:51.452471+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
+      "origin": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
+        "source_story_id": "us-israel-iran-renewed-airstrikes-2027-01-02",
+        "url": "articles/2027-01-02-evening/us-israel-iran-renewed-airstrikes-2027-01-02.html"
+      }
+    },
+    {
+      "id": "9e6a5c2eedc174a60a1abf28086bbefcc0fca1c53175a5eacda0d2e65b96782f",
+      "kind": "provenance",
+      "at": "2027-01-02T17:29:51.452471+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-poison-centre-1401-public-advice-2027-01",
+      "origin": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "cyprus-poison-centre-1401-public-advice-2027-01",
+        "source_story_id": "cyprus-poison-centre-1401-public-advice-2027-01",
+        "url": "articles/2027-01-02-evening/cyprus-poison-centre-1401-public-advice-2027-01.html"
+      }
+    },
+    {
+      "id": "b0815a6e8c3a5e748ff4586989fbf509d0511c5a80cea8825f6c821d57b0e29b",
+      "kind": "provenance",
+      "at": "2027-01-02T17:29:51.452471+00:00",
+      "summary": "Συμμετοχή της evening έκδοσης.",
+      "source_urls": [],
+      "story_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
+      "origin": {
+        "edition_id": "2027-01-02-evening",
+        "article_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
+        "source_story_id": "cyprus-akrotiri-village-evacuation-2027-01-02",
+        "url": "articles/2027-01-02-evening/cyprus-akrotiri-village-evacuation-2027-01-02.html"
       }
     }
   ],
@@ -366,16 +555,16 @@
     "kind": "reviewed",
     "points": [
       {
-        "text": "ΗΠΑ και Ισραήλ εξαπέλυσαν νέα πλήγματα στο Ιράν και η Τεχεράνη απάντησε με πυραύλους προς το Ισραήλ, σύμφωνα με τον Guardian. Στην ΕΕ, η Λιθουανία ανέλαβε την προεδρία του Συμβουλίου με ανοικτή τη διαπραγμάτευση για τον προϋπολογισμό 2028–2034.",
+        "text": "Οι αρχές διέταξαν προληπτική εκκένωση του χωριού Ακρωτήρι μετά τις εκρήξεις στην επαρχία Λεμεσού. Ο Τραμπ δηλώνει ότι οι επιχειρήσεις στο Ιράν θα συνεχιστούν, ενώ η Τεχεράνη διαψεύδει τον ισχυρισμό του Τραμπ ότι ενδέχεται να σκοτώθηκε ο ανώτατος ηγέτης της.",
         "story_ids": [
-          "us-israel-iran-renewed-airstrikes-2027-01-02",
-          "eu-council-lithuania-presidency-budget-handover-2027-01-01"
+          "cyprus-akrotiri-village-evacuation-2027-01-02",
+          "us-israel-iran-renewed-airstrikes-2027-01-02"
         ]
       }
     ]
   },
   "follow_ups": [],
   "created_at": "2027-01-02T05:39:34.527723+00:00",
-  "updated_at": "2027-01-02T05:39:34.527723+00:00",
-  "input_sha256": "4dccb3cb17df3e154ec90116b600232699cb202bc40a7c2ad8b63e3a191cbb0a"
+  "updated_at": "2027-01-02T17:32:02.524520+00:00",
+  "input_sha256": "d3afd061a80a183ac9fdbb63bbac12363238e2837a54663d0d203e7a146cdc85"
 }
