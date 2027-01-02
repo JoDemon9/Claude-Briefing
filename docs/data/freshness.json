@@ -4331,6 +4331,27 @@
         }
       ],
       "coverage": "structured"
+    },
+    {
+      "edition_id": "2027-01-02-morning",
+      "as_of": "2027-01-02T05:37:45.787592+00:00",
+      "records": [
+        {
+          "owner": "2027-01-02-morning",
+          "checked_at": "2027-01-02T04:21:47.462211+00:00",
+          "id": "weather-limassol",
+          "kind": "weather",
+          "label": "Μοντέλο καιρού · Λεμεσός",
+          "recheck_at": "2027-01-02T06:15:00+00:00",
+          "sources": [
+            "https://api.open-meteo.com/v1/forecast?latitude=34.68&longitude=33.04&current=temperature_2m,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=UTC&timeformat=unixtime&forecast_days=2"
+          ],
+          "valid_from": "2027-01-02T04:15:00+00:00",
+          "valid_until": "2027-01-02T06:15:00+00:00",
+          "state": "current"
+        }
+      ],
+      "coverage": "structured"
     }
   ]
 }
